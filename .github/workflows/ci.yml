@@ -54,7 +54,7 @@ jobs:
           lua5.1 tests/run.lua --shard ${{ matrix.shard }}/8 > shard.log 2>&1 || true
           grep -c '^PASS' shard.log || true
           if grep '^FAIL' shard.log; then exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: shard-${{ matrix.shard }}
