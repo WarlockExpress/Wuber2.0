@@ -8,7 +8,7 @@
 --   3. Rider leaves at summoning within 30s, unaccepted: treated as 'left after the summon, unpaid'
 --      with Block and Dismiss buttons, not auto-blocked.
 --   4. Rider leaves at waiting AFTER 30s, unaccepted: NOT shown as 'left after the summon, unpaid'.
---   5. Rider with WarlockExpress reports summonAccepted=true and leaves before arrival: treated as arrived,
+--   5. Rider with Wuber2.0 reports summonAccepted=true and leaves before arrival: treated as arrived,
 --      existing non-payer path runs (Mail offer queued, autoBlock runs if on), no double entry.
 --   6. Rider leaves after arrival (state == "arrived"): existing non-payer path unchanged, no double entry.
 --   7. No double entries when leaving/re-triggering or when summonAccepted arrives after left.
@@ -40,7 +40,7 @@ local function addBotRider(w, d, name)
 end
 
 local function castOnly(w, d, name)
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	ok(b and H.visible(b), "big button shown")
 	d:clickOn(b)
 	w:advance(1)
@@ -156,7 +156,7 @@ test("b8-e: rider leaves at waiting AFTER 30s unaccepted -> no owing card", func
 	T.clean(w)
 end)
 
-test("b8-e: WarlockExpress rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
+test("b8-e: Wuber2.0 rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot("Bob Helper", { spot = SPOT })
@@ -175,7 +175,7 @@ test("b8-e: WarlockExpress rider with summonAccepted=true leaves before arrival 
 	if r.W.ride and r.W.ride.state == "invited" then r:clickText("Accept invite") end
 	w:advance(1)
 
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	d:clickOn(b)
 	w:advance(2)
 	w:clickPortal("Bob Helper")

@@ -11,7 +11,7 @@ local RAIDSPOT = "Blackrock Mountain"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- Lea (a bot) leads, Dru (assist) runs raid summons, Cal (Warlock) summons; Raider Ra-Rd wait in
--- Orgrimmar; Ray mirrors the queue; Zed (WarlockExpress, not crew) is the stranger.
+-- Orgrimmar; Ray mirrors the queue; Zed (Wuber2.0, not crew) is the stranger.
 local function raidWorld()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })

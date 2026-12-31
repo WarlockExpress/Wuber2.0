@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Driver/Crew.lua
+-- Wuber2/UI/Driver/Crew.lua
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/UI/Driver/Crew.lua:156 (drop statement: Crew station row omits ready text)
+-- guards Wuber2/UI/Driver/Crew.lua:156 (drop statement: Crew station row omits ready text)
 test("mutation b6 maps: Crew screen builds cleanly and updates station rows", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)

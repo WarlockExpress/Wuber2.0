@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 3. WarlockExpress/UI/Rider/HomeMap.lua
+-- 3. Wuber2/UI/Rider/HomeMap.lua
 ---------------------------------------------------------------------------
 
 local function openHome(ctx, wide) -- (3.0.0: the map of here stands beside the list, in the wide window only)

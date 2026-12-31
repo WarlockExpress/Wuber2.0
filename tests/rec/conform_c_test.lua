@@ -24,7 +24,7 @@ test("rec conform c: creating a channel brings OWNER_CHANGED and SET_MODERATOR n
 	w:advance(2)
 	local seen = {}
 	for _, x in ipairs(rec.list) do
-		if tostring(x[6]):find("ConformNet", 1, true) then seen[#seen + 1] = x[3] end -- (WarlockExpress's own channel joins on its own clock)
+		if tostring(x[6]):find("ConformNet", 1, true) then seen[#seen + 1] = x[3] end -- (Wuber2.0's own channel joins on its own clock)
 	end
 	eq(table.concat(seen, ","), "OWNER_CHANGED,SET_MODERATOR", "the creator's notices")
 	-- a second client joining the existing channel gets none

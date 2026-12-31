@@ -1,4 +1,4 @@
--- Express Eats next (#1052 item 1): "Deliver as a Mage" / "Start delivering" shown on Ride home
+-- Wuber2.0 Eats next (#1052 item 1): "Deliver as a Mage" / "Start delivering" shown on Ride home
 -- to any Mage who knows Conjure Water or Conjure Food, even with empty bags.
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats conjure card"
 local T = ...

@@ -1,12 +1,12 @@
--- The fake game's language fonts: which font file each client language gives WarlockExpress's text, which characters that font can
+-- The fake game's language fonts: which font file each client language gives Wuber2.0's text, which characters that font can
 -- draw, how wide its glyphs are and how tall its lines. Used by tools/preview/textlayout.lua (width and line height of a
 -- FontString set to one of these fonts), by the harness (STANDARD_TEXT_FONT of a localised client) and by the glyph tests
 -- (tests/localisation/glyph_coverage_test.lua, font_model_test.lua) and the layout sweep's "tofu" kind.
 --   local LF = dofile("tests/lib/locale_fonts.lua")
 --   LF.LOCALES                         enUS deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW
---   LF.locale[loc]                     { standard = STANDARD_TEXT_FONT of that client, wuber = the file WarlockExpress's text takes
+--   LF.locale[loc]                     { standard = STANDARD_TEXT_FONT of that client, wuber = the file Wuber2.0's text takes
 --                                        (Core/Locale.lua Locale.Font; nil = Inter), face = id of LF.faces, guess = {..} }
---   LF.wuberFont(loc, weight)          the path WarlockExpress's text is drawn in on that client (Inter weight, or the client font)
+--   LF.wuberFont(loc, weight)          the path Wuber2.0's text is drawn in on that client (Inter weight, or the client font)
 --   LF.face(path)                      the face model of a font file (by its file name, any case), or nil: not modelled
 --   LF.covers(path, cp)                true / false / nil (nil: that font is not modelled)
 --   LF.problem(path, text)             nil, or why the text cannot be drawn: invalid UTF-8 (a split letter) or the first
@@ -36,8 +36,8 @@ local METRICS = dofile(here .. "/../../tools/preview/fontmetrics.lua")
 
 local LF = {}
 LF.LOCALES = { "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
-LF.INTER = { regular = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Medium.ttf",
-	bold = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Bold.ttf" }
+LF.INTER = { regular = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Medium.ttf",
+	bold = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Bold.ttf" }
 
 -- code point ranges ("20-7e,a0") -> a sorted list; lookup by bisection
 local function parse(s)
@@ -96,7 +96,7 @@ LF.locale = {}
 for _, l in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR" }) do
 	LF.locale[l] = { standard = "Fonts\\FRIZQT__.TTF", wuber = nil, face = "inter-regular.ttf" }
 end
--- (the Russian client's own standard font is believed to be FRIZQT___CYR.TTF; WarlockExpress does not use it: it takes ARIALN.TTF)
+-- (the Russian client's own standard font is believed to be FRIZQT___CYR.TTF; Wuber2.0 does not use it: it takes ARIALN.TTF)
 LF.locale.ruRU = { standard = "Fonts\\FRIZQT___CYR.TTF", wuber = "Fonts\\ARIALN.TTF", face = "arialn.ttf", guess = { "standard" } }
 LF.locale.koKR = { standard = "Fonts\\2002.TTF", wuber = "Fonts\\2002.TTF", face = "2002.ttf", guess = { "widths" } }
 LF.locale.zhCN = { standard = "Fonts\\ARKai_T.ttf", wuber = "Fonts\\ARKai_T.ttf", face = "arkai_t.ttf", guess = { "widths" } }
@@ -209,13 +209,13 @@ function LF.removeCaseModel()
 	if LF.caseInstalled then string.upper, string.lower = LF.caseInstalled.upper, LF.caseInstalled.lower LF.caseInstalled = nil end
 end
 
--- every string a WarlockExpress/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
+-- every string a Wuber2/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
 -- writes; the value is what that client shows). root = the repository (or worktree) folder. Reads the file, no list of strings.
 function LF.pack(root, loc)
-	local chunk, err = loadfile(root .. "/WarlockExpress/Locales/" .. loc .. ".lua")
+	local chunk, err = loadfile(root .. "/Wuber2/Locales/" .. loc .. ".lua")
 	if not chunk then error(err, 0) end
 	local W = { LocalePacks = {}, Module = function(_, t) return t end }
-	chunk("WarlockExpress", W)
+	chunk("Wuber2", W)
 	local out = {}
 	local L = setmetatable({}, { __newindex = function(_, k, v) out[#out + 1] = { k, v } end })
 	W.LocalePacks[loc](L)

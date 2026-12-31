@@ -1,4 +1,4 @@
--- Tests of 2.6.5 step 09b (issue #756): /wx improve keeps unsure public-chat summon requests
+-- Tests of 2.6.5 step 09b (issue #756): /w2 improve keeps unsure public-chat summon requests
 -- locally (anonymised with <name>, capped at 200 unique lines via oopsDB/putCapped, never sent,
 -- never whispers, never clear requests or non-requests), opens the copy box, and clears cleanly.
 local T = ...
@@ -151,7 +151,7 @@ test("improve list: strict privacy — no sender, realm, or channel saved; all p
 		spot = "Orgrimmar",
 		shards = 10,
 		saved = {
-			WarlockExpress = {
+			Wuber2 = {
 				chars = {
 					["Shadowalt - Forever"] = { price = 5000 },
 				},
@@ -264,27 +264,27 @@ test("improve list: duplicates kept once, OOPS_MAX 200 drops oldest first, and s
 	T.clean(w)
 end)
 
-test("improve list: /wx improve opens the one bug report (read-only, tooltips, MayOpen, sheet switching) with no line of the list in it, and /wx improve clear empties only unsure lines", function()
+test("improve list: /w2 improve opens the one bug report (read-only, tooltips, MayOpen, sheet switching) with no line of the list in it, and /w2 improve clear empties only unsure lines", function()
 	local w, d, DR = openOrgDriver()
 	local W, UI = d.W, d.W.UI
 
-	-- Also learn one Oops wrong-invite entry to prove /wx improve clear does not wipe Oops learning
+	-- Also learn one Oops wrong-invite entry to prove /w2 improve clear does not wipe Oops learning
 	local wrongRow = { key = "dan miller", name = "Dan Miller", state = "queued", auto = "whisper", autoMsg = "summon me pls" }
 	eq(DR.Oops(wrongRow), true, "learned one Oops entry")
 	eq(#DR.OopsLog(10), 1, "OopsLog has 1 entry")
 
-	-- 1. Nothing kept: /wx improve opens the window and the sheet, sends nothing
+	-- 1. Nothing kept: /w2 improve opens the window and the sheet, sends nothing
 	UI.Toggle(false)
 	ok(not UI.IsShown(), "window starts closed")
 	local beforeSent = sent(w)
-	d:slash("/wx improve")
+	d:slash("/w2 improve")
 	w:advance(3)
-	ok(UI.IsShown(), "/wx improve opens the WarlockExpress window when closed")
-	ok(UI.Bug.ImproveShown() and UI.Bug.Shown(), "/wx improve opens the bug report")
+	ok(UI.IsShown(), "/w2 improve opens the Wuber2.0 window when closed")
+	ok(UI.Bug.ImproveShown() and UI.Bug.Shown(), "/w2 improve opens the bug report")
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "its frame is visible")
 	ok(f.copy.edit:HasFocus(), "copy box has focus on open")
-	ok(has(f.copy:Text(), "WarlockExpress bug report"), "it is the one report")
+	ok(has(f.copy:Text(), "Wuber2.0 bug report"), "it is the one report")
 	ok(not has(f.copy:Text(), "unsure requests"), "nothing kept: no word of it")
 	eq(sent(w), beforeSent, "opening it sends nothing")
 
@@ -313,9 +313,9 @@ test("improve list: /wx improve opens the one bug report (read-only, tooltips, M
 		return n
 	end
 	local asked = questions()
-	d:slash("/wx improve")
+	d:slash("/w2 improve")
 	w:advance(3)
-	ok(UI.Bug.ImproveShown(), "/wx improve opens again")
+	ok(UI.Bug.ImproveShown(), "/w2 improve opens again")
 	local popText = f.copy:Text()
 	ok(has(popText, "Kept on this PC, not in here (words of the chat): 1 wrong invites, 2 unsure requests"), "it counts what is kept:\n" .. popText)
 	for _, part in ipairs({ "need a lift", "can i get", "summon me pls", "Anita", "Milo", "Nora" }) do ok(not has(popText, part), "none of its words: " .. part) end
@@ -330,32 +330,32 @@ test("improve list: /wx improve opens the one bug report (read-only, tooltips, M
 	end
 	eq(sent(w), beforeSent, "still nothing sent")
 
-	-- Switching between /wx bug, Send feedback, and /wx improve
-	d:slash("/wx bug")
+	-- Switching between /w2 bug, Send feedback, and /w2 improve
+	d:slash("/w2 bug")
 	w:advance(3)
-	eq(UI.Bug.Shown(), true, "/wx bug: the same sheet")
+	eq(UI.Bug.Shown(), true, "/w2 bug: the same sheet")
 	UI.Bug.OpenFeedback()
 	w:advance(3)
 	eq(UI.Bug.FeedbackShown(), true, "OpenFeedback opens feedback sheet")
 	eq(UI.Bug.Shown(), false, "bug report closed")
-	d:slash("/wx improve")
+	d:slash("/w2 improve")
 	w:advance(3)
-	eq(UI.Bug.ImproveShown(), true, "/wx improve closes the feedback sheet and opens the report")
+	eq(UI.Bug.ImproveShown(), true, "/w2 improve closes the feedback sheet and opens the report")
 	eq(UI.Bug.FeedbackShown(), false, "feedback sheet closed")
 
-	-- 3. /wx improve clear empties unsure list, prints confirmation, keeps Oops log intact
+	-- 3. /w2 improve clear empties unsure list, prints confirmation, keeps Oops log intact
 	local printedBefore = #d.chatLines
-	d:slash("/wx improve clear")
-	eq(#DR.UnsureLog(), 0, "/wx improve clear empties UnsureLog")
-	eq(#DR.OopsLog(10), 1, "/wx improve clear leaves OopsLog intact")
+	d:slash("/w2 improve clear")
+	eq(#DR.UnsureLog(), 0, "/w2 improve clear empties UnsureLog")
+	eq(#DR.OopsLog(10), 1, "/w2 improve clear leaves OopsLog intact")
 	local clearMsgFound = false
 	for i = printedBefore + 1, #d.chatLines do
 		if has(tostring(d.chatLines[i]), "Cleared the unsure-requests list.") then
 			clearMsgFound = true
 		end
 	end
-	ok(clearMsgFound, "/wx improve clear prints confirmation")
-	d:slash("/wx improve")
+	ok(clearMsgFound, "/w2 improve clear prints confirmation")
+	d:slash("/w2 improve")
 	ok(has(f.copy:Text(), "1 wrong invites") and not has(f.copy:Text(), "unsure requests"), "the next report counts them no more")
 	w:advance(3)
 

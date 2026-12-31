@@ -52,7 +52,7 @@ local function setup(how, kal, spot)
 		CM.GetMapArtLayers = nil
 	elseif how == "fallback" then
 		CM.GetMapArtLayers = nil
-		Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\WarlockExpress\\Media\\nope", [0] = "Interface\\AddOns\\WarlockExpress\\Media\\nope" }
+		Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Wuber2\\Media\\nope", [0] = "Interface\\AddOns\\Wuber2\\Media\\nope" }
 	end
 	local here = SPOTS[spot]
 	local worldPos = W.WorldPos

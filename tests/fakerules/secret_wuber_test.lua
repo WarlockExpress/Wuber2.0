@@ -1,6 +1,6 @@
--- #233 WarlockExpress under the client's secret rule: every function the client documents as returning a secret
+-- #233 Wuber2.0 under the client's secret rule: every function the client documents as returning a secret
 -- (tests/fixtures/secret-api.lua) answers one, and the ordinary driver and rider flows raise no error and break
--- no rule. The API sweep of 26 Nov 2026 judged WarlockExpress safe by reading; this runs it.
+-- no rule. The API sweep of 26 Nov 2026 judged Wuber2.0 safe by reading; this runs it.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 

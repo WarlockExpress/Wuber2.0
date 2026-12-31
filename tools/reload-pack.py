@@ -1,6 +1,6 @@
 """Writes the released versions the /reload proof starts from (tests/reload/, tests/lib/oldwuber.lua).
 
-A player who updates while the game runs and types /reload goes from a RELEASED WarlockExpress to this tree's. The proof plays the
+A player who updates while the game runs and types /reload goes from a RELEASED Wuber2.0 to this tree's. The proof plays the
 first half of the ride with the released code itself, so the packs hold it: tests/fixtures/reload/wuber-<version>.pack.
 
   python tools/reload-pack.py --add 2.9.5      write (or write again) the pack of a released tag (v2.9.5)
@@ -10,7 +10,7 @@ first half of the ride with the released code itself, so the packs hold it: test
 A pack is one text file (no archive, so git can compare two versions and a reader can search them):
   wuber-pack 1
   version <x.y.z>
-  text <lines> <path>     then that many lines: WarlockExpress.toc, Bindings.xml and each code file, in .toc order.
+  text <lines> <path>     then that many lines: Wuber2.toc, Bindings.xml and each code file, in .toc order.
                           Comments are blanked (same line numbers, the same byte code: --check compiles both).
   empty <path>            a language file: the proof plays in English, where they only register themselves
   file <blob> <path>      any other file of the addon (pictures, sounds, fonts): its name is what the game knew
@@ -29,11 +29,11 @@ def git(*args, text=True):
 
 
 def blobs(ref):
-    """path under WarlockExpress/ -> blob id"""
+    """path under Wuber2/ -> blob id"""
     out = {}
-    for line in git("ls-tree", "-r", ref, "WarlockExpress").splitlines():
+    for line in git("ls-tree", "-r", ref, "Wuber2").splitlines():
         meta, path = line.split("\t", 1)
-        out[path[len("WarlockExpress/"):]] = meta.split()[2]
+        out[path[len("Wuber2/"):]] = meta.split()[2]
     return out
 
 
@@ -93,7 +93,7 @@ def tidy(src):
 def build(version):
     ref = "v" + version
     tree = blobs(ref)
-    toc = git("show", ref + ":WarlockExpress/WarlockExpress.toc")
+    toc = git("show", ref + ":Wuber2/Wuber2.toc")
     out = ["wuber-pack 1", "version " + version]
 
     def put(path, text):
@@ -103,17 +103,17 @@ def build(version):
         out.append("text %d %s" % (len(lines), path))
         out.extend(lines)
 
-    put("WarlockExpress.toc", toc)
+    put("Wuber2.toc", toc)
     if "Bindings.xml" in tree:
-        put("Bindings.xml", git("show", ref + ":WarlockExpress/Bindings.xml"))
+        put("Bindings.xml", git("show", ref + ":Wuber2/Bindings.xml"))
     listed = toc_files(toc)
     for path in listed:
         if path.startswith("Locales/"):
             out.append("empty " + path)
         else:
-            put(path, tidy(blank_comments(git("show", ref + ":WarlockExpress/" + path))))
+            put(path, tidy(blank_comments(git("show", ref + ":Wuber2/" + path))))
     for path in sorted(tree):
-        if path not in listed and path not in ("WarlockExpress.toc", "Bindings.xml"):
+        if path not in listed and path not in ("Wuber2.toc", "Bindings.xml"):
             out.append("file %s %s" % (tree[path][:12], path))
     return "\n".join(out) + "\n"
 
@@ -127,7 +127,7 @@ def same_code(version, pack):
         names = [p for p in files if p.endswith(".lua")]
         for i, p in enumerate(names):
             with open(os.path.join(tmp, "a%d" % i), "wb") as f:
-                f.write(git("show", "v%s:WarlockExpress/%s" % (version, p), text=False))
+                f.write(git("show", "v%s:Wuber2/%s" % (version, p), text=False))
             with open(os.path.join(tmp, "b%d" % i), "wb") as f:
                 f.write(files[p].encode("utf-8"))
         with open(os.path.join(tmp, "cmp.lua"), "w") as f:
@@ -176,12 +176,12 @@ def read_pack(path):
 
 def report():
     here = blobs("HEAD")
-    code_now = toc_files(git("show", "HEAD:WarlockExpress/WarlockExpress.toc"))
+    code_now = toc_files(git("show", "HEAD:Wuber2/Wuber2.toc"))
     for v in packs():
         d = read_pack(pack_path(v))
-        old_code = set(toc_files(d["text"]["WarlockExpress.toc"]))
+        old_code = set(toc_files(d["text"]["Wuber2.toc"]))
         new_code = [p for p in code_now if p not in old_code]
-        other = {p: b for p, b in here.items() if p not in code_now and p not in ("WarlockExpress.toc", "Bindings.xml")}
+        other = {p: b for p, b in here.items() if p not in code_now and p not in ("Wuber2.toc", "Bindings.xml")}
         new = sorted(p for p in other if p not in d["file"])
         changed = sorted(p for p, b in other.items() if p in d["file"] and not b.startswith(d["file"][p]))
         print("from %s: %d new code files, %d new pictures and other files, %d changed ones" % (v, len(new_code), len(new), len(changed)))
@@ -219,11 +219,11 @@ def check(new_later=False):
             bad += 1
         if got == want and not differ:
             print("reload-pack: %s is exactly v%s" % (v, v))
-    lists = {tuple(toc_files(read_pack(pack_path(v))["text"]["WarlockExpress.toc"])) for v in have}
+    lists = {tuple(toc_files(read_pack(pack_path(v))["text"]["Wuber2.toc"])) for v in have}
     for tag in git("tag", "--list", "v*").split():
         m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
         if m and tuple(map(int, m.groups())) >= FIRST:
-            if tuple(toc_files(git("show", tag + ":WarlockExpress/WarlockExpress.toc"))) not in lists:
+            if tuple(toc_files(git("show", tag + ":Wuber2/Wuber2.toc"))) not in lists:
                 print("reload-pack: %s has a file list no pack covers: python tools/reload-pack.py --add %s" % (tag, tag[1:]))
                 bad += 0 if new_later else 1
     return 1 if bad else 0

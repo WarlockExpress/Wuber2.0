@@ -1,10 +1,10 @@
--- (3.0.0) WarlockExpress's own sounds: every file is in the package, and its event plays it. Each test makes the event happen the way it does in the
+-- (3.0.0) Wuber2.0's own sounds: every file is in the package, and its event plays it. Each test makes the event happen the way it does in the
 -- game (two players, a ride, an order, a click) and looks at what the game was asked to play. Also: the switches, the channel, and what
 -- plays when the game will not play the file.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
-local OWN = "Interface\\AddOns\\WarlockExpress\\Media\\sound\\"
+local OWN = "Interface\\AddOns\\Wuber2\\Media\\sound\\"
 
 local FILES = { "ride_request", "driver_yes", "summon_ready", "paid", "tap", "error", "food_on_way", "food_arrived", "baller_mode", "glow_up_bronze",
 	"glow_up_silver", "glow_up_gold", "wuber_hour", "chat_lead", "payment_ready", "milestone" }
@@ -30,7 +30,7 @@ test("own sounds: sixteen files in the package, each an Ogg Vorbis file, and no 
 	local there = {}
 	for _, name in ipairs(FILES) do
 		there[name .. ".ogg"] = true
-		local f = io.open(H.root .. "/WarlockExpress/Media/sound/" .. name .. ".ogg", "rb")
+		local f = io.open(H.root .. "/Wuber2/Media/sound/" .. name .. ".ogg", "rb")
 		ok(f ~= nil, name .. ".ogg is there")
 		if f then
 			local all = f:read("*a")
@@ -172,26 +172,26 @@ test("own sounds: BALLER MODE at the click that switches it on, not at the one t
 	done(w)
 end)
 
-test("own sounds: EXPRESS HOUR begins: one bell, also for a driver whose own note comes with it, and none in a fight", function()
+test("own sounds: WUBER2.0 HOUR begins: one bell, also for a driver whose own note comes with it, and none in a fight", function()
 	local w, c, W = rider()
 	local n = #c.sounds
-	W.Fire("WEXPRESS_HOUR_CHANGED", nil, "pre")
+	W.Fire("WUBER2_HOUR_CHANGED", nil, "pre")
 	eq(heard(c, "wuber_hour", n), 0, "not five minutes before")
-	W.Fire("DRIVE_ALERT", "It's EXPRESS HOUR", "advert", "hour")
-	W.Fire("WEXPRESS_HOUR_CHANGED", "pre", "active")
+	W.Fire("DRIVE_ALERT", "It's WUBER2.0 HOUR", "advert", "hour")
+	W.Fire("WUBER2_HOUR_CHANGED", "pre", "active")
 	eq(heard(c, "wuber_hour", n), 1, "one bell")
 	eq(#c.sounds, n + 1, "and no second sound over it")
 	w:advance(3600)
-	W.Fire("WEXPRESS_HOUR_CHANGED", "active", nil)
+	W.Fire("WUBER2_HOUR_CHANGED", "active", nil)
 	eq(heard(c, "wuber_hour", n), 1, "none when it ends")
 	w:enterCombat(c)
-	W.Fire("WEXPRESS_HOUR_CHANGED", "pre", "active")
+	W.Fire("WUBER2_HOUR_CHANGED", "pre", "active")
 	eq(heard(c, "wuber_hour", n), 1, "none in a fight")
 	w:leaveCombat(c)
 	done(w)
 end)
 
-test("own sounds: EXPRESS HOUR's bell goes by Driver sounds while the player drives; a rider hears it whatever that says", function()
+test("own sounds: WUBER2.0 HOUR's bell goes by Driver sounds while the player drives; a rider hears it whatever that says", function()
 	for _, o in ipairs({ { "all", true, 1 }, { "off", true, 0 }, { "fares", true, 0 }, { "off", false, 1 }, { "fares", false, 1 } }) do
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -202,8 +202,8 @@ test("own sounds: EXPRESS HOUR's bell goes by Driver sounds while the player dri
 		eq(d.W.Drive.IsOpen(), o[2], "setup: driving")
 		d.W.db.driverSounds = o[1]
 		local n = #d.sounds
-		d.W.Fire("WEXPRESS_HOUR_CHANGED", nil, "pre")
-		d.W.Fire("WEXPRESS_HOUR_CHANGED", "pre", "active")
+		d.W.Fire("WUBER2_HOUR_CHANGED", nil, "pre")
+		d.W.Fire("WUBER2_HOUR_CHANGED", "pre", "active")
 		w:advance(3)
 		eq(heard(d, "wuber_hour", n), o[3], (o[2] and "driving" or "not driving") .. ", Driver sounds on " .. o[1])
 		done(w)
@@ -212,7 +212,7 @@ end)
 
 test("own sounds: a milestone is heard when its line shows in the window, once, and not before", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true, newsSeen = "99.0.0" } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true, newsSeen = "99.0.0" } } })
 	w:advance(15)
 	local W, n = c.W, #c.sounds
 	W.Fire("MILESTONE", "first", { "first" })

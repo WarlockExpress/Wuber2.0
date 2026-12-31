@@ -12,7 +12,7 @@ local FARE = 16000
 local function k(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[k(name)] end
 local function state(c, name) return row(c, name) and row(c, name).state end
-local function button(c) return c.env.WExpressDriveButton end
+local function button(c) return c.env.Wuber2DriveButton end
 local function title(c) return button(c).title:GetText() or "" end
 local function sub(c) return button(c).sub:GetText() or "" end
 local function press(c) c:clickOn(button(c)) c.world:advance(2) end
@@ -39,7 +39,7 @@ local function scene(o)
 			for _, m in ipairs(crew) do
 				if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = o.windows or nil } end
 			end
-			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { WarlockExpress = { chars = { [k(n)] = {
+			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { Wuber2 = { chars = { [k(n)] = {
 				crew = mates, captain = n == ANA and "" or ANA, wizard = true, price = FARE } } } } })
 		else
 			w:addBot(n, { spot = HERE, class = class[n] })
@@ -112,7 +112,7 @@ test("stop serves 303: three riders in the group at the Stop are all served by t
 	eq(title(s.a), "Summon " .. s.a.W.ShowName(GUS, "rider"), "the first of them, not Closed")
 	local took = 0
 	for _ = 1, 30 do
-		if s.DR.button.plan.turnOn then break end -- (a rider's own WarlockExpress leaves the group once they have paid: thanked all the same)
+		if s.DR.button.plan.turnOn then break end -- (a rider's own Wuber2.0 leaves the group once they have paid: thanked all the same)
 		never(s, "on the way")
 		if has(title(s.a), "Accept") then took = took + 1 end
 		press(s.a)
@@ -269,7 +269,7 @@ local function openIn(s, tab)
 	end
 	W.UI.Toggle(true) W.UI.Toggle(false)
 	s.w:advance(1)
-	return s.a.env.WExpressDriveMini.close
+	return s.a.env.Wuber2DriveMini.close
 end
 for _, tab in ipairs({ true, false }) do
 	test("stop serves 303: opening again midway is one click " .. (tab and "in the Drive tab" or "on the floating bar") .. ", and takes riders again", function()
@@ -428,7 +428,7 @@ test("stop serves 303: an ordinary closed driver, also with somebody in the grou
 	w:advance(2)
 	ok(w.rituals and w.rituals[ANA], "control: a summon by hand")
 	eq(title(s.a), "Closed", "and while that friend is summoned by hand")
-	-- (the fake game's own World:summon would tell the driver's WarlockExpress of a cast it never saw)
+	-- (the fake game's own World:summon would tell the driver's Wuber2.0 of a cast it never saw)
 	local Do = s.DR.Do
 	s.DR.Do = function(kind, ...) if kind ~= "CAST" then return Do(kind, ...) end end
 	w:clickPortal(BEA) w:clickPortal(DEE)
@@ -551,7 +551,7 @@ test("stop serves 303: in that rest the Open buttons work at once, and a Stop wi
 		s.w:advance(1)
 		rests(s, "control")
 		if tab then ok(b:IsShown(), "the button in the tab") end
-		s.a:clickOn(tab and b or s.a.env.WExpressDriveMini.close)
+		s.a:clickOn(tab and b or s.a.env.Wuber2DriveMini.close)
 		s.w:advance(0.3)
 		eq(s.DR.IsOpen(), true, "open at once: " .. (tab and "the Drive tab" or "the floating bar"))
 		s.w:advance(1)

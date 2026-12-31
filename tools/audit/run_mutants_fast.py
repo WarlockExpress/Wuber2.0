@@ -75,7 +75,7 @@ outf = open(a.out, 'a', newline='', encoding='utf-8'); w = csv.writer(outf)
 
 def worker(k):
     d = os.path.join(a.work, 'mut-%d' % k)
-    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'WExpressLab'), WUBER_BAIL='1')
+    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'Wuber2Lab'), WUBER_BAIL='1')
     nf = os.path.join(d, 'tests', 'out', 'names.txt'); os.makedirs(os.path.dirname(nf), exist_ok=True)
     while True:
         with lock:

@@ -1,14 +1,14 @@
 ---
 name: Bug
-about: Something in WarlockExpress does not work as it should
+about: Something in Wuber2.0 does not work as it should
 labels: bug
 ---
 
-<!-- Paste the whole report text from the game here: in the game, type /wx bug and press the main button to copy it. Add one line above it saying what happened, if you can. -->
+<!-- Paste the whole report text from the game here: in the game, type /w2 bug and press the main button to copy it. Add one line above it saying what happened, if you can. -->
 
 **What happened (one line):**
 
-**Report text (paste from /wx bug):**
+**Report text (paste from /w2 bug):**
 
 ```
 (paste here)

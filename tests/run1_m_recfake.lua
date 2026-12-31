@@ -1,4 +1,4 @@
--- Run 1, group m: the fake game matches today's WExpressRec recording (22 Nov 2026).
+-- Run 1, group m: the fake game matches today's Wuber2Rec recording (22 Nov 2026).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local L = dofile(T.dir .. "/rec/real_lib.lua")

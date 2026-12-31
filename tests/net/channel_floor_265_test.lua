@@ -1,7 +1,7 @@
 -- Whispers are the floor (2.6.5, the network spec v3 of 13 Dec 2026, A1): the whisper side does not know channels exist.
 -- The same evening is played in several ways, seeds 1 to 12 (WUBER_FLOOR_SEEDS=n for fewer), judged on the seed spread (runs
 -- are not paired: the channel modules draw random numbers, so one seed's evenings are not the same evening): no channel
--- at all (every slot taken by the player's own channels, so WarlockExpress joins none: B2); a live channel; a channel dead from the
+-- at all (every slot taken by the player's own channels, so Wuber2.0 joins none: B2); a live channel; a channel dead from the
 -- first second (every name switched off before anybody joins: joins refused, nothing ever delivered); a channel live for
 -- 5 minutes, then dead. Dead from the start against none: the rider's listed share, her whisper questions a minute and the
 -- drivers' whispers to her a minute within the no-channel spread, BOTH ways. Live and live-then-dead against none: listed
@@ -187,7 +187,7 @@ test("channel floor 265: A1 v3, seeds 1 to 12: no channel made two ways, measure
 		mean(res.off, "listed") * 100))
 end)
 
--- The maintainer's fixed call (13 Dec 2026): WarlockExpress never stops working. Every channel dead (an outage or the pause): the riders
+-- The maintainer's fixed call (13 Dec 2026): Wuber2.0 never stops working. Every channel dead (an outage or the pause): the riders
 -- still find the drivers by whisper, as well as on an evening with no channel at all.
 test("channel floor 265: every name dead (an outage or the pause): riders still list drivers within the no-channel figures", function()
 	local worse = {}

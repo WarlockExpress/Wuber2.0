@@ -1,5 +1,5 @@
--- The layout checker's runs (tools/layout-check.lua): one game window and WarlockExpress size, the photo
--- tour of WarlockExpress Lab with E.check at every shot, then the late-font scenes (the font arrives after login).
+-- The layout checker's runs (tools/layout-check.lua): one game window and Wuber2.0 size, the photo
+-- tour of Wuber2.0 Lab with E.check at every shot, then the late-font scenes (the font arrives after login).
 --   local Run = dofile("tests/layout/run.lua")(H, E, root)
 --   Run.config({ w, h, ui, scale[, drive] }, { screens = { "trips", "side:driver" }, scenes = true })
 --     -> { hits, errors, broken, notes, words, shots, secs }   (words: { shot, n, budget, kind } per tour shot: the word rule)
@@ -48,8 +48,8 @@ do
 		return v
 	end
 end
--- every widget knows which addon's code made it (only WarlockExpress's are checked)
-E.tag({ WarlockExpress = H.ADDONS.WarlockExpress, WExpressLab = H.ADDONS.WExpressLab })
+-- every widget knows which addon's code made it (only Wuber2.0's are checked)
+E.tag({ Wuber2 = H.ADDONS.Wuber2, Wuber2Lab = H.ADDONS.Wuber2Lab })
 
 local function norm(p) return (tostring(p):gsub("\\", "/")) end
 
@@ -68,7 +68,7 @@ local function newClient(cfg, name, opts)
 	if opts and opts.fontLate then w.fontReadyAt = (w.time or 0) + 25 end
 	if not (opts and opts.alone) then w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK", locale = Run.locale, languageOn = Run.locale ~= nil }) end
 	local c = w:addClient(name or "Anita Lift", { spot = (opts and opts.spot) or "Undercity", class = (opts and opts.class) or "WARLOCK", money = 100000, locale = Run.locale, languageOn = Run.locale ~= nil,
-		addons = (opts and opts.addons) or { "WarlockExpress", "WExpressLab" }, screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h })
+		addons = (opts and opts.addons) or { "Wuber2", "Wuber2Lab" }, screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h })
 	-- (the Daylight sweep) WUBER_LAYOUT_DAYLIGHT=1: the player always has Daylight UI on: its flight-map skin, its flight bar and its party frames
 	if os.getenv("WUBER_LAYOUT_DAYLIGHT") then
 		local Daylight = dofile(root .. "/tests/lib/fakes_daylight.lua")
@@ -205,9 +205,9 @@ local function errorsFrom(res, w, from)
 	end
 	return #w.errors
 end
--- WarlockExpress catches its own errors (W.Error): the game's list never hears of them
+-- Wuber2.0 catches its own errors (W.Error): the game's list never hears of them
 local function caughtBy(res, name, W)
-	for _, e in ipairs(W and W.errorLog or {}) do res.errors[#res.errors + 1] = ("%s: WarlockExpress caught an error in %s: %s"):format(name, e.where, e.text:match("^[^\n]*")) end
+	for _, e in ipairs(W and W.errorLog or {}) do res.errors[#res.errors + 1] = ("%s: Wuber2.0 caught an error in %s: %s"):format(name, e.where, e.text:match("^[^\n]*")) end
 end
 
 -- The Lab's own tour shots for two Settings rows this tree removed for good ("Who summons" and "Report a bug"). The
@@ -228,7 +228,7 @@ function Run.clearCards(L, c, res)
 		if type(reset) == "function" then reset(...) end
 		local left = {}
 		for name, f in pairs(c.env) do
-			if type(name) == "string" and name:find("^WarlockExpress") and type(f) == "table" and rawget(f, "hold") and rawget(f, "column") and rawget(f, "open") == true
+			if type(name) == "string" and name:find("^Wuber2") and type(f) == "table" and rawget(f, "hold") and rawget(f, "column") and rawget(f, "open") == true
 				and type(f.Close) == "function" then left[#left + 1] = name end
 		end
 		table.sort(left)
@@ -254,8 +254,8 @@ local function tour(cfg, res, sel)
 	local Kept = W.Mod("UI.InFlight")
 	if type(Kept) == "table" and type(Kept.Acts) == "table" and type(Kept.Acts.later) == "function" then Kept.Acts.later() end
 	sizes(c, cfg)
-	local L = c.ns.WExpressLab
-	if not (L and L.TourStart and L.PHOTO_SCREENS) then error("WarlockExpress Lab has no photo tour (L.TourStart)") end
+	local L = c.ns.Wuber2Lab
+	if not (L and L.TourStart and L.PHOTO_SCREENS) then error("Wuber2.0 Lab has no photo tour (L.TourStart)") end
 	-- a client in another language: the Lab names Settings rows and searches by their ENGLISH text, which that client no
 	-- longer shows. Row names go through the client's own words (W.L, the same key the code uses); the one search the Lab
 	-- types as a word ("passphrase") types the row's own translated label, the row found by what the client shows.
@@ -286,8 +286,8 @@ local function tour(cfg, res, sel)
 		end
 	end
 	Run.clearCards(L, c, res)
-	-- the game's flight map, open at a flight master's: the lab's gated "bird" shot (WarlockExpress's "Skip the
-	-- bird" card, UI.Bird, beside the map) is taken in every sweep. The harness can't time flights: WarlockExpress's own
+	-- the game's flight map, open at a flight master's: the lab's gated "bird" shot (Wuber2.0's "Skip the
+	-- bird" card, UI.Bird, beside the map) is taken in every sweep. The harness can't time flights: Wuber2.0's own
 	-- lookups are answered like tests/ui/bird_test.lua does. (Mia, the demo driver, summons to Thunder Bluff.)
 	W.FlightCost = function(_, to) if to == "Thunder Bluff" then return 4700, 1 elseif to == "Crossroads" then return 300, 1 end end
 	W.FlightTime = function(_, to) if to == "Thunder Bluff" then return 420, "est" elseif to == "Crossroads" then return 150, "est" end end
@@ -389,7 +389,7 @@ local function tour(cfg, res, sel)
 	end
 	L.Log = log
 	if L.Touring() then res.broken[#res.broken + 1] = "the tour was still running after 33 game minutes" end
-	local pt = c.env.WExpressLabDB and c.env.WExpressLabDB.photoTour or {}
+	local pt = c.env.Wuber2LabDB and c.env.Wuber2LabDB.photoTour or {}
 	local got = {}
 	for k = 1, n do
 		local r = (pt.shots or {})[k] or {}
@@ -426,7 +426,7 @@ end
 local SCENES = {}
 -- the floating Drive bar, open and Paused, the window never opened; the font arrives 25 s after login
 SCENES[#SCENES + 1] = { id = "login_paused", side = "driver", run = function(cfg, res)
-	local w, c = newClient(cfg, "Anita Lift", { fontLate = true, alone = true, addons = { "WarlockExpress" }, spot = "Orgrimmar" })
+	local w, c = newClient(cfg, "Anita Lift", { fontLate = true, alone = true, addons = { "Wuber2" }, spot = "Orgrimmar" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -439,7 +439,7 @@ SCENES[#SCENES + 1] = { id = "login_paused", side = "driver", run = function(cfg
 end }
 -- the window opened on the Drive tab while the font loads, then it arrives
 SCENES[#SCENES + 1] = { id = "login_drive", side = "driver", run = function(cfg, res)
-	local w, c = newClient(cfg, "Anita Lift", { fontLate = true, alone = true, addons = { "WarlockExpress" }, spot = "Orgrimmar" })
+	local w, c = newClient(cfg, "Anita Lift", { fontLate = true, alone = true, addons = { "Wuber2" }, spot = "Orgrimmar" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -454,9 +454,9 @@ SCENES[#SCENES + 1] = { id = "login_drive", side = "driver", run = function(cfg,
 	w:advance(math.max(0, w.fontReadyAt - w.time) + 3)
 	return E.check(c, { TL = TL, collect = Run.collectFn }), w
 end }
--- (2.9.1) EXPRESS HOUR: Rider list row with EXPRESS HOUR badge
+-- (2.9.1) WUBER2.0 HOUR: Rider list row with WUBER2.0 HOUR badge
 SCENES[#SCENES + 1] = { id = "wuberhour_list", side = "rider", run = function(cfg, res)
-	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "WarlockExpress" }, spot = "Orgrimmar" })
+	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "Wuber2" }, spot = "Orgrimmar" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -482,9 +482,9 @@ SCENES[#SCENES + 1] = { id = "wuberhour_list", side = "rider", run = function(cf
 	w:advance(1)
 	return E.check(c, { TL = TL, collect = Run.collectFn }), w
 end }
--- (2.9.1) EXPRESS HOUR: Rider Confirm card with EXPRESS HOUR banner
+-- (2.9.1) WUBER2.0 HOUR: Rider Confirm card with WUBER2.0 HOUR banner
 SCENES[#SCENES + 1] = { id = "wuberhour_confirm", side = "rider", run = function(cfg, res)
-	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "WarlockExpress" }, spot = "Orgrimmar" })
+	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "Wuber2" }, spot = "Orgrimmar" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -505,9 +505,9 @@ SCENES[#SCENES + 1] = { id = "wuberhour_confirm", side = "rider", run = function
 	w:advance(1)
 	return E.check(c, { TL = TL, collect = Run.collectFn }), w
 end }
--- (2.9.1) EXPRESS HOUR: Rider Pay card with crossed-out 5g -> 2g 50s BALLER button + GLOW UP sign
+-- (2.9.1) WUBER2.0 HOUR: Rider Pay card with crossed-out 5g -> 2g 50s BALLER button + GLOW UP sign
 SCENES[#SCENES + 1] = { id = "wuberhour_pay", side = "rider", run = function(cfg, res)
-	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "WarlockExpress" }, spot = "Undercity" })
+	local w, c = newClient(cfg, "Pip Rider", { alone = true, addons = { "Wuber2" }, spot = "Undercity" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -533,9 +533,9 @@ SCENES[#SCENES + 1] = { id = "wuberhour_pay", side = "rider", run = function(cfg
 	w:advance(1)
 	return E.check(c, { TL = TL, collect = Run.collectFn }), w
 end }
--- (2.9.1) EXPRESS HOUR: Driver Drive-tab 4:15 "Join today / Not today" card
+-- (2.9.1) WUBER2.0 HOUR: Driver Drive-tab 4:15 "Join today / Not today" card
 SCENES[#SCENES + 1] = { id = "drive_wuberhour_card", side = "driver", run = function(cfg, res)
-	local w, c = newClient(cfg, "Anita Lift", { alone = true, addons = { "WarlockExpress" }, spot = "Undercity" })
+	local w, c = newClient(cfg, "Anita Lift", { alone = true, addons = { "Wuber2" }, spot = "Undercity" })
 	w:advance(15)
 	sizes(c, cfg)
 	local W = c.W
@@ -557,7 +557,7 @@ SCENES[#SCENES + 1] = { id = "drive_wuberhour_card", side = "driver", run = func
 end }
 -- (2.9.2) Floating driving bar with Skip and Gift icon buttons: empty vs rider, Small vs Large, two living skins + Daylight
 local function miniSkipGiftScene(cfg, o)
-	local w, c = newClient(cfg, "Anita Lift", { alone = true, addons = { "WarlockExpress" }, spot = "Undercity" })
+	local w, c = newClient(cfg, "Anita Lift", { alone = true, addons = { "Wuber2" }, spot = "Undercity" })
 	if o.daylightAddon then
 		local Daylight = dofile(root .. "/tests/lib/fakes_daylight.lua")
 		Daylight.attach(H, w, c, { flightTimer = false, unitFrames = true })
@@ -601,12 +601,12 @@ local function miniSkipGiftScene(cfg, o)
 	w:advance(2)
 	if DR.Button.Refresh then DR.Button.Refresh() end
 	if D.SyncMini then D.SyncMini() end
-	local m = c.env.WExpressDriveMini
+	local m = c.env.Wuber2DriveMini
 	if m then m.dirty = true end
 	D.UpdateMini()
 	w:advance(0.5)
-	m = c.env.WExpressDriveMini
-	if not (m and m:IsShown()) then return "WExpressDriveMini did not show" end
+	m = c.env.Wuber2DriveMini
+	if not (m and m:IsShown()) then return "Wuber2DriveMini did not show" end
 	if o.withRider then
 		if not (m.skip and m.skip:IsShown() and m.gift and m.gift:IsShown()) then
 			return "Skip and Gift icon buttons did not show with a rider"
@@ -705,7 +705,7 @@ local function declaredShots(cfg, res, sel, wears, plain, over)
 	for _, p in ipairs(Declared.problems) do res.broken[#res.broken + 1] = "declared screen " .. p end
 end
 
--- every look and theme asked for, as { { theme, look }, ... }; none asked for: one plain entry, whatever WarlockExpress opens with
+-- every look and theme asked for, as { { theme, look }, ... }; none asked for: one plain entry, whatever Wuber2.0 opens with
 local function wearsOf(opts)
 	local out = {}
 	for _, look in ipairs(opts.looks or { false }) do
@@ -813,7 +813,7 @@ end
 function Run.shotList()
 	local cfg = { w = 1920, h = 1080, ui = 1, scale = 1 }
 	local w, c = newClient(cfg)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	local out = {}
 	for _, s in ipairs(L.PHOTO_SCREENS or {}) do
 		out[#out + 1] = { id = s.id, side = s.side or "?", title = s.title or "", views = (s.only == "unfolded" and "unfolded") or (s.unfold and "folded+unfolded") or "folded" }

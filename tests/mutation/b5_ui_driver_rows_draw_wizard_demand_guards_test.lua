@@ -1,4 +1,4 @@
--- Mutation run guards for WarlockExpress/UI/Driver/{Rows,Draw,Wizard,Demand}.lua.
+-- Mutation run guards for Wuber2/UI/Driver/{Rows,Draw,Wizard,Demand}.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -21,15 +21,15 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Driver/Rows.lua guards
+-- Wuber2/UI/Driver/Rows.lua guards
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/UI/Driver/Rows.lua:56 (return -> nil: due() returns nil instead of remaining fare)
--- guards WarlockExpress/UI/Driver/Rows.lua:191 (if cond negated: RowAction 'next' skips DR.SetPriority)
--- guards WarlockExpress/UI/Driver/Rows.lua:198 (cmp ==->~=: RowAction 'paid' skips DR.MarkPaid)
--- guards WarlockExpress/UI/Driver/Rows.lua:205 (drop statement: RowAction 'block' omits blocked toast)
--- guards WarlockExpress/UI/Driver/Rows.lua:209 (return false->true: RowAction returns true for unknown action)
--- guards WarlockExpress/UI/Driver/Rows.lua:211 (drop statement: RowAction omits DR.Changed)
+-- guards Wuber2/UI/Driver/Rows.lua:56 (return -> nil: due() returns nil instead of remaining fare)
+-- guards Wuber2/UI/Driver/Rows.lua:191 (if cond negated: RowAction 'next' skips DR.SetPriority)
+-- guards Wuber2/UI/Driver/Rows.lua:198 (cmp ==->~=: RowAction 'paid' skips DR.MarkPaid)
+-- guards Wuber2/UI/Driver/Rows.lua:205 (drop statement: RowAction 'block' omits blocked toast)
+-- guards Wuber2/UI/Driver/Rows.lua:209 (return false->true: RowAction returns true for unknown action)
+-- guards Wuber2/UI/Driver/Rows.lua:211 (drop statement: RowAction omits DR.Changed)
 test("mutation b5 ui driver rows: Due and RowAction handle next, paid, block, and unknown actions", function()
 	local w, a, W, D, DR, getToast = setupDriver()
 	local origDue = DR.Due
@@ -67,7 +67,7 @@ test("mutation b5 ui driver rows: Due and RowAction handle next, paid, block, an
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Rows.lua:229 (cmp ==->~=: RowClick skips invite for queued rider when ClickInvites is true)
+-- guards Wuber2/UI/Driver/Rows.lua:229 (cmp ==->~=: RowClick skips invite for queued rider when ClickInvites is true)
 test("mutation b5 ui driver rows: RowClick invites queued rider when ClickInvites is true", function()
 	local w, a, W, D, DR = setupDriver()
 	local c = { name = "Dan Miller", key = "dan miller", state = "queued" }
@@ -83,8 +83,8 @@ test("mutation b5 ui driver rows: RowClick invites queued rider when ClickInvite
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Rows.lua:274 (return -> nil: ToggleGetApp returns nil instead of boolean)
--- guards WarlockExpress/UI/Driver/Rows.lua:306 (return -> nil: RaidAction returns nil instead of true)
+-- guards Wuber2/UI/Driver/Rows.lua:274 (return -> nil: ToggleGetApp returns nil instead of boolean)
+-- guards Wuber2/UI/Driver/Rows.lua:306 (return -> nil: RaidAction returns nil instead of true)
 test("mutation b5 ui driver rows: ToggleGetApp and RaidAction return expected booleans and toasts", function()
 	local w, a, W, D, DR, getToast = setupDriver()
 	local c = { name = "Dan Miller", key = "dan miller", state = "joined", wuberRide = "abcdef" }

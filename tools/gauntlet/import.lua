@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, chat gauntlet importer: reads JSON and JSONL chat-line batches, drops empty/invalid/duplicate lines,
+-- Wuber2.0 2.4, chat gauntlet importer: reads JSON and JSONL chat-line batches, drops empty/invalid/duplicate lines,
 -- strips names and notes, and writes the Lua fixture tests/fixtures/gauntlet/chat-lines.lua.
 -- Usage: lua5.1 tools/gauntlet/import.lua [--out tests/fixtures/gauntlet/chat-lines.lua] <input file>...
 

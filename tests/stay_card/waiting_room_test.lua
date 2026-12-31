@@ -95,7 +95,7 @@ test("waiting_room: shows immediately when open with empty queue, counts riders 
 	T.clean(w)
 end)
 
-test("waiting_room: Advertise pointer uses existing WExpressAdvertButton, 15-min limit holds, and combat queue toggle is safe", function()
+test("waiting_room: Advertise pointer uses existing Wuber2AdvertButton, 15-min limit holds, and combat queue toggle is safe", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
@@ -108,14 +108,14 @@ test("waiting_room: Advertise pointer uses existing WExpressAdvertButton, 15-min
 	d.W.Driver.RefreshNow()
 	w:advance(0.5)
 
-	local advertBtn = d.env.WExpressAdvertButton
-	ok(advertBtn ~= nil and T.H.visible(advertBtn), "existing WExpressAdvertButton is visible")
+	local advertBtn = d.env.Wuber2AdvertButton
+	ok(advertBtn ~= nil and T.H.visible(advertBtn), "existing Wuber2AdvertButton is visible")
 	ok(hasText(d, "Click Advertise above to post in chat."), "pointer shown when advert is ready")
 
 	local chatBefore = #(w.chatPosts or {})
 	d:clickOn(advertBtn)
 	w:advance(0.5)
-	ok(#(w.chatPosts or {}) > chatBefore, "clicking WExpressAdvertButton posts advert in chat")
+	ok(#(w.chatPosts or {}) > chatBefore, "clicking Wuber2AdvertButton posts advert in chat")
 
 	-- 15-minute cooldown now active: pointer hides, secure overlay hides, and clicking pill does not post
 	d.W.Driver.RefreshNow()
@@ -132,10 +132,10 @@ test("waiting_room: Advertise pointer uses existing WExpressAdvertButton, 15-min
 	w:advance(0.5)
 	eq(#(w.chatPosts or {}), chatMid, "15-minute limit holds: second click does not post")
 
-	-- No new secure frame created; WExpressAdvertButton is still the same frame
-	eq(d.env.WExpressAdvertButton, advertBtn, "no new WExpressAdvertButton created")
+	-- No new secure frame created; Wuber2AdvertButton is still the same frame
+	eq(d.env.Wuber2AdvertButton, advertBtn, "no new Wuber2AdvertButton created")
 
-	-- Queue coming and going in combat does not error or move WExpressAdvertButton
+	-- Queue coming and going in combat does not error or move Wuber2AdvertButton
 	d.inCombat = true
 	d.W.Drive.customers["r1"] = { name = "Riderone", key = "r1", state = "joined", at = w.now }
 	d.W.Driver.RefreshNow()

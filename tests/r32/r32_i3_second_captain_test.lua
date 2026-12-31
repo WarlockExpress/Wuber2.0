@@ -8,9 +8,9 @@ end
 
 test("r32 i3: a helper who joins a second captain's crew is still listed in the first captain's crew", function()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { WarlockExpress = crewSaved(ANA, { { name = CAL, role = "helper", app = true } }) } })
-	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { WarlockExpress = crewSaved(BEA, {}) } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { WarlockExpress = crewSaved(CAL, {}, ANA) } })
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber2 = crewSaved(ANA, { { name = CAL, role = "helper", app = true } }) } })
+	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber2 = crewSaved(BEA, {}) } })
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber2 = crewSaved(CAL, {}, ANA) } })
 	w:group({ ANA, CAL })
 	w:advance(5)
 	eq(cal.W.Drive.CaptainKey(), key(ANA), "control: Cal is in Ana's crew")

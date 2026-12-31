@@ -4,7 +4,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function world(late, class, who)
   local w = T.newWorld()
-  local c = w:addClient(who, { spot = "Ratchet", class = class, saved = { WarlockExpress = { coach = false } },
+  local c = w:addClient(who, { spot = "Ratchet", class = class, saved = { Wuber2 = { coach = false } },
     prepare = function(env)
       if not late then return end
       local orig = env.UnitName

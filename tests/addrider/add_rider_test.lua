@@ -1,5 +1,5 @@
 -- "Add rider": a rider's friend who joined the group ("came with Dan?") becomes a rider with one click on their row
--- (WarlockExpress/UI/Driver/Rows.lua: D.CanAddRider, D.AddRider, the pill; Sheets.lua: the row menu's first choice, in the same words).
+-- (Wuber2/UI/Driver/Rows.lua: D.CanAddRider, D.AddRider, the pill; Sheets.lua: the row menu's first choice, in the same words).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -8,14 +8,14 @@ local DAN, EVE, FAY = "Dan Miller", "Eve Moss", "Fay Reed"
 local SPOT, FAR = "Undercity", "Orgrimmar"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives for crew Bea (a Warlock with WarlockExpress), Bob and Cam (clickers); Dan waits for his summon and his friends join.
+-- Ana drives for crew Bea (a Warlock with Wuber2.0), Bob and Cam (clickers); Dan waits for his summon and his friends join.
 local function story(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	w.helperEvents = false
 	if o.loc then w:setLocale(o.loc) end
 	local function saved(me)
-		return { WarlockExpress = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = {
+		return { Wuber2 = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = {
 			{ name = me == ANA and BEA or ANA, role = "lock", app = true },
 			{ name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } } } } } }
 	end
@@ -74,7 +74,7 @@ end
 
 local function noPill(r) return not (r and r.addBtn and r.addBtn:IsShown()) end
 
--- what the group heard from WarlockExpress since mark, the lines that name a person
+-- what the group heard from Wuber2.0 since mark, the lines that name a person
 local function wires(w, mark, name)
 	local out = {}
 	for i = mark + 1, #w.addonLog do
@@ -89,7 +89,7 @@ local function driveTo(w, a, name)
 	for _ = 1, 14 do
 		local c = cust(a, name)
 		if c and (c.tries or 0) > 0 then return true end
-		local b = a.env.WExpressDriveButton
+		local b = a.env.Wuber2DriveButton
 		if b and H.visible(b) then a:clickOn(b) end
 		w:advance(1)
 		w:clickPortal(BOB) w:clickPortal(BEA)

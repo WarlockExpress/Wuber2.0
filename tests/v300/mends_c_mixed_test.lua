@@ -1,4 +1,4 @@
--- 3.0.0: this tree's driver and a rider with main's WarlockExpress (tests/lib/twin.lua): a ride with nothing to pay hears each step, and the rest of a
+-- 3.0.0: this tree's driver and a rider with main's Wuber2.0 (tests/lib/twin.lua): a ride with nothing to pay hears each step, and the rest of a
 -- fare paid in part before is no reason to turn the ride down.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

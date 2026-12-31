@@ -1,5 +1,5 @@
--- Layout scenes for the Express Eats card (2.6.0: UI.Eats.Card, UI.Eats.Shop), the card alone at Ride home's width (UI.Kit
--- INNER), the WarlockExpress window put away: so the sweep and the languages pass judge the card's own lines (Ride home's other
+-- Layout scenes for the Wuber2.0 Eats card (2.6.0: UI.Eats.Card, UI.Eats.Shop), the card alone at Ride home's width (UI.Kit
+-- INNER), the Wuber2.0 window put away: so the sweep and the languages pass judge the card's own lines (Ride home's other
 -- cards have their own shots). Installed by tests/layout/extra_screens.lua at its end (X.install calls this file's
 -- install), so they work alone (--screen eats_card) and inside a whole sweep. The Mages heard, the card's state and the
 -- order are stubs for the shot only (L.PhotoReset puts them back); each scene's hide closes the card again.
@@ -64,7 +64,7 @@ local function restoreStage()
 	shownWas = nil
 end
 
--- the card alone: the WarlockExpress window, the mid-flight card and the big button put away first
+-- the card alone: the Wuber2.0 window, the mid-flight card and the big button put away first
 local function stage(w)
 	w.db.coach = true
 	local okc, Coach = pcall(w.Mod, "UI.Coach")
@@ -225,7 +225,7 @@ function X.install(L, W)
 					local okk, Kit = pcall(w.Mod, "UI.Kit")
 					local inner = (okk and type(Kit) == "table" and tonumber(Kit.INNER) or 320) - 28
 					local con = Eats.Console(holder, inner)
-					if not (con and con:IsShown()) then return "the Express Eats console did not show" end
+					if not (con and con:IsShown()) then return "the Wuber2.0 Eats console did not show" end
 					shownCon, shownHolder = con, holder
 					if o.more then
 						con.moreOpen = true
@@ -241,7 +241,7 @@ function X.install(L, W)
 				local inner = okk and type(Kit) == "table" and tonumber(Kit.INNER) or 320
 				local card = Eats.HomeCard(holder, inner)
 				shownHolder = holder
-				if not (card and card:IsShown()) then return "the Express Eats card did not show" end
+				if not (card and card:IsShown()) then return "the Wuber2.0 Eats card did not show" end
 				shown, shownHolder = card, holder
 				card:ClearAllPoints()
 				card:SetPoint("TOP", holder, "TOP", 0, 0)
@@ -258,42 +258,42 @@ function X.install(L, W)
 			hide = function() closeCard() restoreStage() end }
 		added[#added + 1] = id
 	end
-	scene("eats_card_one", "Express Eats card: one Mage delivering", { mages = 1 })
-	scene("eats_card_list", "Express Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true })
-	scene("eats_card_sheet", "Express Eats order sheet: water and food, the cap and the promise",
+	scene("eats_card_one", "Wuber2.0 Eats card: one Mage delivering", { mages = 1 })
+	scene("eats_card_list", "Wuber2.0 Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true })
+	scene("eats_card_sheet", "Wuber2.0 Eats order sheet: water and food, the cap and the promise",
 		{ mages = 2, open = true, mage = MAGES[1].key, water = 4, food = 2 })
-	scene("eats_card_ranks", "Express Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
+	scene("eats_card_ranks", "Wuber2.0 Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
 		{ mages = 2, open = true, mage = MAGES[1].key, water = 2, food = 1, level = 37 })
-	scene("eats_card_260", "Express Eats order sheet: 2.6.0 Mage with the hasn't-said note",
+	scene("eats_card_260", "Wuber2.0 Eats order sheet: 2.6.0 Mage with the hasn't-said note",
 		{ mages = 2, open = true, mage = MAGES[2].key, water = 1, food = 0, level = 37 })
-	scene("eats_card_lower", "Express Eats order sheet: lower-level Mage with This Mage's best",
+	scene("eats_card_lower", "Wuber2.0 Eats order sheet: lower-level Mage with This Mage's best",
 		{ mages = 3, open = true, mage = MAGES[3].key, water = 1, food = 0, level = 60 })
-	scene("eats_card_status", "Express Eats card with an accepted order: the status, what was ordered, Cancel",
+	scene("eats_card_status", "Wuber2.0 Eats card with an accepted order: the status, what was ordered, Cancel",
 		{ mages = 1, order = { id = "demo1", state = "accepted", mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_wait", "Express Eats card accepted order: buyer not resting, faster-delivery Inn hint",
+	scene("eats_card_inn_wait", "Wuber2.0 Eats card accepted order: buyer not resting, faster-delivery Inn hint",
 		{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_at", "Express Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
+	scene("eats_card_inn_at", "Wuber2.0 Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
 		{ mages = 1, resting = true, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_flight", "Express Eats card accepted order: Mage flying with scroll, wait at an Inn",
+	scene("eats_card_inn_flight", "Wuber2.0 Eats card accepted order: Mage flying with scroll, wait at an Inn",
 		{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = "landing", mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_console", "Express Eats Mage console: You can make and mixed ranks in bags",
+	scene("eats_console", "Wuber2.0 Eats Mage console: You can make and mixed ranks in bags",
 		{ mages = 0, console = true })
-	scene("eats_offer", "Express Eats Mage offer: buyer level, conjure hints, Accept and Decline",
+	scene("eats_offer", "Wuber2.0 Eats Mage offer: buyer level, conjure hints, Accept and Decline",
 		{ mages = 0, console = true, offer = true })
-	scene("eats_offer_inn_at", "Express Eats Mage console accepted offer: buyer resting and in group",
+	scene("eats_offer_inn_at", "Wuber2.0 Eats Mage console accepted offer: buyer resting and in group",
 		{ mages = 0, console = true, offerInn = true, buyerResting = true, inGroup = true })
-	scene("eats_offer_inn_wait", "Express Eats Mage console accepted offer: buyer not resting, Ask button shown",
+	scene("eats_offer_inn_wait", "Wuber2.0 Eats Mage console accepted offer: buyer not resting, Ask button shown",
 		{ mages = 0, console = true, offerInn = true, buyerResting = false, inGroup = false })
-	scene("eats_find", "Express Eats Mage console, accepted order: where the buyer is, Invite and Target",
+	scene("eats_find", "Wuber2.0 Eats Mage console, accepted order: where the buyer is, Invite and Target",
 		{ mages = 0, console = true, find = true })
-	scene("eats_more", "Express Eats Mage console with More open: You can make, the cap line, the invite setting",
+	scene("eats_more", "Wuber2.0 Eats Mage console with More open: You can make, the cap line, the invite setting",
 		{ mages = 0, console = true, more = true })
 
-	-- Ride home (empty, no drivers) with the Express Eats card shown in its states (2.6.2 step 14):
+	-- Ride home (empty, no drivers) with the Wuber2.0 Eats card shown in its states (2.6.2 step 14):
 	-- "Why?" and the card must not overlap, and no text may be cut by a button.
 	local function homeScene(id, title, o)
 		local b
@@ -325,8 +325,8 @@ function X.install(L, W)
 		L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = e
 		added[#added + 1] = id
 	end
-	homeScene("home_eats_off", "Rider home, nobody online, Express Eats off: nothing of it here", { state = "off" })
-	homeScene("home_eats_unavail", "Rider home, nobody online, Express Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" })
+	homeScene("home_eats_off", "Rider home, nobody online, Wuber2.0 Eats off: nothing of it here", { state = "off" })
+	homeScene("home_eats_unavail", "Rider home, nobody online, Wuber2.0 Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" })
 	homeScene("home_eats_mage", "Rider home, nobody online, a Mage delivering: nothing of it here", { state = "on", mage = true, mages = { MAGES[1] } })
 	homeScene("home_eats_on", "Rider home, nobody online, a Mage heard: nothing of it here", { state = "on", mage = false, mages = { MAGES[1] } })
 
@@ -362,7 +362,7 @@ function X.install(L, W)
 				if w.UI.RefreshNow then w.UI.RefreshNow() end
 				local page = w.Mod("UI.Eats.Card").page -- (3.0.0: the Eats tab)
 				local card = page and page:IsOpen() and page.frame
-				if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Express Eats order screen is not on its page" end
+				if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Wuber2.0 Eats order screen is not on its page" end
 				shown = card
 				return true
 			end

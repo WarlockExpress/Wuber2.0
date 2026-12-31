@@ -28,15 +28,15 @@ proof("AU24-19", "the switch to raid summons does not say a rider who paid and l
 	w:advance(8)
 	local DR = d.W.Drive
 	local c = DR.customers[key(T.TESTCHAR)]
-	ok(c and c.state == "joined", "setup: WarlockExpress is in the group")
+	ok(c and c.state == "joined", "setup: Wuber2.0 is in the group")
 	DR.SetState(c, "paid")
 	c.gone = true -- he paid and left the group (Drive.Queue left(c)); the thanks can still go out
 	d.W.Driver.SetMode("raid") -- (3.0.3: Stop never asks, the switch to raid summons does)
 	w:advance(1)
 	local env = d.env
-	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WEXPRESS_CLOSE_RIDERS")
-	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WEXPRESS_CLOSE_RIDERS
-	if shown then env.StaticPopup_Hide("WEXPRESS_CLOSE_RIDERS") end
+	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER2_CLOSE_RIDERS")
+	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER2_CLOSE_RIDERS
+	if shown then env.StaticPopup_Hide("WUBER2_CLOSE_RIDERS") end
 	ok(not shown, "asked: " .. tostring(dlg and dlg.text))
 	T.clean(w)
 end)

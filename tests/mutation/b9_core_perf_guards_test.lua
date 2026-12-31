@@ -1,4 +1,4 @@
--- Mutation run guards for WarlockExpress/Core/Perf.lua.
+-- Mutation run guards for Wuber2/Core/Perf.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -10,9 +10,9 @@ local function setupClient()
 	return w, c, c.W, c.W.Perf
 end
 
--- guards WarlockExpress/Core/Perf.lua:23 (drop statement: Perf.on not initialized to false)
--- guards WarlockExpress/Core/Perf.lua:51 (return -> nil: IsOn returns nil instead of boolean)
--- guards WarlockExpress/Core/Perf.lua:111 (Perf.Run skips fn or records when off)
+-- guards Wuber2/Core/Perf.lua:23 (drop statement: Perf.on not initialized to false)
+-- guards Wuber2/Core/Perf.lua:51 (return -> nil: IsOn returns nil instead of boolean)
+-- guards Wuber2/Core/Perf.lua:111 (Perf.Run skips fn or records when off)
 test("mutation b9 core.perf: off by default and Run still returns fn results without recording", function()
 	local w, _, _, Perf = setupClient()
 	eq(Perf.on, false, "Perf.on starts false")
@@ -27,9 +27,9 @@ test("mutation b9 core.perf: off by default and Run still returns fn results wit
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:55 (drop statement: val = val == true)
--- guards WarlockExpress/Core/Perf.lua:57 (drop statement: sessionToken not incremented on SetOn(true))
--- guards WarlockExpress/Core/Perf.lua:65 (swap and->or: old timer turns off newer session)
+-- guards Wuber2/Core/Perf.lua:55 (drop statement: val = val == true)
+-- guards Wuber2/Core/Perf.lua:57 (drop statement: sessionToken not incremented on SetOn(true))
+-- guards Wuber2/Core/Perf.lua:65 (swap and->or: old timer turns off newer session)
 test("mutation b9 core.perf: SetOn coerces non-boolean and sessionToken prevents stale timer auto-off", function()
 	local w, _, _, Perf = setupClient()
 	Perf.SetOn("yes")
@@ -51,10 +51,10 @@ test("mutation b9 core.perf: SetOn coerces non-boolean and sessionToken prevents
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:44 (if cond negated: checkTimeout inverted)
--- guards WarlockExpress/Core/Perf.lua:45 (drop statement: checkTimeout fails to call SetOn(false))
--- guards WarlockExpress/Core/Perf.lua:50 (drop statement: IsOn skips checkTimeout)
--- guards WarlockExpress/Core/Perf.lua:129 (drop statement: Report skips checkTimeout)
+-- guards Wuber2/Core/Perf.lua:44 (if cond negated: checkTimeout inverted)
+-- guards Wuber2/Core/Perf.lua:45 (drop statement: checkTimeout fails to call SetOn(false))
+-- guards Wuber2/Core/Perf.lua:50 (drop statement: IsOn skips checkTimeout)
+-- guards Wuber2/Core/Perf.lua:129 (drop statement: Report skips checkTimeout)
 test("mutation b9 core.perf: checkTimeout switches probe off in IsOn and Report when GetTime jumps", function()
 	local w, c, _, Perf = setupClient()
 	Perf.SetOn(true)
@@ -68,9 +68,9 @@ test("mutation b9 core.perf: checkTimeout switches probe off in IsOn and Report 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:62 (drop statement: SetOn(true) does not clear previous stats)
--- guards WarlockExpress/Core/Perf.lua:70 (stoppedAt not recorded on SetOn(false))
--- guards WarlockExpress/Core/Perf.lua:130 (elapsed calculation broken)
+-- guards Wuber2/Core/Perf.lua:62 (drop statement: SetOn(true) does not clear previous stats)
+-- guards Wuber2/Core/Perf.lua:70 (stoppedAt not recorded on SetOn(false))
+-- guards Wuber2/Core/Perf.lua:130 (elapsed calculation broken)
 test("mutation b9 core.perf: SetOn resets stats on enable and preserves elapsed time after off", function()
 	local w, _, _, Perf = setupClient()
 	Perf.SetOn(true)
@@ -88,10 +88,10 @@ test("mutation b9 core.perf: SetOn resets stats on enable and preserves elapsed 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:37 (cmp ~=->==: msNow fails when debugprofilestop is missing)
--- guards WarlockExpress/Core/Perf.lua:39 (cmp ==->~=: msNow rejects number return)
--- guards WarlockExpress/Core/Perf.lua:93 (swap and->or: finish runs arithmetic with nil t0/t1)
--- guards WarlockExpress/Core/Perf.lua:95 (cmp <->>=: negative dt not clamped to 0)
+-- guards Wuber2/Core/Perf.lua:37 (cmp ~=->==: msNow fails when debugprofilestop is missing)
+-- guards Wuber2/Core/Perf.lua:39 (cmp ==->~=: msNow rejects number return)
+-- guards Wuber2/Core/Perf.lua:93 (swap and->or: finish runs arithmetic with nil t0/t1)
+-- guards Wuber2/Core/Perf.lua:95 (cmp <->>=: negative dt not clamped to 0)
 test("mutation b9 core.perf: Run handles missing debugprofilestop and clamps negative dt", function()
 	local w, c, _, Perf = setupClient()
 	local origDbg = c.env.debugprofilestop
@@ -120,10 +120,10 @@ test("mutation b9 core.perf: Run handles missing debugprofilestop and clamps neg
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:102 (drop statement: count not incremented)
--- guards WarlockExpress/Core/Perf.lua:103 (drop statement: total not accumulated)
--- guards WarlockExpress/Core/Perf.lua:104 (cmp >-><=: worst not updated to larger dt)
--- guards WarlockExpress/Core/Perf.lua:105 (drop statement: totalCalls not incremented)
+-- guards Wuber2/Core/Perf.lua:102 (drop statement: count not incremented)
+-- guards Wuber2/Core/Perf.lua:103 (drop statement: total not accumulated)
+-- guards Wuber2/Core/Perf.lua:104 (cmp >-><=: worst not updated to larger dt)
+-- guards Wuber2/Core/Perf.lua:105 (drop statement: totalCalls not incremented)
 test("mutation b9 core.perf: accumulates count, total, worst, and totalCalls accurately", function()
 	local w, c, _, Perf = setupClient()
 	local ticks = { 0, 5, 10, 30, 40, 42 }
@@ -144,8 +144,8 @@ test("mutation b9 core.perf: accumulates count, total, worst, and totalCalls acc
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:117 (cmp <=->>: shortLabel truncates short names or skips long ones)
--- guards WarlockExpress/Core/Perf.lua:118 (return -> nil: shortLabel returns nil)
+-- guards Wuber2/Core/Perf.lua:117 (cmp <=->>: shortLabel truncates short names or skips long ones)
+-- guards Wuber2/Core/Perf.lua:118 (return -> nil: shortLabel returns nil)
 test("mutation b9 core.perf: Report truncates long labels and caps total length at 600", function()
 	local w, _, _, Perf = setupClient()
 	Perf.SetOn(true)
@@ -159,9 +159,9 @@ test("mutation b9 core.perf: Report truncates long labels and caps total length 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Core/Perf.lua:169 (drop statement: Command does not trim/lowercase arg)
--- guards WarlockExpress/Core/Perf.lua:177 (return false->true: perf off returns true)
--- guards WarlockExpress/Core/Perf.lua:184 (return -> nil: status command returns nil)
+-- guards Wuber2/Core/Perf.lua:169 (drop statement: Command does not trim/lowercase arg)
+-- guards Wuber2/Core/Perf.lua:177 (return false->true: perf off returns true)
+-- guards Wuber2/Core/Perf.lua:184 (return -> nil: status command returns nil)
 test("mutation b9 core.perf: Command trims and lowercases args and returns status boolean", function()
 	local w, _, _, Perf = setupClient()
 	eq(Perf.Command(""), false, "empty arg returns current off status")

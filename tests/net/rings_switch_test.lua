@@ -42,7 +42,7 @@ end
 -- (iii) names passed on with K between three clients
 local function sceneGossip(w, co)
 	local dan = R.driver(w, "Dan Driver", co)
-	local olive = R.rider(w, "Olive Rider", { rewrite = co.rewrite, saved = { WarlockExpress = { favs = { ["newt rider"] = true } } } })
+	local olive = R.rider(w, "Olive Rider", { rewrite = co.rewrite, saved = { Wuber2 = { favs = { ["newt rider"] = true } } } })
 	local newt = R.rider(w, "Newt Rider", { rewrite = co.rewrite, channelCopy = "realm5" })
 	T.settle(w)
 	T.goOnline(dan)
@@ -78,7 +78,7 @@ local function sceneRide(w, co)
 	states[#states + 1] = r.W.ride and r.W.ride.state
 	r.W.Rate(5)
 	w:advance(3)
-	return { requested = ride ~= nil, states = states, trips = r.env.WExpressDB.rides and #r.env.WExpressDB.rides or 0 }
+	return { requested = ride ~= nil, states = states, trips = r.env.Wuber2DB.rides and #r.env.Wuber2DB.rides or 0 }
 end
 
 -- (v) a driver who closes, a driver who logs out without closing, and a rider's whisper that bounces
@@ -111,7 +111,7 @@ local function sceneReaders(w, co)
 	T.goOnline(d)
 	w:advance(20)
 	local open = r.W.DriverList.OpenFor(d.W.Me and d.W.Dest and d.W.Dest() or "Ratchet", 1000000)
-	local api = r.env.WExpressAPI and r.env.WExpressAPI.Drivers and r.env.WExpressAPI.Drivers() or {}
+	local api = r.env.Wuber2API and r.env.Wuber2API.Drivers and r.env.Wuber2API.Drivers() or {}
 	local pin, why = r.W.Bounty.Pin("Ratchet", 10000)
 	local pin2, why2 = r.W.Bounty.Pin("Orgrimmar", 10000)
 	local watch = r.W.ToggleWatch("Ratchet")
@@ -179,10 +179,10 @@ test("rings switch: no setting, slash command or saved value changes it", functi
 	T.settle(w)
 	for _, cmd in ipairs({ "rings", "rings off", "ringsoff", "rings 0", "RINGS_ON false" }) do
 		pcall(c.W.SlashCommand, cmd)
-		eq(c.W.RINGS_ON, true, "still on after /wx " .. cmd)
+		eq(c.W.RINGS_ON, true, "still on after /w2 " .. cmd)
 	end
 	w:advance(5)
-	for k in pairs(c.env.WExpressDB) do
+	for k in pairs(c.env.Wuber2DB) do
 		ok(not tostring(k):lower():find("ringso", 1, true) and tostring(k):lower() ~= "rings", "no saved key " .. tostring(k))
 	end
 end)
@@ -194,21 +194,21 @@ test("rings helpers: R.on switches the client on, and fails loudly unless the de
 	eq(c.W.Mod("Net.Rings").on(), true, "Net.Rings.on() says so")
 	T.clean(w)
 	local text = "line\nW.RINGS_ON = false -- x\nmore\n"
-	eq(R.on("WarlockExpress", "Core\\Base.lua", text), "line\nW.RINGS_ON = true -- x\nmore\n", "the one line, nothing else")
-	eq(R.on("WarlockExpress", "Net/Inbox.lua", text), text, "another file is left alone")
+	eq(R.on("Wuber2", "Core\\Base.lua", text), "line\nW.RINGS_ON = true -- x\nmore\n", "the one line, nothing else")
+	eq(R.on("Wuber2", "Net/Inbox.lua", text), text, "another file is left alone")
 	eq(R.on("Moo", "Core/Base.lua", text), text, "another addon is left alone")
-	ok(not pcall(R.on, "WarlockExpress", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
-	ok(not pcall(R.on, "WarlockExpress", "Core/Base.lua", text .. text), "two definition lines: an error")
-	ok(not pcall(R.on, "WarlockExpress", "Core/Base.lua", "  W.RINGS_ON = false\n"), "an indented line is not the definition")
+	ok(not pcall(R.on, "Wuber2", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
+	ok(not pcall(R.on, "Wuber2", "Core/Base.lua", text .. text), "two definition lines: an error")
+	ok(not pcall(R.on, "Wuber2", "Core/Base.lua", "  W.RINGS_ON = false\n"), "an indented line is not the definition")
 end)
 
 test("rings helpers: R.onAll turns on every switch definition, R.onLists is the same", function()
 	local text = "a\nW.RINGS_ON = false -- one\nW.RINGS_LISTS_ON = false\nb\n"
-	eq(R.onAll("WarlockExpress", "Core/Base.lua", text), "a\nW.RINGS_ON = true -- one\nW.RINGS_LISTS_ON = true\nb\n", "both lines")
+	eq(R.onAll("Wuber2", "Core/Base.lua", text), "a\nW.RINGS_ON = true -- one\nW.RINGS_LISTS_ON = true\nb\n", "both lines")
 	eq(R.onLists, R.onAll, "the alias")
-	eq(R.onAll("WarlockExpress", "Net/Inbox.lua", text), text, "another file is left alone")
-	ok(not pcall(R.onAll, "WarlockExpress", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
-	eq(R.onAll("WarlockExpress", "Core/Base.lua", "if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = false\n"),
+	eq(R.onAll("Wuber2", "Net/Inbox.lua", text), text, "another file is left alone")
+	ok(not pcall(R.onAll, "Wuber2", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
+	eq(R.onAll("Wuber2", "Core/Base.lua", "if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = false\n"),
 		"if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = true\n", "only whole definition lines")
 	local w = T.newWorld()
 	local c = R.rider(w, TESTCHAR, { rewrite = R.onAll })
@@ -217,14 +217,14 @@ test("rings helpers: R.onAll turns on every switch definition, R.onLists is the 
 end)
 
 test("rings helpers: R.strip empties the ring files and blanks hook lines, and keeps line numbers and the definition", function()
-	for _, f in ipairs(R.RING_FILES) do eq(R.strip("WarlockExpress", f:gsub("/", "\\"), "local x = 1"), "", f .. " is an empty chunk") end
+	for _, f in ipairs(R.RING_FILES) do eq(R.strip("Wuber2", f:gsub("/", "\\"), "local x = 1"), "", f .. " is an empty chunk") end
 	local text = "a\nif W.RINGS_ON then X() end -- rings\nb\n\tif W.RINGS_ON and Y() then return end -- rings\nc"
-	eq(R.strip("WarlockExpress", "Net/Inbox.lua", text), "a\n\nb\n\nc", "hook lines blank, the others stay")
+	eq(R.strip("Wuber2", "Net/Inbox.lua", text), "a\n\nb\n\nc", "hook lines blank, the others stay")
 	local base = "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\nif W.RINGS_ON then X() end -- rings\nlocal y = W.RINGS_ON\nz = 1"
-	eq(R.strip("WarlockExpress", "Core/Base.lua", base), "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\n\n\nz = 1",
+	eq(R.strip("Wuber2", "Core/Base.lua", base), "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\n\n\nz = 1",
 		"Core/Base.lua keeps its definition lines and loses every other line naming a switch")
 	eq(R.strip("Moo", "Net/Rings.lua", "x"), "x", "another addon is left alone")
-	eq(R.compose(R.strip, R.on)("WarlockExpress", "Net/Inbox.lua", "if W.RINGS_ON then X() end -- rings"), "", "R.compose applies in order")
+	eq(R.compose(R.strip, R.on)("Wuber2", "Net/Inbox.lua", "if W.RINGS_ON then X() end -- rings"), "", "R.compose applies in order")
 	local w = T.newWorld()
 	local c = R.rider(w, TESTCHAR, { rewrite = R.strip })
 	eq(c.W.Mod("Net.Rings").on, nil, "a stripped client has no ring module")
@@ -431,7 +431,7 @@ test("rings off = unchanged: the proof sees a message that only one run sent (fi
 	-- and a difference in saved data alone
 	local function saved(w, co)
 		local res = sceneOpen(w, co)
-		if not co.stripped then w.clients[2].env.WExpressDB.somethingNew = true end
+		if not co.stripped then w.clients[2].env.Wuber2DB.somethingNew = true end
 		return res
 	end
 	local s2 = R.same(saved)
@@ -479,7 +479,7 @@ local function reloadWithout(which)
 	for _, f in ipairs(which or R.RING_FILES) do gone[f] = true end
 	return function(addon, file, text)
 		text = R.onAll(addon, file, text)
-		if addon == "WarlockExpress" and gone[(file:gsub("\\", "/"))] then return "" end
+		if addon == "Wuber2" and gone[(file:gsub("\\", "/"))] then return "" end
 		return text
 	end
 end
@@ -527,7 +527,7 @@ test("rings reload: no Lua error on login, a message in, a tick and a flush; the
 	w:advance(60)
 	ok(r.W.drivers["anita lift"] ~= nil, "the rider still sees the driver")
 	local said = toastOnLogin(r, w)
-	eq(said, "Restart the game to finish updating WarlockExpress.", "the existing restart text")
+	eq(said, "Restart the game to finish updating Wuber2.0.", "the existing restart text")
 	r.W.RequestRide("anita lift")
 	w:advance(30)
 	T.clean(w)
@@ -595,7 +595,7 @@ test("rings simple mode: a told row alone is not offered as 'Summon me', and the
 	local w = T.newWorld()
 	local r = R.rider(w, TESTCHAR, { rewrite = R.onAll })
 	T.settle(w)
-	w:advance(12) -- (3.0.0: until WarlockExpress has listened the page says "Searching...")
+	w:advance(12) -- (3.0.0: until Wuber2.0 has listened the page says "Searching...")
 	row(r, "Told Driver", true)
 	simpleHome(w, r)
 	eq(r.W.UI.RiderPlaces().open, 0, "Simple mode shows Where to?, and a told row is not counted as an open driver")

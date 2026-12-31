@@ -1,14 +1,14 @@
--- 3.0.0: coupons and rainchecks are gone. What an older WarlockExpress saved of them is taken out at the first login, without a word; a rider
+-- 3.0.0: coupons and rainchecks are gone. What an older Wuber2.0 saved of them is taken out at the first login, without a word; a rider
 -- whose ride one of them covered as the driver updated in the middle of it still owes nothing. And what lived in those files and is no
--- part of them works as before: "no summon here" from a rider's own WarlockExpress (kind V), and the rides just paid by trade (DR.recentPaid).
+-- part of them works as before: "no summon here" from a rider's own Wuber2.0 (kind V), and the rides just paid by trade (DR.recentPaid).
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local DAY = 86400
 
-test("v300 no coupons: the saved books of an older WarlockExpress are gone after a login, the rest stays, and nothing is said", function()
+test("v300 no coupons: the saved books of an older Wuber2.0 are gone after a login, the rest stays, and nothing is said", function()
 	local w = T.newWorld()
-	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { WarlockExpress = {
+	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { Wuber2 = {
 		coupons = { list = { ["dan miller"] = { state = "available", name = "Dan Miller" } } },
 		rainchecks = { abcd1234 = { state = "active", driverKey = "bob stone", cover = 10000, expires = 1 } },
 		rcFailed = { ABCDEF = { driverKey = "bob stone" } },

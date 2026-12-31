@@ -8,7 +8,7 @@ re-run. The test is the "test tests/..." in the status, else the proof field whe
 A tests/ file x/y_test.lua runs as: lua tests/run.lua --files=x/y_test (the repo's way to run one test part); a tests/
 folder runs every .lua part in it. A hunt repro (a .lua under a repro/ folder, in the repo or outside it, an absolute path
 is fine; tests/hunt/README.md) is a one-file proof that tests/run.lua never runs: it runs as
-lua <repro> --addon <repo>/WarlockExpress with cwd = the repo (the file hard-codes the tree it was found in), exit 0 = PASS,
+lua <repro> --addon <repo>/Wuber2 with cwd = the repo (the file hard-codes the tree it was found in), exit 0 = PASS,
 exit 1 = STILL FAILS, any other exit (2: it cannot tell) = not re-runnable. Any other proof outside the repo (audit
 folders, pictures) or a missing file is "not re-runnable".
 --dry prints what would run (as "would run") and runs nothing.
@@ -88,7 +88,7 @@ def main(argv=None):
     for bid, proof, status in bugs:
         repro = find_repro(proof, status, repo)
         if repro:
-            cmd = [a.lua, repro, "--addon", os.path.join(repo, "WarlockExpress")]
+            cmd = [a.lua, repro, "--addon", os.path.join(repo, "Wuber2")]
             if a.dry:
                 ran += 1
                 print("%s: would run %s" % (bid, " ".join(cmd)))

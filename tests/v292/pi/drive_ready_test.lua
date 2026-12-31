@@ -32,13 +32,13 @@ test("pi292 Drive.Ready: Readiness ignores absent crew peers when checking heard
 
 	local found
 	for _, line in ipairs(lines) do
-		if type(line.text) == "string" and (line.text:find("Hearing WarlockExpress", 1, true) or line.text:find("have WarlockExpress on", 1, true)) then
+		if type(line.text) == "string" and (line.text:find("Hearing Wuber2.0", 1, true) or line.text:find("have Wuber2.0 on", 1, true)) then
 			found = line
 			break
 		end
 	end
 
-	T.ok(found ~= nil, "readiness includes WarlockExpress heartbeat status line")
+	T.ok(found ~= nil, "readiness includes Wuber2.0 heartbeat status line")
 	T.eq(found.ok, false, "silent in-group crew member must fail the heartbeat check")
 	T.ok(found.text:find("0 of 1", 1, true) ~= nil, "should report 0 of 1 present crew members heard, got: " .. tostring(found.text))
 

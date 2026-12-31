@@ -1,5 +1,5 @@
 -- The Daylight sweep's overlap rule (tests/layout/daylight.lua D.overlapTop) and the fake pack's text banners
--- (tests/lib/fakes_daylight.lua M.banners) on a made-up screen: a WarlockExpress card drawn over a shown Daylight banner is
+-- (tests/lib/fakes_daylight.lua M.banners) on a made-up screen: a Wuber2.0 card drawn over a shown Daylight banner is
 -- reported ("daylight" kind); the same card elsewhere, or over a banner that is hidden, is not.
 -- Run by the suite (lua tests/run.lua "daylight sweep"). The sweep itself: WUBER_LAYOUT_DAYLIGHT=1 (or =banners) lua tools/layout-check.lua ...
 local T = ...
@@ -16,16 +16,16 @@ local function screen()
 	return w, c
 end
 
--- a card the engine counts as WarlockExpress's, hung from UIParent like a toast or a moment card
+-- a card the engine counts as Wuber2.0's, hung from UIParent like a toast or a moment card
 local function card(c, point, x, y)
-	local f = H.createFrame(c, "Frame", "WExpressTestCard", c.env.UIParent)
+	local f = H.createFrame(c, "Frame", "Wuber2TestCard", c.env.UIParent)
 	f:SetSize(300, 100)
 	f:SetPoint(point, c.env.UIParent, point, x, y)
-	S[f].lcTag = "WarlockExpress"
+	S[f].lcTag = "Wuber2"
 	return f
 end
 
-test("daylight sweep: a WarlockExpress card over a shown Daylight banner is reported, elsewhere or over a hidden one it is not", function()
+test("daylight sweep: a Wuber2.0 card over a shown Daylight banner is reported, elsewhere or over a hidden one it is not", function()
 	local w, c = screen()
 	Daylight.banners(H, c, true)
 	local f = card(c, "TOP", 0, -140) -- the spot of the game's error line (-122, 512 wide) and of the zone title
@@ -34,7 +34,7 @@ test("daylight sweep: a WarlockExpress card over a shown Daylight banner is repo
 	local names = {}
 	for _, h in ipairs(hits) do
 		eq(h.kind, "daylight", "the kind")
-		eq(h.what, "WExpressTestCard", "the WarlockExpress frame")
+		eq(h.what, "Wuber2TestCard", "the Wuber2.0 frame")
 		names[h.detail:match("over (%S+)$")] = true
 	end
 	ok(names.DaylightUIErrorText, "it names the error line")

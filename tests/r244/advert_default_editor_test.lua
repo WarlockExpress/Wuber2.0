@@ -1,4 +1,4 @@
--- 3045 answer 4: the advert editor opens with the line WarlockExpress really posts ("Selling summons to <place>, <price>..."),
+-- 3045 answer 4: the advert editor opens with the line Wuber2.0 really posts ("Selling summons to <place>, <price>..."),
 -- and saving without typing keeps that default (it is not swapped for the old "<service> - instant summons..." text).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -15,16 +15,16 @@ local function editor()
 	return w, a, W, W.Driver.ui.subs.messages
 end
 
-test("advert editor 3045: opens with WarlockExpress's default advert line, not the old starting text", function()
+test("advert editor 3045: opens with Wuber2.0's default advert line, not the old starting text", function()
 	local w, a, W, s = editor()
 	local text = s.editor.field:Text()
-	ok(text:find("^Selling summons to Undercity, "), "opens with the line WarlockExpress posts: " .. text)
+	ok(text:find("^Selling summons to Undercity, "), "opens with the line Wuber2.0 posts: " .. text)
 	ok(not text:find("instant summons", 1, true), "no old starting text: " .. text)
 	eq("[Wuber] " .. text, W.Drive.AdvertText(), "what the driver sees is what gets posted")
 	T.clean(w)
 end)
 
--- guard: saving the unchanged editor never stores own words, so the posted line stays WarlockExpress's default
+-- guard: saving the unchanged editor never stores own words, so the posted line stays Wuber2.0's default
 test("advert editor 3045: Save without typing keeps the new default, and it still follows the place", function()
 	local w, a, W, s = editor()
 	a:clickOn(s.editor.save)

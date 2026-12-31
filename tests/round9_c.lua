@@ -16,14 +16,14 @@ local function crewSaved(me, names, captain)
 	return { chars = { [key(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } }
 end
 
--- Three Warlocks of one crew (Ana leads, the window on the network), open; WarlockExpress (a 2.3.0 app rider)
+-- Three Warlocks of one crew (Ana leads, the window on the network), open; Wuber2.0 (a 2.3.0 app rider)
 -- books Ana and joins
 local function crewScene()
 	local w = H.NewWorld({})
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -50,9 +50,9 @@ test("r9 c: C4 a crew window shows the rider's passphrase when the setting is on
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local ca = s.DR.customers[key(TESTCHAR)]
-	ok(ca and ca.wuberRide, "Ana took the WarlockExpress ride")
+	ok(ca and ca.wuberRide, "Ana took the Wuber2.0 ride")
 	local cb = s.bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb, "Bea's window lists WarlockExpress")
+	ok(cb, "Bea's window lists Wuber2.0")
 	ok(cb and cb.rideId == ca.wuberRide and not cb.wuberRide, "Bea knows the ride only from ST field 9")
 	-- the setting on (Agent D's W.PassphraseOn, following the captain)
 	s.bea.W.PassphraseOn = function() return true end
@@ -116,7 +116,7 @@ test("r9 c: C2 the shift card opens with Post to party beside Nice and the share
 	-- (#16) the share button may not sit below the window while the card rises (the pill is under the window's foot
 	-- then): it docks over the pill as soon as the pill lies inside the window, so it is checked after the rise (0.32 s)
 	w:advance(0.4)
-	local sb = a.env.WExpressShareButton
+	local sb = a.env.Wuber2ShareButton
 	ok(sb and sb:IsShown(), "the share button is docked once the card has risen")
 	local br, pr = H.rect(sb), H.rect(p.post)
 	ok(math.abs(br.l - pr.l) < 1 and math.abs(br.b - pr.b) < 1, "over the pill")
@@ -131,7 +131,7 @@ test("r9 c: C2 the shift card opens with Post to party beside Nice and the share
 end)
 
 ---------------------------------------------------------------------------
--- S4: the Closed / Raid stopped card in the Drive tab never says "in WarlockExpress's Drive tab"; the
+-- S4: the Closed / Raid stopped card in the Drive tab never says "in Wuber2.0's Drive tab"; the
 -- Riders card under it doesn't repeat how to open
 ---------------------------------------------------------------------------
 
@@ -162,7 +162,7 @@ test("r9 c: S4 the closed card in the Drive tab says Click here, docked and floa
 	w:advance(1)
 	eq(plain(b.title.wuberText), "Raid summons stopped", "raid")
 	eq(plain(b.sub.wuberText), select(2, DR.CanRunRaid()), "alone: why Start is refused")
-	-- the floating button (WarlockExpress's window closed): the same words, for the button itself opens
+	-- the floating button (Wuber2.0's window closed): the same words, for the button itself opens
 	W.Drive.SetMode("sell")
 	W.UI.Toggle(false)
 	w:advance(2)
@@ -595,7 +595,7 @@ test("r9 c review: a summoner chip's count is spelled the same folded and unfold
 	local w, a, W = raidConsole(false)
 	local D = W.Driver
 	ok(type(D.ChipCount) == "function", "one place for the words")
-	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no WarlockExpress", "no app")
+	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no Wuber2.0", "no app")
 	eq((D.ChipCount({ role = "lock", shards = 10 })), "10 shards", "shards")
 	eq(select(2, D.ChipCount({ role = "lock", shards = 0 })), "red", "none left: red")
 	eq((D.ChipCount({ role = "ride" })), "", "a clicker: nothing")

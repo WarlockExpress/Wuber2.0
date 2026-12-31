@@ -9,15 +9,15 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local SKIP = {
 	"Skip this rider",
-	"Takes WarlockExpress off your list.",
-	"No whisper, no charge. If they use WarlockExpress, they see you can't take the ride. They can ask again.",
+	"Takes Wuber2.0 off your list.",
+	"No whisper, no charge. If they use Wuber2.0, they see you can't take the ride. They can ask again.",
 	"Shift-click: skip and block them.",
 }
 local GIFT = {
 	"Gift this ride",
-	"WarlockExpress pays no fare for this ride.",
-	"No pay reminder, nobody is blocked. If they use WarlockExpress, they're told you gifted it.",
-	"Adds no earnings. If they use WarlockExpress, it can still count toward your rank.",
+	"Wuber2.0 pays no fare for this ride.",
+	"No pay reminder, nobody is blocked. If they use Wuber2.0, they're told you gifted it.",
+	"Adds no earnings. If they use Wuber2.0, it can still count toward your rank.",
 }
 
 local TL = dofile(T.dir .. "/../tools/preview/textlayout.lua")
@@ -38,7 +38,7 @@ local function scene(scale)
 	w:advance(2)
 	local DR = d.W.Drive
 	local c = DR.customers[key(RIDER)]
-	ok(c and c.wuberRide, "the driver took the WarlockExpress ride")
+	ok(c and c.wuberRide, "the driver took the Wuber2.0 ride")
 	H.textMetrics = TL -- the shipped fonts' widths, so the card wraps as in game (put back by done)
 	return { w = w, d = d, r = r, DR = DR, c = c }
 end
@@ -49,7 +49,7 @@ local function hover(s, pill)
 	s.w:advance(1)
 	eq(s.d:hoverOn(pill), pill, "nothing covers the pill")
 	s.w:advance(1)
-	local card = s.d.env.WExpressTip
+	local card = s.d.env.Wuber2Tip
 	ok(card and card:IsShown() and s.d.W.Theme.TipOwner() == pill, "its card is up")
 	local out = {}
 	for _, fs in ipairs(card.shown) do out[#out + 1] = fs:GetText() end
@@ -78,9 +78,9 @@ end
 
 local function both(s, want, label, where, miniField)
 	local d, Dr = s.d, s.d.W.Driver
-	d.env.WExpressFrame:Hide()
+	d.env.Wuber2Frame:Hide()
 	s.w:advance(2)
-	local mini = d.env.WExpressDriveMini
+	local mini = d.env.Wuber2DriveMini
 	local mbtn = mini[miniField or "skip"]
 	ok(mbtn and mbtn:IsShown(), where .. ": driving bar icon button is shown")
 	local got, card = hover(s, mbtn)
@@ -114,7 +114,7 @@ for _, scale in ipairs({ 1.0, 2.2 }) do
 	end)
 end
 
-test("pill tip: a gifted ride adds no earnings and no ride count, and a WarlockExpress rider's arrival counts for the rank", function()
+test("pill tip: a gifted ride adds no earnings and no ride count, and a Wuber2.0 rider's arrival counts for the rank", function()
 	local s = scene(1)
 	local n = s.d.W.Drive.RankCount()
 	s.DR.SetState(s.c, "summoning")

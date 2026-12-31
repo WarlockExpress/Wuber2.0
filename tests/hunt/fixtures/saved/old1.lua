@@ -1,7 +1,7 @@
--- fixture old1: acct3 cut back to what an older WarlockExpress saved (no totals, tips, fold, learned map, drive log)
--- Made by tools/hunt/anonymise.lua from a real WarlockExpress saved-data file; other players' names are Tester01.. , free text blanked.
+-- fixture old1: acct3 cut back to what an older Wuber2.0 saved (no totals, tips, fold, learned map, drive log)
+-- Made by tools/hunt/anonymise.lua from a real Wuber2.0 saved-data file; other players' names are Tester01.. , free text blanked.
 -- Top-level switches and values: advertOnline=true, autoAccept=true, autoLeave=true, fx=full, lastDest=Orgrimmar, mapPins=true, minimapAngle=215, minimapHidden=false, plates=true, sound=true, timeValue=80000
--- tips seen: 0 of 14; coach: nil; last tab: not saved by WarlockExpress (the phone opens on its own default)
+-- tips seen: 0 of 14; coach: nil; last tab: not saved by Wuber2.0 (the phone opens on its own default)
 -- characters: 2; trips (rides): 20; totals.rides: nil; drive log rows: rides 0, team 0, asks 0; blocked builds: 1; peers: 0; seen drivers: 8
 -- earnings rows (paid queue entries over all characters): 0; flights learned: 0; map calibration sets: 0; milestones: 0
 -- the addon must upgrade it silently: W.RebuildTotals, UI.MigrateScale, milestones rebuilt without celebration
@@ -169,7 +169,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 527,
 			["savedValue"] = 11700,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[2] = {
@@ -181,7 +181,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 519,
 			["savedValue"] = 11500,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[3] = {
@@ -191,7 +191,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -202,7 +202,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -213,7 +213,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[6] = {
@@ -223,7 +223,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 		},
 		[7] = {
 			["at"] = 1794963619,
@@ -234,7 +234,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[8] = {
@@ -244,7 +244,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[9] = {
@@ -254,7 +254,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[10] = {
@@ -264,7 +264,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[11] = {
@@ -278,7 +278,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[12] = {
@@ -292,7 +292,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[13] = {
@@ -306,7 +306,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[14] = {
@@ -318,7 +318,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 305,
 			["savedValue"] = 6778,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 		},
 		[15] = {
 			["at"] = 1795138103,
@@ -331,7 +331,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 162,
 			["savedValue"] = 3600,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 		[16] = {
@@ -345,7 +345,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[17] = {
@@ -355,7 +355,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 		},
 		[18] = {
 			["at"] = 1795182285,
@@ -364,7 +364,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[19] = {
@@ -378,7 +378,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["stars"] = 5,
 		},
 		[20] = {
@@ -392,7 +392,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 285,
 			["savedValue"] = 6333,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["unpaid"] = true,
 		},
 	},

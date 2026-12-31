@@ -12,7 +12,7 @@ local function driver(o)
 	T.openDrive(a)
 	a.W.UI.ShowDrive("console")
 	w:advance(1)
-	return w, a, a.W.Drive, a.env.WExpressDriveButton
+	return w, a, a.W.Drive, a.env.Wuber2DriveButton
 end
 -- the button beside its small window, the phone shut
 local function float(w, a)
@@ -20,7 +20,7 @@ local function float(w, a)
 	a.W.UI.Toggle(false)
 	w:advance(2)
 	ok(a.W.Drive.Button.Floating(), "control: the button floats")
-	ok(a.env.WExpressDriveMini:IsVisible(), "control: with its small window")
+	ok(a.env.Wuber2DriveMini:IsVisible(), "control: with its small window")
 end
 local function shut(w, DR)
 	DR.SetOpen(false)
@@ -256,7 +256,7 @@ test("v300 small window: closed with no crew here, its button brings the crew in
 	DR.CrewGuests = function() return nil end
 	DR.Changed()
 	float(w, a)
-	local m = a.env.WExpressDriveMini
+	local m = a.env.Wuber2DriveMini
 	eq(plain(b.sub), "You need two others in your group to click the portal before you can open.", "no word of a Crew button that is not there")
 	local crew = {}
 	DR.Crew = function() return crew end

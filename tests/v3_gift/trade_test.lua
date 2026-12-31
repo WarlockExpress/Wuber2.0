@@ -1,4 +1,4 @@
--- (3.0.0) A gift and the trade window. The driver's WarlockExpress opens a trade by itself 3 s after the landing, so the click on Gift often comes
+-- (3.0.0) A gift and the trade window. The driver's Wuber2.0 opens a trade by itself 3 s after the landing, so the click on Gift often comes
 -- with one open: the gift stands at once, without Undo, and this window closes the trade, so nobody pays for a present. Where a trade
 -- stays open and gold comes all the same, the ride shows as paid and the driver is told. Also in a crew, where another window holds the
 -- trade; and a trade with somebody else is left alone.
@@ -42,12 +42,12 @@ local function scene(wuber, o)
 	end
 	return s
 end
--- Dan has landed, and the trade that WarlockExpress opens is there, with his gold in it
+-- Dan has landed, and the trade that Wuber2.0 opens is there, with his gold in it
 local function landed(wuber, copper)
 	local s = scene(wuber)
 	s.c = G.ride(s)
 	for _ = 1, 8 do if s.dan.trade then break end s.w:advance(1) end
-	ok(s.dan.trade, "control: WarlockExpress opened the trade by itself")
+	ok(s.dan.trade, "control: Wuber2.0 opened the trade by itself")
 	eq(s.d.W.Drive.trade.key, G.key(DAN))
 	s.w:tradeMoney(s.dan, copper or FARE)
 	s.w:advance(0.3)
@@ -59,7 +59,7 @@ local function stuck(c) c.env.CloseTrade = function() end end -- stub: a refused
 local function both(s, c) s.w:tradeAccept(c or s.d) s.w:tradeAccept(s.dan) end
 
 for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with WarlockExpress" or "without WarlockExpress"
+	local who = wuber and "with Wuber2.0" or "without Wuber2.0"
 	for _, accepted in ipairs({ "nobody", "the rider", "the driver" }) do
 		test("v3 gift, trade open: the gift stands at once and the trade is closed: rider " .. who .. ", accepted by " .. accepted, function()
 			local s = landed(wuber)
@@ -208,7 +208,7 @@ end)
 local function crew(wuber)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { WarlockExpress = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
+		return { Wuber2 = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
 	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), version = G.VER })
@@ -245,10 +245,10 @@ local function crew(wuber)
 end
 
 for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with WarlockExpress" or "without WarlockExpress"
+	local who = wuber and "with Wuber2.0" or "without Wuber2.0"
 	test("v3 gift, crew trade: the gift reaches the window that has the trade, and it closes it: rider " .. who, function()
 		local s = crew(wuber)
-		if s.r then stuck(s.r) end -- (their own WarlockExpress would close it too)
+		if s.r then stuck(s.r) end -- (their own Wuber2.0 would close it too)
 		eq(give(s), true)
 		s.w:advance(3)
 		ok(s.dan.trade, "control: Bea's window has not heard yet")

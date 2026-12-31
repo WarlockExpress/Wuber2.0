@@ -39,7 +39,7 @@ test("secrets (B4): the measured frames answer secret values with no client:secr
 		c.secretFrame = function(...) calls = calls + 1 return orig(...) end
 		local party = c.env.CreateFrame("Frame", "CompactPartyFrame") party:SetSize(40, 10) party:SetPoint("CENTER")
 		local bags = c.env.CreateFrame("Frame", "BagsBar") bags:SetSize(30, 12)
-		local mine = c.env.CreateFrame("Frame", "WExpressOwnFrame") mine:SetSize(40, 10)
+		local mine = c.env.CreateFrame("Frame", "Wuber2OwnFrame") mine:SetSize(40, 10)
 		ok(not c.env.issecretvalue(party:GetWidth()), "before: the fake answers plainly (what a test saw until it called secretFrame)")
 		L.apply(H, standIn())
 		ok(c.env.issecretvalue(party:GetWidth()), "CompactPartyFrame:GetWidth is secret")

@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 6. WarlockExpress/UI/Rider/WorldMap.lua
+-- 6. Wuber2/UI/Rider/WorldMap.lua
 ---------------------------------------------------------------------------
 
 local function showWorldMap(ctx)

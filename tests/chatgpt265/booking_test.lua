@@ -138,7 +138,7 @@ test("chatgpt 265 item 3: a retry over a slow link, a cancel and a new booking w
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(2)
-	w.latency = 9 -- every message takes 9 s: the rider's own WarlockExpress sends its retry at 8 s, before any answer
+	w.latency = 9 -- every message takes 9 s: the rider's own Wuber2.0 sends its retry at 8 s, before any answer
 	T.requestVia(bob, "anita lift")
 	local idA = bob.W.ride and bob.W.ride.id
 	ok(idA, "setup: ride A asked for")

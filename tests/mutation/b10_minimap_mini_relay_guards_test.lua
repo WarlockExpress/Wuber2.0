@@ -1,12 +1,12 @@
 -- Mutation run guards for newest features since v2.4.3:
--- WarlockExpress/UI/Minimap.lua (#215), WarlockExpress/UI/Driver/Mini.lua (#227), WarlockExpress/Drive/Queue.lua (#208).
+-- Wuber2/UI/Minimap.lua (#215), Wuber2/UI/Driver/Mini.lua (#227), Wuber2/Drive/Queue.lua (#208).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards WarlockExpress/Drive/Queue.lua:596 (swap and->or: helper check in publicLine)
--- guards WarlockExpress/Drive/Queue.lua:597 (swap and->or: helper role allowed in publicLine)
--- guards WarlockExpress/Drive/Queue.lua:472 (cmp ==->~=: helper tags public relay ASK with 'public')
+-- guards Wuber2/Drive/Queue.lua:596 (swap and->or: helper check in publicLine)
+-- guards Wuber2/Drive/Queue.lua:597 (swap and->or: helper role allowed in publicLine)
+-- guards Wuber2/Drive/Queue.lua:472 (cmp ==->~=: helper tags public relay ASK with 'public')
 test("mutation b10 relay: crew helper relays public summon ask to leader tagged public", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })

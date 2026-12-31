@@ -7,7 +7,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local root = (H.root or T.root or "."):gsub("\\", "/")
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 local Behind = dofile(root .. "/tests/v3_home/behind.lua")
-E.tag({ WarlockExpress = H.ADDONS.WarlockExpress })
+E.tag({ Wuber2 = H.ADDONS.Wuber2 })
 
 local function told(hits)
 	local out = {}
@@ -37,8 +37,8 @@ test("v3 behind: a portal over a control, at its level, or shining through it is
 	b.label:SetPoint("CENTER", b, "CENTER", 0, 0)
 	b.label:SetText("Ride")
 	w:advance(1)
-	-- (nothing here is made by WarlockExpress's own files, so it is marked by hand: the engine looks at WarlockExpress's frames only)
-	for _, f in ipairs({ page, b, b.fill, b.label }) do H.state[f].lcTag, H.state[f].lcSrc = "WarlockExpress", "case" end
+	-- (nothing here is made by Wuber2.0's own files, so it is marked by hand: the engine looks at Wuber2.0's frames only)
+	for _, f in ipairs({ page, b, b.fill, b.label }) do H.state[f].lcTag, H.state[f].lcSrc = "Wuber2", "case" end
 	local function finds(level, solid)
 		b:SetFrameLevel(level)
 		b.fill:SetColorTexture(0.1, 0.1, 0.2, solid)
@@ -93,7 +93,7 @@ end)
 -- (3.0.0) A dim portal lay behind the cross and the cog. It is gone; one put there again is told.
 test("v3 behind: nothing lies behind Home's round buttons and search field, and a light put there again is told", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { WarlockExpress = { advanced = true, coach = true, sizeAsked = true } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber2 = { advanced = true, coach = true, sizeAsked = true } } })
 	w:advance(15)
 	local W = r.W
 	for i, place in ipairs({ "Undercity", "Ratchet", "Booty Bay", "Everlook", "Kargath", "Gadgetzan" }) do

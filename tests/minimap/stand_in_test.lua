@@ -1,12 +1,12 @@
 -- 3.0.0: another addon (Leatrix Plus) hides the minimap buttons it does not know and puts one of its own there for each, made with
--- LibDBIcon some seconds after login. Its tip tells the player to write to the addon's author; WarlockExpress's own tip stands there instead.
+-- LibDBIcon some seconds after login. Its tip tells the player to write to the addon's author; Wuber2.0's own tip stands there instead.
 -- The library and the other addon are stand-ins, written here from what they do.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, S = T.test, T.eq, T.ok, T.S
 local NAME = "LeaPlusCustomIcon_WuberMinimapButton"
 
--- a LibDBIcon with the three things WarlockExpress asks of it; old: one from before it told others about new buttons
+-- a LibDBIcon with the three things Wuber2.0 asks of it; old: one from before it told others about new buttons
 local function library(env, old)
 	local lib, icons, heard = {}, {}, {}
 	function lib:GetMinimapButton(name) return icons[name] end
@@ -29,10 +29,10 @@ local function library(env, old)
 	env.LibStub = setmetatable({ GetLibrary = function(_, name) return name == "LibDBIcon-1.0" and lib or nil end }, { __call = function(self, ...) return self.GetLibrary(self, ...) end })
 	return lib
 end
--- a client whose game has the library before WarlockExpress's first file is read
+-- a client whose game has the library before Wuber2.0's first file is read
 local function with(w, name, fn)
 	local made = false
-	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress" }, rewrite = function(_, _, text)
+	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2" }, rewrite = function(_, _, text)
 		if not made then
 			made = true
 			fn(w.clients[#w.clients].env)
@@ -44,7 +44,7 @@ local function with(w, name, fn)
 	return r
 end
 local function tip(c)
-	local card, out = c.env.WExpressTip, {}
+	local card, out = c.env.Wuber2Tip, {}
 	if card and card:IsShown() then
 		out[1] = card.title:GetText()
 		for _, fs in ipairs(card.lines or {}) do if fs:IsShown() then out[#out + 1] = fs:GetText() end end
@@ -56,8 +56,8 @@ local function hover(b, on)
 	if f then f(b) end
 end
 
-for _, o in ipairs({ { "made 6 s after login" }, { "there before WarlockExpress looked, with an older library", early = true } }) do
-	test("minimap stand-in: another addon's button in place of WarlockExpress's shows WarlockExpress's own tip, with the count of open drivers: " .. o[1], function()
+for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber2.0 looked, with an older library", early = true } }) do
+	test("minimap stand-in: another addon's button in place of Wuber2.0's shows Wuber2.0's own tip, with the count of open drivers: " .. o[1], function()
 		local w = T.newWorld()
 		local lib, b
 		local r = with(w, T.TESTCHAR, function(env)
@@ -75,15 +75,15 @@ for _, o in ipairs({ { "made 6 s after login" }, { "there before WarlockExpress 
 		r.env.GameTooltip:HookScript("OnHide", function() gone = gone + 1 end)
 		hover(b, true)
 		local own = tip(r)
-		ok(own:find("WarlockExpress", 1, true) == 1 and own:find("1 driver open now", 1, true), "WarlockExpress's own tip: " .. own)
+		ok(own:find("Wuber2", 1, true) == 1 and own:find("1 driver open now", 1, true), "Wuber2.0's own tip: " .. own)
 		eq(gone, 1, "the other one is gone")
 		hover(b, false)
 		w:advance(1)
 		eq(tip(r), "", "and it goes with the mouse")
-		-- the same words as on WarlockExpress's own button
-		hover(r.env.WExpressMinimapButton, true)
-		eq(tip(r), own, "as on WarlockExpress's button")
-		hover(r.env.WExpressMinimapButton, false)
+		-- the same words as on Wuber2.0's own button
+		hover(r.env.Wuber2MinimapButton, true)
+		eq(tip(r), own, "as on Wuber2.0's button")
+		hover(r.env.Wuber2MinimapButton, false)
 		T.clean(w)
 	end)
 end
@@ -98,7 +98,7 @@ test("minimap stand-in: without that addon nothing is asked and nothing changes;
 	local b = lib.make("LeaPlusCustomIcon_Other")
 	w:advance(20)
 	hover(b, true)
-	eq(tip(c), "", "not WarlockExpress's button")
+	eq(tip(c), "", "not Wuber2.0's button")
 	eq(c.env.GameTooltip:IsShown(), true, "its own tip stays")
 	eq(c.W.Mod("UI.Minimap").standIn, nil, "nothing taken")
 	T.clean(w)

@@ -66,7 +66,7 @@ test("alert window: own driver accepted when on", function()
 	-- Also works when own driver is known via crew/captain
 	local w2 = T.newWorld()
 	local ana2 = T.driver(w2, T.ANA, { spot = "Undercity", class = "WARLOCK" })
-	local savedCrew = { WarlockExpress = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
+	local savedCrew = { Wuber2 = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
 	local wub2 = T.rider(w2, T.BOB, { spot = "Orgrimmar", class = "MAGE", saved = savedCrew })
 	T.settle(w2)
 	ana2.W.Drive.BellSet(T.BOB)
@@ -89,8 +89,8 @@ test("alert window: when off the player is asked about the first hello (2.9.9), 
 	stranger.W.Drive.BellSet(T.BOB)
 	w:advance(3)
 	eq(#wub.W.db.drive.bell.team, 0, "not taken without the player")
-	ok(wub.env.StaticPopup_FindVisible("WEXPRESS_ALERT_WINDOW"), "asked")
-	wub.env.StaticPopupDialogs["WEXPRESS_ALERT_WINDOW"].OnAccept()
+	ok(wub.env.StaticPopup_FindVisible("WUBER2_ALERT_WINDOW"), "asked")
+	wub.env.StaticPopupDialogs["WUBER2_ALERT_WINDOW"].OnAccept()
 	eq(#wub.W.db.drive.bell.team, 1, "first hello accepted when off")
 	eq(wub.W.db.drive.bell.team[1], key(T.CAL), "sender learned when off")
 	T.clean(w)

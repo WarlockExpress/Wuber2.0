@@ -18,16 +18,16 @@ import subprocess
 import sys
 
 # docs-only: never these folders or kinds of file, whatever else matches
-NOT_DOC_DIRS = re.compile(r"^(WarlockExpress|lab|tests|tools|\.github)/")
+NOT_DOC_DIRS = re.compile(r"^(Wuber2.0|lab|tests|tools|\.github)/")
 CODE_EXT = re.compile(r"\.(lua|toc|py|sh|js|ps1|cmd|bat|xml|yml|yaml)$", re.I)
 DOC = [re.compile(p) for p in (r"^docs/", r"\.md$", r"^release/changes/", r"^site/.*\.(md|txt|html)$", r"^\.agents/")]
 
 # a feature's tests live in its own folder (docs/FEATURES.md): never shipped, so they draw nothing
-FEATURE_TEST = re.compile(r"^WarlockExpress/Features/[^/]+/tests/")
+FEATURE_TEST = re.compile(r"^Wuber2/Features/[^/]+/tests/")
 # paths whose change always needs the layout check: the screens and words, the check itself, the fake game it draws
 # with, the Lab (its photo tour is the list of screens) and the job's own wiring
 LAYOUT = [re.compile(p) for p in (
-    r"^WarlockExpress/(UI|Theme|Locales|Media|FX)/", r"^WarlockExpress/Features/[^/]+/[^/]+$", r"^WarlockExpress/[^/]+$", r"\.toc$", r"^WarlockExpress/Core/(Words|Locale|Places)\.lua$", r"^lab/",
+    r"^Wuber2/(UI|Theme|Locales|Media|FX)/", r"^Wuber2/Features/[^/]+/[^/]+$", r"^Wuber2/[^/]+$", r"\.toc$", r"^Wuber2/Core/(Words|Locale|Places)\.lua$", r"^lab/",
     r"^tests/(layout|preview|lib)/", r"^tests/fixtures/(?!test-times\.txt$)", r"^tests/harness", r"^tests/locale/fit_",
     r"^tools/layout", r"^tools/preview/", r"^tools/(text-scope\.sh|forbidden\.lua|ci-scope\.py)$",
     r"^\.github/(actions/|workflows/checks-heavy\.yml$)",
@@ -56,7 +56,7 @@ def layout_needed(paths, texts, changed_lines):
     for p in paths:
         if any(r.search(p) for r in LAYOUT):
             return True
-        if not p.startswith("WarlockExpress/") or FEATURE_TEST.search(p):
+        if not p.startswith("Wuber2/") or FEATURE_TEST.search(p):
             continue
         if not p.endswith(".lua"):
             return True

@@ -1,18 +1,18 @@
--- Lab: no addon code under lab/WExpressLab calls ReloadUI (a reload can only come from a click).
--- 26 Nov taint.log: "action blocked because of taint from WExpressLabBar - Reload()". GameFacts2.lua fetched ReloadUI with
+-- Lab: no addon code under lab/Wuber2Lab calls ReloadUI (a reload can only come from a click).
+-- 26 Nov taint.log: "action blocked because of taint from Wuber2LabBar - Reload()". GameFacts2.lua fetched ReloadUI with
 -- gfn("ReloadUI") and called it with pcall; the game blocks that. The Lab bar's Reload is a secure button instead.
--- A static scan of the Lab's files (comments left out). WarlockExpress Lab is never shipped.
+-- A static scan of the Lab's files (comments left out). Wuber2.0 Lab is never shipped.
 local T = ...
 local H, test, ok = T.H, T.test, T.ok
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 local files = H.listFiles(LAB_DIR, "lua")
 if #files == 0 then
 	test("lab no ReloadUI: the Lab folder not found (skipped)", function() end)
 	return
 end
 
-test("lab no ReloadUI: no file in lab/WExpressLab calls or fetches ReloadUI", function()
+test("lab no ReloadUI: no file in lab/Wuber2Lab calls or fetches ReloadUI", function()
 	ok(#files > 3, "found the Lab files")
 	local bad = {}
 	for _, path in ipairs(files) do

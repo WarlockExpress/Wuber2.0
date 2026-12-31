@@ -17,7 +17,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "bird.skip_card",
 		area = "Bird",
-		text = "At a flight master, when a WarlockExpress driver is open at a place you can fly to and the flight takes longer than the summon wait, the Skip the bird card shows.",
+		text = "At a flight master, when a Wuber2.0 driver is open at a place you can fly to and the flight takes longer than the summon wait, the Skip the bird card shows.",
 		source = "Settings > Riding > Flight master tip; round 26 (flights longer than the 2 min wait)",
 		kind = "scenario",
 		when = function(sit)
@@ -27,7 +27,7 @@ return function(Hunt)
 		check = function(ctx)
 			local W = ctx.W
 			local Bird = ctx:mod("UI.Bird")
-			if not (Bird and type(Bird.Card) == "function") then ctx:cannot("this WarlockExpress has no Skip the bird card (UI.Bird)") end
+			if not (Bird and type(Bird.Card) == "function") then ctx:cannot("this Wuber2.0 has no Skip the bird card (UI.Bird)") end
 			if ctx.me.player.combat then ctx:na("in combat") end
 			if type(W.db) == "table" and W.db.birdTip == false then ctx:na("the Flight master tip is off") end
 			local K = ctx:mod("UI.Kit")
@@ -35,7 +35,7 @@ return function(Hunt)
 				local ok, active = pcall(K.rideActive)
 				if ok and active then ctx:na("a ride is on") end
 			end
-			-- a WarlockExpress driver opens for business in Orgrimmar (another window: its beacon reaches me by addon message)
+			-- a Wuber2.0 driver opens for business in Orgrimmar (another window: its beacon reaches me by addon message)
 			local name
 			for _, n in ipairs(DRIVERS) do if not ctx.w:player(n) then name = n break end end
 			if not name then ctx:cannot("no free name for the driver") end
@@ -62,7 +62,7 @@ return function(Hunt)
 			ctx:advance(1)
 			c = Bird.Card()
 			if c and ctx:visible(c) then return end
-			ctx:fail("At the Thunder Bluff flight master, with a WarlockExpress driver open in Orgrimmar and a 3-minute flight, no Skip the bird card shows.",
+			ctx:fail("At the Thunder Bluff flight master, with a Wuber2.0 driver open in Orgrimmar and a 3-minute flight, no Skip the bird card shows.",
 				("the driver heard: dest %s, state %s; on screen: %s"):format(tostring(heard.dest), tostring(heard.state), table.concat(ctx:texts(), " | ")))
 		end,
 	}
@@ -83,11 +83,11 @@ return function(Hunt)
 
 	local function birdMod(ctx)
 		local Bird = ctx:mod("UI.Bird")
-		if not (Bird and type(Bird.Card) == "function") then ctx:cannot("this WarlockExpress has no Skip the bird card (UI.Bird)") end
+		if not (Bird and type(Bird.Card) == "function") then ctx:cannot("this Wuber2.0 has no Skip the bird card (UI.Bird)") end
 		return Bird
 	end
 
-	-- A WarlockExpress driver opens in Orgrimmar (another window); I stand at Thunder Bluff's flight master. Returns the
+	-- A Wuber2.0 driver opens in Orgrimmar (another window); I stand at Thunder Bluff's flight master. Returns the
 	-- driver's name and key. The flight map is not opened here (open(ctx) does it).
 	local function stage(ctx)
 		local name
@@ -166,7 +166,7 @@ return function(Hunt)
 			for round = 1, 3 do
 				openMap(ctx)
 				if not cardUp(ctx, Bird) then
-					ctx:fail(("You open the flight map %s time at Thunder Bluff with a WarlockExpress driver open in Orgrimmar and the Skip the bird card does not show."):format(({ "the first", "the second", "the third" })[round]), onScreen(ctx))
+					ctx:fail(("You open the flight map %s time at Thunder Bluff with a Wuber2.0 driver open in Orgrimmar and the Skip the bird card does not show."):format(({ "the first", "the second", "the third" })[round]), onScreen(ctx))
 				end
 				closeMap(ctx)
 			end
@@ -252,7 +252,7 @@ return function(Hunt)
 		check = function(ctx)
 			local Bird = birdMod(ctx)
 			if ctx.me.player.combat then ctx:na("in combat") end
-			if not (type(ctx.W.db) == "table" and ctx.W.db.birdTip == false) then ctx:cannot("the saved birdTip = false did not reach WarlockExpress") end
+			if not (type(ctx.W.db) == "table" and ctx.W.db.birdTip == false) then ctx:cannot("the saved birdTip = false did not reach Wuber2.0") end
 			stage(ctx)
 			openMap(ctx)
 			if cardUp(ctx, Bird) then ctx:fail("You switched the Flight master tip off and the Skip the bird card shows at the flight master.", onScreen(ctx)) end
@@ -335,7 +335,7 @@ return function(Hunt)
 			stage(ctx)
 			openMap(ctx)
 			if not cardUp(ctx, Bird) then
-				ctx:fail("You have just paid for a ride, open the flight map at Thunder Bluff with a WarlockExpress driver open in Orgrimmar, and no Skip the bird card shows.", onScreen(ctx))
+				ctx:fail("You have just paid for a ride, open the flight map at Thunder Bluff with a Wuber2.0 driver open in Orgrimmar, and no Skip the bird card shows.", onScreen(ctx))
 			end
 		end,
 	}

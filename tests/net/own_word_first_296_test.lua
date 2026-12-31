@@ -1,5 +1,5 @@
 -- 2.9.6: a driver's own word counts before others'.
---   hour      EXPRESS HOUR marks count in that hour by the realm's clock and at its price, and go when it is over
+--   hour      WUBER2.0 HOUR marks count in that hour by the realm's clock and at its price, and go when it is over
 --   state     another driver's table never changes the state or price a driver gave herself; she is asked, her answer does
 --   order     a driver known only from others' tables stands below every open one heard first-hand, in every list, and names
 --             no price and wins no suggestion before them; with told rows alone everything is as it was
@@ -31,10 +31,10 @@ local function row(r, name) return r.W.drivers[r.W.Key(name)] end
 local function setClock(r, h, m) r.env.GetGameTime = function() return h, m end end
 
 ---------------------------------------------------------------------------
--- EXPRESS HOUR
+-- WUBER2.0 HOUR
 ---------------------------------------------------------------------------
 
-test("own word 296 hour: a EXPRESS HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
+test("own word 296 hour: a WUBER2.0 HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
 	local w = T.newWorld({ seed = 11 })
 	local r = T.rider(w, ME)
 	T.settle(w)
@@ -415,10 +415,10 @@ test("own word 296 order: a told fare names no price while an open driver heard 
 	local about = table.concat(W.Mod("UI.Rider.Confirm").aboutLines(W.UI.Driver(W.Key("Ann Own"))), " | ")
 	ok(not about:find(W.Money(5000), 1, true) and not about:find(W.Money(4000), 1, true), "no usual fare made of told ones: " .. about)
 	-- the minimap button's tip
-	local b = r.env.WExpressMinimapButton
+	local b = r.env.Wuber2MinimapButton
 	b:GetScript("OnEnter")(b)
 	local tip = {}
-	for _, fs in ipairs(r.env.WExpressTip.lines or {}) do if fs:IsShown() then tip[#tip + 1] = tostring(fs:GetText()) end end
+	for _, fs in ipairs(r.env.Wuber2Tip.lines or {}) do if fs:IsShown() then tip[#tip + 1] = tostring(fs:GetText()) end end
 	b:GetScript("OnLeave")(b)
 	tip = table.concat(tip, " | ")
 	ok(tip:find(SPOT .. " " .. W.Money(9000), 1, true), "the minimap tip's fare: " .. tip)
@@ -452,10 +452,10 @@ test("own word 296 order: the dungeon card names a driver heard first-hand befor
 	T.settle(w)
 	local card = { instances = { { name = "Wailing Caverns", raid = false, bosses = {} } } }
 	put(r, "Tod Told", "Crossroads", 5000, { told = true })
-	local _, lines = r.openMap.sections.WarlockExpress(card)
+	local _, lines = r.openMap.sections.Wuber2(card)
 	ok(lines and lines[1]:find("Tod Told", 1, true), "told alone: as before")
 	put(r, "Ann Own", "Gadgetzan", 9000)
-	_, lines = r.openMap.sections.WarlockExpress(card)
+	_, lines = r.openMap.sections.Wuber2(card)
 	ok(lines[1]:find("Ann Own", 1, true), "heard first-hand goes first: " .. lines[1])
 	T.clean(w)
 end)
@@ -501,7 +501,7 @@ test("own word 296 version: the founder's word stands in for a higher one others
 end)
 
 test("own word 296 version: a third of the players who say a newer one decide, and they may lower a saved one", function()
-	local w, r = versionRider({ WarlockExpress = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
+	local w, r = versionRider({ Wuber2 = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
 	local W = r.W
 	eq(W.NewerVersion(), "3.9.9", "saved before")
 	for i, n in ipairs({ "ea", "eb" }) do W.HeardVersion(n, "3.9.9") end
@@ -540,7 +540,7 @@ test("own word 296 version: 3.0.0 is announced to a 2.9.x copy, by two drivers' 
 		for _, n in ipairs(who) do say(w, r, n, { ver = "3.0.0" }) end
 		w:advance(30)
 		eq(r.W.NewerVersion(), "3.0.0", "heard from " .. #who)
-		eq(told[1] and told[1].text, "WarlockExpress 3.0.0 is out. Get it on GitHub.", "the line")
+		eq(told[1] and told[1].text, "Wuber2.0 3.0.0 is out. Get it on GitHub.", "the line")
 		eq(told[1] and told[1].kind, "chat", "in the own chat window")
 		eq(#told, 1, "once")
 		T.clean(w)
@@ -549,7 +549,7 @@ end)
 
 test("own word 296 version: a saved one that cannot be is cleared at login, one that can stays", function()
 	for i, c in ipairs({ { "99.99.99", nil }, { "4.0.0", nil }, { "3.0.0", "3.0.0" }, { "2.9.7", "2.9.7" } }) do
-		local w, r = versionRider({ WarlockExpress = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
+		local w, r = versionRider({ Wuber2 = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
 		eq(r.W.db.newer and r.W.db.newer.ver, c[2], "saved " .. c[1])
 		eq(r.W.NewerVersion(), c[2], "the notice for " .. c[1])
 		T.clean(w)

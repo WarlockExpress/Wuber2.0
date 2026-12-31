@@ -1,4 +1,4 @@
--- WarlockExpress 2.1 (round five, SPEC4.md) tests: agent A's part (engine + net). Loaded by run.lua with
+-- Wuber2.0 2.1 (round five, SPEC4.md) tests: agent A's part (engine + net). Loaded by run.lua with
 -- the same helpers as round four. Test names start "r5 engine:".
 --
 -- SPEC4 5.2 scenarios 1-6 from the engine's side (roles, summoners, payee, stations and
@@ -32,7 +32,7 @@ end
 local function runnerSaved(me, crew, extra)
 	local ch = { crew = crew, captain = "", wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { WarlockExpress = { chars = { [key(me)] = ch } } }
+	return { Wuber2 = { chars = { [key(me)] = ch } } }
 end
 
 -- a member of `captain`'s crew; all = every crew name { name, role }
@@ -41,12 +41,12 @@ local function memberSaved(me, captain, all)
 	for _, m in ipairs(all) do
 		if m.name ~= me then crew[#crew + 1] = { name = m.name, role = m.role, app = m.app ~= false } end
 	end
-	return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 local function press(c)
-	local b = c.env.WExpressDriveButton
-	ok(b, c.player.name .. ": no WExpressDriveButton")
+	local b = c.env.Wuber2DriveButton
+	ok(b, c.player.name .. ": no Wuber2DriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -116,7 +116,7 @@ test("r5 engine: harness raids - assist, raid chat, unit tokens, a bot's cast se
 end)
 
 ---------------------------------------------------------------------------
--- Scenario 1 (engine): a Mage runs it, Bea (Warlock, WarlockExpress) summons, Pia (Priest) clicks
+-- Scenario 1 (engine): a Mage runs it, Bea (Warlock, Wuber2.0) summons, Pia (Priest) clicks
 ---------------------------------------------------------------------------
 
 local function mageCrew(opts)
@@ -157,7 +157,7 @@ test("r5 engine: scenario 1 - a Mage runner: role, open, the network driver, 'Su
 	ok(#D >= 1, "the Mage beacons")
 	eq(split(D[#D].text)[19], BEA, "beacon field 17: the summoner")
 	eq(#T.msgs(w, "D", BEA, "CHANNEL"), 0, "Bea never beacons")
-	-- a WarlockExpress rider sees "Summoned by Bea"
+	-- a Wuber2.0 rider sees "Summoned by Bea"
 	local dan = T.rider(w, "Dan Miller", { spot = "Orgrimmar" })
 	settle(w)
 	local d = dan.W.drivers[key(MIA)]
@@ -194,18 +194,18 @@ test("r5 engine: scenario 1 - a Mage runner: role, open, the network driver, 'Su
 	eq(dan.W.ride.payto, "Bea")
 	eq(state(mia, "Dan Miller"), "arrived")
 	eq(DM.Payee("Dan Miller"), key(BEA))
-	ok(DM.PayeeHasApp("Dan Miller"), "Bea has WarlockExpress: her trade is read")
+	ok(DM.PayeeHasApp("Dan Miller"), "Bea has Wuber2.0: her trade is read")
 	clean(w)
 end)
 
 ---------------------------------------------------------------------------
--- Scenario 2 (engine): Bea has no WarlockExpress
+-- Scenario 2 (engine): Bea has no Wuber2.0
 ---------------------------------------------------------------------------
 
-test("r5 engine: scenario 2 - a summoner without WarlockExpress: cast order, payee blind, no auto-block when the rider leaves", function()
+test("r5 engine: scenario 2 - a summoner without Wuber2.0: cast order, payee blind, no auto-block when the rider leaves", function()
 	local w, mia, _, pia = mageCrew({ beaApp = false })
 	local DM = DRof(mia)
-	ok(not DM.SummonerHasApp(key(BEA)), "Bea has no WarlockExpress")
+	ok(not DM.SummonerHasApp(key(BEA)), "Bea has no Wuber2.0")
 	eq(list(DM.CastOrder()), key(BEA), "Bea in the cast order")
 	ok(DM.CanCast(key(BEA)), "in the group is enough")
 	ok(DM.SetOpen(true))
@@ -225,7 +225,7 @@ test("r5 engine: scenario 2 - a summoner without WarlockExpress: cast order, pay
 	-- the runner's window saw Bea's channel (B's watch, or by hand here): CAST name, Bea
 	DM.Do("CAST", "Dan Miller", key(BEA))
 	w:advance(1)
-	eq(customer(mia, "Dan Miller").caster, key(BEA), "c.caster = the summoner without WarlockExpress")
+	eq(customer(mia, "Dan Miller").caster, key(BEA), "c.caster = the summoner without Wuber2.0")
 	eq(customer(pia, "Dan Miller").caster, key(BEA), "the same on Pia's window")
 	DM.Do("END", "Dan Miller", 1, key(BEA))
 	w:player("Dan Miller").zone = SPOT -- (lands)
@@ -399,7 +399,7 @@ test("r5 engine: scenario 4 - two stations: routed by place, each lock plans its
 	clean(w)
 end)
 
-test("r5 engine: stations - one switched off is not offered; a WarlockExpress request for the other station is taken", function()
+test("r5 engine: stations - one switched off is not offered; a Wuber2.0 request for the other station is taken", function()
 	local w, c = twoStations()
 	local DA = DRof(c.ana)
 	ok(DA.SetOpen(true))
@@ -411,7 +411,7 @@ test("r5 engine: stations - one switched off is not offered; a WarlockExpress re
 	ok(DA.SetStation("Orgrimmar", true))
 	w:advance(2)
 	ok(DRof(c.bea).MultiStation(), "on again everywhere")
-	-- a WarlockExpress rider asking for Orgrimmar (not the beacon's place) is taken there
+	-- a Wuber2.0 rider asking for Orgrimmar (not the beacon's place) is taken there
 	local dan = T.rider(w, "Dan Miller", { spot = "Thunder Bluff" })
 	settle(w)
 	ok(dan.W.drivers[key(ANA)], "the rider lists Ana")
@@ -485,7 +485,7 @@ end)
 local DRU = "Dru Oak"
 
 -- A raid of 20 at Blackrock Mountain's entrance... the Druid (assist) runs raid summons; Cal
--- (Warlock, WarlockExpress) and Bea (Warlock, no WarlockExpress) summon from the spot.
+-- (Warlock, Wuber2.0) and Bea (Warlock, no Wuber2.0) summon from the spot.
 local function raid20()
 	local w = T.newWorld()
 	local lead = "Lea Dorn"
@@ -519,7 +519,7 @@ test("r5 engine: scenario 6 - raid summons: a Druid assist runs it, two summoner
 	ok(DD.CanRunRaid(), "assist may run it")
 	ok(DD.SetMode("raid"))
 	eq(DD.Role(), "driver", "the Druid runs raid summons")
-	-- picks: Cal (WarlockExpress) by the offer, Bea (no WarlockExpress) as a plain summoner
+	-- picks: Cal (Wuber2.0) by the offer, Bea (no Wuber2.0) as a plain summoner
 	local locks = DD.RaidWarlocks()
 	eq(#locks, 2, "the raid's Warlocks")
 	ok(DD.RaidPick(CAL, true))
@@ -620,7 +620,7 @@ test("r5 engine: scenario 6 - raid summons: a Druid assist runs it, two summoner
 	clean(w)
 end)
 
-test("r5 engine: raid summons - a raider's own WarlockExpress sees the raid summons and asks with one click (RQ)", function()
+test("r5 engine: raid summons - a raider's own Wuber2.0 sees the raid summons and asks with one click (RQ)", function()
 	local w, dru, cal = raid20()
 	local DD = DRof(dru)
 	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE" })

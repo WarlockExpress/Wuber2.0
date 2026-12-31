@@ -1,11 +1,11 @@
--- r51 group L: a player whose game was started with WarlockExpress 2.3.2 updates and types /reload (tests/r51/l_release_test.lua REL-1). The
+-- r51 group L: a player whose game was started with Wuber2.0 2.3.2 updates and types /reload (tests/r51/l_release_test.lua REL-1). The
 -- files every page of 3.0 stands on (Theme/Flow.lua, Theme/Stack.lua) are not loaded then: every way to a page says to restart the
 -- game, nothing throws, and the driver's big button and the rides go on. A game started with 2.9.0 or 2.9.5 has both files:
 -- tests/reload/ clicks through its pages.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local H = T.H
-local RESTART = "Restart the game to finish updating WarlockExpress."
+local RESTART = "Restart the game to finish updating Wuber2.0."
 
 -- the options of a game that knows only 2.3.2's files (tests/r51/l_toc232.txt): every other one is an empty chunk
 local function old(opts)
@@ -15,7 +15,7 @@ local function old(opts)
 	end
 	opts = opts or {}
 	opts.prepare = function(_, c)
-		c.rewrite = function(addon, file, text) return addon == "WarlockExpress" and file:match("%.lua$") and not set[file] and "" or text end
+		c.rewrite = function(addon, file, text) return addon == "Wuber2" and file:match("%.lua$") and not set[file] and "" or text end
 	end
 	return opts
 end
@@ -56,7 +56,7 @@ test("r51 L REL-4: updated from 2.3.2 with /reload, a rider reads that the game 
 	asks(w, r, "the minimap button", function() r:clickOn(UI.state.minimap) end)
 	asks(w, r, "its right click", function() r:clickOn(UI.state.minimap, "RightButton") end)
 	eq(#r:findText("Driving isn't available here", nil, true), 0, "and not that they cannot drive here")
-	for _, line in ipairs({ "/wx", "/wx drive", "/wx trips", "/wx settings", "/wx help", "/wx Orgrimmar", "/wx bug" }) do
+	for _, line in ipairs({ "/w2", "/w2 drive", "/w2 trips", "/w2 settings", "/w2 help", "/w2 Orgrimmar", "/w2 bug" }) do
 		asks(w, r, line, function() r:slash(line) end)
 	end
 	asks(w, r, "a driver's page", function() eq(UI.Show("confirm", "anita lift"), false, "it says no") end)
@@ -78,8 +78,8 @@ test("r51 L REL-4: updated from 2.3.2 with /reload, a driver's big button and it
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(5)
-	local mini = d.env.WExpressDriveMini
-	ok(H.visible(d.env.WExpressDriveButton) and H.visible(mini), "both are on the screen")
+	local mini = d.env.Wuber2DriveMini
+	ok(H.visible(d.env.Wuber2DriveButton) and H.visible(mini), "both are on the screen")
 	r.W.RequestRide("anita lift")
 	w:advance(5)
 	ok(#d.W.Drive.Sorted() == 1, "the rider is in the queue")
@@ -110,7 +110,7 @@ for _, who in ipairs({ "the rider", "the driver", "both" }) do
 		w:advance(8)
 		local state = T.rideState(r)
 		ok(state == "arrived" or state == "paying", "the rider has arrived: " .. tostring(state))
-		if state == "arrived" then w:openTrade(d, r) end -- (the driver's WarlockExpress opens it by itself when it can)
+		if state == "arrived" then w:openTrade(d, r) end -- (the driver's Wuber2.0 opens it by itself when it can)
 		w:tradeMoney(r, r.W.ride.price)
 		w:tradeAccept(d)
 		w:tradeAccept(r)

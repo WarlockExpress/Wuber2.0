@@ -1,4 +1,4 @@
--- Tests for 2.6.2 Link test in lab/WExpressLab/GameFacts6.lua:
+-- Tests for 2.6.2 Link test in lab/Wuber2Lab/GameFacts6.lua:
 --   1. Panel row ("Link test") before "Show the answers", LINK in G.IDS, nothing made at load
 --   2. Clicking "Link test" prints local line(s) to DEFAULT_CHAT_FRAME (never SendChatMessage), hooks SetItemRef / EventRegistry / ChatFrame_OnHyperlinkShow,
 --      registers a CHAT_MSG_CHANNEL filter for 5 minutes that adds [Book] to lines containing [Wuber], counts total & combat fires
@@ -9,18 +9,18 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "WarlockExpress", "WExpressLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber2", "Wuber2Lab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -39,8 +39,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WExpressLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WExpressLabFactsPanel, label)
+	c.ns.Wuber2Lab.GameFacts.Open()
+	local b = findButtonIn(c.env.Wuber2LabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -61,7 +61,7 @@ end
 
 test("lab 262 link: panel row before Show the answers, LINK in G.IDS, nothing made at load", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.LinkTest) == "table" and G.LinkTest.wired == false, "nothing wired at load")
 	eq(G.LinkTest.filterFn, nil, "no Link test channel filter registered at load")
 
@@ -78,7 +78,7 @@ end)
 
 test("lab 262 link: real button click prints local link(s), hooks click, filters 5 min, PROVEN vs NOT RUN", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
 	local sendChatCalled = false
@@ -95,7 +95,7 @@ test("lab 262 link: real button click prints local link(s), hooks click, filters
 
 	local nFilters0 = #(c.chatFilters.CHAT_MSG_CHANNEL or {})
 	local btn = findPanelButton(c, "Link test")
-	ok(btn ~= nil, "Link test button found on WExpressLabFactsPanel")
+	ok(btn ~= nil, "Link test button found on Wuber2LabFactsPanel")
 	c:clickOn(btn)
 	ok(G.LinkTest.hookSetItemRef, "hookSetItemRef wired")
 	ok(G.LinkTest.hookHyperlink, "hookHyperlink wired")
@@ -141,12 +141,12 @@ test("lab 262 link: real button click prints local link(s), hooks click, filters
 	c.player.combat = false
 	local block1, out1 = fn(nil, "CHAT_MSG_CHANNEL", "Looking for tank")
 	eq(block1, false)
-	eq(out1, "Looking for tank", "non-WarlockExpress line untouched")
+	eq(out1, "Looking for tank", "non-Wuber2.0 line untouched")
 	eq(facts(c, "LINK")[#facts(c, "LINK")].a.firedTotal, 0)
 
 	local block2, out2 = fn(nil, "CHAT_MSG_CHANNEL", "[Wuber] Summoning at Orgrimmar")
 	eq(block2, false)
-	ok(out2:find("[Book]", 1, true), "WarlockExpress line gets [Book]")
+	ok(out2:find("[Book]", 1, true), "Wuber2.0 line gets [Book]")
 	last = facts(c, "LINK")[#facts(c, "LINK")]
 	eq(last.a.firedTotal, 1)
 	eq(last.a.firedCombat, 0)
@@ -157,7 +157,7 @@ test("lab 262 link: real button click prints local link(s), hooks click, filters
 	c.player.combat = true
 	local block3, out3 = fn(nil, "CHAT_MSG_CHANNEL", "[Wuber] Summoning at Crossroads")
 	eq(block3, false)
-	ok(out3:find("[Book]", 1, true), "WarlockExpress line gets [Book] in combat")
+	ok(out3:find("[Book]", 1, true), "Wuber2.0 line gets [Book] in combat")
 	last = facts(c, "LINK")[#facts(c, "LINK")]
 	eq(last.a.firedTotal, 2)
 	eq(last.a.firedCombat, 1)
@@ -174,7 +174,7 @@ end)
 
 test("lab 262 link: blocked action or Lua error makes status REFUSED, never PROVEN", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	c.env.DEFAULT_CHAT_FRAME = { AddMessage = function() end }
 	c.env.SetItemRef = function() error("game link handler boom") end
 	c.env.ChatFrame_OnHyperlinkShow = function() end
@@ -187,8 +187,8 @@ test("lab 262 link: blocked action or Lua error makes status REFUSED, never PROV
 
 	-- Simulate a Lua error from link handler + ADDON_ACTION_BLOCKED + combat filter fire
 	pcall(c.env.SetItemRef, "wuberlab:book", "[Book]", "LeftButton")
-	c.ns.WExpressLab.LuaError("SetItemRef failed", "test")
-	c:fire("ADDON_ACTION_BLOCKED", "WExpressLab", "ChatFilter()")
+	c.ns.Wuber2Lab.LuaError("SetItemRef failed", "test")
+	c:fire("ADDON_ACTION_BLOCKED", "Wuber2Lab", "ChatFilter()")
 
 	local filters = c.chatFilters.CHAT_MSG_CHANNEL or {}
 	local fn = filters[#filters]
@@ -205,7 +205,7 @@ end)
 
 test("lab 262 link: missing, erroring, and secret values handled safely", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 
 	c.env.DEFAULT_CHAT_FRAME = { AddMessage = function() error("chat frame boom") end }
 	c.env.ChatFrame_AddMessageEventFilter = function() error("filter boom") end
@@ -246,7 +246,7 @@ end)
 
 test("lab 262 link: ADDON_ACTION_BLOCKED/FORBIDDEN with nil or secret addonName records event name and REFUSED", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	c.env.DEFAULT_CHAT_FRAME = { AddMessage = function() end }
 	c.env.SetItemRef = function() end
 	c.env.ChatFrame_OnHyperlinkShow = function() end
@@ -268,7 +268,7 @@ end)
 
 test("lab 262 link: failed filter registration still resets LT.active after 300s", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	c.env.DEFAULT_CHAT_FRAME = { AddMessage = function() end }
 	c.env.ChatFrame_AddMessageEventFilter = function() error("filter boom") end
 	c.env.ChatFrameUtil = false

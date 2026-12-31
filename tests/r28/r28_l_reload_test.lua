@@ -14,7 +14,7 @@ local function drops(w, from)
 end
 
 local function saved(me, captain, crew)
-	return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 -- the rows as a window sees them: order (by rank), state and price

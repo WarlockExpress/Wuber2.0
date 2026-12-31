@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local KEY = P.key(P.RIDER)
 
--- a driver, and a rider without WarlockExpress in the group
+-- a driver, and a rider without Wuber2.0 in the group
 local function joined(o)
 	local w = T.newWorld(o)
 	local d = P.driver(w, P.DRIVER)

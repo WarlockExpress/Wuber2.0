@@ -3,9 +3,9 @@
 ## Final pack: the maintainer's picks
 
 The maintainer compared the two arcane packs piece by piece and kept nine pieces: six from the Google pack
-(PR #342) and three from the Claude pack (PR #341). Both packs were made by AI agents for WarlockExpress; credit to both.
+(PR #342) and three from the Claude pack (PR #341). Both packs were made by AI agents for Wuber2.0; credit to both.
 
-| # | Piece | Source pack | Sheet (`WarlockExpress/Media/fx/`) | Size | Blend | Generator |
+| # | Piece | Source pack | Sheet (`Wuber2/Media/fx/`) | Size | Blend | Generator |
 |---|---|---|---|---|---|---|
 | 1 | Dimensional rift | Google | `dimensional_rift.tga` | `512x512` | `ADD` | `tools/fx/dimensional_rift_blend.py` + `make_fx.py --arcane` |
 | 2 | Wisp swarm | Google | `wisp_swarm.tga` | `512x256` | `ADD` | `tools/fx/wisp_swarm_blend.py` + `make_fx.py --arcane` |
@@ -37,7 +37,7 @@ Blender 5.1.2 (`blender --background --factory-startup --python <script> -- <arg
 
 ## Round 2 Refinements (What Changed vs Round 1)
 
-Every item in Round 2 was judged harshly against Round 1 (the pack's round-1 contact sheet, not included in the final pack), redesigned at higher source resolution (`384x384`–`448x448`) and sample counts (`128`–`160 spp`), independently reviewed by `@verifier` on low-sample previews before final rendering, downscaled with Lanczos + gentle unsharp (`tools/make_fx.py`), and audited at 1:1 native pixel size over WarlockExpress Night (`#0B0B16`), bright map grey (`#B8BFC9`), and map forest green (`#5F844C`).
+Every item in Round 2 was judged harshly against Round 1 (the pack's round-1 contact sheet, not included in the final pack), redesigned at higher source resolution (`384x384`–`448x448`) and sample counts (`128`–`160 spp`), independently reviewed by `@verifier` on low-sample previews before final rendering, downscaled with Lanczos + gentle unsharp (`tools/make_fx.py`), and audited at 1:1 native pixel size over Wuber2.0 Night (`#0B0B16`), bright map grey (`#B8BFC9`), and map forest green (`#5F844C`).
 
 1. **Dimensional Rift (`dimensional_rift_blend.py` -> `dimensional_rift.tga`)** — Completely rebuilt from a lavender gemstone silhouette into an unmistakable violent jagged lightning-crack tear in space: stark pitch-black void interior punctuated only by crisp pinpoint distant stars & subtle deep-indigo tendrils, 3D curling white-hot/magenta/gold plasma lips, 12 outward-leaking volumetric light shafts, razor-sharp dark-reflective space splinters, and a clean bottom-to-top golden zipper heal.
 2. **Wisp Swarm (`wisp_swarm_blend.py` -> `wisp_swarm.tga`)** — Replaced thin tangled ribbons with a lively swarm of 7 distinct variably sized spirits orbiting tight then scattering wide across arcane teal, warm burnished gold, royal violet/orchid, and fel-emerald, each with a blazing spherical head, plush twin-layer halo, wide-to-dust comet tail, and 76 fading spark motes.
@@ -50,7 +50,7 @@ Every item in Round 2 was judged harshly against Round 1 (the pack's round-1 con
 
 ## Per-Item Final Production Table (Round 2)
 
-| # | Item | Generator (`tools/fx/`) | Output TGA (`WarlockExpress/Media/fx/`) | Sheet Size | Grid / Cell | Frames | Blend | Round 2 Source Res & Samples | R2 Render Time (RTX 3090 CUDA) | TGA Bytes | Status |
+| # | Item | Generator (`tools/fx/`) | Output TGA (`Wuber2/Media/fx/`) | Sheet Size | Grid / Cell | Frames | Blend | Round 2 Source Res & Samples | R2 Render Time (RTX 3090 CUDA) | TGA Bytes | Status |
 |---|---|---|---|---|---:|---:|---|---|---:|---:|---|
 | 2 | Dimensional rift | `dimensional_rift_blend.py` | `dimensional_rift.tga` | `512x512` | `6x6` / `84 px` | 32 | `ADD` | `448x448`, `160 spp` + OIDN | `26.47 s` | `1,048,594` (1.00 MiB) | Done (R2) |
 | 4 | Arcane tether (4 moods) | `arcane_tether_blend.py` | `arcane_tether.tga` | `256x512` | 4× `256x64` strips + 8× `64x64` caps | 12 parts | `ADD` | `512x128` / `128x128`, `160 spp` + OIDN | `4.99 s` | `524,306` (0.50 MiB) | Done (R2) |
@@ -68,7 +68,7 @@ Every item in Round 2 was judged harshly against Round 1 (the pack's round-1 con
   - Every looping sheet (`wisp_swarm`, `hourglass`, all 6 `title_emblems` runs, `portal_key`) passes automated `last -> first` wrap-continuity checks against mean adjacent frame step (`hourglass` `0.78x`).
   - All 4 `arcane_tether.tga` strips (`arcane`, `gold`, `storm`, `pulse`) pass automated C0 & C1 wrap-seam verification (`d2_seam < d2_int` on every variant).
   - All BLEND sheets pass automated edge-dilation checks (zero dark-halo fringes around semi-transparent boundaries).
-  - All 15 pre-existing sheets in `WarlockExpress/Media/fx/` remain **byte-identical** to baseline.
+  - All 15 pre-existing sheets in `Wuber2/Media/fx/` remain **byte-identical** to baseline.
 - **Items dropped:** **None.**
 
 ---

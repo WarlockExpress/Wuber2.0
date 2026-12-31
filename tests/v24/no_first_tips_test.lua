@@ -26,7 +26,7 @@ test("11a: fresh install then second login still shows no coach tip", function()
 	local w1 = T.newWorld()
 	local r1 = T.rider(w1, T.TESTCHAR, { simple = true })
 	openAndWait(w1, r1)
-	local saved = { WarlockExpress = r1.env.WExpressDB, WExpressChar = r1.env.WExpressCharDB }
+	local saved = { Wuber2 = r1.env.Wuber2DB, Wuber2Char = r1.env.Wuber2CharDB }
 	T.clean(w1)
 
 	local w2 = T.newWorld()
@@ -38,10 +38,10 @@ test("11a: fresh install then second login still shows no coach tip", function()
 	T.clean(w2)
 end)
 
-test("11a: the guide an older WarlockExpress had not finished (coach = false) does not come by itself either; the saved value stays", function()
+test("11a: the guide an older Wuber2.0 had not finished (coach = false) does not come by itself either; the saved value stays", function()
 	for _, coach in ipairs({ "false", "true" }) do
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = coach == "true" } } })
+		local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = coach == "true" } } })
 		openAndWait(w, r)
 		w:advance(20)
 		eq(tostring(r.W.db.coach), coach, "the saved value is kept")
@@ -51,7 +51,7 @@ test("11a: the guide an older WarlockExpress had not finished (coach = false) do
 	end
 end)
 
-test("11a: Help's Replay plays tip 1 and /wx tips reaches tips", function()
+test("11a: Help's Replay plays tip 1 and /w2 tips reaches tips", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { simple = true })
 	openAndWait(w, r)
@@ -71,10 +71,10 @@ test("11a: Help's Replay plays tip 1 and /wx tips reaches tips", function()
 	r.W.UI.EndCoach()
 	w:advance(0.5)
 
-	-- /wx tips (3.0.0: Help has no row for it any more)
-	r.env.SlashCmdList.WEXPRESS("tips")
+	-- /w2 tips (3.0.0: Help has no row for it any more)
+	r.env.SlashCmdList.WUBER2("tips")
 	w:advance(0.5)
 	local card = r.W.Mod("UI.Tips").Card()
-	ok(card and H.visible(card), "/wx tips opens the tip card")
+	ok(card and H.visible(card), "/w2 tips opens the tip card")
 	T.clean(w)
 end)

@@ -1,4 +1,4 @@
--- Incoming whispers and addon messages: every honest ride request older WarlockExpress versions, other realms and names in any
+-- Incoming whispers and addon messages: every honest ride request older Wuber2.0 versions, other realms and names in any
 -- alphabet can send is still taken; saved and shared text loses the game's codes and Battle.net tags; the session's
 -- memory of senders stays small.
 local T = ...

@@ -1,12 +1,12 @@
 # CurseForge page text
 
-The text of WarlockExpress's CurseForge description, as a plain file so it can be reviewed in a pull request. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`; keep the two in step. The text for the changelog box is in `docs/release-notes-2.9.0.md`.
+The text of Wuber2.0's CurseForge description, as a plain file so it can be reviewed in a pull request. The HTML to paste into the CurseForge editor (Source view) is `release/curseforge-page.html`; keep the two in step. The text for the changelog box is in `docs/release-notes-2.9.0.md`.
 
-Rules for this page: never describe WarlockExpress's price and never call WarlockExpress free (only the separate OpenMap addon is free); every claim must match the current release and the code; features listed under "Not yet tried in the real game" in the release notes are not promoted here; the pictures are uploaded on the project's Images tab and are retaken for each release.
+Rules for this page: never describe Wuber2.0's price and never call Wuber2.0 free (only the separate OpenMap addon is free); every claim must match the current release and the code; features listed under "Not yet tried in the real game" in the release notes are not promoted here; the pictures are uploaded on the project's Images tab and are retaken for each release.
 
 ## Title (the CurseForge project name)
 
-WarlockExpress - Summoning Portals, Food & Water Delivery
+Wuber2.0 - Summoning Portals, Food & Water Delivery
 
 ## Short description (the CurseForge summary box, under 60 words; the live one since 15 Dec)
 
@@ -17,51 +17,51 @@ Warlock summon service and summoning portals, plus Mage conjured food and water 
 ## Description (paste from here down)
 
 <!-- DESCRIPTION-START -->
-**WarlockExpress 2.9.0 is here**
+**Wuber2.0 2.9.0 is here**
 
-2.9.0 brings GLOW UP tip stars for drivers, window size choices that fit text at every size, a Christmas Santa hat on 24 and 25 Dec, automatic realm type detection, faster Mage finds in Express Eats, clearer WarlockExpress Helper messages, and first-click Request summon on UI packs, ultrawide and multi-monitor setups. After updating, close the game completely and start it again once. Typing `/reload` is not enough this time, because the update adds new files.
+2.9.0 brings GLOW UP tip stars for drivers, window size choices that fit text at every size, a Christmas Santa hat on 24 and 25 Dec, automatic realm type detection, faster Mage finds in Wuber2.0 Eats, clearer Wuber2.0 Helper messages, and first-click Request summon on UI packs, ultrawide and multi-monitor setups. After updating, close the game completely and start it again once. Typing `/reload` is not enough this time, because the update adds new files.
 
 **Never type "WTB summon" again.**
 
-WoW Forever · Command: `/wx` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/WuberAddon/wx) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WExpressAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+WoW Forever · Command: `/w2` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/WuberAddon/w2) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@Wuber2Addon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
-WarlockExpress is a summoning service for WoW Forever: book a Warlock's summon like a ride, earn gold by selling summons, or deliver food & water to other players as a Mage.
+Wuber2.0 is a summoning service for WoW Forever: book a Warlock's summon like a ride, earn gold by selling summons, or deliver food & water to other players as a Mage.
 
 - **Riders:** see every open Warlock in one window: where to and how much.
 - **Riders:** compare the flight (boats and zeppelins included) with a summon, book in one click, and pay in the trade window.
 - **Warlocks:** one big button walks you through every summon and always says what the next click does.
 - **Warlocks:** earn gold, and see your gold per open hour and your best hours to sell.
-- **Mages:** deliver food & water with Express Eats: other players order conjured food and water from you for a small fee.
+- **Mages:** deliver food & water with Wuber2.0 Eats: other players order conjured food and water from you for a small fee.
 - **Mages:** press one button to start delivering; the hand-over is a normal trade and you type the fee yourself.
 
-**More from the creator of WarlockExpress:** [Potato Mode](https://www.curseforge.com/wow/addons/potato-mode): one button to turn this window, or your other game windows, down to potato graphics for more FPS (exact undo).
+**More from the creator of Wuber2.0:** [Potato Mode](https://www.curseforge.com/wow/addons/potato-mode): one button to turn this window, or your other game windows, down to potato graphics for more FPS (exact undo).
 
-[Enjoying WarlockExpress? Buy me a Ko-fi](https://ko-fi.com/wuber)
+[Enjoying Wuber2.0? Buy me a Ko-fi](https://ko-fi.com/wuber)
 
-**Cuts through layers.** WoW Forever splits each server into hidden layers, and chat channels don't reliably reach across them. WarlockExpress also passes its data along as hidden addon messages and shares every driver it hears about, so you see drivers beyond your own layer that chat alone would miss.
+**Cuts through layers.** WoW Forever splits each server into hidden layers, and chat channels don't reliably reach across them. Wuber2.0 also passes its data along as hidden addon messages and shares every driver it hears about, so you see drivers beyond your own layer that chat alone would miss.
 
 [Watch the launch film (6 min)](https://youtu.be/AToVRMCeT8o)
 
-## Express Eats: a Mage brings you food and water
+## Wuber2.0 Eats: a Mage brings you food and water
 
-[Open source on GitHub](https://github.com/WuberAddon/wx) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WExpressAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+[Open source on GitHub](https://github.com/WuberAddon/w2) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@Wuber2Addon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
-Hungry or thirsty, and no Mage nearby? Open WarlockExpress, press **Order water** or **Order food**, and a Mage comes to you with it. Our gnome courier is the face of Express Eats.
+Hungry or thirsty, and no Mage nearby? Open Wuber2.0, press **Order water** or **Order food**, and a Mage comes to you with it. Our gnome courier is the face of Wuber2.0 Eats.
 
-- **Riders:** press Order water or Order food on the Ride screen. WarlockExpress picks a Mage for you and chooses a stack. Check it, press Order, and wait where you are: the Mage opens a trade, and you type the fee yourself. Want another rank or another Mage? Press More.
+- **Riders:** press Order water or Order food on the Ride screen. Wuber2.0 picks a Mage for you and chooses a stack. Check it, press Order, and wait where you are: the Mage opens a trade, and you type the fee yourself. Want another rank or another Mage? Press More.
 - **Mages:** press Start delivering once. Set your own fee, see your stock at a glance and accept orders as they come in. The hand-over is a normal trade.
-- **Quiet by design:** Express Eats never opens a card by itself to offer you food or water. A small mark by the minimap button shows when Mages are delivering. Express Eats can be switched off in Settings or with `/wx eats off`.
-- **Your gold stays yours:** WarlockExpress never puts gold in a trade for you.
+- **Quiet by design:** Wuber2.0 Eats never opens a card by itself to offer you food or water. A small mark by the minimap button shows when Mages are delivering. Wuber2.0 Eats can be switched off in Settings or with `/w2 eats off`.
+- **Your gold stays yours:** Wuber2.0 never puts gold in a trade for you.
 
-[How Express Eats works](https://wuber.io/guides/wuber-eats/)
+[How Wuber2.0 Eats works](https://wuber.io/guides/wuber-eats/)
 
 ## Want a summon?
 
 - **See every open Warlock:** where to and how much.
-- **Beat the flight path:** WarlockExpress shows what flying would cost and how long it takes, boats and zeppelins included.
-- **Hit the yellow button.** WarlockExpress accepts your driver's invite for you (you can switch that off) and tells you when to click the portal. You pay in the trade window and type the amount yourself.
+- **Beat the flight path:** Wuber2.0 shows what flying would cost and how long it takes, boats and zeppelins included.
+- **Hit the yellow button.** Wuber2.0 accepts your driver's invite for you (you can switch that off) and tells you when to click the portal. You pay in the trade window and type the amount yourself.
 
-**Got OpenMap?** Drivers show up as pins on your world map: hover one for the price, click to book. ([OpenMap](https://www.curseforge.com/wow/addons/openmap) is optional: without it you still see every driver in WarlockExpress, and on the game's own map for the zone you're looking at.)
+**Got OpenMap?** Drivers show up as pins on your world map: hover one for the price, click to book. ([OpenMap](https://www.curseforge.com/wow/addons/openmap) is optional: without it you still see every driver in Wuber2.0, and on the game's own map for the zone you're looking at.)
 
 [Watch: booking a summon (short video)](https://youtu.be/G4-guBFeL14)
 
@@ -69,68 +69,68 @@ Hungry or thirsty, and no Mage nearby? Open WarlockExpress, press **Order water*
 
 - **One big button:** greet, summon, thank, remove. It always tells you what the next click does.
 - **It finds your buyers** in whispers and public chat, and shows your gold per open hour and your best hours to sell.
-- **Not a Warlock?** Run it with a Warlock friend or your own second game window. A summon needs two others in your group to click the portal, so WarlockExpress only lets you open once your crew is ready.
+- **Not a Warlock?** Run it with a Warlock friend or your own second game window. A summon needs two others in your group to click the portal, so Wuber2.0 only lets you open once your crew is ready.
 - **Earn your title** from summons riders confirm: Learner, Cabbie, Black Cab, Chauffeur, and Has The Knowledge at 1,000.
 - **Your price, your rules:** happy to take less from some riders, or don't want people who underpay blocked? [This guide](https://wuber.io/guides/accept-less-gold/) shows the settings.
 
-Tip: put "[Wuber]" in your trade chat adverts so WarlockExpress users can spot you.
+Tip: put "[Wuber]" in your trade chat adverts so Wuber2.0 users can spot you.
 
 [Watch: selling summons for gold (short video)](https://youtu.be/hgx140yT-jo)
 
 ## Careful by design
 
-WarlockExpress never casts, trades or touches your gold: every cast and trade is your own click, WarlockExpress just lines it up. Auto mode only invites riders who book through WarlockExpress or whose whisper clearly asks for a ride. By default the only chat line WarlockExpress sends by itself is one whisper back to someone asking for a summon in public chat (switch it off in Settings, Driving); the greeting and reminder messages only send on their own if you turn them on.
+Wuber2.0 never casts, trades or touches your gold: every cast and trade is your own click, Wuber2.0 just lines it up. Auto mode only invites riders who book through Wuber2.0 or whose whisper clearly asks for a ride. By default the only chat line Wuber2.0 sends by itself is one whisper back to someone asking for a summon in public chat (switch it off in Settings, Driving); the greeting and reminder messages only send on their own if you turn them on.
 
 [Watch: does it spam chat? (short video)](https://youtu.be/U18VfGPC3Aw)
 
 ## New in 2.9.0
 
-2.9.0 brings GLOW UP tip stars for drivers, window size choices that keep every word readable at any size, a Christmas Santa hat on 24 and 25 Dec, automatic realm type detection, faster Mage finds in Express Eats, clearer WarlockExpress Helper messages, and a first-click Request summon fix.
+2.9.0 brings GLOW UP tip stars for drivers, window size choices that keep every word readable at any size, a Christmas Santa hat on 24 and 25 Dec, automatic realm type detection, faster Mage finds in Wuber2.0 Eats, clearer Wuber2.0 Helper messages, and a first-click Request summon fix.
 
 **Upgrading to 2.9.0:** After updating, close the game completely and start it again once. Typing `/reload` is not enough this time, because the update adds new addon files.
 
 **Look and feel**
 
-- **GLOW UP:** Riders' tips of 10% or more now light up their driver (a BALLER MODE tip adds three bars and at least one whole tier). Four tiers — **LIT** (1), **GLOWING** (3), **BLAZING** (6) and **SUPERNOVA** (10) — start with five gold stars over the driver's head and build up to SUPERNOVA, with tier-ups visible to everyone nearby with WarlockExpress 2.9.0. Bars never fade below SUPERNOVA; SUPERNOVA lasts 60 minutes (each tipped ride adds 10 more, up to 2 hours) before cooling back to BLAZING. Drivers see their tier (and SUPERNOVA's minutes left) on a console chip with the ten bars in its tooltip; no-tip rides are never mentioned. Two switches in **Settings, Riding** (both on by default) control it: "Show my GLOW UP" and "Show GLOW UP on other players". Reduce motion holds the stars and effects still.
-- **Window size choice:** The first time you open WarlockExpress (and once for existing players; never during a ride or a fight), a small card beside the window asks how big it should be: **Small**, **Medium**, **Large** or **Fit my screen**. New players start at 100% (Medium), and any size you already saved is kept. Change it any time from the new **Size** row in **Settings, This window** (above the Window size slider), and drivers can also pick **Small**, **Medium** or **Large** (with **Reset**) for the driving window in the same card or in **Settings, Driving**. Whatever size you pick, text now fits cleanly in all nine languages without being cut off or overlapping.
-- **Christmas Santa hat (24–25 Dec):** On Christmas Eve and Christmas Day (24 and 25 Dec), everyone with WarlockExpress wears a Santa hat over their head. It stacks neatly above BALLER MODE shades and pauses other head badges during those two days. Turn it off in **Settings, Sound and effects** ("Christmas hat", on by default) or toggle it with `/wx xmas`.
+- **GLOW UP:** Riders' tips of 10% or more now light up their driver (a BALLER MODE tip adds three bars and at least one whole tier). Four tiers — **LIT** (1), **GLOWING** (3), **BLAZING** (6) and **SUPERNOVA** (10) — start with five gold stars over the driver's head and build up to SUPERNOVA, with tier-ups visible to everyone nearby with Wuber2.0 2.9.0. Bars never fade below SUPERNOVA; SUPERNOVA lasts 60 minutes (each tipped ride adds 10 more, up to 2 hours) before cooling back to BLAZING. Drivers see their tier (and SUPERNOVA's minutes left) on a console chip with the ten bars in its tooltip; no-tip rides are never mentioned. Two switches in **Settings, Riding** (both on by default) control it: "Show my GLOW UP" and "Show GLOW UP on other players". Reduce motion holds the stars and effects still.
+- **Window size choice:** The first time you open Wuber2.0 (and once for existing players; never during a ride or a fight), a small card beside the window asks how big it should be: **Small**, **Medium**, **Large** or **Fit my screen**. New players start at 100% (Medium), and any size you already saved is kept. Change it any time from the new **Size** row in **Settings, This window** (above the Window size slider), and drivers can also pick **Small**, **Medium** or **Large** (with **Reset**) for the driving window in the same card or in **Settings, Driving**. Whatever size you pick, text now fits cleanly in all nine languages without being cut off or overlapping.
+- **Christmas Santa hat (24–25 Dec):** On Christmas Eve and Christmas Day (24 and 25 Dec), everyone with Wuber2.0 wears a Santa hat over their head. It stacks neatly above BALLER MODE shades and pauses other head badges during those two days. Turn it off in **Settings, Sound and effects** ("Christmas hat", on by default) or toggle it with `/w2 xmas`.
 
-**Booking, discovery and Express Eats**
+**Booking, discovery and Wuber2.0 Eats**
 
-- **First-click Request summon:** Request summon works on the first click for players with a UI pack, ultrawide or multi-monitor setup, and `/wx status` says whether the Request button is ready.
-- **Realm type learned by itself:** WarlockExpress now works out your server's realm type automatically from the WarlockExpress Helper's server list, from 3 or more other WarlockExpress players on the same server, or from the realm type you picked in the Helper, so there is nothing to set up. If nothing knows it yet, one small card asks once with one tap. Your own pick in Settings always wins, and a learned type is never passed on to other players.
-- **Express Eats finds Mages faster:** When you are low on food or water (sitting down to eat or drink, or health or mana under half with nothing to eat or drink in your bags), WarlockExpress now listens quietly for delivering Mages even while its window is shut (sending nothing while it listens, never in a fight, dungeon or raid). Opening Express Eats asks once (at most once a minute) so delivering Mages show within seconds instead of up to a minute.
-- **Clearer WarlockExpress Helper messages:** When the WarlockExpress Helper is installed but has no character ticked (or no list fetched yet), the signal bars now show amber instead of red, tell you how to fix it (open the Helper from its icon by the clock, tick this character, then type `/reload`), and open the help page instead of the download link when tapped.
+- **First-click Request summon:** Request summon works on the first click for players with a UI pack, ultrawide or multi-monitor setup, and `/w2 status` says whether the Request button is ready.
+- **Realm type learned by itself:** Wuber2.0 now works out your server's realm type automatically from the Wuber2.0 Helper's server list, from 3 or more other Wuber2.0 players on the same server, or from the realm type you picked in the Helper, so there is nothing to set up. If nothing knows it yet, one small card asks once with one tap. Your own pick in Settings always wins, and a learned type is never passed on to other players.
+- **Wuber2.0 Eats finds Mages faster:** When you are low on food or water (sitting down to eat or drink, or health or mana under half with nothing to eat or drink in your bags), Wuber2.0 now listens quietly for delivering Mages even while its window is shut (sending nothing while it listens, never in a fight, dungeon or raid). Opening Wuber2.0 Eats asks once (at most once a minute) so delivering Mages show within seconds instead of up to a minute.
+- **Clearer Wuber2.0 Helper messages:** When the Wuber2.0 Helper is installed but has no character ticked (or no list fetched yet), the signal bars now show amber instead of red, tell you how to fix it (open the Helper from its icon by the clock, tick this character, then type `/reload`), and open the help page instead of the download link when tapped.
 
 ## New in 2.8.0
 
-2.8.0 brings Express Eats with our gnome courier: food and water from a Mage in a few clicks. New drivers get You Drive, You Decide, a short illustrated setup that asks how WarlockExpress should drive for you.
+2.8.0 brings Wuber2.0 Eats with our gnome courier: food and water from a Mage in a few clicks. New drivers get You Drive, You Decide, a short illustrated setup that asks how Wuber2.0 should drive for you.
 
 **Important:** After updating, close the game completely and start it again once. Typing `/reload` is not enough this time, because the update adds new files.
 
 **For riders**
 
-- **Order water or Order food:** On Ride home, press Order water or Order food, check the order and press Order. WarlockExpress picks the best Mage and one stack for you; More lets you choose stronger or weaker food and water, or Change Mage.
+- **Order water or Order food:** On Ride home, press Order water or Order food, check the order and press Order. Wuber2.0 picks the best Mage and one stack for you; More lets you choose stronger or weaker food and water, or Change Mage.
 - **A Mage can bring you food:** When a Mage is delivering, a small card while you sit down to eat or drink, or after a hard fight, can offer food or water. At most one card an hour, Not now quiets them for the session, and two switches under Riding in Settings turn them off.
-- **Out of your way while you ride:** Express Eats steps aside while you are booking or riding, and comes back afterwards.
+- **Out of your way while you ride:** Wuber2.0 Eats steps aside while you are booking or riding, and comes back afterwards.
 
 **For Mages**
 
 - **Deliver with one button:** Press Start delivering once, then see your stock, your fee and Advertise deliveries. An order comes in on top with Accept and Decline, and Open trade is gold when you can press it.
-- **A tip for Mages:** Mages who can conjure get a short tip about delivering food and water with Express Eats. It shows at most three times, a week apart, never in a fight or a dungeon, and Mage tip in Settings turns it off.
-- **New pictures:** The Express Eats cards and the Mage tip have new painted pictures.
+- **A tip for Mages:** Mages who can conjure get a short tip about delivering food and water with Wuber2.0 Eats. It shows at most three times, a week apart, never in a fight or a dungeon, and Mage tip in Settings turns it off.
+- **New pictures:** The Wuber2.0 Eats cards and the Mage tip have new painted pictures.
 
 **For drivers**
 
-- **You Drive, You Decide:** Five quick choices on one page say what WarlockExpress should do: whispers, invites, low offers, riders who leave without paying, and clickers who log off. Find it on the Drive tab, or in Settings, Driving, under Run the setup again.
+- **You Drive, You Decide:** Five quick choices on one page say what Wuber2.0 should do: whispers, invites, low offers, riders who leave without paying, and clickers who log off. Find it on the Drive tab, or in Settings, Driving, under Run the setup again.
 - **Riders who leave without paying:** They are now blocked quietly by default, with no whisper to them. If you already chose, your choice stays.
-- **Your driver window stays where you put it:** Use the grip to put it wherever you like and it stays there, even when the main WarlockExpress window opens. Reset place in Settings, Driving gives it back its usual place.
+- **Your driver window stays where you put it:** Use the grip to put it wherever you like and it stays there, even when the main Wuber2.0 window opens. Reset place in Settings, Driving gives it back its usual place.
 
-The Express Eats guide and the Mage food and water guide on [wuber.io](https://wuber.io/guides/wuber-eats/) show the new screens.
+The Wuber2.0 Eats guide and the Mage food and water guide on [wuber.io](https://wuber.io/guides/wuber-eats/) show the new screens.
 
 ## New in 2.7.1
 
-2.7.1 is for streamers and for clearer answers: hide other players' names on stream, a login cover marker for the new WarlockExpress Streamer Kit, plain reasons when a driver's invite can't reach you, and quick ways to turn effects down.
+2.7.1 is for streamers and for clearer answers: hide other players' names on stream, a login cover marker for the new Wuber2.0 Streamer Kit, plain reasons when a driver's invite can't reach you, and quick ways to turn effects down.
 
 **Important**
 
@@ -138,19 +138,19 @@ The Express Eats guide and the Mage food and water guide on [wuber.io](https://w
 
 **Streaming**
 
-- **Streaming: hide names** (Settings, This window): WarlockExpress's own windows show other players as Rider 1, Driver 2 and so on, the same number for the same player all session. Whispers, invites and trades still use real names. Off until you turn it on.
-- **Streaming: login cover marker** (Settings, This window): a small square in the top-left corner while you are in the game, so the [WarlockExpress Streamer Kit](https://wuber.io/streamers/) can cover your login screen by itself. Off until you turn it on.
+- **Streaming: hide names** (Settings, This window): Wuber2.0's own windows show other players as Rider 1, Driver 2 and so on, the same number for the same player all session. Whispers, invites and trades still use real names. Off until you turn it on.
+- **Streaming: login cover marker** (Settings, This window): a small square in the top-left corner while you are in the game, so the [Wuber2.0 Streamer Kit](https://wuber.io/streamers/) can cover your login screen by itself. Off until you turn it on.
 
 **For riders**
 
-- **Clearer reasons:** when a driver's group invite can't reach you, WarlockExpress says why, such as "You're in a group", instead of "They're busy with another ride".
+- **Clearer reasons:** when a driver's group invite can't reach you, Wuber2.0 says why, such as "You're in a group", instead of "They're busy with another ride".
 - **Remembered tip:** the Pay screen picks your last tip preset next time (you still confirm the amount yourself).
 - **Search the Group Finder** now explains itself in a one-line tooltip.
 
 **Effects and polish**
 
-- **Turn effects down fast:** type `/wx fx off`, `/wx fx light` or `/wx fx on`, or use the **Effects** row in Settings, This window.
-- Report a bug and Improve WarlockExpress draw cleanly above the driver strip, the Block toast and raid picker show full character names, portal requests in public chat are matched better, and translations are updated in all nine languages.
+- **Turn effects down fast:** type `/w2 fx off`, `/w2 fx light` or `/w2 fx on`, or use the **Effects** row in Settings, This window.
+- Report a bug and Improve Wuber2.0 draw cleanly above the driver strip, the Block toast and raid picker show full character names, portal requests in public chat are matched better, and translations are updated in all nine languages.
 
 ## New in 2.7.0
 
@@ -162,8 +162,8 @@ The Express Eats guide and the Mage food and water guide on [wuber.io](https://w
 
 **Explore**
 
-- WarlockExpress now knows which flight paths your character has. The new **Explore** page lists the ones you're missing, with an open driver and a price where there is one. Horde and Alliance each see their own.
-- Today's Stowaways sit above your missing flight paths, and WarlockExpress tells you when one summon gets you both.
+- Wuber2.0 now knows which flight paths your character has. The new **Explore** page lists the ones you're missing, with an open driver and a price where there is one. Horde and Alliance each see their own.
+- Today's Stowaways sit above your missing flight paths, and Wuber2.0 tells you when one summon gets you both.
 - **Time is gold:** fly-or-summon now counts only the flight paths your character has. Where one is missing it shows the flight to your nearest one plus the ride, and says whether the fare is worth it at your own rate. Set yours in **Settings**, "My time is worth" (Advanced mode).
 
 **Stowaways**
@@ -177,26 +177,26 @@ The Express Eats guide and the Mage food and water guide on [wuber.io](https://w
 
 - 27 more towns with a flight master are now places you can be summoned to, for both factions. Each character sees the places its own faction can use.
 - Alliance riders are now offered the Alliance capitals on Home.
-- Type `/wx tanaris` or `/ride booty bay` to jump straight to a place. Typos are forgiven. Booking still takes your own click.
+- Type `/w2 tanaris` or `/ride booty bay` to jump straight to a place. Typos are forgiven. Booking still takes your own click.
 
 **For riders**
 
-- If a driver can't take you, WarlockExpress now tells you why. A finished ride no longer leaves a 30-minute hold behind, and booking again just works.
-- A summon that does not arrive is no longer a dead end: your driver is told to summon again, you are told they are trying again, and leaving after it brings no 30-minute hold. WarlockExpress only says "accept the summon" when the game really asks you.
+- If a driver can't take you, Wuber2.0 now tells you why. A finished ride no longer leaves a 30-minute hold behind, and booking again just works.
+- A summon that does not arrive is no longer a dead end: your driver is told to summon again, you are told they are trying again, and leaving after it brings no 30-minute hold. Wuber2.0 only says "accept the summon" when the game really asks you.
 - The driver list's filter for drivers who can take you now is called **Open now**. It hides the same drivers as before.
 
 **For drivers**
 
 - **Crew rides:** you can now summon your own crew, and your alert character. It shows as a Crew ride, with no trade, and does not count toward your summon numbers, titles, earnings or ride history.
-- **Gift ride** (Advanced mode): once a ride is under way, gift it from the button beside the big button or the rider's row menu. A rider on the new WarlockExpress is told and pays nothing.
-- **Gifted summons** (Advanced mode): stamp a ride as Gifted and WarlockExpress asks that rider for no gold.
+- **Gift ride** (Advanced mode): once a ride is under way, gift it from the button beside the big button or the rider's row menu. A rider on the new Wuber2.0 is told and pays nothing.
+- **Gifted summons** (Advanced mode): stamp a ride as Gifted and Wuber2.0 asks that rider for no gold.
 - Point at **Skip** or **Gift ride** beside the big button and it now says plainly what a click will do.
 - **Earnings** now shows your best hour of the last 7 days, says which days each gold-an-hour average covers, and in Advanced mode shows your best square without a tap.
 - **Recent rides** (Advanced mode): point at a returning rider's ride count to see your last five rides with them, what they paid and tipped.
-- **Paid less than your price?** Switch on "Count a smaller payment as paid" (Advanced mode) and that ride is settled at once. With pay reminders off, WarlockExpress no longer asks you to tell a rider they paid short.
+- **Paid less than your price?** Switch on "Count a smaller payment as paid" (Advanced mode) and that ride is settled at once. With pay reminders off, Wuber2.0 no longer asks you to tell a rider they paid short.
 - A sound plays when a new customer joins your raid while you are open, and it is now the game's own party invite sound.
-- Pressing **Oops** on a wrong invite now stops WarlockExpress inviting that person again. You can still invite them by hand.
-- A chat line asking for a portal with food or water now waits for you as a lead, unless you or a Mage in your crew can supply it through Express Eats. Words like "pewter" or "fodder" no longer count as asking for them.
+- Pressing **Oops** on a wrong invite now stops Wuber2.0 inviting that person again. You can still invite them by hand.
+- A chat line asking for a portal with food or water now waits for you as a lead, unless you or a Mage in your crew can supply it through Wuber2.0 Eats. Words like "pewter" or "fodder" no longer count as asking for them.
 - A Mage advertising portals is no longer taken for someone asking for a ride.
 - **Last ride** now sends the thank-you before it closes.
 - Crew offers to a mostly offline crew give one short line instead of a chat full of errors.
@@ -204,7 +204,7 @@ The Express Eats guide and the Mage food and water guide on [wuber.io](https://w
 
 **Fixes**
 
-- A driver removed from a WarlockExpress channel finds the way back by itself, and nobody waits two minutes for the driver list after opening WarlockExpress.
+- A driver removed from a Wuber2.0 channel finds the way back by itself, and nobody waits two minutes for the driver list after opening Wuber2.0.
 - A shortened label first shown during a fight no longer risks a blocked-action warning.
 - Pop-ups keep clear of the chat after you open another chat tab's menu.
 
@@ -213,11 +213,11 @@ The Express Eats guide and the Mage food and water guide on [wuber.io](https://w
 2.6.5 is about finding drivers: faster and more reliably, even when chat channels fail. There are new effects for every ride and a long list of fixes. **After updating, exit the game completely and start it again once:** this update adds new addon files, so a `/reload` is not enough.
 
 - **New effects:** twelve moments of a ride have their own effect: a booking taken, a driver found, the summon opening a new portal, a portal turning on your driver's nameplate while their Warlock casts, a column of light that lifts you away when your summon arrives, your arrival, the thanks after a ride, a paid fare, a big tip, five stars, tonight's goal and milestones. **Reduce motion** shows still pictures instead, and effects never play in combat.
-- **Finding drivers:** an empty list asks once and a couple of drivers answer straight away, one driver's answer fills your list while the window is open, and drivers are found soon after you log in even when the game is slow to let WarlockExpress into its channel. On busy realms one message carries up to twelve drivers, names are sent once, drivers share one network up to 64 open drivers and busy drivers answer riders sooner.
-- **Chat channels:** WarlockExpress uses your faction's own hidden channel. Without the channel you can still find drivers and book rides by hidden whispers, and if a channel stops working WarlockExpress moves on by itself. You are in the hidden channel only while the window is open or your shift is running, and for two minutes after (a Express Eats Mage who is delivering stays in it too). For the fastest updates, keep 3 chat channel slots free: **Check my game** shows how many you have.
+- **Finding drivers:** an empty list asks once and a couple of drivers answer straight away, one driver's answer fills your list while the window is open, and drivers are found soon after you log in even when the game is slow to let Wuber2.0 into its channel. On busy realms one message carries up to twelve drivers, names are sent once, drivers share one network up to 64 open drivers and busy drivers answer riders sooner.
+- **Chat channels:** Wuber2.0 uses your faction's own hidden channel. Without the channel you can still find drivers and book rides by hidden whispers, and if a channel stops working Wuber2.0 moves on by itself. You are in the hidden channel only while the window is open or your shift is running, and for two minutes after (a Wuber2.0 Eats Mage who is delivering stays in it too). For the fastest updates, keep 3 chat channel slots free: **Check my game** shows how many you have.
 - **Tonight's goal:** Set a gold goal for tonight on **Earnings**, watch it on a thin bar on your Drive console and see progress on **Shift complete**. It stays on your computer.
 - **Riders waiting & pinned wishes:** Warlocks who are online and not driving see when two or more riders are waiting at places where no driver is open (a gold dot and place list on the minimap button, a mark on the **Drive** tab, and a quiet note with **Open up** or **See how**, switchable in **Settings** under **Driving**). Warlocks who are online with their crew in the group and not driving also get a quiet note with **Open my shift** when two or more riders pin a wish for the same place.
-- **Customers, Blocked, sound, Tall window & `/wx improve`:** Block or unblock a player directly from **Customers**, search **Blocked** by name with newest entries first, hear a sound when a customer's payment is ready to accept on the big button, pick **Normal** or **Tall** window height in **Settings** > **Window**, and type `/wx improve` to copy chat lines WarlockExpress was unsure about, with player names removed (WarlockExpress sends nothing; `/wx improve clear` empties the list).
+- **Customers, Blocked, sound, Tall window & `/w2 improve`:** Block or unblock a player directly from **Customers**, search **Blocked** by name with newest entries first, hear a sound when a customer's payment is ready to accept on the big button, pick **Normal** or **Tall** window height in **Settings** > **Window**, and type `/w2 improve` to copy chat lines Wuber2.0 was unsure about, with player names removed (Wuber2.0 sends nothing; `/w2 improve clear` empties the list).
 - **Fixes:** many fixes to finding drivers, chat channels, booking and payments, small game windows and speed. Recent early leavers now show as manual leads instead of being invited again automatically, and trainer questions are no longer read as summon leads.
 
 Upgrading from 2.6.4 or earlier: replace the folder, then exit the game completely and start it again once. A `/reload` is not enough, because this update adds new files.
@@ -229,7 +229,7 @@ Five-step first shift for new drivers, Pioneer Driver race and claim card, ten d
 - **First shift & waiting room:** New drivers see five steps until their first paid fare, plus honest waiting-room lines and how many riders looked in the last 10 minutes.
 - **Pioneer Drivers & medals:** Track your progress toward 420 confirmed summons (first 1,000 drivers; places left when this version came out), see a claim card at 420, view your Pioneer number, earn ten new driving medals, and check riders helped and your last five thank-yous.
 - **Clickers:** See your portal click count, get an end-of-shift summary card with suggested share, and choose to **Stay** a minute for the next portal.
-- **Faster finds & realm type:** Riders see open drivers sooner while drivers' clients pass the list around less often and drop false lists within about half a minute, WarlockExpress remembers your realm type per server (and lets you choose it in Settings), recovers mid-ride across `/reload` or logout, and adds cross-continent dock offers, one-button **Start delivering** in Express Eats, in-game **Send feedback**, and an outdated WarlockExpress Helper note.
+- **Faster finds & realm type:** Riders see open drivers sooner while drivers' clients pass the list around less often and drop false lists within about half a minute, Wuber2.0 remembers your realm type per server (and lets you choose it in Settings), recovers mid-ride across `/reload` or logout, and adds cross-continent dock offers, one-button **Start delivering** in Wuber2.0 Eats, in-game **Send feedback**, and an outdated Wuber2.0 Helper note.
 
 Upgrading from 2.6.3: exit the game completely and start it again once; this update adds new files.
 
@@ -238,8 +238,8 @@ Upgrading from 2.6.3: exit the game completely and start it again once; this upd
 Book a place with one click, clickable [Book] links on [Wuber] chat adverts, For you and Next stop suggestions, flight-master and dock offers, one-click chat replies, streaks, and all-time earnings.
 
 - **Drivers show up sooner:** when a driver starts driving, riders who are looking for one now see them sooner, also on a busy evening.
-- **Summon by place and [Book] from chat:** pick a place and press **Summon me** so WarlockExpress asks an open driver for you, and the next one if the first cannot take you (or pins your wish with an alert bell if nobody can). `[Wuber]` adverts in chat end with a clickable `[Book]` link that opens that driver's page.
-- **For you, Next stop, flights, and docks:** Ride home suggests your Hearthstone city while on cooldown, quest zones, ready hand-ins, and **Next stop** (works if you use Polestar, a guide or route addon, a waypoint arrow, or your own map pin). WarlockExpress also offers an open driver at flight masters for undiscovered places and at docks or zeppelin towers.
+- **Summon by place and [Book] from chat:** pick a place and press **Summon me** so Wuber2.0 asks an open driver for you, and the next one if the first cannot take you (or pins your wish with an alert bell if nobody can). `[Wuber]` adverts in chat end with a clickable `[Book]` link that opens that driver's page.
+- **For you, Next stop, flights, and docks:** Ride home suggests your Hearthstone city while on cooldown, quest zones, ready hand-ins, and **Next stop** (works if you use Polestar, a guide or route addon, a waypoint arrow, or your own map pin). Wuber2.0 also offers an open driver at flight masters for undiscovered places and at docks or zeppelin towers.
 - **One-click replies:** drivers can reply to chat requests with one click, toggle **Whisper back**, relay requests from clickers in other cities, and credit every portal clicker.
 - **Earnings, streaks, and settings:** Earnings shows all-time totals and best shift, the Drive console tracks day streaks and tonight milestones, Ride shows one clear button when nobody is open, Roleplay realms stay isolated to their own realm type, and Settings > Sound adds Zensunim ping and Master channel support.
 
@@ -247,40 +247,40 @@ Upgrading from 2.6.2: exit the game completely and start it again once; this upd
 
 ## New in 2.6.2
 
-Room in the group and Last ride for drivers, a thank-you whisper after you pay, ratings, fare sounds, clearer Drive status, faster cross-layer discovery, and WarlockExpress Helper list support.
+Room in the group and Last ride for drivers, a thank-you whisper after you pay, ratings, fare sounds, clearer Drive status, faster cross-layer discovery, and Wuber2.0 Helper list support.
 
 - **Room in the group and Last ride:** riders who have arrived and paid keep their seat until the group is full and another rider is waiting. **Last ride** lets you close without taking new riders, finish the ones you have, and then close with your shift summary.
-- **Thank-you whisper after you pay:** WarlockExpress whispers your driver a ready-made thank-you in your own words after a ride (change it or switch it off in Settings), then leaves the group as before.
+- **Thank-you whisper after you pay:** Wuber2.0 whispers your driver a ready-made thank-you in your own words after a ride (change it or switch it off in Settings), then leaves the group as before.
 - **Ratings, sounds, and Drive status:** **Earnings** shows your average rating once you have at least 3 ratings; paid fares play a coin chime and rising note with a fare toast; the Drive tab shows green **YOU ARE OPEN**, red **RIDERS CANNOT SEE YOU**, or amber when your crew is on call; and **Just me** opens **Find two clickers**.
-- **WarlockExpress Helper and faster finds:** reads the WarlockExpress Helper's list at login so listed drivers join the asking pool, riders find open drivers much faster when the network is quiet, and guildmates learn of an open shift within seconds.
-- **More polish and Express Eats cap:** hover the minimap button for open drivers and the two best places, hover a driver for how many times you rode with them, Express Eats Mage console and advert state the up-to-6-stacks cap, and Warlocks see a first-open guide.
+- **Wuber2.0 Helper and faster finds:** reads the Wuber2.0 Helper's list at login so listed drivers join the asking pool, riders find open drivers much faster when the network is quiet, and guildmates learn of an open shift within seconds.
+- **More polish and Wuber2.0 Eats cap:** hover the minimap button for open drivers and the two best places, hover a driver for how many times you rode with them, Wuber2.0 Eats Mage console and advert state the up-to-6-stacks cap, and Warlocks see a first-open guide.
 
 Upgrading from 2.6.1: exit the game completely and start it again once; this update adds new files.
 
 ## New in 2.6.1
 
-Express Eats rank picking and trade checks, driver protection against summon-scroll abuse, and weekly, ride-screen and translation fixes.
+Wuber2.0 Eats rank picking and trade checks, driver protection against summon-scroll abuse, and weekly, ride-screen and translation fixes.
 
-- **Express Eats rank picking:** riders can pick the conjured water and food that suit their level, and Mages see what they can conjure, bag counts per item, and each order's buyer level and stacks ready or left to conjure.
-- **Express Eats trade checks and alerts:** warns the buyer before trading if water or food does not match or needs a higher level, ticks rows only for full stacks, follows the active trade or target, and adds order toasts, chimes (when Sound is on) and updated delivery fees.
+- **Wuber2.0 Eats rank picking:** riders can pick the conjured water and food that suit their level, and Mages see what they can conjure, bag counts per item, and each order's buyer level and stacks ready or left to conjure.
+- **Wuber2.0 Eats trade checks and alerts:** warns the buyer before trading if water or food does not match or needs a higher level, ticks rows only for full stacks, follows the active trade or target, and adds order toasts, chimes (when Sound is on) and updated delivery fees.
 - **Scroll of Liminal Passage protection:** drivers are protected against summon-scroll abuse by default (one-click kick and block, hop-fee prompt in trade, and warn-only early-arrival notice), and can view block reasons and dates with one-click Unblock.
-- **Starter driver list:** new WarlockExpress users get a short list of drivers to ask; your own favourites come before starter-list drivers.
+- **Starter driver list:** new Wuber2.0 users get a short list of drivers to ask; your own favourites come before starter-list drivers.
 - **Fixes and clearer tips:** fixed weekly recap medal dates and pop-up dismissal, three ride-screen fixes, clearer offline/skip/payment tips, and Korean, Chinese and other translation fixes.
 
 Upgrading from 2.6.0: exit the game completely and start it again once; this update adds new files.
 
 ## New in 2.6.0
 
-Express Eats, a new flat look, a Trophy shelf and your week in one card.
+Wuber2.0 Eats, a new flat look, a Trophy shelf and your week in one card.
 
-- **Express Eats:** Mages can deliver conjured water and food to other WarlockExpress players for a small fee. A Mage signs up as a courier and switches Delivering on. While a Mage is doing deliveries, the Ride home screen shows "A Mage can bring you food and water." with Order water and Order food: no Mage delivering, no card. The hand-over is a normal trade and you type the fee yourself. Settings, "Express Eats: on/off", or `/wx eats off` turns it off. [How Express Eats works](https://wuber.io/guides/wuber-eats/).
+- **Wuber2.0 Eats:** Mages can deliver conjured water and food to other Wuber2.0 players for a small fee. A Mage signs up as a courier and switches Delivering on. While a Mage is doing deliveries, the Ride home screen shows "A Mage can bring you food and water." with Order water and Order food: no Mage delivering, no card. The hand-over is a normal trade and you type the fee yourself. Settings, "Wuber2.0 Eats: on/off", or `/w2 eats off` turns it off. [How Wuber2.0 Eats works](https://wuber.io/guides/wuber-eats/).
 - **A new flat look:** every badge, driver title, rider level and milestone is redrawn in one crisp style, with Bronze, Silver and Gold medals and matching effects. The portal marks on the map turn slowly.
 - **Trophy shelf:** the trophy button on the Milestones card in Trips shows every medal, title and rider level, and how to earn the ones you don't have yet.
-- **Your week:** once a week WarlockExpress offers a card with your rides, time saved and medals. "Show my week" on Trips opens it any time.
+- **Your week:** once a week Wuber2.0 offers a card with your rides, time saved and medals. "Show my week" on Trips opens it any time.
 - **For riders:** "Sort: Best" in the driver list, and one quiet note when a favourite driver starts driving.
 - **For drivers:** see how many riders are looking for a ride, a calmer Drive tab, and your soul shards shown as a picture and a number.
 - **Words that fit:** in every language, long words now grow their button or take a second line instead of being cut.
-- **Fixed:** WarlockExpress no longer takes chat channel /1, so General and Trade keep their numbers.
+- **Fixed:** Wuber2.0 no longer takes chat channel /1, so General and Trade keep their numbers.
 
 Upgrading from 2.5.3: exit the game completely and start it again once; this update adds new files.
 
@@ -289,7 +289,7 @@ Upgrading from 2.5.3: exit the game completely and start it again once; this upd
 A Clickers tab that works both ways, drivers shared quietly with your guild and group, and two fixes.
 
 - **"I need clickers" and "I can click":** a Warlock short of clickers presses "I need clickers" on the Clickers tab: one click opens driving (paused until 2 clickers are in the group) and lists them on other players' Clickers tab. Any player can press "I can click" for 30 minutes, so Warlocks who need clickers see them and their zone and can send a crew offer.
-- **Drivers shared with your guild and group:** WarlockExpress asks your guild and group, in hidden messages, which drivers they know, so you find drivers you never share a channel with. Nothing shows in chat. Settings, Riding, "Share drivers with my guild and group" turns it off.
+- **Drivers shared with your guild and group:** Wuber2.0 asks your guild and group, in hidden messages, which drivers they know, so you find drivers you never share a channel with. Nothing shows in chat. Settings, Riding, "Share drivers with my guild and group" turns it off.
 - **Block a rider who left before the summon:** a rider who joins or is invited and then leaves or declines before the summon stays on a "Left before the summon" card for 30 minutes, with Block and Dismiss.
 - **Second account on another layer:** a second account kept in a group with its own Warlock now lists that Warlock again.
 - **Clickers tab icon:** a plain white icon that matches Ride, Trips and Drive.
@@ -300,7 +300,7 @@ A small update.
 
 - **Clickers see their own share:** a crew member who clicks the portal now sees their own share of this shift's gold on Earnings, without turning on Advanced.
 - **Riders are told about a relogging clicker:** when a driver uses "Keep driving with clickers offline" and your summon waits for one of their clickers to log back in, the ride screen says so, with no time promised.
-- **Small game windows:** the minimap icon closes the WarlockExpress window even when the window lies over it, and the big button stays at size 1.0 on game windows 1280 px wide or less unless you chose a size.
+- **Small game windows:** the minimap icon closes the Wuber2.0 window even when the window lies over it, and the big button stays at size 1.0 on game windows 1280 px wide or less unless you chose a size.
 - **Wrapped story:** in the narrow Trips view, the story's x closes it again.
 - **"tp" counts like "summon":** in public chat, "wtb tp to uc" is a buyer and "wts tp uc" is a seller.
 - **Whole words in other languages:** "Hide them", the Drive tab's Open, Pause and Advertise and the Whisper button under "Heard in chat" now show their whole words and can be clicked. English is unchanged.
@@ -309,44 +309,44 @@ A small update.
 
 A small update for drivers who run a crew of clickers.
 
-- **Clickers who relog:** when one of your clickers logs out to relog, WarlockExpress still pauses you (nobody can click the portal for them while they are offline), but the Drive screen and the Ready checklist now say "Waiting for `<name>` to come back online: driving goes on by itself." Driving carries on by itself within a second of them coming back online. The crew rule does not change: WarlockExpress still needs 2 others in your group who can click the portal.
-- **Hosting with the window closed:** the Drive tab now tells you that you can close the WarlockExpress window while you host. The big button stays on screen and keeps hosting.
-- **For power users, off by default:** Settings, Driving (Advanced mode) has "Keep driving with clickers offline". Keep your clickers logged out but still in your group, and WarlockExpress stays open and takes riders. Riders see you as busy and nothing is summoned until enough of your clickers can click. Update every crew window first: a crew member still on 2.5.0 will not hold. With the setting off, nothing changes.
+- **Clickers who relog:** when one of your clickers logs out to relog, Wuber2.0 still pauses you (nobody can click the portal for them while they are offline), but the Drive screen and the Ready checklist now say "Waiting for `<name>` to come back online: driving goes on by itself." Driving carries on by itself within a second of them coming back online. The crew rule does not change: Wuber2.0 still needs 2 others in your group who can click the portal.
+- **Hosting with the window closed:** the Drive tab now tells you that you can close the Wuber2.0 window while you host. The big button stays on screen and keeps hosting.
+- **For power users, off by default:** Settings, Driving (Advanced mode) has "Keep driving with clickers offline". Keep your clickers logged out but still in your group, and Wuber2.0 stays open and takes riders. Riders see you as busy and nothing is summoned until enough of your clickers can click. Update every crew window first: a crew member still on 2.5.0 will not hold. With the setting off, nothing changes.
 
 ## New in 2.5.0
 
-- **Nine languages:** WarlockExpress now follows your game client's language: German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. An English client sees no change. Every translation is machine-made and no native speaker has checked them, so corrections are welcome on GitHub. Prefer English? Turn on "Show WarlockExpress in English" in Settings.
+- **Nine languages:** Wuber2.0 now follows your game client's language: German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. An English client sees no change. Every translation is machine-made and no native speaker has checked them, so corrections are welcome on GitHub. Prefer English? Turn on "Show Wuber2.0 in English" in Settings.
 - **Clickers board:** a Warlock whose crew is short can ask for clickers on the Crew page, and other players can offer to click from the new Clickers tab. You can turn it off in Settings, Riding.
-- **Paused drivers:** a driver WarlockExpress has paused by itself (away, in an instance, on a flight, crew short) now shows as paused to riders and declines app requests.
+- **Paused drivers:** a driver Wuber2.0 has paused by itself (away, in an instance, on a flight, crew short) now shows as paused to riders and declines app requests.
 - **Driver fixes:** Advertise is greyed while the crew is not complete and works on other-language clients, chat like "im free now" and "5g, will tip 20s" is read correctly, and payments, tips and rainchecks are more reliable.
 
 The full patch notes are on the Changelog (Files) tab.
 
-## Support WarlockExpress
+## Support Wuber2.0
 
-If WarlockExpress saves you time, tips keep it updated.
+If Wuber2.0 saves you time, tips keep it updated.
 
-[Support WarlockExpress on Ko-fi: ko-fi.com/wuber](https://ko-fi.com/wuber)
+[Support Wuber2.0 on Ko-fi: ko-fi.com/wuber](https://ko-fi.com/wuber)
 
 ## Open source
 
-WarlockExpress is open source under the GNU GPL-3.0 licence (releases before 2.4.4 were MIT). Read the code, report bugs or suggest ideas on GitHub: [github.com/WuberAddon/wx](https://github.com/WuberAddon/wx). It was built by AI coding agents, guided by one human pointing at things, and every change runs through a few thousand automated tests.
+Wuber2.0 is open source under the GNU GPL-3.0 licence (releases before 2.4.4 were MIT). Read the code, report bugs or suggest ideas on GitHub: [github.com/WuberAddon/w2](https://github.com/WuberAddon/w2). It was built by AI coding agents, guided by one human pointing at things, and every change runs through a few thousand automated tests.
 
 ## Good to know
 
 - **Upgrading to 2.9.0:** replace the folder, then exit the game completely and start it again once. A `/reload` is not enough, because this update adds new addon files.
-- **Chat channels:** WarlockExpress uses at most two free chat channel slots and never leaves a channel of yours. For the fastest updates, keep 3 free.
-- In a raid or boss fight the game can refuse WarlockExpress's hidden messages, so WarlockExpress holds them until after, and a driver can pop up a little late.
+- **Chat channels:** Wuber2.0 uses at most two free chat channel slots and never leaves a channel of yours. For the fastest updates, keep 3 free.
+- In a raid or boss fight the game can refuse Wuber2.0's hidden messages, so Wuber2.0 holds them until after, and a driver can pop up a little late.
 - Found a bug? Settings, "Bug report", then paste it at wuber.io/bug. Whisper Anita Lift in game if you see me about.
 
 ---
 
 Made with AI. Deal with it.
 
-**Watch WarlockExpress being built, live:** [youtube.com/@WExpressAddon/live](https://www.youtube.com/@WExpressAddon/live) A cosy pixel village shows the work happening in real time, and you can help shape it.
+**Watch Wuber2.0 being built, live:** [youtube.com/@Wuber2Addon/live](https://www.youtube.com/@Wuber2Addon/live) A cosy pixel village shows the work happening in real time, and you can help shape it.
 
 **Got an idea or found a bug? Type it in the live chat:**
 
-- For the addon, put the word **WarlockExpress** in your message, e.g. *"WarlockExpress idea: a sound when a summon is ready"* or *"WarlockExpress bug: the map button does nothing"*
+- For the addon, put the word **Wuber2.0** in your message, e.g. *"Wuber2.0 idea: a sound when a summon is ready"* or *"Wuber2.0 bug: the map button does nothing"*
 - For the stream, put the word **village** in your message, e.g. *"village idea: add a fishing pond"* Every idea is saved and read. The best ones get built, and the stream shows them off with credit to "an idea from chat" (no names are ever shown). Cheers.
 <!-- DESCRIPTION-END -->

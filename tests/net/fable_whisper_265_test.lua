@@ -265,7 +265,7 @@ test("fable M12: one 'driver' whose tables name 40 drivers nobody else has heard
 	local r = tRider(w, { "Lia Teller" })
 	T.settle(w)
 	T.goOnline(lia)
-	-- (her table names forty "drivers": real players who run no WarlockExpress never bounce, so nothing ever catches them)
+	-- (her table names forty "drivers": real players who run no Wuber2.0 never bounce, so nothing ever catches them)
 	local fakes = {}
 	for i = 1, 40 do
 		fakes[i] = "Fak" .. string.char(97 + (i % 26)) .. string.char(97 + math.floor(i / 26)) .. " Name"

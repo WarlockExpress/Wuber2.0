@@ -1,9 +1,9 @@
 -- Promises about the rider's Home screen and the driver list (owner HOME). Written from what the player was told:
 -- the GitHub page and the 2.3.2 changelog ("you'll see who's selling summons right now, where to, and for how much",
--- "every WarlockExpress rider sees every open WarlockExpress driver", bounties, "Home as a driver", "No bounty offer for the place you're
+-- "every Wuber2.0 rider sees every open Wuber2.0 driver", bounties, "Home as a driver", "No bounty offer for the place you're
 -- standing in"), the Help page ("If you see nobody": Ping drivers, the bell, favourites), tooltips (T.Tip) and toasts
 -- (hide a driver, favourite, bell, ping), and the Home chips.
--- The checks reach things the way a player does: /wx, the Ride tab, real clicks on cards, the heart, the bell, the
+-- The checks reach things the way a player does: /w2, the Ride tab, real clicks on cards, the heart, the bell, the
 -- chips, the search box, other players' windows. The login tip card is tapped away first (a stand-in: tips are tested
 -- in tips.lua; the empty state gives way to it by design).
 return function(Hunt)
@@ -125,21 +125,21 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("press Escape over what is open")
 			if not UI.IsShown() then
-				ctx.me:slash("/wx")
+				ctx.me:slash("/w2")
 				ctx:advance(2.5)
-				ctx:note("/wx again")
+				ctx:note("/w2 again")
 			end
 		end
 	end
 
-	-- the player opens WarlockExpress and looks at Home (the Ride tab)
+	-- the player opens Wuber2.0 and looks at Home (the Ride tab)
 	local function openHome(ctx)
 		conditions(ctx)
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wx")
+			ctx.me:slash("/w2")
 			ctx:advance(0.3)
-			ctx:note("/wx")
+			ctx:note("/w2")
 		end
 		ctx:advance(2.5)
 		clearOverlays(ctx)
@@ -198,7 +198,7 @@ return function(Hunt)
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
 
 	local NEW_NAMES = { "Eli Marsh", "Fay Doyle", "Gus Hale", "Hal Nash", "Ivy Cole" }
-	-- a new WarlockExpress driver opens for business at a place (another window; its beacon reaches me by addon message)
+	-- a new Wuber2.0 driver opens for business at a place (another window; its beacon reaches me by addon message)
 	local function driverOpens(ctx, spot, price)
 		local name
 		for _, n in ipairs(NEW_NAMES) do if not ctx.w:player(n) then name = n break end end
@@ -228,8 +228,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "home.lists_every_driver",
 		area = "Home",
-		text = "Open WarlockExpress and Home lists every open driver you can hear, with where they go and what they charge.",
-		source = "GitHub page: Open WarlockExpress and you'll see who's selling summons right now, where to, and for how much",
+		text = "Open Wuber2.0 and Home lists every open driver you can hear, with where they go and what they charge.",
+		source = "GitHub page: Open Wuber2.0 and you'll see who's selling summons right now, where to, and for how much",
 		kind = "scenario",
 		when = WHEN_LIST,
 		check = function(ctx)
@@ -239,7 +239,7 @@ return function(Hunt)
 					local short = d.name:match("^(%S+)")
 					local list = joined(ctx)
 					if not has(ctx, d.name) then
-						ctx:fail(("You open WarlockExpress with %s open at %s for %s and Home does not list them."):format(d.name, d.dest, gold(d.price)), list)
+						ctx:fail(("You open Wuber2.0 with %s open at %s for %s and Home does not list them."):format(d.name, d.dest, gold(d.price)), list)
 					end
 					if not has(ctx, "To " .. d.dest) then
 						ctx:fail(("Home lists %s but does not say they go to %s."):format(d.name, d.dest), list)
@@ -333,8 +333,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "home.sees_every_driver",
 		area = "Home",
-		text = "Every open WarlockExpress driver on your realm is in your list, wherever the game put them (another layer or copy of the world).",
-		source = "CHANGELOG 2.3.2: every WarlockExpress rider sees every open WarlockExpress driver, wherever the game puts them; Help: WarlockExpress's own channel reaches every layer",
+		text = "Every open Wuber2.0 driver on your realm is in your list, wherever the game put them (another layer or copy of the world).",
+		source = "CHANGELOG 2.3.2: every Wuber2.0 rider sees every open Wuber2.0 driver, wherever the game puts them; Help: Wuber2.0's own channel reaches every layer",
 		kind = "scenario",
 		needs = { net = "layers" },
 		when = function(sit) return riderish(sit) and is(sit, "role", "rider") end,
@@ -372,24 +372,24 @@ return function(Hunt)
 	Hunt.promise{
 		id = "home.empty_not_alarming",
 		area = "Home",
-		text = "WarlockExpress only says it cannot reach its network when it truly cannot: opening it just after logging in, while it is still joining, does not say so.",
-		source = "inferred (Home empty state: WarlockExpress can't send messages right now)",
+		text = "Wuber2.0 only says it cannot reach its network when it truly cannot: opening it just after logging in, while it is still joining, does not say so.",
+		source = "inferred (Home empty state: Wuber2.0 can't send messages right now)",
 		kind = "scenario",
 		needs = { net = "none", phone = "closed", session = "login" },
 		when = function(sit) return riderish(sit) and is(sit, "role", "rider") end,
 		check = function(ctx)
-			-- the player opens WarlockExpress the moment they are in (the network channel is joined a few seconds after login)
+			-- the player opens Wuber2.0 the moment they are in (the network channel is joined a few seconds after login)
 			conditions(ctx)
-			ctx.me:slash("/wx")
-			ctx:note("/wx, a moment after logging in")
+			ctx.me:slash("/w2")
+			ctx:note("/w2, a moment after logging in")
 			ctx:advance(1.6)
 			dismissTip(ctx)
 			ctx:advance(0.5)
-			local bad = has(ctx, "WarlockExpress can't send messages")
+			local bad = has(ctx, "Wuber2.0 can't send messages")
 			if bad then
 				ctx:advance(15)
-				if not has(ctx, "WarlockExpress can't send messages") then
-					ctx:fail("You log in, open WarlockExpress at once with nobody listed, and it says WarlockExpress can't send messages; a few seconds later it has joined and the line is gone.", bad)
+				if not has(ctx, "Wuber2.0 can't send messages") then
+					ctx:fail("You log in, open Wuber2.0 at once with nobody listed, and it says Wuber2.0 can't send messages; a few seconds later it has joined and the line is gone.", bad)
 				end
 			end
 		end,
@@ -431,7 +431,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "home.search_by_driver_name",
 		area = "Home",
-		text = "Typing a driver's name in Where to? finds that driver, and WarlockExpress does not tell you there is no such place.",
+		text = "Typing a driver's name in Where to? finds that driver, and Wuber2.0 does not tell you there is no such place.",
 		source = "Home search box: filters by destination, service or driver name (Cards.lua header)",
 		kind = "scenario",
 		needs = { net = "many" },
@@ -446,7 +446,7 @@ return function(Hunt)
 			end
 			local t = has(ctx, "No place called")
 			if t then
-				ctx:fail(("You type %s's name in Where to? and press Enter: the driver is listed but WarlockExpress says \"%s\"."):format(want.name, t), joined(ctx))
+				ctx:fail(("You type %s's name in Where to? and press Enter: the driver is listed but Wuber2.0 says \"%s\"."):format(want.name, t), joined(ctx))
 			end
 		end,
 	}
@@ -543,7 +543,7 @@ return function(Hunt)
 			ctx:advance(0.5)
 			ctx:note("tap Tell me")
 			if not has(ctx, "tell you when") then
-				ctx:fail("You tap Tell me for " .. town .. " and WarlockExpress does not say it will tell you.", joined(ctx))
+				ctx:fail("You tap Tell me for " .. town .. " and Wuber2.0 does not say it will tell you.", joined(ctx))
 			end
 			local _, name = driverOpens(ctx, town, 9000)
 			if not waitFor(ctx, "to " .. town .. " is online", 15) then
@@ -570,10 +570,10 @@ return function(Hunt)
 				local tm = ctx.me:findText("^Tell me$", false, false)
 				if #tm == 0 and has(ctx, "Nobody goes there yet. Drivers see what you'd like to pay") and ctx.W.Advanced() then
 					-- Home.lua (empty state): in Advanced mode a place nobody serves shows the bounty card instead of Tell me;
-					-- the player types /wx advanced to go back to Simple mode, where Tell me is on the page
-					ctx.me:slash("/wx advanced")
+					-- the player types /w2 advanced to go back to Simple mode, where Tell me is on the page
+					ctx.me:slash("/w2 advanced")
 					ctx:advance(0.5)
-					ctx:note("switch to Simple mode (/wx advanced)")
+					ctx:note("switch to Simple mode (/w2 advanced)")
 					search(ctx, "")
 					search(ctx, town)
 					tm = ctx.me:findText("^Tell me$", false, false)
@@ -588,12 +588,12 @@ return function(Hunt)
 			ctx:note("combat starts")
 			local _, name = driverOpens(ctx, town, 9000)
 			if waitFor(ctx, "to " .. town .. " is online", 12) then
-				ctx:fail("A driver to the place you watch opens while you are in combat and WarlockExpress tells you in the middle of the fight.", joined(ctx))
+				ctx:fail("A driver to the place you watch opens while you are in combat and Wuber2.0 tells you in the middle of the fight.", joined(ctx))
 			end
 			ctx.w:leaveCombat(ctx.me)
 			ctx:note("combat ends")
 			if not waitFor(ctx, "to " .. town .. " is online", 12) then
-				ctx:fail(("%s opened at the place you watch while you were in combat and after the fight WarlockExpress never told you."):format(name), joined(ctx))
+				ctx:fail(("%s opened at the place you watch while you were in combat and after the fight Wuber2.0 never told you."):format(name), joined(ctx))
 			end
 		end,
 	}
@@ -601,7 +601,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "home.favourite_saved",
 		area = "Home",
-		text = "Tapping the heart on a driver makes them a favourite (the heart fills and WarlockExpress says so), and they are still a favourite after a /reload.",
+		text = "Tapping the heart on a driver makes them a favourite (the heart fills and Wuber2.0 says so), and they are still a favourite after a /reload.",
 		source = "heart tooltip: Add to your favourites; Help: Favourite drivers you like",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { one = true, many = true, late = true }) end,
@@ -615,10 +615,10 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("tap the heart on " .. name)
 			if not has(ctx, "is a favourite") then
-				ctx:fail(("You tap the heart on %s and WarlockExpress does not say they are a favourite."):format(name), joined(ctx))
+				ctx:fail(("You tap the heart on %s and Wuber2.0 does not say they are a favourite."):format(name), joined(ctx))
 			end
 			if ctx.W.IsFav and not ctx.W.IsFav(k) then
-				ctx:fail(("You tap the heart on %s and WarlockExpress does not remember them as a favourite."):format(name), joined(ctx))
+				ctx:fail(("You tap the heart on %s and Wuber2.0 does not remember them as a favourite."):format(name), joined(ctx))
 			end
 			ctx:reload()
 			ctx:advance(3)
@@ -653,7 +653,7 @@ return function(Hunt)
 			d.W.Driver.SetOnline(true)
 			ctx:note(name .. " opens again")
 			if not waitFor(ctx, "is online", 14) then
-				ctx:fail(("Your favourite %s closes and opens again and fourteen seconds later WarlockExpress has not told you they are online."):format(name), joined(ctx))
+				ctx:fail(("Your favourite %s closes and opens again and fourteen seconds later Wuber2.0 has not told you they are online."):format(name), joined(ctx))
 			end
 		end,
 	}
@@ -662,7 +662,7 @@ return function(Hunt)
 		id = "home.hide_driver",
 		area = "Home",
 		text = "Right-click a driver and Block driver: they are gone from your list, Undo is there, and Unblock all in Settings brings them back.",
-		source = "card menu tooltip: You won't see this driver anywhere in WarlockExpress. Undo it here, or later in Settings; toast: Undo",
+		source = "card menu tooltip: You won't see this driver anywhere in Wuber2.0. Undo it here, or later in Settings; toast: Undo",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { one = true, many = true, late = true }) and is(sit, "role", "rider") end,
 		check = function(ctx)
@@ -682,7 +682,7 @@ return function(Hunt)
 				ctx:fail(("You hide %s and they are still on Home."):format(name), joined(ctx))
 			end
 			local toast = has(ctx, "is blocked") and has(ctx, "Undo")
-			if not toast then ctx:fail(("You hide %s and WarlockExpress does not tell you how to bring them back."):format(name), joined(ctx)) end
+			if not toast then ctx:fail(("You hide %s and Wuber2.0 does not tell you how to bring them back."):format(name), joined(ctx)) end
 			-- the driver is still open: his next beacon must not bring him back
 			ctx:advance(70)
 			if cards and kit(ctx).cards and kit(ctx).cards[k] and ctx:visible(kit(ctx).cards[k]) then
@@ -714,10 +714,10 @@ return function(Hunt)
 	local function wdb(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		if type(s.WarlockExpress) == "table" then return s.WarlockExpress end
+		if type(s.Wuber2) == "table" then return s.Wuber2 end
 		if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then return s end
-		s.WarlockExpress = {}
-		return s.WarlockExpress
+		s.Wuber2 = {}
+		return s.Wuber2
 	end
 
 	Hunt.promise{

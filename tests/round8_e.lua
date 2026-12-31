@@ -1,4 +1,4 @@
--- Round 8 (WarlockExpress 2.3.0), agent E (Net): two-client scenarios over the real wire.
+-- Round 8 (Wuber2.0 2.3.0), agent E (Net): two-client scenarios over the real wire.
 -- D field 18 (PvP), bounty -> driver demand -> serve -> the rider's toast, the passphrase on
 -- both sides, the live
 -- portal tracker over G. Loaded by tests/run.lua with its helper table T.
@@ -92,7 +92,7 @@ test("r8 E: bounty -> driver demand -> the driver opens there -> the rider's bou
 	local d = T.driver(w, ANITA, { spot = "Gadgetzan" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "WarlockExpress pins a bounty")
+	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "Wuber2.0 pins a bounty")
 	w:advance(2)
 	local dem = d.W.Bounty.Demand()
 	eq(#dem, 1, "Anita sees the demand")

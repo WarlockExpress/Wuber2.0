@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, p2 cd: the careful record of auto-invites and its line in the driver side pane.
+-- Wuber2.0 2.4, p2 cd: the careful record of auto-invites and its line in the driver side pane.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -107,7 +107,7 @@ test("v24 record: unfolded driver side pane hides the line at 0, shows it with t
 	ok(recFs and H.visible(recFs), "record line shown in side pane")
 	local tip = tipOf(d, recFs:GetParent())
 	ok(tip:find("Auto-invites", 1, true), "tooltip title")
-	ok(tip:find("Invites WarlockExpress sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
+	ok(tip:find("Invites Wuber2.0 sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
 
 	local head1 = d:findText("Today's takings", false, true)[1]
 	local top1 = d:findText("Learner", false, true)[1]

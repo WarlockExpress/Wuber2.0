@@ -94,10 +94,10 @@ end)
 
 test("multibox mention: an own window that is no crew member (a second account) but sends the line is not pinged by the others when it is a known peer", function()
 	local w, cs = M.windows({ ANITA, ANA }, { settle = 90 })
-	-- each window has heard the other's beacon, so they are known to each other as WarlockExpress users
+	-- each window has heard the other's beacon, so they are known to each other as Wuber2.0 users
 	say(w, ANA)
 	w:advance(40)
-	eq(qTo(w, ANA), 0, "a known WarlockExpress window of the author gets no Q")
+	eq(qTo(w, ANA), 0, "a known Wuber2.0 window of the author gets no Q")
 	T.clean(w)
 end)
 

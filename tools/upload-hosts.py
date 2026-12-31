@@ -1,14 +1,14 @@
-"""tools/upload-hosts.py: upload a release's own WarlockExpress zip to the addon sites (CurseForge, Wago Addons, WoWInterface).
+"""tools/upload-hosts.py: upload a release's own Wuber2.0 zip to the addon sites (CurseForge, Wago Addons, WoWInterface).
 
-    python tools/upload-hosts.py --zip WarlockExpress-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
+    python tools/upload-hosts.py --zip Wuber2-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
                                  [--beta] [--hosts curseforge,wago,wowi] [--dry-run] [--release-json <out.json>]
 
 The changelog: a docs/release-notes-<x.y.z>.md file is sent from below its first "---" line (the part that file says to paste into
 the CurseForge changelog box); any other file is sent whole.
 
 It sends the zip it is given, byte for byte (the zip tools/release.sh built from the tag and the maintainer attached to the GitHub
-release); it never builds one. Before anything is sent it checks the zip: every entry is under WarlockExpress/ (nothing from lab/, tests/,
-tools/, docs/, brand/, release/ or the website), WarlockExpress/WarlockExpress.toc says "## Version: <x.y.z>", and WarlockExpress/LICENSE is there.
+release); it never builds one. Before anything is sent it checks the zip: every entry is under Wuber2/ (nothing from lab/, tests/,
+tools/, docs/, brand/, release/ or the website), Wuber2/Wuber2.toc says "## Version: <x.y.z>", and Wuber2/LICENSE is there.
 
 A site is SKIPPED, with one line saying why, when its token or its project id is not set, so nothing fails before the maintainer has
 set a site up. Tokens come only from the environment (repository secrets in the workflow) and are never printed:
@@ -35,7 +35,7 @@ import urllib.request
 import uuid
 import zipfile
 
-ADDON = "WarlockExpress"
+ADDON = "Wuber2"
 HOSTS = ("curseforge", "wago", "wowi")
 NAMES = {"curseforge": "CurseForge", "wago": "Wago Addons", "wowi": "WoWInterface"}
 TOKEN_ENV = {"curseforge": "CF_API_KEY", "wago": "WAGO_API_TOKEN", "wowi": "WOWI_API_TOKEN"}

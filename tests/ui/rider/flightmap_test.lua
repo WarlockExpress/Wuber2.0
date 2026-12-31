@@ -21,7 +21,7 @@ local function open(w, r, known)
 	w:advance(2)
 end
 
--- The flight map a character of this side would see on a continent, made from WarlockExpress's flight master table (the only
+-- The flight map a character of this side would see on a continent, made from Wuber2.0's flight master table (the only
 -- recorded maps are a Horde character's, H.realTaxi): `all` marks every flight path known, else only `here`.
 local function sideMap(W, side, cont, here, all)
 	local ids = {}
@@ -273,7 +273,7 @@ end)
 test("ui.rider.flightmap: the switch Explore says what is so, also to whoever had the tips off; Off takes the row away, On brings it back, neither opens anything", function()
 	for _, seen in ipairs({ false, true }) do
 		local w = T.newWorld()
-		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { WarlockExpress = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
+		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { Wuber2 = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
 			hints = { flightPaths = seen or nil } } } })
 		T.settle(w)
 		w:advance(30)
@@ -357,18 +357,18 @@ test("ui.rider.flightmap: the layout check's row shows on an Alliance character"
 	T.clean(w)
 end)
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if H.exists(LAB_DIR .. "/AutoLayout2.lua") then
 	test("ui.rider.flightmap: the Lab's Auto check passes the row and the page on an Alliance character", function()
-		local had = H.ADDONS.WExpressLab
-		H.ADDONS.WExpressLab = LAB_DIR
+		local had = H.ADDONS.Wuber2Lab
+		H.ADDONS.Wuber2Lab = LAB_DIR
 		local passed, err = pcall(function()
 			local w = T.newWorld()
 			local c = w:addClient("Watcher", { spot = "Stormwind", faction = "Alliance", class = "WARLOCK", money = 100000,
-				addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+				addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 			T.settle(w)
 			c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
-			local L = c.ns.WExpressLab
+			local L = c.ns.Wuber2Lab
 			ok(L.AutoStart({ words = { "flightmap_row", "flightmap_one" } }), "started")
 			for _ = 1, 1800 do
 				if not L.AutoRunning() then break end
@@ -385,7 +385,7 @@ if H.exists(LAB_DIR .. "/AutoLayout2.lua") then
 			eq(counts.skip or 0, 0, "skipped")
 			ok((counts.pass or 0) >= 2, "both rows ran")
 		end)
-		H.ADDONS.WExpressLab = had
+		H.ADDONS.Wuber2Lab = had
 		if not passed then error(err, 0) end
 	end)
 end

@@ -1,4 +1,4 @@
--- Express Eats E2, the Mage side (WarlockExpress/Eats/Mage.lua, WarlockExpress/UI/Eats/Console.lua), two windows: only a Mage signs up;
+-- Wuber2.0 Eats E2, the Mage side (Wuber2/Eats/Mage.lua, Wuber2/UI/Eats/Console.lua), two windows: only a Mage signs up;
 -- Delivering is off by default and nothing is beaconed then; on, the courier beacon E goes out at EATS.BEACON_EVERY with
 -- stock, fee, zone and title rank; off (or Eats switched off) stops it at once; a Mage is never a driver; the buyer's
 -- window lists the Mage in Eats.Couriers(); nothing is ever sent to a public channel. Loaded by tests/run.lua with its
@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER = T.ANA, T.BEA
 
--- SendChatMessage counted on a client (before WarlockExpress loads, so any copy WarlockExpress keeps is the spy)
+-- SendChatMessage counted on a client (before Wuber2.0 loads, so any copy Wuber2.0 keeps is the spy)
 local function spyChat(counter)
 	return function(env)
 		local real = env.SendChatMessage
@@ -126,7 +126,7 @@ test("eats mage: Delivering off, or Eats switched off, stops the beacons at once
 	Em.SetDelivering(true)
 	w:advance(5)
 	n = #beacons(w, MAGE, "1")
-	m:slash("/wx eats off")
+	m:slash("/w2 eats off")
 	eq(Em.Delivering(), false, "EATS off ends Delivering")
 	w:advance(5 * Em.EATS.BEACON_EVERY)
 	eq(#beacons(w, MAGE, "1"), n, "Eats off: no more beacons")

@@ -1,4 +1,4 @@
--- My own VIG mark: the proof typed in with "/wx vig" (Core/Base.lua: W.CheckVigCode, W.UnlockVig, W.VigProof, W.VIG_REVOKED).
+-- My own VIG mark: the proof typed in with "/w2 vig" (Core/Base.lua: W.CheckVigCode, W.UnlockVig, W.VigProof, W.VIG_REVOKED).
 -- Uses only proofs made with the test key (tests/lib/vig.lua); never contains any real one.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -68,7 +68,7 @@ test("vig own codes: what an old code saved (db.vig, db.vigNo) is worth nothing 
 		W.InitDB()
 		eq(W.IsVig(W.myKey), false, "db.vigNo " .. tostring(no))
 		eq(W.VigFlag(), nil)
-		eq(W.db.vig, true, "the saved flag is left alone (an older WarlockExpress may read it)")
+		eq(W.db.vig, true, "the saved flag is left alone (an older Wuber2.0 may read it)")
 	end
 	T.clean(w)
 end)
@@ -85,13 +85,13 @@ test("vig own codes: garbage, empty, and non-string inputs return false", functi
 	T.clean(w)
 end)
 
-test("vig own codes: no secret VIG- code text appears anywhere in WarlockExpress/", function()
-	local toc = T.readFile(T.dir .. "/../WarlockExpress/WarlockExpress.toc")
-	ok(type(toc) == "string" and #toc > 0, "WarlockExpress.toc readable")
+test("vig own codes: no secret VIG- code text appears anywhere in Wuber2/", function()
+	local toc = T.readFile(T.dir .. "/../Wuber2/Wuber2.toc")
+	ok(type(toc) == "string" and #toc > 0, "Wuber2.toc readable")
 	for line in toc:gmatch("[^\r\n]+") do
 		local f = line:gsub("\\", "/"):gsub("%s+$", "")
 		if f ~= "" and not f:match("^#") and f:match("%.lua$") then
-			local src = T.readFile(T.dir .. "/../WarlockExpress/" .. f)
+			local src = T.readFile(T.dir .. "/../Wuber2/" .. f)
 			ok(type(src) == "string", "readable: " .. f)
 			local hit = src:upper():find("VIG%-[A-Z0-9]+%-[A-Z0-9]+")
 			eq(hit, nil, "no VIG- code-like group in " .. f)

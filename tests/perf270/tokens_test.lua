@@ -1,4 +1,4 @@
--- Proof tests for WarlockExpress 2.7.0 Theme.Tokens performance fixes (hot spot 2).
+-- Proof tests for Wuber2.0 2.7.0 Theme.Tokens performance fixes (hot spot 2).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

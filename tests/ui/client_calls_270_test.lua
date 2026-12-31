@@ -1,4 +1,4 @@
--- Two calls WarlockExpress makes that the fake game did not model, so no test saw them. Loaded by tests/run.lua with its helper table T.
+-- Two calls Wuber2.0 makes that the fake game did not model, so no test saw them. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 

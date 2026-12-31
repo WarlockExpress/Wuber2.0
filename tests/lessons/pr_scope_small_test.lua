@@ -10,7 +10,7 @@ local function decide(lines) return P.decide(lines, FOLDERS, NOT_AUTO) end
 
 T.test("pr-scope small: docs, release text, lab, a new test and a plain tools script are each small", function()
 	for _, line in ipairs({
-		"M\tdocs/RUNNING-TESTS.md", "A\tdocs/img/shot.png", "M\tREADME.md", "M\tlab/README.md", "M\tlab/WExpressLab/Lab.lua",
+		"M\tdocs/RUNNING-TESTS.md", "A\tdocs/img/shot.png", "M\tREADME.md", "M\tlab/README.md", "M\tlab/Wuber2Lab/Lab.lua",
 		"M\trelease/CHANGELOG-2.5.0.md", "A\trelease/changes/new-thing.md", "M\trelease/curseforge-page.html",
 		"A\ttests/mutation/b7_new_test.lua", "M\ttools/make_release_zip.py", "A\ttools/test_new_helper.py",
 	}) do
@@ -41,7 +41,7 @@ end)
 
 T.test("pr-scope small: new tests and Markdown may still take the fast gate, lab and tools may not", function()
 	eq(decide({ "A\ttests/mutation/n_test.lua", "M\tdocs/a.md" }).fastOk, true)
-	eq(decide({ "M\tlab/WExpressLab/Lab.lua" }).fastOk, false)
+	eq(decide({ "M\tlab/Wuber2Lab/Lab.lua" }).fastOk, false)
 	eq(decide({ "M\ttools/make_release_zip.py" }).fastOk, false)
 end)
 
@@ -50,7 +50,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wx-prsmall-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/w2-prsmall-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -73,9 +73,9 @@ local function put(path, text)
 	if path:match("%.sh$") then sh('chmod +x "' .. path .. '"') end
 end
 local function tree()
-	local d = tmpbase() .. "/wx-prsmall-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/WarlockExpress" "' .. d .. '/tests/mutation" "' .. d .. '/tools" "' .. d .. '/docs" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
-	put(d .. "/WarlockExpress/a.lua", "return 1\n")
+	local d = tmpbase() .. "/w2-prsmall-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Wuber2" "' .. d .. '/tests/mutation" "' .. d .. '/tools" "' .. d .. '/docs" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
+	put(d .. "/Wuber2/a.lua", "return 1\n")
 	put(d .. "/docs/a.md", "a\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true }\n")
@@ -103,7 +103,7 @@ end)
 
 T.test("pr-checks small: --mode small on an addon change is refused, --plan says small", function()
 	local d = tree()
-	put(d .. "/WarlockExpress/a.lua", "return 2\n")
+	put(d .. "/Wuber2/a.lua", "return 2\n")
 	local out = checks(d, "--mode small")
 	ok(out:find("REFUSED --mode small", 1, true), out)
 	ok(out:find("exit=2", 1, true), out)

@@ -1,26 +1,26 @@
--- #203 (T243-4): the Lab's Auto check "KEYS-SETTINGS" (lab/WExpressLab/AutoKeys.lua) in the fake game.
--- On the current WarlockExpress it passes (Settings from Ride and from Drive); on a WarlockExpress copy with the press-elsewhere release undone it says look.
--- Skipped with one passing note when the Lab isn't there. WarlockExpress Lab is never shipped.
+-- #203 (T243-4): the Lab's Auto check "KEYS-SETTINGS" (lab/Wuber2Lab/AutoKeys.lua) in the fake game.
+-- On the current Wuber2.0 it passes (Settings from Ride and from Drive); on a Wuber2.0 copy with the press-elsewhere release undone it says look.
+-- Skipped with one passing note when the Lab isn't there. Wuber2.0 Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoKeys.lua") then
 	test("lab keys: AutoKeys.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function autoRun(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "WarlockExpress", "WExpressLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber2", "Wuber2Lab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	-- the fake game has no GetCurrentKeyBoardFocus: the visible EditBox that has the keyboard, else nil
@@ -51,7 +51,7 @@ local function rows(last)
 	return out
 end
 
-test("lab keys: KEYS-SETTINGS passes on the current WarlockExpress, from Ride and from Drive", function()
+test("lab keys: KEYS-SETTINGS passes on the current Wuber2.0, from Ride and from Drive", function()
 	local last, c, w = autoRun()
 	local r = rows(last)
 	eq(#r, 2, "one result per origin: " .. table.concat(r, " | "))
@@ -64,7 +64,7 @@ end)
 test("lab keys: KEYS-SETTINGS says look when a press outside the box no longer lets go", function()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WarlockExpress" or not f:gsub("\\", "/"):find("UI/Settings/Find.lua", 1, true) then return text end
+		if addon ~= "Wuber2" or not f:gsub("\\", "/"):find("UI/Settings/Find.lua", 1, true) then return text end
 		local find = "if event == \"PLAYER_REGEN_DISABLED\" or eb:HasFocus() and not pressedInside() then release() end"
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in Find.lua") end

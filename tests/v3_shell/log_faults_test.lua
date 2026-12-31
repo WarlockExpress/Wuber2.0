@@ -12,7 +12,7 @@ local HOME, FAR = "Undercity", "Orgrimmar"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function shown(text) return "\n" .. text:sub(1, 6000) end
--- (the servers of the game, as its players' ids name them: one whose type WarlockExpress knows, and in fault 4 one it does not)
+-- (the servers of the game, as its players' ids name them: one whose type Wuber2.0 knows, and in fault 4 one it does not)
 local SERVER = { [4] = 5807 }
 local function report(c, number)
 	c.env.UnitGUID = function(u) return u == "player" and "Player-" .. (SERVER[number] or 6841) .. "-0A1B2C3D" or nil end
@@ -44,7 +44,7 @@ local function says(text, words, what)
 	ok(text:find(words, 1, true) ~= nil, (what or "the text says") .. " \"" .. words .. "\"" .. shown(text))
 end
 
--- Ana is the captain, Bea a Warlock of her crew, Dee clicks; Dan and Eve are riders without WarlockExpress
+-- Ana is the captain, Bea a Warlock of her crew, Dee clicks; Dan and Eve are riders without Wuber2.0
 local function crew(o)
 	o = o or {}
 	local s = { w = H.NewWorld({}), cl = {}, D = {} }
@@ -54,7 +54,7 @@ local function crew(o)
 		for _, m in ipairs({ ANA, BEA, DEE }) do
 			if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		s.cl[n] = s.w:addClient(n, { rewrite = o.rewrite, spot = HOME, class = class[n], shards = o.shards or 10, money = 100000, saved = { WarlockExpress = { chars = { [key(n)] = {
+		s.cl[n] = s.w:addClient(n, { rewrite = o.rewrite, spot = HOME, class = class[n], shards = o.shards or 10, money = 100000, saved = { Wuber2 = { chars = { [key(n)] = {
 			crew = (o.alone and o.alone ~= n) and {} or mates, captain = n == ANA and "" or not o.alone and ANA or "", wizard = true, price = n == ANA and 5000 or 30000 } } } } })
 		s.D[n] = s.cl[n].W.Drive
 	end
@@ -93,7 +93,7 @@ test("log fault 1: the crew is dead in one window: a refusal of the game had swi
 	-- the game refuses something and names no call; the message of that moment is taken for it, and saved (as it was until 3.0.0)
 	local real = d.W.LogRefused
 	d.W.LogRefused = function(_, func) return real("comm", func, "a-guess") end
-	d:fire("ADDON_ACTION_BLOCKED", "WarlockExpress", "UNKNOWN()")
+	d:fire("ADDON_ACTION_BLOCKED", "Wuber2", "UNKNOWN()")
 	d.W.LogRefused = real
 	s.w:advance(2)
 	if not d.W.IsBlocked("comm") then
@@ -108,7 +108,7 @@ test("log fault 1: the crew is dead in one window: a refusal of the game had swi
 	says(main, "crew messages are switched off", "the main cause is")
 	says(main, "a guess", "and says itself that it is one")
 	says(main, "the game did not name what it refused")
-	says(todo, "/wx drive retry")
+	says(todo, "/w2 drive retry")
 	says(text, "crew.unsent the-game-refuses-crew-messages")
 end)
 
@@ -168,7 +168,7 @@ test("log fault 4: every driver \"has just closed\": the whispers come back, the
 	local text, verdict, main, todo = report(r, 4)
 	says(main, "3 of 3 players")
 	says(main, "they were offline then, or are on another server")
-	says(main, "WarlockExpress does not know this server's type", "and why they were on the list at all")
+	says(main, "Wuber2.0 does not know this server's type", "and why they were on the list at all")
 	says(todo, "server type")
 	saysNot(verdict, "declined", "the driver said nothing, so nobody declined:")
 	saysNot(text, "reason closed")
@@ -221,7 +221,7 @@ test("log fault 6: a Mage who delivers is in nobody's list: nobody hears her on 
 	eq(m.W.Eats.SetDelivering(true), true, "Delivering: on")
 	w:advance(600)
 	local text, verdict, main = report(m, 6)
-	says(main, "this Mage delivers for Express Eats, but as far as WarlockExpress can tell no buyer hears it")
+	says(main, "this Mage delivers for Wuber2.0 Eats, but as far as Wuber2.0 can tell no buyer hears it")
 	says(main, "0 of ", "and what that rests on")
 	says(main:lower(), "own messages")
 	saysNot(verdict, " or ", "one cause, not two to choose from:")
@@ -249,7 +249,7 @@ test("log fault 7: a rider who has paid is asked for the gold again: they paid, 
 	eq(row(s, DAN).paid, 10000, "paid")
 	s.w:leave(DAN)
 	s.w:advance(130)
-	-- stub: the fault. WarlockExpress counts that gold for the new ride by itself; here it does not find it until the summon is over
+	-- stub: the fault. Wuber2.0 counts that gold for the new ride by itself; here it does not find it until the summon is over
 	local kept = s.D[ANA].db.paidEarly
 	ok(kept and kept[key(DAN)], "control: the gold is remembered")
 	for _, D in pairs(s.D) do D.db.paidEarly = {} end -- (every window of the crew has noted it)
@@ -292,7 +292,7 @@ test("log fault 8: the rider picked one town and was booked to another: the butt
 	W.UI.Refresh(true) w:advance(1)
 	W.RequestRide(key(ui.wherePlace == HOME and ANA or BEA)) w:advance(6)
 	local text, _, main, todo = report(r, 8)
-	says(main, mine .. " was tapped, but 1 s later WarlockExpress itself put " .. other .. " on the button")
+	says(main, mine .. " was tapped, but 1 s later Wuber2.0 itself put " .. other .. " on the button")
 	says(main, "left over from the page before", "and why that town")
 	says(todo, mine)
 	says(text, "where.button tapped-by-me " .. mine)
@@ -336,7 +336,7 @@ test("log fault 10: guild rides are free, but a guild member who booked is asked
 	local function one(name)
 		w:botWhisper(name, d, "summon pls")
 		untilState(s, name, "joined", 30)
-		DR.customers[key(name)].booked = true -- (their WarlockExpress booked it; only such a ride is free)
+		DR.customers[key(name)].booked = true -- (their Wuber2.0 booked it; only such a ride is free)
 		DR.Do("CAST", name) DR.Do("END", name, "1") w:advance(3)
 		w:move(name, HOME) w:advance(12)
 	end
@@ -360,13 +360,13 @@ test("log fault 11: nobody gets an invite: a refusal of the game had switched th
 	local s = crew({ lead = ANA })
 	local d = s.cl[ANA]
 	s.D[ANA].SetOpen(true) s.w:advance(6)
-	d.W.db.blockedBuild = { [d.W.Build()] = { invite = true } } -- (saved by an older WarlockExpress, three evenings ago)
+	d.W.db.blockedBuild = { [d.W.Build()] = { invite = true } } -- (saved by an older Wuber2.0, three evenings ago)
 	s.w:botWhisper(DAN, d, "summon pls") s.w:advance(5)
 	s.w:botWhisper(EVE, d, "summon pls") s.w:advance(60)
 	local text, _, main, todo = report(d, 11)
 	says(main, "invites are switched off", "the main cause is")
 	says(main, "rider1 and rider2 wait", "and who waits for one")
-	says(todo, "/wx drive retry")
+	says(todo, "/w2 drive retry")
 	says(text, "button.shows switched-off-after-a-refusal rider1", "the button's own reason:")
 	saysNot(text, "no-room-for-the-invite-yet")
 	-- and what the driver reads there
@@ -389,7 +389,7 @@ test("log fault 12: the crew card never came: the window was in a fight", functi
 	says(todo, "fight")
 end)
 
-test("log fault 13: riders ask and nothing happens: the driver is in an instance, so WarlockExpress waits", function()
+test("log fault 13: riders ask and nothing happens: the driver is in an instance, so Wuber2.0 waits", function()
 	local s = crew({ lead = ANA })
 	s.D[ANA].SetOpen(true) s.w:advance(6)
 	s.cl[ANA].env.IsInInstance = function() return true, "party" end
@@ -417,7 +417,7 @@ test("log fault 14: a player books and never comes into the group: they are in a
 	says(text, "myride.not-asked i-am-in-another-group")
 end)
 
--- a world in which WarlockExpress walks from one channel name to the next, and the game refuses the first name to one player
+-- a world in which Wuber2.0 walks from one channel name to the next, and the game refuses the first name to one player
 local function refusedName(who)
 	local w = H.NewWorld({ seed = 3 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
@@ -446,9 +446,9 @@ test("log fault 15: a rider hears nobody: the game refuses this player the first
 	-- (2.9.20: about a minute after a refusal the first name is asked once more, from the second seat: ChannelSlots, lookHome)
 	local _, times = text:gsub("channel%.notice NOT_ALLOWED_IN_CHANNEL " .. first, "")
 	ok(times == 1 or times == 2, "refused once, and at most once more in this minute: " .. times)
-	says(main, "the game did not let this player into WarlockExpress's channel " .. first .. (times == 1 and " (1 time, last " or " (" .. times .. " times, last "))
+	says(main, "the game did not let this player into Wuber2.0's channel " .. first .. (times == 1 and " (1 time, last " or " (" .. times .. " times, last "))
 	says(main, " ago: NOT_ALLOWED_IN_CHANNEL)")
-	says(main, "WarlockExpress is in " .. W.CHANNEL .. " instead")
+	says(main, "Wuber2.0 is in " .. W.CHANNEL .. " instead")
 	ok(W.CHANNEL ~= first, "control: another name")
 	ok(todo:find("^Do this: "), todo)
 	saysNot(verdict, "Also:", "one cause, one line:")
@@ -463,7 +463,7 @@ test("log fault 15: a rider hears nobody: the game refuses this player the first
 		ok(p and p > at, step .. ": " .. story)
 		at = p
 	end
-	-- and a refusal WarlockExpress keeps for the next login (the walk's own memory, where it has one)
+	-- and a refusal Wuber2.0 keeps for the next login (the walk's own memory, where it has one)
 	worlds[C.world()] = worlds[C.world()] or {}
 	local mine = worlds[C.world()]
 	mine.refused = { [C.Name(1):lower()] = W.WallNow() - 1500 }
@@ -524,7 +524,7 @@ test("log verdict: a crew mate who left the group is \"not in my group\", not \"
 	local mates = {}
 	for i = 1, 8 do mates[i] = { name = "Mate Number" .. string.char(96 + i), role = "lock", app = true } end
 	local w = T.newWorld()
-	local d = T.driver(w, ANA, { spot = HOME, shards = 10, saved = { WarlockExpress = { chars = { [key(ANA)] = { crew = mates, captain = "", wizard = true } } } } })
+	local d = T.driver(w, ANA, { spot = HOME, shards = 10, saved = { Wuber2 = { chars = { [key(ANA)] = { crew = mates, captain = "", wizard = true } } } } })
 	T.settle(w)
 	d.W.Drive.SetOpen(true) w:advance(30)
 	saysNot(verdictOf(d), "linked")
@@ -566,7 +566,7 @@ test("log verdict: summons that failed are named with their reason and how often
 	T.clean(s.w)
 end)
 
-test("log verdict: who paused: WarlockExpress after a rider waited 4 minutes, another window of the crew, the player by hand, or before this log", function()
+test("log verdict: who paused: Wuber2.0 after a rider waited 4 minutes, another window of the crew, the player by hand, or before this log", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANA, { spot = HOME, shards = 10 }) T.settle(w)
 	w:addBot(DAN, { spot = FAR, class = "ROGUE", acceptsInvites = true, money = 1000000 })
@@ -575,7 +575,7 @@ test("log verdict: who paused: WarlockExpress after a rider waited 4 minutes, an
 	ok(d.W.Drive.IsPaused(), "control: paused")
 	local v, text = verdictOf(d)
 	saysNot(v, "by hand")
-	says(v, "WarlockExpress paused this window")
+	says(v, "Wuber2.0 paused this window")
 	says(v, "a rider waited 4 minutes and nobody summoned them")
 	saysNot(text, "drive.paused this-window", "the log has one row of it")
 	d.W.Drive.SetPaused(false) w:advance(2)
@@ -593,7 +593,7 @@ test("log verdict: who paused: WarlockExpress after a rider waited 4 minutes, an
 	T.clean(s.w)
 	-- the pause of an earlier login: no row says who
 	w = T.newWorld()
-	d = T.driver(w, ANA, { spot = HOME, shards = 10, saved = { WarlockExpress = { chars = { [key(ANA)] = { paused = true, drive = true, wizard = true } } } } }) T.settle(w)
+	d = T.driver(w, ANA, { spot = HOME, shards = 10, saved = { Wuber2 = { chars = { [key(ANA)] = { paused = true, drive = true, wizard = true } } } } }) T.settle(w)
 	w:advance(10)
 	if d.W.Drive.IsOpen() and d.W.Drive.IsPaused() then
 		v = verdictOf(d)
@@ -618,7 +618,7 @@ test("log verdict: raid summons that paused because the runner lost lead or assi
 	w:setAssist(DEE, false) w:advance(3)
 	ok(D.IsPaused(), "control: paused")
 	local v = verdictOf(run)
-	says(v, "WarlockExpress paused this window") says(v, "because raid summons need lead or assist and this player had neither: the raid summons stand still\nDo this: get lead or assist, then press the big button.")
+	says(v, "Wuber2.0 paused this window") says(v, "because raid summons need lead or assist and this player had neither: the raid summons stand still\nDo this: get lead or assist, then press the big button.")
 	w:setAssist(DEE, true) w:advance(3)
 	ok(D.IsPaused(), "control: still paused")
 	says(verdictOf(run), "Do this: press the big button to go on.")
@@ -639,7 +639,7 @@ test("log verdict: a card is held back only until it opens, by whichever way, an
 	local w = T.newWorld()
 	local r = T.rider(w, DAN, { spot = FAR, money = 1000000 })
 	T.settle(w)
-	local card = r.W.UI.Float("WExpressTestCard", { what = "tip", near = "top", width = 200, title = "x" })
+	local card = r.W.UI.Float("Wuber2TestCard", { what = "tip", near = "top", width = 200, title = "x" })
 	-- a card that was refused once and that nobody tries again does not wait: the log has it, no verdict does
 	w:enterCombat(r)
 	ok(not card:Open(), "control: not in a fight")
@@ -765,7 +765,7 @@ test("log verdict: gold paid before a rider left is no verdict while they only s
 	c = untilState(s, DAN, "joined", 30)
 	saysNot(verdictOf(d), "not counted", "in the group, counted with the next look")
 	w:advance(3)
-	eq(D.Due(c), 0, "control: WarlockExpress counted it by itself")
+	eq(D.Due(c), 0, "control: Wuber2.0 counted it by itself")
 	v, text = verdictOf(d)
 	saysNot(v, "not counted") saysNot(text, "before they left (")
 	T.clean(w)
@@ -822,7 +822,7 @@ test("log verdict: a guild member who only stands on the list is not \"still\" a
 	T.clean(w)
 end)
 
-test("log verdict: a guild member who did not book through WarlockExpress costs what anybody does: no fault", function()
+test("log verdict: a guild member who did not book through Wuber2.0 costs what anybody does: no fault", function()
 	local s, d, D = alone()
 	local w = s.w
 	for _, n in ipairs({ ANA, DAN }) do w:player(n).guild = "Night Shift" end
@@ -964,7 +964,7 @@ test("log verdict: a rider the driver put on hold did not \"ask for a wait\"", f
 end)
 
 ---------------------------------------------------------------------------
--- Six more for a reader who knows nothing of them: two that are no fault of WarlockExpress's, two with two faults at once, two full of names
+-- Six more for a reader who knows nothing of them: two that are no fault of Wuber2.0's, two with two faults at once, two full of names
 -- (WUBER_LOG_SAMPLES2=<folder>: each text is written there, <number>.txt)
 ---------------------------------------------------------------------------
 
@@ -995,12 +995,12 @@ test("log sample 1: two faults: no Soul Shards for the rider who is there, and i
 	s.w:botWhisper(DAN, d, "summon pls")
 	untilState(s, DAN, "joined", 30)
 	for name in pairs(s.D) do s.w:player(name).shards = 0 s.cl[name]:fire("BAG_UPDATE_DELAYED") end
-	d:fire("ADDON_ACTION_BLOCKED", "WarlockExpress", "InviteUnit()") s.w:advance(1)
-	if not d.W.IsBlocked("invite") then d:fire("ADDON_ACTION_BLOCKED", "WarlockExpress", "InviteUnit()") s.w:advance(1) end
+	d:fire("ADDON_ACTION_BLOCKED", "Wuber2", "InviteUnit()") s.w:advance(1)
+	if not d.W.IsBlocked("invite") then d:fire("ADDON_ACTION_BLOCKED", "Wuber2", "InviteUnit()") s.w:advance(1) end
 	s.w:botWhisper(EVE, d, "wtb summon") s.w:advance(40)
 	local v = sample(d, 1)
 	ok(v:find("^%- invites are switched off: the game refused one"), v)
-	says(v, "rider1 waits for one\nDo this: get Soul Shards first, without them nobody can be summoned. Then type /wx drive retry in the chat")
+	says(v, "rider1 waits for one\nDo this: get Soul Shards first, without them nobody can be summoned. Then type /w2 drive retry in the chat")
 	saysNot(v, "by hand", "no use while nobody has a shard")
 	says(v, "\nAlso:\n- rider2 is in the group and can't be summoned by this Warlock: no Soul Shards")
 	T.clean(s.w, { violations = true })
@@ -1025,16 +1025,16 @@ test("log sample 2: a rider paid a part of the fare and is still asked for the r
 	T.clean(w, { violations = true })
 end)
 
-test("log sample 3: real-looking names: a crew with an error of WarlockExpress's, other addons, a guild and words of the chat", function()
+test("log sample 3: real-looking names: a crew with an error of Wuber2.0's, other addons, a guild and words of the chat", function()
 	local names = { "Thorgrim Ashenveil", "Lunavara Dawnbriar", "Quillon Marrowick", "Sedrath Vexmoor", "Imeryn Stillwater" }
 	local w = H.NewWorld({})
 	local function mates(me) local out = {} for i = 1, 3 do if names[i] ~= me then out[#out + 1] = { name = names[i], role = i < 3 and "lock" or "helper", app = true } end end return out end
 	local cl = {}
 	for i = 1, 3 do
 		cl[i] = w:addClient(names[i], { spot = HOME, class = i < 3 and "WARLOCK" or "PRIEST", shards = 7,
-			saved = { WarlockExpress = { chars = { [key(names[i])] = { crew = mates(names[i]), captain = i == 1 and "" or names[1], wizard = true, price = 20000 } } } } })
+			saved = { Wuber2 = { chars = { [key(names[i])] = { crew = mates(names[i]), captain = i == 1 and "" or names[1], wizard = true, price = 20000 } } } } })
 		w:player(names[i]).guild = "Emberfall Wardens"
-		cl[i].addons = { "WarlockExpress", "Details", "WeakAuras", "Leatrix_Plus" }
+		cl[i].addons = { "Wuber2", "Details", "WeakAuras", "Leatrix_Plus" }
 	end
 	for i = 4, 5 do w:addBot(names[i], { spot = FAR, class = "ROGUE", acceptsInvites = true, money = 1000000 }) end
 	w:group({ names[1], names[2], names[3] }) w:advance(20)
@@ -1042,15 +1042,15 @@ test("log sample 3: real-looking names: a crew with an error of WarlockExpress's
 	d.W.Drive.SetOpen(true) w:advance(10)
 	w:chatFrom(names[5], "WTB summon to Undercity, my brother Imeryn waits there too", "CHANNEL", "Trade") w:advance(2)
 	w:botWhisper(names[4], d, "summon pls, Quillon told me you are quick") w:advance(12)
-	d.W.Error("Drive.Trade", "Interface/AddOns/WarlockExpress/Drive/Trade.lua:245: attempt to index field 'sedrath vexmoor' (a nil value)")
-	d.W.Error("ride", "no answer from Imeryn Stillwater-Argentdawn: C" .. ":\\Use" .. "rs\\thorgrim.a\\Games\\WTF\\Account\\ASHENVEIL77\\SavedVariables\\WarlockExpress.lua:12: '=' expected near 'Lunavara'")
+	d.W.Error("Drive.Trade", "Interface/AddOns/Wuber2/Drive/Trade.lua:245: attempt to index field 'sedrath vexmoor' (a nil value)")
+	d.W.Error("ride", "no answer from Imeryn Stillwater-Argentdawn: C" .. ":\\Use" .. "rs\\thorgrim.a\\Games\\WTF\\Account\\ASHENVEIL77\\SavedVariables\\Wuber2.lua:12: '=' expected near 'Lunavara'")
 	w:advance(20)
 	local v, text = sample(d, 3)
 	notIn(text, { "Thorgrim Ashenveil", "Ashenveil", "Lunavara", "Dawnbriar", "Quillon", "Marrowick", "Sedrath", "Vexmoor", "Imeryn", "Stillwater", "Argentdawn", "Emberfall", "Wardens", "brother", "quick", "Users", "thorgrim.a", "ASHENVEIL77", "WTF", "Games" }, "sample 3")
-	says(v, "- the saved data in WarlockExpress.lua can't be read (line 12)")
+	says(v, "- the saved data in Wuber2.lua can't be read (line 12)")
 	says(v, "Do this: if you need the old settings and earnings, first copy that file out of the folder SavedVariables. Then type /reload")
-	says(v, "\nAlso:\n- 1 error in WarlockExpress's own code")
-	says(text, "SavedVariables/WarlockExpress.lua:12", "its plain name, without the folder")
+	says(v, "\nAlso:\n- 1 error in Wuber2.0's own code")
+	says(text, "SavedVariables/Wuber2.lua:12", "its plain name, without the folder")
 	says(text, "Drive/Trade.lua:245")
 	says(text, "Leatrix_Plus", "the other addons stay: they matter")
 	d.W.lastError = nil
@@ -1094,14 +1094,14 @@ test("log sample 6: real-looking names with special letters: a rider whose drive
 	local d = T.driver(w, lock, { spot = HOME, shards = 10 })
 	local d2 = T.driver(w, other, { spot = "Ratchet", shards = 10 })
 	local r = T.rider(w, me, { spot = FAR, money = 1000000 })
-	r.addons = { "WarlockExpress", "Bartender4", "ElvUI", "EasyInvite" }
+	r.addons = { "Wuber2", "Bartender4", "ElvUI", "EasyInvite" }
 	w:player(me).guild, w:player(lock).guild = "Les Gardiens du Cr\195\169puscule", "Les Gardiens du Cr\195\169puscule"
 	T.settle(w)
 	d.W.Drive.SetOpen(true) d2.W.Drive.SetOpen(true) w:advance(20)
 	ok(r.W.RequestRide(key(lock)), "control: asked") w:advance(3)
 	d.W.Drive.SetOpen(false) w:advance(4)
 	if r.W.RideActive() then d.W.Drive.Remove(me) w:advance(4) end
-	r.W.Error("UI.Home", "Interface/AddOns/WarlockExpress/UI/Rider/Home.lua:88: bad argument #1 to 'format' (string expected, got nil) for " .. lock .. " of Les Gardiens")
+	r.W.Error("UI.Home", "Interface/AddOns/Wuber2/UI/Rider/Home.lua:88: bad argument #1 to 'format' (string expected, got nil) for " .. lock .. " of Les Gardiens")
 	w:chatFrom(other, "WTS summons Ratchet, whisper Marie", "CHANNEL", "Trade")
 	w:advance(20)
 	local v, text = sample(r, 6)

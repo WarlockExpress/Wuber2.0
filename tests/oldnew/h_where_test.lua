@@ -1,5 +1,5 @@
 -- The same messages as main: Simple mode's "Where to?" page and a driver the rider only knows from another driver's list. The
--- rider's WarlockExpress asks that driver, so that "Summon me" is there. The page asks as well: the one place where the engine reads a
+-- rider's Wuber2.0 asks that driver, so that "Summon me" is there. The page asks as well: the one place where the engine reads a
 -- screen (Net/RingRider.lua, whereScreen). Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
@@ -30,7 +30,7 @@ local function whereTo(lost) return function(w)
 	P.answer(w, r)
 	r:clickText(r.W.PlaceLabel(PLACE)) -- the tile
 	w:advance(1)
-	P.clickWords(r, "Summon me", "WExpressRequestButton")
+	P.clickWords(r, "Summon me", "Wuber2RequestButton")
 	w:advance(0.3)
 	eq(r.W.Booking.State().place, PLACE, "booked")
 	P.finish(w, d2, r, 11000, 5)

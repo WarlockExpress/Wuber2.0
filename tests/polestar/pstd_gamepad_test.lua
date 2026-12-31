@@ -1,6 +1,6 @@
 -- PST-01 part B (Polestar, a DECISION): with the game's Gamepad UI on (W.GamepadUI() true) four things of an addon get it
 -- blamed ("AddOn blocked") and can stop the controller: (a) click or mouse scripts on frames under the world map,
--- (b) a registered slash command, (c) windows in UISpecialFrames, (d) the addon opening the world map. With it on WarlockExpress
+-- (b) a registered slash command, (c) windows in UISpecialFrames, (d) the addon opening the world map. With it on Wuber2.0
 -- does none of them: clicks on its map pins and buttons come from GLOBAL_MOUSE_DOWN / GLOBAL_MOUSE_UP with the pointer over
 -- the frame; no slash command; no UISpecialFrames entry; W.Map.Open opens nothing. With it OFF everything is as before.
 -- The fake game's style is set in the client's prepare, before the addon loads (Commands and Window read it at load).
@@ -17,7 +17,7 @@ local function pad(on)
 	end
 end
 
--- a rider with Bob and the creator online and the map open on Bob, the cursor over a place, the WarlockExpress-only dim on
+-- a rider with Bob and the creator online and the map open on Bob, the cursor over a place, the Wuber2-only dim on
 local function drive(on)
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -26,7 +26,7 @@ local function drive(on)
 	T.goOnline(d, { price = 5000 })
 	w:advance(2)
 	r.W.db.mapOnly = true
-	if on then r.env.C_Map.OpenWorldMap(r.W.drivers["bob stone"].mapID) end -- the player opens the map (WarlockExpress itself does not with the Gamepad UI on)
+	if on then r.env.C_Map.OpenWorldMap(r.W.drivers["bob stone"].mapID) end -- the player opens the map (Wuber2.0 itself does not with the Gamepad UI on)
 	ok(r.W.Map.ShowDriver("bob stone") ~= nil)
 	w:advance(0.5)
 	local map = r.env.WorldMapFrame
@@ -54,7 +54,7 @@ end
 
 local function scripts(f) return f:GetScript("OnClick"), f:GetScript("OnMouseDown"), f:GetScript("OnMouseUp") end
 
-test("pstd gamepad on: pins and WarlockExpress's map buttons carry no click or mouse script, and the map's scroll container no click hook", function()
+test("pstd gamepad on: pins and Wuber2.0's map buttons carry no click or mouse script, and the map's scroll container no click hook", function()
 	local w, r, map = drive(true)
 	eq(r.W.GamepadUI(), true, "the fake style is on")
 	local pin = pinOf(map)
@@ -75,7 +75,7 @@ test("pstd gamepad on: pins and WarlockExpress's map buttons carry no click or m
 			end
 		end
 	end
-	ok(n >= 2, "the pin and the WarlockExpress-only pill were checked: " .. n)
+	ok(n >= 2, "the pin and the Wuber2-only pill were checked: " .. n)
 	local sc = map.ScrollContainer
 	local d1, d2 = sc:GetScript("OnMouseDown"), sc:GetScript("OnMouseUp")
 	eq(d1, nil, "no OnMouseDown hook on the scroll container") eq(d2, nil, "no OnMouseUp hook on the scroll container")
@@ -93,11 +93,11 @@ test("pstd gamepad off: pins and buttons have their click scripts; the map itsel
 	for _, f in ipairs(r.frames) do
 		if f:GetObjectType() == "Button" and f:GetScript("OnClick") and f:GetParent() == sc then pills = pills + 1 end
 	end
-	ok(pills >= 1, "a WarlockExpress map button has OnClick: " .. pills)
+	ok(pills >= 1, "a Wuber2.0 map button has OnClick: " .. pills)
 	T.clean(w)
 end)
 
-test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost frame at the pin) opens WarlockExpress on that driver; elsewhere nothing happens", function()
+test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost frame at the pin) opens Wuber2.0 on that driver; elsewhere nothing happens", function()
 	local w, r, map = drive(true)
 	local pin = pinOf(map)
 	ok(pin, "Bob's pin is on the map")
@@ -119,7 +119,7 @@ test("pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost f
 	-- a real click at the pin's point goes through whatever is topmost there
 	r:clickOn(pin)
 	w:advance(0.2)
-	eq(shown[1], "confirm:bob stone", "the click opens WarlockExpress on Confirm for that driver")
+	eq(shown[1], "confirm:bob stone", "the click opens Wuber2.0 on Confirm for that driver")
 	eq(#shown, 1, "once")
 	T.clean(w)
 end)
@@ -139,17 +139,17 @@ test("pstd gamepad on: a pin the pointer is over but another frame covers takes 
 	T.clean(w)
 end)
 
-test("pstd gamepad on: the WarlockExpress-only pill and the Ride here button work from the global mouse events", function()
+test("pstd gamepad on: the Wuber2-only pill and the Ride here button work from the global mouse events", function()
 	local w, r, map = drive(true)
 	local pill
 	for _, f in ipairs(r.frames) do
-		if f:GetObjectType() == "Button" and f.text and f.text.GetText and f.text:GetText() == "WarlockExpress only" then pill = f end
+		if f:GetObjectType() == "Button" and f.text and f.text.GetText and f.text:GetText() == "Wuber2.0 only" then pill = f end
 	end
 	ok(pill and H.visible(pill), "the pill is shown")
 	local before = r.W.db.mapOnly
 	r:clickOn(pill)
 	w:advance(0.2)
-	ok(r.W.db.mapOnly ~= before, "the click toggled WarlockExpress only")
+	ok(r.W.db.mapOnly ~= before, "the click toggled Wuber2.0 only")
 	local btn
 	for _, f in ipairs(r.frames) do
 		if f:GetObjectType() == "Button" and f.place and H.visible(f) then btn = f end
@@ -162,7 +162,7 @@ test("pstd gamepad on: the WarlockExpress-only pill and the Ride here button wor
 	T.clean(w)
 end)
 
-test("pstd gamepad off: a pin click still goes by OnClick and opens WarlockExpress on that driver", function()
+test("pstd gamepad off: a pin click still goes by OnClick and opens Wuber2.0 on that driver", function()
 	local w, r, map = drive(false)
 	local pin = pinOf(map)
 	ok(pin, "Bob's pin")
@@ -179,35 +179,35 @@ test("pstd gamepad off: a pin click still goes by OnClick and opens WarlockExpre
 	T.clean(w)
 end)
 
-test("pstd gamepad on: no /wx or /ride slash command; the key binding and the minimap button still open WarlockExpress", function()
+test("pstd gamepad on: no /w2 or /ride slash command; the key binding and the minimap button still open Wuber2.0", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(true) })
 	T.settle(w)
-	eq(r.env.SLASH_WEXPRESS1, nil, "SLASH_WEXPRESS1") eq(r.env.SLASH_WEXPRESS2, nil, "SLASH_WEXPRESS2")
-	local okc = pcall(r.slash, r, "/wx")
-	eq(okc, false, "/wx is not a command")
-	-- Bindings.xml's "Open or close WarlockExpress" key calls SlashCmdList["WEXPRESS"](""): the handler stays (no SLASH_ name: the chat box never runs it)
-	ok(type(r.env.SlashCmdList.WEXPRESS) == "function", "SlashCmdList.WEXPRESS stays for the key binding")
-	r.env.SlashCmdList.WEXPRESS("")
+	eq(r.env.SLASH_WUBER21, nil, "SLASH_WUBER21") eq(r.env.SLASH_WUBER22, nil, "SLASH_WUBER22")
+	local okc = pcall(r.slash, r, "/w2")
+	eq(okc, false, "/w2 is not a command")
+	-- Bindings.xml's "Open or close Wuber2.0" key calls SlashCmdList["WUBER2"](""): the handler stays (no SLASH_ name: the chat box never runs it)
+	ok(type(r.env.SlashCmdList.WUBER2) == "function", "SlashCmdList.WUBER2 stays for the key binding")
+	r.env.SlashCmdList.WUBER2("")
 	w:advance(0.2)
-	ok(r.env.WExpressFrame and r.env.WExpressFrame:IsShown(), "the key binding opens WarlockExpress")
-	r.env.SlashCmdList.WEXPRESS("")
+	ok(r.env.Wuber2Frame and r.env.Wuber2Frame:IsShown(), "the key binding opens Wuber2.0")
+	r.env.SlashCmdList.WUBER2("")
 	w:advance(0.2)
-	local btn = r.env.WExpressMinimapButton
+	local btn = r.env.Wuber2MinimapButton
 	ok(btn, "the minimap button exists")
 	r:click(btn)
 	w:advance(0.2)
-	ok(r.env.WExpressFrame:IsShown(), "the minimap button opens WarlockExpress")
+	ok(r.env.Wuber2Frame:IsShown(), "the minimap button opens Wuber2.0")
 	T.clean(w)
 end)
 
-test("pstd gamepad off: /wx and /ride are registered and work", function()
+test("pstd gamepad off: /w2 and /ride are registered and work", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(false) })
 	T.settle(w)
-	eq(r.env.SLASH_WEXPRESS1, "/wx") eq(r.env.SLASH_WEXPRESS2, "/wexpress")
-	ok(type(r.env.SlashCmdList.WEXPRESS) == "function", "SlashCmdList.WEXPRESS")
-	ok(r:slash("/wx") ~= nil or true)
+	eq(r.env.SLASH_WUBER21, "/w2") eq(r.env.SLASH_WUBER22, "/wuber2")
+	ok(type(r.env.SlashCmdList.WUBER2) == "function", "SlashCmdList.WUBER2")
+	ok(r:slash("/w2") ~= nil or true)
 	T.clean(w)
 end)
 
@@ -221,7 +221,7 @@ local function openWindows(w, r) -- returns the driver console module
 	w:advance(0.5)
 	r.W.UI.Bug.Open()
 	w:advance(0.5)
-	-- the driver's own window exists only when the WarlockExpress window offers no tabs: ask for it as that game would
+	-- the driver's own window exists only when the Wuber2.0 window offers no tabs: ask for it as that game would
 	local console = r.W.Driver
 	if console then
 		local i = 1
@@ -237,18 +237,18 @@ local function openWindows(w, r) -- returns the driver console module
 	return console
 end
 
-test("pstd gamepad on: WExpressFrame, WExpressBug and WExpressDriveFrame are not in UISpecialFrames", function()
+test("pstd gamepad on: Wuber2Frame, Wuber2Bug and Wuber2DriveFrame are not in UISpecialFrames", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(true) })
 	T.settle(w)
 	local console = openWindows(w, r)
 	ok(console, "the driver console was reached")
-	ok(r.env.WExpressFrame and r.env.WExpressBug and r.env.WExpressDriveFrame, "all three windows exist")
-	for _, n in ipairs({ "WExpressFrame", "WExpressBug", "WExpressDriveFrame" }) do eq(listed(r, n), false, n .. " is not listed") end
+	ok(r.env.Wuber2Frame and r.env.Wuber2Bug and r.env.Wuber2DriveFrame, "all three windows exist")
+	for _, n in ipairs({ "Wuber2Frame", "Wuber2Bug", "Wuber2DriveFrame" }) do eq(listed(r, n), false, n .. " is not listed") end
 	T.clean(w)
 end)
 
-test("pstd gamepad off: WExpressFrame, WExpressBug and WExpressDriveFrame are in UISpecialFrames, and Escape closes them", function()
+test("pstd gamepad off: Wuber2Frame, Wuber2Bug and Wuber2DriveFrame are in UISpecialFrames, and Escape closes them", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { prepare = pad(false) })
 	T.settle(w)
@@ -257,7 +257,7 @@ test("pstd gamepad off: WExpressFrame, WExpressBug and WExpressDriveFrame are in
 	-- (#303) an open Report a bug sheet holds its window's Escape slots (so Escape closes it alone): close it to see the list
 	r.W.UI.Bug.Close()
 	w:advance(0.5)
-	for _, n in ipairs({ "WExpressFrame", "WExpressBug", "WExpressDriveFrame" }) do ok(listed(r, n), n .. " is listed") end
+	for _, n in ipairs({ "Wuber2Frame", "Wuber2Bug", "Wuber2DriveFrame" }) do ok(listed(r, n), n .. " is listed") end
 	T.clean(w)
 end)
 

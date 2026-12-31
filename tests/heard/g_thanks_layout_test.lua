@@ -7,8 +7,8 @@ local test, eq, H = T.test, T.eq, T.H
 
 local function shoot(locale, cfg)
 	local keep = { H.textMetrics, H.TEXT_PIXELS, H.ALPHA_HOLD }
-	local lab, untag, said = H.ADDONS.WExpressLab, nil, {}
-	H.ADDONS.WExpressLab = H.root .. "/lab/WExpressLab" -- (as tools/layout-check.lua sets it: the tour takes the shots)
+	local lab, untag, said = H.ADDONS.Wuber2Lab, nil, {}
+	H.ADDONS.Wuber2Lab = H.root .. "/lab/Wuber2Lab" -- (as tools/layout-check.lua sets it: the tour takes the shots)
 	rawset(_G, "WUBER_THANKS_SHOTS", true)
 	local good, res = pcall(function()
 		local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
@@ -21,7 +21,7 @@ local function shoot(locale, cfg)
 		end })
 	end)
 	rawset(_G, "WUBER_THANKS_SHOTS", nil)
-	H.ADDONS.WExpressLab = lab
+	H.ADDONS.Wuber2Lab = lab
 	if type(untag) == "function" then untag() end
 	H.textMetrics, H.TEXT_PIXELS, H.ALPHA_HOLD = keep[1], keep[2], keep[3] -- (the layout run turns its own measure on)
 	if not good then error(res, 0) end
@@ -47,7 +47,7 @@ test("say thanks layout: the question and the line under it stay apart in Korean
 	shoot("koKR", { w = 2662, h = 2089, ui = 0.7353, scale = 2.2 })
 end)
 
-test("say thanks layout: the card fits on a small screen and at WarlockExpress's largest size", function()
+test("say thanks layout: the card fits on a small screen and at Wuber2.0's largest size", function()
 	shoot(nil, { w = 1366, h = 768, ui = 1, scale = 1 })
 	shoot(nil, { w = 1920, h = 1080, ui = 1, scale = 1.3 })
 end)

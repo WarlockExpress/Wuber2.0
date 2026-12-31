@@ -1,4 +1,4 @@
--- Version 3: a whisper that is only the place served is a request (DR.BareAsk) by every name the driver's own client and WarlockExpress
+-- Version 3: a whisper that is only the place served is a request (DR.BareAsk) by every name the driver's own client and Wuber2.0
 -- know, in every language of the game; with a please too. A friend's is not, in any of them.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

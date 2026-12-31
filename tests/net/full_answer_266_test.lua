@@ -14,7 +14,7 @@ local function lists(r)
 	return r.W.drivers[key] ~= nil and not r.W.IsHidden(key)
 end
 
--- The driver whispers her D (a plain question from the rider, answered). The rider forgets everything, leaves her WarlockExpress
+-- The driver whispers her D (a plain question from the rider, answered). The rider forgets everything, leaves her Wuber2.0
 -- names and opens the window ago s after that question (5 or more). Seconds from then until she lists the driver.
 local function forgetful(seed, faction, ago)
 	local w = T.newWorld({ seed = seed, realm = H.FOUNDER_REALM })

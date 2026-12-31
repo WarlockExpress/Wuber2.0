@@ -17,7 +17,7 @@ end
 
 test("clicks sheets: a login tip over a heard seller's Whisper button takes its own clicks", function()
 	local w, c = C.heard({})
-	ok(H.visible(c.env.WExpressHeardButton), "the invisible button is up")
+	ok(H.visible(c.env.Wuber2HeardButton), "the invisible button is up")
 	c.W.Mod("UI.Tips").ShowNow()
 	ok(H.visible(c.W.Mod("UI.Tips").Card()), "the tip is up")
 	looks(w, c, "the tip up")
@@ -69,7 +69,7 @@ end
 
 test("clicks sheets: every sheet and page of the Drive tab over the big button and the advert button takes its own clicks", function()
 	local w, d, v = C.drive({}, true)
-	local W, advert, big = d.W, d.env.WExpressAdvertButton, d.env.WExpressDriveButton
+	local W, advert, big = d.W, d.env.Wuber2AdvertButton, d.env.Wuber2DriveButton
 	local function whole(when)
 		local all, got = O.reach(d, v.advert, advert)
 		ok(all > 0 and got == all, when .. ": the advert button (" .. got .. " of " .. all .. ")")

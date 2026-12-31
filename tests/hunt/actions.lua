@@ -11,7 +11,7 @@ return function(Hunt)
 local U = dofile("tests/hunt/lib/universal_util.lua")
 local H, S = U.H, U.S
 
--- THIS STANDS IN FOR THE GAME'S CLAMP. WarlockExpress sets SetClampedToScreen(true) on WExpressFrame (UI/Window.lua:415) with the handset's
+-- THIS STANDS IN FOR THE GAME'S CLAMP. Wuber2.0 sets SetClampedToScreen(true) on Wuber2Frame (UI/Window.lua:415) with the handset's
 -- clamp insets (UI/Phone.lua:334: bezel 8, status bar 26 + bezel on top, home strip 15 + bezel below), so the real client never
 -- leaves the window hanging off the screen after a scale or a fold. The fake game only stores the flag (tests/harness.lua:1692),
 -- so after every action the window is moved to the nearest place where the whole handset is on screen (top left wins when the
@@ -20,7 +20,7 @@ local CLAMP_L, CLAMP_R, CLAMP_T, CLAMP_B = 8, 8, 34, 23
 local function clampWindow(ctx)
 	pcall(function()
 		local c = ctx.me
-		local wf = c and c.alive and rawget(c.env, "WExpressFrame")
+		local wf = c and c.alive and rawget(c.env, "Wuber2Frame")
 		local ui = c and c.env.UIParent
 		if not (wf and ui and S[wf] and S[wf].shown) then return end
 		if wf:GetNumPoints() ~= 1 then return end
@@ -111,10 +111,10 @@ A{ id = "phone", weight = 8,
 		local c = client(ctx)
 		if not c then return "phone: no window" end
 		if a.how == "minimap" then
-			local b = c.env.WExpressMinimapButton
-			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/wx") end
-		elseif a.how == "ride" then pcall(c.slash, c, "/wexpress")
-		else pcall(c.slash, c, "/wx") end
+			local b = c.env.Wuber2MinimapButton
+			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/w2") end
+		elseif a.how == "ride" then pcall(c.slash, c, "/wuber2")
+		else pcall(c.slash, c, "/w2") end
 		ctx:advance(0.5)
 		return "phone via " .. a.how
 	end }
@@ -210,9 +210,9 @@ A{ id = "type", weight = 6,
 		return "type #" .. a.sample .. (a.enter and " + Enter" or "") .. (ok and "" or " (not possible)")
 	end }
 
-local SLASH = { "/wx", "/wexpress", "/wx drive", "/wx drive on", "/wx drive off", "/wx drive price 60", "/wx drive price 1g",
-	"/wx drive dest Undercity", "/wx drive dest auto", "/wx price 75", "/wx ping", "/wx map", "/wx minimap", "/wx status",
-	"/wx test", "/wx tips", "/wx tips off", "/wx bug", "/wx help", "/wx settings", "/wx nonsense", "/wx emblem" }
+local SLASH = { "/w2", "/wuber2", "/w2 drive", "/w2 drive on", "/w2 drive off", "/w2 drive price 60", "/w2 drive price 1g",
+	"/w2 drive dest Undercity", "/w2 drive dest auto", "/w2 price 75", "/w2 ping", "/w2 map", "/w2 minimap", "/w2 status",
+	"/w2 test", "/w2 tips", "/w2 tips off", "/w2 bug", "/w2 help", "/w2 settings", "/w2 nonsense", "/w2 emblem" }
 A{ id = "slash", weight = 5,
 	pick = function(ctx, rng) if not client(ctx) then return nil end return { n = rng:int(#SLASH) } end,
 	run = function(ctx, a)
@@ -319,7 +319,7 @@ A{ id = "driver_online", weight = 3,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, a.on and "/wx drive on" or "/wx drive off")
+		pcall(p.slash, p, a.on and "/w2 drive on" or "/w2 drive off")
 		ctx:advance(3)
 		return a.on and "a driver goes online" or "a driver goes offline"
 	end }
@@ -329,7 +329,7 @@ A{ id = "driver_price", weight = 2,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, "/wx drive price " .. a.price .. "s")
+		pcall(p.slash, p, "/w2 drive price " .. a.price .. "s")
 		ctx:advance(8)
 		return "driver changes price to " .. a.price .. "s"
 	end }

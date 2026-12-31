@@ -1,4 +1,4 @@
--- (job 2893) the probe's labels part, run in the fake game (needs the WExpressProbe addon folder with P.LABELS in its Data.lua: WUBER_PROBE_DIR, or ../WExpressProbe;
+-- (job 2893) the probe's labels part, run in the fake game (needs the Wuber2Probe addon folder with P.LABELS in its Data.lua: WUBER_PROBE_DIR, or ../Wuber2Probe;
 -- the addon is developer-only and is not in this repository, as in tests/rec/probe_test.lua part B, which defines T.probePlayAuto when it finds the folder).
 -- Without the folder one test says so and passes: the learner itself is tested in tests/r55/probe_labels_test.lua.
 local T = ...
@@ -9,19 +9,19 @@ local PI = assert(loadfile(ROOT .. "/tools/rec/probe-import.lua"))("--lib")
 
 if not T.probePlayAuto then
 		-- guard: a notice that the dev-only addon folder is absent; it asserts nothing
-	test("labels run: skipped (the WExpressProbe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
+	test("labels run: skipped (the Wuber2Probe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
 	return
 end
 
 -- guard: infra (a test of tests/lib/probe_learn.lua, tools and the fake game; proved with failing-first --base-tools)
-test("labels run: /probe run auto records WarlockExpress's strings at 2-3 scales with each method under pcall, and the importer replays them", function()
+test("labels run: /probe run auto records Wuber2.0's strings at 2-3 scales with each method under pcall, and the importer replays them", function()
 	local w = T.newWorld()
 	local c, run = T.probePlayAuto(w)
 	local d = run.p.labels
 	ok(d, "the labels probe ran: " .. tostring(run.ran and run.ran.labels and run.ran.labels.err))
 	ok(not d.err, "no error: " .. tostring(d.err))
 	ok(#d.scales >= 2 and #d.scales <= 3, "2-3 scales")
-	ok(d.hash:match("^%x%x%x%x%x%x%x%x$"), "a hash of WarlockExpress's words")
+	ok(d.hash:match("^%x%x%x%x%x%x%x%x$"), "a hash of Wuber2.0's words")
 	for _, m in ipairs({ "GetStringWidth", "GetUnboundedStringWidth", "IsTruncated", "GetNumLines" }) do eq(type(d.caps[m]), "boolean", m .. " is recorded as there or not") end
 	ok(#d.rows > 0, "rows")
 	for i = 1, math.min(#d.rows, 50) do

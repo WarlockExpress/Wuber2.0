@@ -58,7 +58,7 @@ test("rider closed after accept: control: dropped from the group (N busy) still 
 	T.clean(w)
 end)
 
--- The driver took the rider from their chat whisper (invited, in the group) before the rider's WarlockExpress request reached it;
+-- The driver took the rider from their chat whisper (invited, in the group) before the rider's Wuber2.0 request reached it;
 -- that request then lands while the driver is paused or closed. It is for a rider the driver already serves: no N closed.
 local function chatTaken(w, d, r)
 	local DR = d.W.Drive

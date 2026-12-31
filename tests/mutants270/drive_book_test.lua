@@ -1,4 +1,4 @@
--- Mutant-killing tests for WarlockExpress/Drive/Book.lua (WarlockExpress 2.7.0, L2).
+-- Mutant-killing tests for Wuber2/Drive/Book.lua (Wuber2.0 2.7.0, L2).
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

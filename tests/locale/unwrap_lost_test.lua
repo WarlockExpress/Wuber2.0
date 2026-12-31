@@ -19,7 +19,7 @@ local tool = T.dir .. "/../tools/unwrap-check.py"
 local repoBase = T.dir .. "/out/unwrap-lost-selftest"
 local repo = repoBase
 local runNo = 0
-local FILE = "WarlockExpress/Drive/Ready.lua"
+local FILE = "Wuber2/Drive/Ready.lua"
 
 local python
 local function py()
@@ -46,7 +46,7 @@ end
 local function fresh(base)
 	runNo = runNo + 1
 	repo = repoBase .. "/r" .. tostring(os.time()) .. "-" .. tostring(math.floor(os.clock() * 1000000)) .. "-" .. runNo
-	for _, d in ipairs({ repoBase, repo, repo .. "/WarlockExpress", repo .. "/WarlockExpress/Drive" }) do
+	for _, d in ipairs({ repoBase, repo, repo .. "/Wuber2", repo .. "/Wuber2/Drive" }) do
 		sh(windows and ('mkdir "' .. native(d) .. '" 2>nul') or ('mkdir -p "' .. d .. '"'))
 	end
 	git("init -q")

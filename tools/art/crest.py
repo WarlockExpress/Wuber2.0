@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Cuts the crest (the gold shield and the portal, no wordmark) out of the WarlockExpress logo as a round game texture.
+"""Cuts the crest (the gold shield and the portal, no wordmark) out of the Wuber2.0 logo as a round game texture.
 
     python tools/art/crest.py <in.png> <size> <out.tga> [--box x:y:w]
-    python tools/art/crest.py brand/Wuberlogo-square-512.png 128 WarlockExpress/Media/crest.tga
+    python tools/art/crest.py brand/Wuberlogo-square-512.png 128 Wuber2/Media/crest.tga
 
 --box is the square taken from the picture: its top-left corner (x, y) and its width w, in the picture's pixels
 (default DEFAULT_BOX, picked from the previews for brand/Wuberlogo-square-512.png). The square is resized to

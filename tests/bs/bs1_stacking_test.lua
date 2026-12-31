@@ -15,7 +15,7 @@ local function openApp(w, c)
 	w:advance(3)
 end
 
--- the pages that show now (a WarlockExpress tab body, Settings, Help)
+-- the pages that show now (a Wuber2.0 tab body, Settings, Help)
 local function shownPages(c)
 	local UI, out = c.W.UI, {}
 	for _, name in ipairs({ "Ride", "Trips", "Drive" }) do
@@ -53,7 +53,7 @@ test("bs1 a: Trips -> Settings -> Back: one page at a time, nothing over the che
 	onlyPage(c, "tab:Trips", "after back")
 end)
 
-test("bs1 b: Options > AddOns > Open WarlockExpress settings: Settings only, the chevron above the game's Options window", function()
+test("bs1 b: Options > AddOns > Open Wuber2.0 settings: Settings only, the chevron above the game's Options window", function()
 	local w = T.newWorld()
 	local optPanel
 	local c = T.rider(w, T.ANITA, {
@@ -74,19 +74,19 @@ test("bs1 b: Options > AddOns > Open WarlockExpress settings: Settings only, the
 	c.W.UI.Toggle(false)
 	w:advance(1)
 	local cat = c.settingsCats[1]
-	ok(cat and cat.frame, "the WarlockExpress Options category is registered")
+	ok(cat and cat.frame, "the Wuber2.0 Options category is registered")
 	optPanel:Show()
 	cat.frame:Show()
 	cat.frame.openBtn:Click()
 	w:advance(1)
 	ok(c.W.UI.IsShown(), "the window opens")
 	ok(c.W.UI.SettingsShown(), "on Settings")
-	onlyPage(c, "settings", "Options -> Open WarlockExpress settings")
+	onlyPage(c, "settings", "Options -> Open Wuber2.0 settings")
 	local back = chevron(c)
 	topmost.assertTopmost(H, c, back, "the back chevron with the game's Options window open")
 	eq(c:clickOn(back), back, "the click lands on the chevron, not on the Options window")
 	w:advance(1)
-	ok(c.W.UI.IsShown(), "back leaves Settings and WarlockExpress stays")
+	ok(c.W.UI.IsShown(), "back leaves Settings and Wuber2.0 stays")
 	onlyPage(c, "tab:Trips", "after back")
 	c:clickOn(c.W.UI.state.gear)
 	w:advance(1)
@@ -118,7 +118,7 @@ end)
 -- (a known red until 3.0.0: the tip was a sheet over the cog, and the click on the cog only shut the tip. It stands beside the window now.)
 test("bs1 d: a tip that is up when Settings opens (the cog): nothing of it covers the back chevron", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true } } })
 	T.settle(w)
 	local Tips = c.W.Mod("UI.Tips")
 	openApp(w, c)

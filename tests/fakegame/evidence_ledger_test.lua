@@ -1,7 +1,7 @@
 -- The evidence ledger (job 2882): tests/fixtures/client/rules.lua, tests/lib/evidence.lua, H.rule in tests/harness.lua, tools/evidence-report.lua.
 -- Why it exists: the fake game's rules for B1 (back arrows, file ids), B7 (hit order under a clipping ancestor), B3, B10 ... were GUESSES that looked like
 -- facts, and a green test run said nothing about it. The ledger says, per rule, how well it is known and which tests lean on it. Nothing is "measured"
--- until a WExpressProbe fixture with source = "game" feeds it; the synthetic stand-in and the simulator's fixtures never count.
+-- until a Wuber2Probe fixture with source = "game" feeds it; the synthetic stand-in and the simulator's fixtures never count.
 local T = ...
 local H, test, eq, ok = T.H, T.testOutside or T.test, T.eq, T.ok
 
@@ -78,7 +78,7 @@ end)
 -- guard: infra (a fixture marked source = "game" is what flips a rule to measured, with that fixture's build)
 test("ledger: a fixture marked game flips the rules it feeds to measured, with its build", function()
 	withLearned(function()
-		local fx = { format = 1, kind = "probe", source = "game", build = "71139", fileIds = { ["interface\\addons\\warlockexpress\\media\\x.tga"] = 4242 } }
+		local fx = { format = 1, kind = "probe", source = "game", build = "71139", fileIds = { ["interface\\addons\\wuber2\\media\\x.tga"] = 4242 } }
 		L.note(fx, "test-game-fixture")
 		local rows = E.rows(assert(E.load(RULES)), E.learned)
 		local row = byId(rows, "tex.file-id")
@@ -119,9 +119,9 @@ test("ledger: a rule with no evidence field fails the check, a hand-written meas
 	ok(out:find("PROBLEM rule x.no-evidence: no evidence field", 1, true), "the report prints the problem: " .. out:sub(1, 300))
 end)
 
--- guard: infra (staleness, patch detection layer 2: the newest game fixture's build against the build in the newest WExpressProbe.lua)
+-- guard: infra (staleness, patch detection layer 2: the newest game fixture's build against the build in the newest Wuber2Probe.lua)
 test("ledger: a fixture on build 71037 against a probe SavedVariables on 71139 prints STALE", function()
-	local saved = [[WExpressProbeDB = { on = true, runs = {
+	local saved = [[Wuber2ProbeDB = { on = true, runs = {
 		{ id = "20261125-100000", epoch = 1000, build = "71037" },
 		{ id = "20261126-100000", epoch = 2000, build = "71139" },
 	} }]]
@@ -138,16 +138,16 @@ test("ledger: a fixture on build 71037 against a probe SavedVariables on 71139 p
 		ok(E.staleness("71139", "71139"):match("^OK"), "same build is OK")
 	end)
 	ok(E.staleness(nil, "71139"):find("NO GAME FIXTURE", 1, true), "no game fixture is said, not called OK")
-	local none, why = E.probeBuild("WExpressProbeDB = { runs = {} }")
+	local none, why = E.probeBuild("Wuber2ProbeDB = { runs = {} }")
 	eq(none, nil, "no run, no build") ok(why, "and says why")
 	-- the tool end to end: a folder with one game fixture on 71037, the installed build given as 71139; then a WTF folder with no probe file
 	mkdirp(OUT .. "/ledger/fx")
-	writeFile(OUT .. "/ledger/fx/game-probe-test.lua", 'return { format = 1, kind = "probe", source = "game", build = "71037", fileIds = { ["interface\\\\addons\\\\warlockexpress\\\\x.tga"] = 1 } }')
+	writeFile(OUT .. "/ledger/fx/game-probe-test.lua", 'return { format = 1, kind = "probe", source = "game", build = "71037", fileIds = { ["interface\\\\addons\\\\wuber2\\\\x.tga"] = 1 } }')
 	local exe, tool = '"' .. luaExe() .. '" "' .. ROOT .. '/tools/evidence-report.lua"', nil
 	local out = run(exe .. ' --check-build --build 71139 --fixtures "' .. OUT .. '/ledger/fx"')
 	ok(out:find("STALE: client facts are for build 71037, installed client is 71139", 1, true), "tool output: " .. out:sub(-400))
 	local out2 = run(exe .. ' --check-build --fixtures "' .. OUT .. '/ledger/fx" --wtf "' .. OUT .. '/ledger/no-such-wtf"')
-	ok(out2:find("no WExpressProbe.lua found", 1, true) and out2:find("UNKNOWN", 1, true), "an absent probe file is said: " .. out2:sub(-300))
+	ok(out2:find("no Wuber2Probe.lua found", 1, true) and out2:find("UNKNOWN", 1, true), "an absent probe file is said: " .. out2:sub(-300))
 end)
 
 -- guard: the warning we lacked before run 1: the tests of the B1 / B7 fixes lean on rules that were guesses (it reads what the ledger would have printed)

@@ -18,7 +18,7 @@ local function sent(w, from, kind, to)
 end
 
 -- o: class (of the two clickers), can (they know the summoning spell), old (they are on Ana's list from an evening before), app (with their
--- own WarlockExpress, as the list has it), sends (their messages do leave), open (false: Ana stays closed), crewRule (false: she needs nobody),
+-- own Wuber2.0, as the list has it), sends (their messages do leave), open (false: Ana stays closed), crewRule (false: she needs nobody),
 -- level, no group (later)
 local function world(o)
 	local w = T.newWorld()
@@ -57,7 +57,7 @@ local function open(w, ana)
 	w:advance(10)
 end
 local function texts(c)
-	local b, m = c.env.WExpressDriveButton, c.env.WExpressDriveMini
+	local b, m = c.env.Wuber2DriveButton, c.env.Wuber2DriveMini
 	if not (b and b:IsVisible()) then return nil, nil, "" end
 	local out = {}
 	for _, k in ipairs({ "pause", "close", "skip", "gift", "stop", "main" }) do
@@ -119,10 +119,10 @@ local function reload(w, c)
 	c.crewRule, w:player(n).knowsRitual = true, false
 	return c
 end
-local function cards(c) return c.env.WExpressCrewOffer and c.env.WExpressCrewOffer:IsVisible() and 1 or 0 end
+local function cards(c) return c.env.Wuber2CrewOffer and c.env.Wuber2CrewOffer:IsVisible() and 1 or 0 end
 
 for _, app in ipairs({ true, false }) do
-	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own WarlockExpress): asked once by itself, one Yes, and they click", function()
+	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own Wuber2.0): asked once by itself, one Yes, and they click", function()
 		local w, ana, bob, cam = world({ old = true, app = app })
 		local D = ana.W.Drive
 		local said = #ana.chat

@@ -1,4 +1,4 @@
--- Version 3, the last polish of Express Eats: the list of the Mages on its page, an order that has ended leads on, and an order that did not
+-- Version 3, the last polish of Wuber2.0 Eats: the list of the Mages on its page, an order that has ended leads on, and an order that did not
 -- go out is told in a player's words. A buyer's own clicks. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, the word rule on three rider screens: nobody online, waiting for the portal, ride ended unpaid. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, the word rule on three rider screens: nobody online, waiting for the portal, ride ended unpaid. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local parts = assert(loadfile(H.root .. "/tests/v3_home/parts.lua"))(H) -- (3.0.0: Home's parts by their old names)
@@ -38,7 +38,7 @@ local function any(r, text)
 	return #r:findText(text, false, true) > 0
 end
 
--- (3.0.0) "Searching..." until WarlockExpress has listened for a while; only then is it said that nobody is there
+-- (3.0.0) "Searching..." until Wuber2.0 has listened for a while; only then is it said that nobody is there
 local function untilListened(w, r)
 	for _ = 1, 60 do if not r.W.NotListenedYet() then return end w:advance(1) end
 	error("still searching after a minute")
@@ -194,12 +194,12 @@ test("v24 words b: 6 ride ended unpaid: the two short sentences, and the mail li
 	ok(T.H.visible(scr.unpaidText), "the unpaid card's words show")
 	ok(any(r, "Not paid, so no level progress."), "the first sentence: " .. T.list(r:visibleTexts()):sub(1, 400))
 	ok(any(r, "Drivers can block riders who don't pay."), "the second sentence")
-	ok(not any(r, "Not paid through WarlockExpress"), "the old sentence is gone")
+	ok(not any(r, "Not paid through Wuber2.0"), "the old sentence is gone")
 	ok(not any(r, "leave without paying"), "and the old warning")
 	local text = scr.unpaidText:GetText() or ""
 	local a = text:find("Not paid, so no level progress.", 1, true)
 	local b = text:find("Drivers can block riders who don't pay.", 1, true)
-	local c = text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject WarlockExpress.", 1, true)
+	local c = text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject Wuber2.0.", 1, true)
 	ok(a and b and c and a < b and b < c, "the mail line follows the two sentences: " .. text)
 	r.W.ride = ride({ unpaid = true, price = 0 })
 	r.W.Fire("RIDE")

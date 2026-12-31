@@ -1,26 +1,26 @@
--- #202 Lab Auto check BACK-REAL (lab/WExpressLab/AutoSteps7.lua): on Settings (from Ride and from the Drive cog) and on Your crew the topmost
--- mouse-enabled WarlockExpress frame at the back arrow's centre must BE the arrow; the OnClick of that frame must put the page away.
--- Run in the fake game, whose GetTexture() gives file ids like the real client. WarlockExpress Lab is never shipped.
+-- #202 Lab Auto check BACK-REAL (lab/Wuber2Lab/AutoSteps7.lua): on Settings (from Ride and from the Drive cog) and on Your crew the topmost
+-- mouse-enabled Wuber2.0 frame at the back arrow's centre must BE the arrow; the OnClick of that frame must put the page away.
+-- Run in the fake game, whose GetTexture() gives file ids like the real client. Wuber2.0 Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoSteps7.lua") then
 	test("lab backreal: AutoSteps7.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local SCREENS = { "a_backreal_ride", "a_backreal_drive", "a_backreal_crew", "a_backreal_last" }
 
 local function autoRun(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	c.env.IsInGuild = function() return true end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	W.UI.Toggle(true)
@@ -61,7 +61,7 @@ test("lab backreal: BACK-REAL says look when the header strip covers the arrow a
 	local find, repl = "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)"
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WarlockExpress" or not f:gsub("\\", "/"):find("UI/Window.lua", 1, true) then return text end
+		if addon ~= "Wuber2" or not f:gsub("\\", "/"):find("UI/Window.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in Window.lua") end
 		hit = true

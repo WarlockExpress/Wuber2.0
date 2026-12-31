@@ -16,11 +16,11 @@ local function openDriver(w, name, adv)
 	d.W.UI.ShowDrive("console")
 	w:advance(0.5)
 	d.W.Driver.RefreshNow()
-	local mini = d.env.WExpressDriveMini
+	local mini = d.env.Wuber2DriveMini
 	if d.W.Drive.Button then
 		d.W.Drive.Button.docked = nil
 		d.W.Drive.Button.Floating = function() return true end
-		local b = d.W.Drive.button or d.env.WExpressDriveButton
+		local b = d.W.Drive.button or d.env.Wuber2DriveButton
 		if b then
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", d.env.UIParent, "TOPLEFT", 20, -20)

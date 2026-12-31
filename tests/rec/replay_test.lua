@@ -1,5 +1,5 @@
 -- Tests of the flight recorder's replay engine (tests/lib/rec_replay.lua): a session recorded in the
--- fake game with the recorder loaded, replayed with WarlockExpress alone, shows what it showed when recorded;
+-- fake game with the recorder loaded, replayed with Wuber2.0 alone, shows what it showed when recorded;
 -- a changed expectation is caught; odd rows replay without a Lua error; every committed fixture
 -- replays (a "sim" one fully, a "game" one against tests/fixtures/rec/known-gaps.lua).
 -- Loaded by tests/run.lua with its helper table T.
@@ -15,7 +15,7 @@ end
 local ROCKS = "Wuber Rocks"
 local NODES = { { name = "Thunder Bluff, Mulgore", type = "CURRENT" }, { name = "Orgrimmar, Durotar", type = "REACHABLE", cost = 50 } }
 
--- The story (on the rider Wuber Rocks): login, /rec on, open WarlockExpress, another tab and back, a driver
+-- The story (on the rider Wuber Rocks): login, /rec on, open Wuber2.0, another tab and back, a driver
 -- comes online in Orgrimmar, the flight map opens at Thunder Bluff (the bird card shows: see
 -- tests/r26_f_bird_tb.lua), closes, /rec off.
 local function story(w, add)
@@ -23,7 +23,7 @@ local function story(w, add)
 	local r = add(ROCKS, { spot = "Thunder Bluff", class = "MAGE", money = 100000, screenW = 1365, screenH = 768 })
 	r:slash("/rec on")
 	w:advance(15)
-	r:slash("/wx")
+	r:slash("/w2")
 	w:advance(3)
 	ok(r.W.UI.SelectTab("Trips"), "the Trips tab")
 	w:advance(2)
@@ -177,7 +177,7 @@ test("rec: replay of the conformance scenes (login, reload, group, summon, trade
 	local kinds = {}
 	-- the events the corrected fake makes more of by itself (a trade's two TRADE_CLOSED, CANCEL_SUMMON on
 	-- leaving, a summon's zone-only or loading-screen arrival, the login's late channels and zone): each
-	-- recorded row reaches WarlockExpress exactly once, and nothing the recording lacks
+	-- recorded row reaches Wuber2.0 exactly once, and nothing the recording lacks
 	local ONCE = { "TRADE_CLOSED", "CANCEL_SUMMON", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "CHANNEL_UI_UPDATE",
 		"GROUP_LEFT", "GROUP_JOINED", "PLAYER_MONEY", "CHAT_MSG_SYSTEM", "CHAT_MSG_CHANNEL_NOTICE" }
 	for i, fx in ipairs(list) do
@@ -191,11 +191,11 @@ test("rec: replay of the conformance scenes (login, reload, group, summon, trade
 		end
 		ok(rep.channels.game == 5, "the game's five channels from the channels snapshot (" .. tostring(rep.channels.game) .. ")")
 		ok(rep.settings and #rep.settings.set == 0 and rep.settings.same > 0,
-			"the recorded settings are WarlockExpress's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
+			"the recorded settings are Wuber2.0's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
 		local recorded = {}
 		for _, e in ipairs(fx.events) do recorded[e.e] = (recorded[e.e] or 0) + 1 end
 		for _, e in ipairs(ONCE) do
-			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached WarlockExpress once per recorded row")
+			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached Wuber2.0 once per recorded row")
 		end
 		if rep.boot then
 			boots = boots + 1

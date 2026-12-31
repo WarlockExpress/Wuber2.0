@@ -30,7 +30,7 @@ local function entry(over)
 	return d
 end
 
--- Bob drives (online), WarlockExpress rides with the map open on Bob: pins[1] is Bob's (tests/dec/dec_j_maptaint_test.lua's setup)
+-- Bob drives (online), Wuber2.0 rides with the map open on Bob: pins[1] is Bob's (tests/dec/dec_j_maptaint_test.lua's setup)
 local function bobMap()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -46,7 +46,7 @@ local function bobMap()
 end
 
 local function windowShown(r)
-	local f = r.env.WExpressFrame
+	local f = r.env.Wuber2Frame
 	return f ~= nil and f:IsShown() == true
 end
 
@@ -272,7 +272,7 @@ test("ui.map.pins: an online driver's pin grows under the cursor, tells the driv
 	near(pin:GetScale(), before, "leave: back to size")
 	w:advance(1)
 	eq(#r:findText("Click to request", false, true), 0, "the tip is gone")
-	ok(not r.env.WExpressTip:IsShown(), "and its card")
+	ok(not r.env.Wuber2Tip:IsShown(), "and its card")
 	T.clean(w)
 end)
 
@@ -293,10 +293,10 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.map.pins: clicking an open driver's pin opens Confirm on that driver", function()
 	local w, r, pin = bobMap()
-	ok(not windowShown(r), "control: WarlockExpress starts shut")
+	ok(not windowShown(r), "control: Wuber2.0 starts shut")
 	r:clickOn(pin)
 	w:advance(3) -- the first open plays a splash (tests/run.lua openConfirm)
-	ok(windowShown(r), "WarlockExpress opened")
+	ok(windowShown(r), "Wuber2.0 opened")
 	ok(#r:findText("^Summon me") > 0, "on the Confirm screen (its Request pill)") -- run.lua clickRequest
 	T.clean(w)
 end)

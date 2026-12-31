@@ -1,31 +1,31 @@
--- Lab bar "Channels check" (lab/WExpressLabBar/ChanCheck.lua): one read-only look at the joined channels. It tells in plain lines
--- whether General, Trade and Services (or Local Defense) hold the lowest numbers, WarlockExpress's own channel is joined after them,
--- WarlockExpress is off WuberNet and no test channel is joined. It asks the game only for its channel list: no join, leave, swap,
+-- Lab bar "Channels check" (lab/Wuber2LabBar/ChanCheck.lua): one read-only look at the joined channels. It tells in plain lines
+-- whether General, Trade and Services (or Local Defense) hold the lowest numbers, Wuber2.0's own channel is joined after them,
+-- Wuber2.0 is off WuberNet and no test channel is joined. It asks the game only for its channel list: no join, leave, swap,
 -- probe, name lookup or send, and nothing in chat (Streaming settings on or off).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") or not H.exists(BAR_DIR .. "/ChanCheck.lua") then
-	test("lab channels check: WExpressLab or ChanCheck.lua not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") or not H.exists(BAR_DIR .. "/ChanCheck.lua") then
+	test("lab channels check: Wuber2Lab or ChanCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
-H.ADDONS.WExpressLabBar = BAR_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
+H.ADDONS.Wuber2LabBar = BAR_DIR
 
 local function loadFile(c, name)
 	local chunk = assert(loadfile(BAR_DIR .. "/" .. name))
 	setfenv(chunk, c.env)
-	chunk("WExpressLabBar", {})
+	chunk("Wuber2LabBar", {})
 end
 
 local function client(withBar)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+		addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	loadFile(c, "ChanCheck.lua")
 	if withBar then
@@ -65,7 +65,7 @@ local function press(c)
 	local frame = c.env.DEFAULT_CHAT_FRAME
 	local origAdd = frame and frame.AddMessage
 	if frame then frame.AddMessage = function(...) chat = chat + 1; if origAdd then return origAdd(...) end end end
-	local res = c.env.WExpressLabChanCheck.run()
+	local res = c.env.Wuber2LabChanCheck.run()
 	return res, calls, chat
 end
 
@@ -100,7 +100,7 @@ end)
 
 test("lab channels check: Streaming settings on, still reads only and prints to the Lab box, not to chat", function()
 	local w, c = client(true)
-	local W = c.env.WExpressLab.W()
+	local W = c.env.Wuber2Lab.W()
 	W.db.streamHide = true
 	W.db.streamMark = true
 	setChannels(c, GOOD)
@@ -108,19 +108,19 @@ test("lab channels check: Streaming settings on, still reads only and prints to 
 	ok(res.ok, all(res))
 	eq(chat, 0, "nothing in chat with Streaming on")
 	eq(#calls, 0, "no calls: " .. table.concat(calls, ","))
-	local box = c.env.WExpressLabChanCheckBox
+	local box = c.env.Wuber2LabChanCheckBox
 	ok(box and box:IsShown(), "the Lab box is shown")
 	ok(box.text:GetText():find("hold the lowest numbers", 1, true), "the box says it")
-	c.env.WExpressLabChanCheck.run()
+	c.env.Wuber2LabChanCheck.run()
 	ok(not box:IsShown(), "pressing again closes the box")
 end)
 
-test("lab channels check: WarlockExpress's channel before the game's own is a warning with the one thing to do", function()
+test("lab channels check: Wuber2.0's channel before the game's own is a warning with the one thing to do", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "WuberRideH" }, { 3, "Trade - City" }, { 4, "LocalDefense - Durotar" } })
 	local res = press(c)
 	ok(not res.ok, "not green")
-	local l = lineWith(res, "WarlockExpress's channel WuberRideH is number 2")
+	local l = lineWith(res, "Wuber2.0's channel WuberRideH is number 2")
 	ok(l and not l.ok, "names the channel and its number: " .. all(res))
 	ok(l.text:find("tell Claude", 1, true), "says what to do")
 end)
@@ -133,7 +133,7 @@ test("lab channels check: a channel of the player's own before General and Trade
 	ok(l and not l.ok, all(res))
 end)
 
-test("lab channels check: no channel of WarlockExpress's own joined is a warning", function()
+test("lab channels check: no channel of Wuber2.0's own joined is a warning", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" } })
 	local res = press(c)
@@ -148,11 +148,11 @@ test("lab channels check: WuberNet joined is a warning", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" }, { 3, "LocalDefense - Durotar" }, { 4, "WuberRideH" }, { 5, "WuberNet" } })
 	local res = press(c)
-	local l = lineWith(res, "WarlockExpress is on WuberNet (number 5)")
+	local l = lineWith(res, "Wuber2.0 is on WuberNet (number 5)")
 	ok(l and not l.ok, all(res))
-	ok(lineWith(res, "WuberRideH 4").ok, "WuberNet is not counted as WarlockExpress's own channel: " .. all(res))
+	ok(lineWith(res, "WuberRideH 4").ok, "WuberNet is not counted as Wuber2.0's own channel: " .. all(res))
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" }, { 3, "LocalDefense - Durotar" }, { 4, "WuberNet" } })
-	c.env.WExpressLabChanCheckBox:Hide()
+	c.env.Wuber2LabChanCheckBox:Hide()
 	local res2 = press(c)
 	ok(lineWith(res2, "no channel of its own"), "WuberNet alone is no own channel: " .. all(res2))
 end)
@@ -160,14 +160,14 @@ end)
 test("lab channels check: every kind of test channel is named", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" }, { 3, "LocalDefense - Durotar" }, { 4, "WuberRideH" },
-		{ 5, "WExpressSlotA" }, { 6, "WExpressProbe8" }, { 7, "wuberlabnet" }, { 8, "zzSlot1" } })
+		{ 5, "Wuber2SlotA" }, { 6, "Wuber2Probe8" }, { 7, "wuberlabnet" }, { 8, "zzSlot1" } })
 	local res = press(c)
 	local l = lineWith(res, "A test channel is still joined")
 	ok(l and not l.ok, all(res))
-	for _, n in ipairs({ "WExpressSlotA (5)", "WExpressProbe8 (6)", "wuberlabnet (7)", "zzSlot1 (8)" }) do
+	for _, n in ipairs({ "Wuber2SlotA (5)", "Wuber2Probe8 (6)", "wuberlabnet (7)", "zzSlot1 (8)" }) do
 		ok(l.text:find(n, 1, true), n .. " named: " .. l.text)
 	end
-	ok(lineWith(res, "WuberRideH 4").ok, "test channels are not WarlockExpress's own: " .. all(res))
+	ok(lineWith(res, "WuberRideH 4").ok, "test channels are not Wuber2.0's own: " .. all(res))
 end)
 
 test("lab channels check: the game's channels by their names in another language count", function()
@@ -180,13 +180,13 @@ end)
 test("lab channels check: the bar has the button, and a press shows the box", function()
 	local w, c = client(true)
 	local found
-	for _, ch in ipairs({ c.env.WExpressLabBarFrame:GetChildren() }) do
+	for _, ch in ipairs({ c.env.Wuber2LabBarFrame:GetChildren() }) do
 		if ch.GetText and ch:GetText() == "Channels check" then found = ch end
 	end
 	ok(found, "a Channels check button on the bar")
 	setChannels(c, GOOD)
 	c:clickOn(found, "LeftButton")
-	ok(c.env.WExpressLabChanCheckBox and c.env.WExpressLabChanCheckBox:IsShown(), "the box is up")
+	ok(c.env.Wuber2LabChanCheckBox and c.env.Wuber2LabChanCheckBox:IsShown(), "the box is up")
 	eq(#(c.errors or {}), 0, "no errors")
 end)
 

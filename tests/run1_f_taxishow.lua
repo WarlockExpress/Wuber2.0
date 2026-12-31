@@ -23,7 +23,7 @@ local function showOnly(w, r, frameName, nodes)
 		f:SetSize(600, 640)
 		f:SetPoint("TOPLEFT", env.UIParent, "TOPLEFT", 0, -104)
 		f:Hide()
-		r:fire("ADDON_LOADED", "Blizzard_FlightMap") -- (the frame exists; WarlockExpress looks for it again)
+		r:fire("ADDON_LOADED", "Blizzard_FlightMap") -- (the frame exists; Wuber2.0 looks for it again)
 	end
 	f:Show()
 	return f

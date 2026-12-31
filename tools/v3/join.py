@@ -38,7 +38,7 @@ BASE, RULES, MERGED, GENERATED = owners.BASE, owners.RULES, owners.MERGED, owner
 BASE_REF = "refs/heads/" + BASE
 # a change here can touch any test, and the whole suite never runs on this PC
 MACHINERY = re.compile(r"(tests/(run|harness[^/]*)\.lua|tests/(lib|fixtures|transcripts)/.*|\.github/.*"
-                       r"|WarlockExpress/WarlockExpress\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
+                       r"|Wuber2/Wuber2\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
 READERS_TEST = "net/rings_rider_test"  # checks tests/net/driver-readers.txt: about any addon file can change that count
 PART_SECONDS = 1800
 REACH_SECONDS = 600  # recorded time of the older tests a change reaches that the quick check may spend here (its own default: 120)
@@ -304,7 +304,7 @@ class Tests:
         for f in glob.glob(os.path.join(self.out, "*")):
             os.remove(f)
         self.env = {k: v for k, v in os.environ.items() if not k.startswith(("QC_", "WUBER_QUICK_", "WUBER_SURFACE", "WUBER_LIST_"))}
-        self.env.update(WUBER_LUA=lua(), WUBER_LAB_DIR=os.path.join(wt, "lab", "WExpressLab").replace("\\", "/"), QC_JOBS=str(jobs), QC_REACH_SECS=str(REACH_SECONDS))
+        self.env.update(WUBER_LUA=lua(), WUBER_LAB_DIR=os.path.join(wt, "lab", "Wuber2Lab").replace("\\", "/"), QC_JOBS=str(jobs), QC_REACH_SECS=str(REACH_SECONDS))
         self.passed, self.failed, self.why, self.n, self.left = 0, [], [], 0, 0
 
     def run(self, cmds):
@@ -422,11 +422,11 @@ def test_parts(repo, wt, rules, part, paths, base_map, tmp):
         pick.update(found)
         if not found:
             notes.append("no proof tests there: " + g)
-    if any(p.startswith("WarlockExpress/") and p.endswith(".lua") for p in paths) or "tests/net/driver-readers.txt" in paths:
+    if any(p.startswith("Wuber2/") and p.endswith(".lua") for p in paths) or "tests/net/driver-readers.txt" in paths:
         pick.update(there("tests/%s.lua" % READERS_TEST))
     # asking, accepting, summoning, paying: whatever changed in the addon (tests/safety-tests.txt: "<file or folder/*> <count>")
     safety = os.path.join(wt, "tests", "safety-tests.txt")
-    if any(p.startswith("WarlockExpress/") for p in paths) and os.path.exists(safety):
+    if any(p.startswith("Wuber2/") for p in paths) and os.path.exists(safety):
         with open(safety, encoding="utf-8") as fh:
             words = [l.split()[0] for l in fh if l.strip() and not l.startswith("#")]
         before = len(pick)
@@ -436,10 +436,10 @@ def test_parts(repo, wt, rules, part, paths, base_map, tmp):
     pick.update(helpers(wt, rules, paths)[0])
     for p in paths:
         # a test of a feature folder (docs/FEATURES.md)
-        m = re.match(r"WarlockExpress/Features/([A-Za-z0-9_]+)/", p)
+        m = re.match(r"Wuber2/Features/([A-Za-z0-9_]+)/", p)
         if m:
             pick.update("features/%s/%s" % (m.group(1), os.path.basename(f)[:-4])
-                        for f in glob.glob(os.path.join(wt, "WarlockExpress/Features", m.group(1), "tests/*_test.lua")))
+                        for f in glob.glob(os.path.join(wt, "Wuber2/Features", m.group(1), "tests/*_test.lua")))
     # the map of what every test ran, when claude/300-base has one (tools/affected/README.md)
     if base_map and os.path.exists(os.path.join(wt, "tools/affected/select.lua")):
         mp, out = os.path.join(tmp, "map.txt"), os.path.join(tmp, "affected.txt")
@@ -661,7 +661,7 @@ def join(a):
             if red:
                 text += "\nThese fail without the branch too, so %s is red already: mend that first:\n  %s" % (BASE, "\n  ".join(red[:20]))
             raise No("tests fail on the merged tree:\n" + text)
-        code = [p for p in merged if p.startswith("WarlockExpress/") and p.endswith(".lua")]
+        code = [p for p in merged if p.startswith("Wuber2/") and p.endswith(".lua")]
         if code and tests.passed == 0:
             raise No("not one test ran for the changed addon files (%s)" % ", ".join(code[:3]))
         left = ", %d older test files left to the hosted checks" % tests.left if tests.left else ""

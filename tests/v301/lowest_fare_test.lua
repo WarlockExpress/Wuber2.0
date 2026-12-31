@@ -1,4 +1,4 @@
--- (3.0.1) The lowest fare is 1g for everybody: a driver who asks less is not offered to a rider, but in EXPRESS HOUR.
+-- (3.0.1) The lowest fare is 1g for everybody: a driver who asks less is not offered to a rider, but in WUBER2.0 HOUR.
 -- Net.Beacons Mod.tooLow, W.IsHidden. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -71,10 +71,10 @@ test("301 lowest fare: with only a cheap driver there the place is empty, a favo
 	T.clean(w)
 end)
 
-test("301 lowest fare: EXPRESS HOUR's fare is offered in the hour and not after it", function()
+test("301 lowest fare: WUBER2.0 HOUR's fare is offered in the hour and not after it", function()
 	local w, r, W = rider()
 	local low, on = W.Key(LOW), true
-	W.WExpressHourHeard = function() return on end
+	W.Wuber2HourHeard = function() return on end
 	hear(w, r, LOW, W.WUBER_HOUR_PRICE, { hour = "1" })
 	eq(W.drivers[low] and W.drivers[low].wuberHour, true, "setup")
 	eq(offered(W, low), YES, "in the hour")
@@ -103,7 +103,7 @@ end)
 test("301 lowest fare: the one rule, row by row", function()
 	local w, _, W = rider()
 	local low, on = W.Mod("Net.Beacons").tooLow, false
-	W.WExpressHourHeard = function() return on end
+	W.Wuber2HourHeard = function() return on end
 	eq(low({ price = 9999 }), true)
 	eq(low({ price = 10000 }), false)
 	eq(low({}), false, "no fare known")

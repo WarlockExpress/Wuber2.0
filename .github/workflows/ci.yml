@@ -34,8 +34,8 @@ jobs:
           grep -q '^PASS  express' "$RUNNER_TEMP/express.log"
       - name: The TOC and W.APP_VERSION agree
         run: |
-          toc=$(grep -m1 '^## Version:' WarlockExpress/WarlockExpress.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
-          app=$(grep -m1 '^W.APP_VERSION' WarlockExpress/Core/Base.lua | sed -E 's/.*"([^"]+)".*/\1/')
+          toc=$(grep -m1 '^## Version:' Wuber2/Wuber2.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
+          app=$(grep -m1 '^W.APP_VERSION' Wuber2/Core/Base.lua | sed -E 's/.*"([^"]+)".*/\1/')
           echo "toc $toc, app $app"; [ "$toc" = "$app" ]
   suite:
     if: github.event_name == 'workflow_dispatch' && inputs.suite

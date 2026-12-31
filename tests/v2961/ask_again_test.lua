@@ -5,7 +5,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- Anita drives in Ratchet; WarlockExpress has booked and is in the group. window: WarlockExpress plays in a window of the harness (r), else
+-- Anita drives in Ratchet; Wuber2.0 has booked and is in the group. window: Wuber2.0 plays in a window of the harness (r), else
 -- the messages of their app are written here, one by one.
 local FIRST = "abcdeA"
 local function setup(window)
@@ -28,11 +28,11 @@ local function setup(window)
 	local DR = d.W.Drive
 	local key = d.W.Key(T.TESTCHAR)
 	local c = DR.customers[key]
-	ok(c and c.state == "joined", "setup: WarlockExpress is in the group, " .. tostring(c and c.state))
+	ok(c and c.state == "joined", "setup: Wuber2.0 is in the group, " .. tostring(c and c.state))
 	return w, d, DR, key, c, r
 end
 
-local function summon(w, DR) -- (all in one moment: a second later the driver's WarlockExpress looks for the real cast of the game)
+local function summon(w, DR) -- (all in one moment: a second later the driver's Wuber2.0 looks for the real cast of the game)
 	DR.Do("CAST", T.TESTCHAR)
 	w:advance(0.1)
 	DR.Do("END", T.TESTCHAR, 1)

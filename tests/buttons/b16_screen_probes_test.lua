@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 1. WarlockExpress/UI/Settings/Find.lua
+-- 1. Wuber2/UI/Settings/Find.lua
 ---------------------------------------------------------------------------
 
 local function openSettingsFolded(ctx)

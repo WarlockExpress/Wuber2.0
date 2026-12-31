@@ -1,5 +1,5 @@
--- Mutation run guards for WarlockExpress/UI/Rider/{HomeMap,WorldMap,SeaRoute}.lua,
--- WarlockExpress/UI/Map/Base.lua, and WarlockExpress/UI/Driver/{Crew,Screens,State}.lua.
+-- Mutation run guards for Wuber2/UI/Rider/{HomeMap,WorldMap,SeaRoute}.lua,
+-- Wuber2/UI/Map/Base.lua, and Wuber2/UI/Driver/{Crew,Screens,State}.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,11 +12,11 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Driver/Screens.lua
+-- Wuber2/UI/Driver/Screens.lua
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/UI/Driver/Screens.lua:51 (cmp ~=->==: Screens call helper rejects functions)
--- guards WarlockExpress/UI/Driver/Screens.lua:88 (return -> nil: nameOf returns nil instead of title case)
+-- guards Wuber2/UI/Driver/Screens.lua:51 (cmp ~=->==: Screens call helper rejects functions)
+-- guards Wuber2/UI/Driver/Screens.lua:88 (return -> nil: nameOf returns nil instead of title case)
 test("mutation b6 maps: Driver.Screens helpers call and nameOf work on valid and invalid inputs", function()
 	local w, c = setupClient()
 	local SM = c.W.Mod("UI.Driver.Screens")
@@ -27,10 +27,10 @@ test("mutation b6 maps: Driver.Screens helpers call and nameOf work on valid and
 end)
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Driver/State.lua
+-- Wuber2/UI/Driver/State.lua
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/UI/Driver/State.lua:141 (cmp <->>=: Price returns raw low price below MIN_PRICE)
+-- guards Wuber2/UI/Driver/State.lua:141 (cmp <->>=: Price returns raw low price below MIN_PRICE)
 test("mutation b6 maps: Driver.State Price clamps below MIN_PRICE up to floor", function()
 	local w, c = setupClient()
 	local D = c.W.Driver
@@ -42,7 +42,7 @@ test("mutation b6 maps: Driver.State Price clamps below MIN_PRICE up to floor", 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/State.lua:132 (cmp ==->~=: Provider treats nil provider as another addon)
+-- guards Wuber2/UI/Driver/State.lua:132 (cmp ==->~=: Provider treats nil provider as another addon)
 test("mutation b6 maps: Driver.State Provider returns nil when no provider and name when set", function()
 	local w, c = setupClient()
 	local D = c.W.Driver
@@ -55,7 +55,7 @@ test("mutation b6 maps: Driver.State Provider returns nil when no provider and n
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/State.lua:188 (cmp >=-><: CrewShards ignores zero-shard warlock or counts negative)
+-- guards Wuber2/UI/Driver/State.lua:188 (cmp >=-><: CrewShards ignores zero-shard warlock or counts negative)
 test("mutation b6 maps: Driver.State CrewShards sums non-negative lock shards with app", function()
 	local w, c = setupClient()
 	local D = c.W.Driver
@@ -70,7 +70,7 @@ test("mutation b6 maps: Driver.State CrewShards sums non-negative lock shards wi
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/State.lua:207 (cmp ~=->==: D.Fix accepts entry without function run)
+-- guards Wuber2/UI/Driver/State.lua:207 (cmp ~=->==: D.Fix accepts entry without function run)
 test("mutation b6 maps: Driver.State Fix validates label and run function", function()
 	local w, c = setupClient()
 	local D = c.W.Driver

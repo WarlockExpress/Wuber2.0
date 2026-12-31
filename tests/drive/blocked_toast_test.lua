@@ -110,7 +110,7 @@ test("2.4.4 blocked_toast: unblocked rider and non-nonpay blocked rider get no t
 	T.clean(w)
 end)
 
-test("2.4.4 blocked_toast: WarlockExpress app request from unpaid blocked rider shows toast with 60s cooldown", function()
+test("2.4.4 blocked_toast: Wuber2.0 app request from unpaid blocked rider shows toast with 60s cooldown", function()
 	local w, a, DR = scene()
 	unpaidRide(w, a, DR)
 	ok(DR.BlockEntry("dan miller"), "blocked after unpaid ride")
@@ -120,18 +120,18 @@ test("2.4.4 blocked_toast: WarlockExpress app request from unpaid blocked rider 
 
 	DR.ENGINE.onRequest({ id = "r-blocked-1", buyer = "Dan Miller", dest = "Undercity", price = 50000 })
 	w:advance(1)
-	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 1, "WarlockExpress request shows exact toast")
-	eq(whispersSentTo(a, "Dan Miller"), sentBefore, "no whisper sent on WarlockExpress request")
+	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 1, "Wuber2.0 request shows exact toast")
+	eq(whispersSentTo(a, "Dan Miller"), sentBefore, "no whisper sent on Wuber2.0 request")
 
 	w:advance(20)
 	DR.ENGINE.onRequest({ id = "r-blocked-2", buyer = "Dan Miller", dest = "Undercity", price = 50000 })
 	w:advance(1)
-	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 1, "no second toast within 60s for WarlockExpress request")
+	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 1, "no second toast within 60s for Wuber2.0 request")
 
 	w:advance(45)
 	DR.ENGINE.onRequest({ id = "r-blocked-3", buyer = "Dan Miller", dest = "Undercity", price = 50000 })
 	w:advance(1)
-	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 2, "shows again after 60s for WarlockExpress request")
+	eq(countMatching(toasts, "Dan asked again: blocked for not paying."), 2, "shows again after 60s for Wuber2.0 request")
 
 	restore()
 	T.clean(w)

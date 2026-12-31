@@ -1,11 +1,11 @@
--- Express Eats 2.6.4 step 09c: one "Start delivering" button for Mages on the card and in the console.
+-- Wuber2.0 Eats 2.6.4 step 09c: one "Start delivering" button for Mages on the card and in the console.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats start delivering"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER = T.ANA, T.BEA
 
--- SendChatMessage counted on a client (before WarlockExpress loads, so any copy WarlockExpress keeps is the spy)
+-- SendChatMessage counted on a client (before Wuber2.0 loads, so any copy Wuber2.0 keeps is the spy)
 local function spyChat(counter)
 	return function(env)
 		local real = env.SendChatMessage

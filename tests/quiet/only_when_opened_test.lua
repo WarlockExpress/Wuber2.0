@@ -53,7 +53,7 @@ test("only when opened: notes that offer something are dropped; asked-for ones, 
 	W.db.onlyWhenOpened = true
 	ok(UI.Toast("A driver to Orgrimmar is online", "watch"), "a place the player asked about")
 	w:advance(20)
-	ok(UI.Toast("WarlockExpress 9.9.9 is out", "update"), "a newer WarlockExpress")
+	ok(UI.Toast("Wuber2.0 9.9.9 is out", "update"), "a newer Wuber2.0")
 	w:advance(20)
 	ok(UI.Toast("Mia is a favourite", "fav", nil, true), "the answer to a click")
 	T.clean(w)

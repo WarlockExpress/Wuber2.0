@@ -1,20 +1,20 @@
--- Tests for 2.6.5 J4: lab/WExpressLab/ChanProbe.lua (why a channel is refused: counts and flags only)
+-- Tests for 2.6.5 J4: lab/Wuber2Lab/ChanProbe.lua (why a channel is refused: counts and flags only)
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-H.ADDONS.WExpressLab = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+H.ADDONS.Wuber2Lab = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 
 local function setup(prepare)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000,
-		faction = "Horde", addons = { "WarlockExpress", "WExpressLab" }, prepare = prepare })
+		faction = "Horde", addons = { "Wuber2", "Wuber2Lab" }, prepare = prepare })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function lines(c, part)
-	local db = c.env.WExpressLabDB
+	local db = c.env.Wuber2LabDB
 	local ch = db and db.chars and db.chars[c.player.name]
 	local out = {}
 	for _, l in ipairs(ch and ch.lines or {}) do
@@ -37,8 +37,8 @@ end
 
 local function all(c) return table.concat(lines(c), "\n") end
 
--- (17 Dec 2026, lab/WExpressLab/ChanGuard.lua) the fresh name is a channel test: on the live game only with /lab chantests on
-local function switchOn(env) env.WExpressLabDB = { chanTests = true } end
+-- (17 Dec 2026, lab/Wuber2Lab/ChanGuard.lua) the fresh name is a channel test: on the live game only with /lab chantests on
+local function switchOn(env) env.Wuber2LabDB = { chanTests = true } end
 
 test("lab 265 probe: a join notes member count and owner flags, never a name", function()
 	local w, c, done = setup(switchOn)
@@ -91,7 +91,7 @@ end)
 -- 17 Dec 2026 (the maintainer's main window): every time the probe noted "working channel is a game channel" it asked the
 -- game who owns "General - Thunder Bluff" (DisplayChannelOwner, then ListChannelByName) by its full name; the game
 -- answered INVALID_NAME and dropped that channel from the character's saved list (General, LocalDefense,
--- LookingForGroup, Trade (Local) one after another), so it never came back at login. The probe asks about WarlockExpress's and
+-- LookingForGroup, Trade (Local) one after another), so it never came back at login. The probe asks about Wuber2.0's and
 -- its own channels only.
 test("lab 265 probe: never asks the game about one of the player's channels (General, Trade, a custom one)", function()
 	local asked = {}
@@ -109,25 +109,25 @@ test("lab 265 probe: never asks the game about one of the player's channels (Gen
 	for _, a in ipairs(asked) do
 		local name = a:match("^%a+ (.*)$") or ""
 		local low = name:lower()
-		ok(low:find("^wuber") or low:find("^wlab"), "asked the game only about WarlockExpress's or the Lab's own channels: " .. a)
+		ok(low:find("^wuber") or low:find("^wlab"), "asked the game only about Wuber2.0's or the Lab's own channels: " .. a)
 	end
 	ok(all(c):find("cap working channel is a game channel", 1, true) ~= nil, "the working channel is still named by kind: " .. all(c))
 	done()
 end)
 
-test("lab 265 probe: old test channels left in the saved list (WExpressSlot*, WExpressProbe*) are left once at login", function()
+test("lab 265 probe: old test channels left in the saved list (Wuber2Slot*, Wuber2Probe*) are left once at login", function()
 	local left = {}
 	local w, c, done = setup(function(env, client)
 		local real = env.LeaveChannelByName
 		env.LeaveChannelByName = function(name) left[#left + 1] = name; return real(name) end
-		client.player.channels[#client.player.channels + 1] = { index = 7, name = "WExpressSlotA" }
-		client.player.channels[#client.player.channels + 1] = { index = 8, name = "WExpressProbe8" }
+		client.player.channels[#client.player.channels + 1] = { index = 7, name = "Wuber2SlotA" }
+		client.player.channels[#client.player.channels + 1] = { index = 8, name = "Wuber2Probe8" }
 	end)
 	w:advance(60)
 	local seen = {}
 	for _, n in ipairs(left) do seen[n] = (seen[n] or 0) + 1 end
-	eq(seen.WExpressSlotA, 1, "WExpressSlotA left once")
-	eq(seen.WExpressProbe8, 1, "WExpressProbe8 left once")
+	eq(seen.Wuber2SlotA, 1, "Wuber2SlotA left once")
+	eq(seen.Wuber2Probe8, 1, "Wuber2Probe8 left once")
 	eq(seen.General, nil, "General never left")
 	eq(seen.Trade, nil, "Trade never left")
 	done()

@@ -22,7 +22,7 @@ def notes(ver):
 
 
 def release(ver="2.7.6"):
-    return {"name": "WarlockExpress " + ver, "tagName": "v" + ver, "url": "https://github.com/WuberAddon/wx/releases/tag/v" + ver,
+    return {"name": "Wuber2.0 " + ver, "tagName": "v" + ver, "url": "https://github.com/WuberAddon/w2/releases/tag/v" + ver,
             "body": notes(ver)}
 
 
@@ -44,13 +44,13 @@ def setup(messages, guild=E.GUILD):
     return hook, bot
 
 
-OLD = "**WarlockExpress 2.7.6 is out** \U0001F695\n...\n\u2022 **Drivers**\n"
+OLD = "**Wuber2.0 2.7.6 is out** \U0001F695\n...\n\u2022 **Drivers**\n"
 MESSAGES = [
-    {"id": "9", "webhook_id": HOOK_ID, "content": "**WarlockExpress 2.7.7 is out** later"},
-    {"id": "8", "author": {"id": "5"}, "content": "**WarlockExpress 2.7.6 is out** said by a person"},
+    {"id": "9", "webhook_id": HOOK_ID, "content": "**Wuber2.0 2.7.7 is out** later"},
+    {"id": "8", "author": {"id": "5"}, "content": "**Wuber2.0 2.7.6 is out** said by a person"},
     {"id": "7", "webhook_id": "999", "content": OLD},
     {"id": "6", "webhook_id": HOOK_ID, "content": OLD},
-    {"id": "5", "webhook_id": HOOK_ID, "content": "**WarlockExpress 2.7.5 is out**"},
+    {"id": "5", "webhook_id": HOOK_ID, "content": "**Wuber2.0 2.7.5 is out**"},
 ]
 
 

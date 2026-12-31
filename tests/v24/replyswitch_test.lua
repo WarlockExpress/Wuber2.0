@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, auto-reply switch: tests the Driving settings row for autoReply. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, auto-reply switch: tests the Driving settings row for autoReply. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -52,7 +52,7 @@ test("v24 replyswitch: a click turns it off and it stays off", function()
 	w:advance(0.5)
 	eq(t.on, false, "toggle is off after click")
 	eq(DR.opts().autoReply, false, "DR.opts().autoReply is false")
-	ok(dbHoldsTable(d.env.WExpressDB, DR.opts(), {}), "WExpressDB holds the saved opts table")
+	ok(dbHoldsTable(d.env.Wuber2DB, DR.opts(), {}), "Wuber2DB holds the saved opts table")
 	d.W.UI.CloseSettings(true)
 	w:advance(0.5)
 	st = open(d, w, "driving")

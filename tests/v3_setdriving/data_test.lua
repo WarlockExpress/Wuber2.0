@@ -88,7 +88,7 @@ test("setdriving data: no row of the Driving pages is lost, and each stands for 
 		local r = rows[s[1]]
 		ok(r and r.kind == "switch", s[1] .. " is a switch of the page")
 		eq(r and r.on, s[2], s[1])
-		-- (3.0.0) these say only what WarlockExpress does by itself: their rows stand for who changed them
+		-- (3.0.0) these say only what Wuber2.0 does by itself: their rows stand for who changed them
 		eq(r and r.hidden and true or false, s[5] == nil and ({ ["drive.skipLowOffers"] = true, ["drive.remindPay"] = true, ["drive.needShards"] = true, ["drive.clickersOffline"] = true })[s[1]] or false, s[1] .. ": is its row there")
 		eq(Pages.Value(s[1]), s[2], s[1] .. " (Value)")
 	end
@@ -168,9 +168,9 @@ test("setdriving data: the lowest price is one box: empty skips lower offers, a 
 	local o = W.Drive.opts()
 	local function put(v) return UI.Act(Pages, "set", { id = "drive.lowestPrice", value = v }) end
 	local r = rowsOf(Pages)["drive.lowestPrice"]
-	ok(not r.locked, "it can be used as WarlockExpress comes")
+	ok(not r.locked, "it can be used as Wuber2.0 comes")
 	eq(r.sub, "Empty: lower offers are skipped.", "and says what empty does")
-	eq(r.note, "WarlockExpress's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during EXPRESS HOUR.", "the lowest fare stands under the box")
+	eq(r.note, "Wuber2.0's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during WUBER2.0 HOUR.", "the lowest fare stands under the box")
 	eq(o.skipLowOffers, true)
 	put("1g 50s") eq(W.Char().lowestPrice, 15000) eq(o.skipLowOffers, false, "a price is taken down to")
 	eq(rowsOf(Pages)["drive.skipLowOffers"].hidden, true, "no second row for it")

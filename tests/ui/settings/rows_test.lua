@@ -116,13 +116,13 @@ test("ui.settings.rows: BRIEF18 00:55 the two invite switches say what each cove
 	end
 	local l1, d1, t1 = texts("drive.autoInvite")
 	eq(l1, "Invite riders who whisper me")
-	eq(d1, "Whispers and WarlockExpress app requests.")
+	eq(d1, "Whispers and Wuber2.0 app requests.")
 	ok(t1:find("app requests", 1, true), "its tooltip names the other way in (the 20 rewrites, W-7): " .. t1)
 	ok(t1:find("A place you don't summon to waits in your list", 1, true), "and says who is never invited: " .. t1)
 	local l2, d2, t2 = texts("drive.autoPublic")
 	eq(l2, "Invite public chat riders")
 	ok(d2:find("chat channels you read", 1, true), "the line names the channels: " .. d2)
-	ok(t2:find("WarlockExpress can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
+	ok(t2:find("Wuber2.0 can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
 		"its tooltip keeps the safety fact and the off case (the 20 rewrites, W-5): " .. t2)
 	T.clean(w)
 end)
@@ -145,7 +145,7 @@ test("ui.settings.rows: BRIEF19 R4 Invite public chat riders: off by default, sa
 	local function answer(yes)
 		ok(shown(), "the warning is on screen")
 		local dlg = d.env.StaticPopupDialogs[which]
-		ok(dlg.text:find("^WarlockExpress reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
+		ok(dlg.text:find("^Wuber2 reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
 		d.env.StaticPopup_Hide(which)
 		if yes then dlg.OnAccept() else dlg.OnCancel() end
 		w:advance(0.5)
@@ -197,8 +197,8 @@ test("ui.settings.rows: R4 review #6 the warning can't be shown: the switch stay
 	T.clean(w)
 end)
 
--- summons are paid: the footer never calls WarlockExpress free
-test("ui.settings.rows: BRIEF22 T1 the footer does not call WarlockExpress free", function()
+-- summons are paid: the footer never calls Wuber2.0 free
+test("ui.settings.rows: BRIEF22 T1 the footer does not call Wuber2.0 free", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
@@ -244,7 +244,7 @@ test("ui.settings.rows: E1-05 Driving labels fit even with +5% real-game text wi
 	T.clean(w)
 end)
 
--- (2.6.2 step 08b) Settings > Driving "Always / When riders wait / Only in WarlockExpress" stays inside its card
+-- (2.6.2 step 08b) Settings > Driving "Always / When riders wait / Only in Wuber2.0" stays inside its card
 -- at the three sizes in English and all nine languages, with no truncated segment labels.
 test("ui.settings.rows: 2.6.2 08b drive.onScreen fits inside its card in all languages and sizes", function()
 	local locales = { "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
@@ -319,7 +319,7 @@ test("ui.settings.rows: 2.6.2 08b stacked T.Segmented switches bg out of capsule
 end)
 
 -- (2.6.3 11c) Simple Settings > Riding: "Share drivers with my guild and group" (groupShare) moves to Advanced; "Show sellers heard in chat" (heardSellers)
--- and "Express Eats: on/off" (eatsOff) stay in Simple. Saved values are preserved.
+-- and "Wuber2.0 Eats: on/off" (eatsOff) stay in Simple. Saved values are preserved.
 local function openRidingMode(c, w, adv)
 	c.W.db.coach = true
 	c.W.SetAdvanced(adv and true or false)
@@ -346,7 +346,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	local st = openRidingMode(r, w, false)
 	ok(not H.visible(st.controls.groupShare), "Simple: Share drivers is hidden")
 	ok(not H.visible(st.controls.heardSellers), "Simple: Show sellers heard in chat is hidden (3.0.0)")
-	ok(H.visible(st.controls.eatsOff), "Simple: Express Eats: on/off stays visible")
+	ok(H.visible(st.controls.eatsOff), "Simple: Wuber2.0 Eats: on/off stays visible")
 	ok(H.visible(st.controls.flightOffers), "Simple: Flight offers stays visible")
 	eq(st.controls.bookMaxGold, nil, "3.0.0: no limit to set: every place says its price")
 
@@ -354,7 +354,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	ok(H.visible(st.controls.groupShare), "Advanced: Share drivers is shown")
 	eq(st.controls.clickersBoard, nil, "no switch for a board of clickers (24 Dec)")
 	ok(H.visible(st.controls.heardSellers), "Advanced: Show sellers heard in chat is shown")
-	ok(H.visible(st.controls.eatsOff), "Advanced: Express Eats: on/off is shown")
+	ok(H.visible(st.controls.eatsOff), "Advanced: Wuber2.0 Eats: on/off is shown")
 
 	local gsRow = st.controls.groupShare.row or st.controls.groupShare:GetParent()
 	local aaRow = st.controls.autoAccept.row or st.controls.autoAccept:GetParent()
@@ -386,7 +386,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what WarlockExpress does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wuber2.0 does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)
@@ -413,9 +413,9 @@ end)
 test("11c simple settings riding: saved OFF and ON values for groupShare are preserved, and the board's of 2.9 is no matter across Simple and Advanced", function()
 	local w = T.newWorld()
 	local rOff = w:addClient("Off Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { WarlockExpress = { advanced = false, groupShare = false, clickersBoard = false } } })
+		saved = { Wuber2 = { advanced = false, groupShare = false, clickersBoard = false } } })
 	local rOn = w:addClient("On Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { WarlockExpress = { advanced = false, groupShare = true, clickersBoard = true } } })
+		saved = { Wuber2 = { advanced = false, groupShare = true, clickersBoard = true } } })
 	T.settle(w)
 
 	eq(rOff.W.db.groupShare, false, "OFF saved: groupShare stays false in Simple")
@@ -451,7 +451,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what WarlockExpress does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wuber2.0 does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)
@@ -484,10 +484,10 @@ test("11c simple settings riding: Settings search flags moved rows as Advanced i
 	local mShareS = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
 	eq(findSettingMatch(r.W, "Clickers board", "Show the Clickers tab"), nil, "the board of 2.9 is not found")
 	local mHeardS = findSettingMatch(r.W, "sellers heard", "Show sellers heard in chat")
-	local mEatsS = findSettingMatch(r.W, "Express Eats", "Express Eats: on/off")
+	local mEatsS = findSettingMatch(r.W, "Wuber2.0 Eats", "Wuber2.0 Eats: on/off")
 	ok(mShareS and mShareS.key == "riding" and mShareS.adv == true, "Simple search: Share drivers found under riding with adv=true")
 	ok(mHeardS and mHeardS.key == "riding" and mHeardS.adv == true, "Simple search: heardSellers found under riding with adv=true (3.0.0)")
-	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Express Eats stays adv=false")
+	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Wuber2.0 Eats stays adv=false")
 
 	openRidingMode(r, w, true)
 	local mShareA = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
@@ -518,7 +518,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what WarlockExpress does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wuber2.0 does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)

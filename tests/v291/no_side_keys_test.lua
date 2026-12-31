@@ -9,7 +9,7 @@ local function phone(old)
 	if old then r.W.Theme.PICTURES = nil end
 	T.settle(w)
 	local UI = r.W.UI
-	if not r.env.WExpressFrame or not r.env.WExpressFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
+	if not r.env.Wuber2Frame or not r.env.Wuber2Frame:IsShown() then UI.Toggle(true) w:advance(2.5) end
 	return UI.state.phone
 end
 

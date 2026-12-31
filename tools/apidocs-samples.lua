@@ -19,8 +19,8 @@ return {
 		w:advance(1.2) -- the cast stage lasts 0.5 s, then the channel stage
 	end },
 	["UnitClass"] = { args = { "player" }, empty = { "party4" } },
-	["C_ChatInfo.RegisterAddonMessagePrefix"] = { args = { "WExpressChk" } }, -- docs: a RegisterAddonMessagePrefixResult number; the fake gives true
-	["C_ChatInfo.SendAddonMessage"] = { args = { "WExpressChk", "x", "PARTY" } },
+	["C_ChatInfo.RegisterAddonMessagePrefix"] = { args = { "Wuber2Chk" } }, -- docs: a RegisterAddonMessagePrefixResult number; the fake gives true
+	["C_ChatInfo.SendAddonMessage"] = { args = { "Wuber2Chk", "x", "PARTY" } },
 	["C_Map.GetBestMapForUnit"] = { args = { "player" } },
 	["C_Map.GetAreaInfo"] = { args = { 2279 }, empty = { NO } },
 	["C_Map.GetMapInfo"] = { args = { 1454 }, empty = { NO } },

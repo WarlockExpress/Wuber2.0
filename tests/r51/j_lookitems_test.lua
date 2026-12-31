@@ -12,10 +12,10 @@ local function console()
 	return w, a
 end
 
--- guard: run1 a_msg_callsum, WarlockExpress shows it; the Lab probe AutoSteps.lua:650-671 looks for a "please summon" row in the
+-- guard: run1 a_msg_callsum, Wuber2.0 shows it; the Lab probe AutoSteps.lua:650-671 looks for a "please summon" row in the
 -- list, but since the word rule (35266769) the list rows show only the name and the "when" line, the message is in the
 -- tooltip and the editor; the probe never opens the editor (runOf("messages")), so it can never find the text
--- guard: run1 a_msg_callsum, WarlockExpress is right, the Lab probe is stale (see above)
+-- guard: run1 a_msg_callsum, Wuber2.0 is right, the Lab probe is stale (see above)
 test("r51 J: the Ask a summoner message previews in the editor with a name before the colon; the list row has no preview", function()
 	local w, a = console()
 	a.W.Driver.ShowScreen("messages") w:advance(1)
@@ -32,9 +32,9 @@ test("r51 J: the Ask a summoner message previews in the editor with a name befor
 	T.clean(w)
 end)
 
--- guard: run1 a_addbyname, WarlockExpress shows it; the Lab probe AutoSteps2.lua:294-337 reads X.toasts() after both presses and
+-- guard: run1 a_addbyname, Wuber2.0 shows it; the Lab probe AutoSteps2.lua:294-337 reads X.toasts() after both presses and
 -- needs "Couldn't send the offer" twice, but "---" never reaches the offer: the name check refuses it first with its own note
--- guard: run1 a_addbyname, WarlockExpress is right, the Lab probe is stale (see above)
+-- guard: run1 a_addbyname, Wuber2.0 is right, the Lab probe is stale (see above)
 test("r51 J: Crew Add by name says Couldn't send the offer once per refused name, no new row", function()
 	local w, a = console()
 	a.W.myName = "Anita" a.W.myKey = a.W.Key("Anita") -- the game's own name is one word; the test world's has a space
@@ -60,10 +60,10 @@ test("r51 J: Crew Add by name says Couldn't send the offer once per refused name
 	T.clean(w)
 end)
 
--- guard: run1 a_wizard_friends, WarlockExpress shows it; the Lab probe AutoSteps.lua:690-704 is stale: since Design 1 (795f6d14)
+-- guard: run1 a_wizard_friends, Wuber2.0 shows it; the Lab probe AutoSteps.lua:690-704 is stale: since Design 1 (795f6d14)
 -- a picked card is "glow" (violet), not "hover"/"gold", and b.edge is a no-op glow (Widgets.lua:238, T.EdgeGlow) whose
 -- every field reads as a function, which is the "function value" the probe printed
--- guard: run1 a_wizard_friends, WarlockExpress is right, the Lab probe is stale (see above)
+-- guard: run1 a_wizard_friends, Wuber2.0 is right, the Lab probe is stale (see above)
 -- (3.0.0: Step 1 is gone; the wide window's list of messages has such a card)
 test("r51 J: the picked message keeps its picked background after the mouse leaves, the others stay plain", function()
 	local w, a = console()

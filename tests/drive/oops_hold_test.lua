@@ -40,7 +40,7 @@ local ASK = "portal to UC pls"
 -- the wrong invite, then Oops, then the row is gone (declined, timed out or removed by the Oops step)
 local function wrongInviteThenOops(w, a, DR, line)
 	say(w, a, line)
-	eq(invitesTo(w), 1, "WarlockExpress invites on the first line")
+	eq(invitesTo(w), 1, "Wuber2.0 invites on the first line")
 	local c = DR.customers[key(MAGE)]
 	ok(c, "they are on the list")
 	eq(DR.Oops(c), true, "Oops")
@@ -313,9 +313,9 @@ for how, lift in pairs(LIFTS) do
 	end
 end
 
--- The clearest real request there is: the held player books through their own WarlockExpress (Drive.Net's onRequest).
+-- The clearest real request there is: the held player books through their own Wuber2.0 (Drive.Net's onRequest).
 for _, reload in ipairs({ false, true }) do
-	test("862: a held player who asks through their own WarlockExpress" .. (reload and " after a /reload" or "") ..
+	test("862: a held player who asks through their own Wuber2.0" .. (reload and " after a /reload" or "") ..
 		" lifts the hold and is taken", function()
 		local w = H.NewWorld({})
 		local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
@@ -346,13 +346,13 @@ for _, reload in ipairs({ false, true }) do
 		eq(table.concat(declined, ","), "", "not declined")
 		eq(DR.ServeHold(MAGE), nil, "the hold is lifted")
 		local c = DR.customers[key(MAGE)]
-		ok(c and c.wuberRide, "the WarlockExpress ride is taken")
+		ok(c and c.wuberRide, "the Wuber2.0 ride is taken")
 		ok(c.state ~= "lead", "a rider, not a lead")
 	end)
 end
 
 -- The wrong invite is often declined too: that is no "left early" against the same player's own booking.
-test("862: a held player who declined the wrong invite is taken when they ask through WarlockExpress", function()
+test("862: a held player who declined the wrong invite is taken when they ask through Wuber2.0", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -370,10 +370,10 @@ test("862: a held player who declined the wrong invite is taken when they ask th
 	w:advance(9)
 	eq(DR.ServeHold(MAGE), nil, "the hold is lifted")
 	local c = DR.customers[key(MAGE)]
-	ok(c and c.wuberRide, "the WarlockExpress ride is taken")
+	ok(c and c.wuberRide, "the Wuber2.0 ride is taken")
 end)
 
-test("862: a request through WarlockExpress leaves a hold the driver set themselves", function()
+test("862: a request through Wuber2.0 leaves a hold the driver set themselves", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -413,7 +413,7 @@ end)
 -- At login each mark gets the hold a new Oops sets.
 local DAY = 86400
 
--- a 2.6.5 WExpressDB, then a /reload into this version
+-- a 2.6.5 Wuber2DB, then a /reload into this version
 local function upgraded(players)
 	local w, a, DR = setup()
 	local norm = DR.Norm(ASK)
@@ -521,7 +521,7 @@ test("862: a hold the driver sets while an Oops hold runs is the driver's", func
 	ok(DR.ServeHold(MAGE), "the driver's hold stays")
 end)
 
-test("862: a held player's plain whisper lifts nothing, a request from their WarlockExpress app does", function()
+test("862: a held player's plain whisper lifts nothing, a request from their Wuber2.0 app does", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -546,7 +546,7 @@ end)
 test("862: a held player heard by a crew window stays held on the driver's window", function()
 	local BEA = "Bea Reed"
 	local function crewSaved(me, captain, other)
-		return { WarlockExpress = { chars = { [me:lower()] = { crew = { { name = other, role = "lock", app = true } },
+		return { Wuber2 = { chars = { [me:lower()] = { crew = { { name = other, role = "lock", app = true } },
 			captain = captain, wizard = true } } } }
 	end
 	local w = H.NewWorld({})

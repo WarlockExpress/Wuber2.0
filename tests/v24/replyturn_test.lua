@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, p7 d: one auto-reply whisper per asker across multiple WarlockExpress drivers. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, p7 d: one auto-reply whisper per asker across multiple Wuber2.0 drivers. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -6,7 +6,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function setupTwoDrivers(spotA, spotB, verB, autoReplyB)
 	local w = T.newWorld()
-	-- (the lead) T.driver hands no version on (this build's own is a 2.4.0); a window on another WarlockExpress version is
+	-- (the lead) T.driver hands no version on (this build's own is a 2.4.0); a window on another Wuber2.0 version is
 	-- made directly, the way T.rider does it
 	local a = T.driver(w, T.ANITA, { spot = spotA })
 	local b = verB and w:addClient(T.BOB, { spot = spotB, class = "WARLOCK", version = verB })
@@ -100,7 +100,7 @@ test("v24 replyturn: both drivers agree whose turn it is", function()
 	T.clean(w)
 end)
 
-test("v24 replyturn: a driver who is closed, elsewhere or on an older WarlockExpress takes no turn", function()
+test("v24 replyturn: a driver who is closed, elsewhere or on an older Wuber2.0 takes no turn", function()
 	-- case 1: second driver closes
 	do
 		local w, a, b, _, bDR, faction = setupTwoDrivers("Orgrimmar", "Orgrimmar")
@@ -132,18 +132,18 @@ test("v24 replyturn: a driver who is closed, elsewhere or on an older WarlockExp
 		T.clean(w)
 	end
 
-	-- case 3: second driver is on an older WarlockExpress (2.3.4 had no auto-reply)
+	-- case 3: second driver is on an older Wuber2.0 (2.3.4 had no auto-reply)
 	do
 		local w, a, _, aDR, _, faction = setupTwoDrivers("Orgrimmar", "Orgrimmar", "2.3.4", false)
 		local bKey = a.W.Key(T.BOB)
 		ok(a.W.drivers[bKey] and a.W.drivers[bKey].state == "open", "Anita sees Bob open on 2.3.4")
 		eq(a.W.drivers[bKey] and a.W.drivers[bKey].ver, "2.3.4", "Anita sees Bob version 2.3.4")
 		for _, name in ipairs(ASKERS_6) do
-			ok(aDR.ReplyTurn(a.W.Key(name), "Orgrimmar") == true, "older WarlockExpress case: Anita takes turn for " .. name)
+			ok(aDR.ReplyTurn(a.W.Key(name), "Orgrimmar") == true, "older Wuber2.0 case: Anita takes turn for " .. name)
 			sayInTrade(w, faction, name, "WTB summon to Orgrimmar")
 			local replies = w:whispersTo(name, "reply")
-			eq(#replies, 1, "older WarlockExpress case: one reply whisper for " .. name)
-			eq(replies[1] and replies[1].from, a.player.name, "older WarlockExpress case: Anita sent the whisper to " .. name)
+			eq(#replies, 1, "older Wuber2.0 case: one reply whisper for " .. name)
+			eq(replies[1] and replies[1].from, a.player.name, "older Wuber2.0 case: Anita sent the whisper to " .. name)
 		end
 		T.clean(w)
 	end

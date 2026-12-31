@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, part 6: wiring FlightPins, /wx why and Settings Flight offers. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, part 6: wiring FlightPins, /w2 why and Settings Flight offers. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -18,7 +18,7 @@ end
 
 local function runWhy(c)
 	local from = #c.chatLines + 1
-	c:slash("/wx why")
+	c:slash("/w2 why")
 	local lines = {}
 	for i = from, #c.chatLines do
 		lines[#lines + 1] = c.chatLines[i]
@@ -42,7 +42,7 @@ local function findRowByLabel(st, label)
 	end
 end
 
-test("v24 flightwire: /wx why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
+test("v24 flightwire: /w2 why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -78,7 +78,7 @@ test("v24 flightwire: /wx why prints Flight map prices only in its three cases a
 	w:advance(0.2)
 	lines = runWhy(r)
 	ln = findLine(lines, "Flight map prices:")
-	ok(ln and ln:find("Flight map prices: this flight map is not one WarlockExpress knows.", 1, true) ~= nil, "why explains unknown flight map")
+	ok(ln and ln:find("Flight map prices: this flight map is not one Wuber2.0 knows.", 1, true) ~= nil, "why explains unknown flight map")
 	eq(findLine(lines, "Mid-flight offer:"), nil, "still quiet for Mid-flight offer")
 	fm:Hide()
 	r.env.FlightMapFrame = nil
@@ -129,7 +129,7 @@ test("v24 flightwire: Settings Flight offers row toggles flightOffers, and hides
 	eq(PinsMod.Refresh(), 0, "Refresh hides pins when flightOffers is false")
 	eq(#PinsMod.Pins(), 0, "no pins remain after refresh")
 	ok(not H.visible(tag1), "price tag hidden after refresh")
-	ok(not H.visible(r.env.WExpressFlightPins), "pin holder hidden after refresh")
+	ok(not H.visible(r.env.Wuber2FlightPins), "pin holder hidden after refresh")
 
 	-- toggle back on: saves flightOffers = true
 	r:click(ctl)

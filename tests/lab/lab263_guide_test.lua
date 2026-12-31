@@ -1,4 +1,4 @@
--- Tests for 2.6.3 step 00c Guide check (RXPARROW, GUIDELIME, QUESTWAY) in lab/WExpressLab/GameFacts7.lua:
+-- Tests for 2.6.3 step 00c Guide check (RXPARROW, GUIDELIME, QUESTWAY) in lab/Wuber2Lab/GameFacts7.lua:
 --   1. Three ids (RXPARROW, GUIDELIME, QUESTWAY) in G.IDS as "moment"; exactly one new button ("Guide check")
 --   2. Every line that read a spot carries place=, mymap=, tmap= and saved=
 --   3. RXPARROW: absent -> NOT RUN & RXPG_ARROW untouched; far quest step -> PROVEN dest=yes flykey=no tags=goto,turnin;
@@ -15,8 +15,8 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup(opts)
 	opts = opts or {}
@@ -27,14 +27,14 @@ local function setup(opts)
 		level = 60,
 		money = 100000,
 		faction = opts.faction or "Horde",
-		addons = { "WarlockExpress", "WExpressLab" },
+		addons = { "Wuber2", "Wuber2Lab" },
 	})
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -53,8 +53,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WExpressLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WExpressLabFactsPanel, label)
+	c.ns.Wuber2Lab.GameFacts.Open()
+	local b = findButtonIn(c.env.Wuber2LabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -98,7 +98,7 @@ end
 
 test("lab 263 guide: three ids in G.IDS as moment and exactly one Guide check button", function()
 	local _, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local ids = {}
 	for _, row in ipairs(G.IDS) do ids[row[1]] = row[3] end
 	eq(ids.RXPARROW, "moment", "RXPARROW is moment")

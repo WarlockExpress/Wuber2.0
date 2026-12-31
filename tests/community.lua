@@ -1,4 +1,4 @@
--- The WarlockExpress community (WoW Communities) as a second transport, the founder's invites,
+-- The Wuber2.0 community (WoW Communities) as a second transport, the founder's invites,
 -- no word of it to a player (2.9.22); and the rider's way out of a ride stuck after arriving (W.EndRide,
 -- auto-end, the 2-hour restore rule, no booking to where you already stand).
 -- Loaded by run.lua with its helpers.
@@ -25,12 +25,12 @@ end
 local CLUB = 77
 local COMM = "Community:77:1"
 
--- the author's community: owner Anita Lift, a moderator-only "WarlockExpress" stream listed first, then General
+-- the author's community: owner Anita Lift, a moderator-only "Wuber2" stream listed first, then General
 local function wuberClub(w, members)
 	local m = { [ANITA] = 1 }
 	for n, role in pairs(members or {}) do m[n] = role end
-	return w:addClub({ id = CLUB, name = "WarlockExpress", members = m, streams = {
-		{ streamId = 2, name = "WarlockExpress", streamType = 3, leadersAndModeratorsOnly = true },
+	return w:addClub({ id = CLUB, name = "Wuber2", members = m, streams = {
+		{ streamId = 2, name = "Wuber2", streamType = 3, leadersAndModeratorsOnly = true },
 		{ streamId = 1, name = "General", streamType = 0 },
 	} })
 end
@@ -60,7 +60,7 @@ local function debugLines(c, part)
 	return out
 end
 
--- (2.9.22) the word for it in each language WarlockExpress speaks, lower case where the script has one
+-- (2.9.22) the word for it in each language Wuber2.0 speaks, lower case where the script has one
 local WORDS = { enUS = { "communit" }, deDE = { "communit", "gemeinschaft" }, frFR = { "communaut" }, esES = { "comunidad" }, esMX = { "comunidad" },
 	ptBR = { "comunidade" }, ruRU = { "\208\190\208\177\209\137\208\181\209\129\209\130\208\178" }, koKR = { "\236\187\164\235\174\164\235\139\136\237\139\176" },
 	zhCN = { "\231\164\190\229\140\186", "\231\164\190\231\190\164" }, zhTW = { "\231\164\190\231\190\164", "\231\164\190\229\141\128" } }
@@ -104,7 +104,7 @@ end
 ---------------------------------------------------------------------------
 
 -- SPEC5 community (review #7): the community's stream channel carried no addon messages on
--- Forever (sent, never heard) and cost one of the game's 10 chat channels, so WarlockExpress adds no
+-- Forever (sent, never heard) and cost one of the game's 10 chat channels, so Wuber2.0 adds no
 -- channel and sends nothing there; the community's online members are whisper seeds instead
 -- (round6_engine "community (#7)"). The 2.0 transport tests ("over the community channel",
 -- "WuberNet isolated -> the community", "failed sends switch it off") were removed with it.
@@ -153,7 +153,7 @@ test("community: none in this game, not a member, or no channel number -> no err
 		silent(d, "the driver's page")
 	end
 	clean(w)
-	-- communities, but not in WarlockExpress's
+	-- communities, but not in Wuber2.0's
 	w = newWorld({ clubs = true })
 	wuberClub(w)
 	w:addClub({ id = 5, name = "Goldshire Fishing", members = { [TESTCHAR] = 1 } })
@@ -193,8 +193,8 @@ test("community: old peers are unaffected (round-one rider and driver, with or w
 	local w = newWorld({ clubs = true })
 	wuberClub(w, { [BOB] = 4, [TESTCHAR] = 4, [ANA] = 4 })
 	local d = client(w, BOB, { warlock = true })
-	local old = client(w, TESTCHAR, { addonDirs = { WarlockExpress = H.ADDONS.WExpress1 }, roundOne = true })
-	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { WarlockExpress = H.ADDONS.WExpress1 }, roundOne = true })
+	local old = client(w, TESTCHAR, { addonDirs = { Wuber2 = H.ADDONS.Wuber21 }, roundOne = true })
+	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { Wuber2 = H.ADDONS.Wuber21 }, roundOne = true })
 	local r = client(w, CAL)
 	settle(w, 25)
 	goOnline(d)
@@ -246,7 +246,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("community: nothing of it is drawn or printed, invited or not, a member or not, in every language", function()
-	if not HAVE_UI then error("WarlockExpress's UI files are missing") end
+	if not HAVE_UI then error("Wuber2.0's UI files are missing") end
 	for _, lang in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
 		local w = newWorld({ clubs = true, realm = T.H.FOUNDER_REALM })
 		local club = wuberClub(w, { [CAL] = 4 })
@@ -255,7 +255,7 @@ test("community: nothing of it is drawn or printed, invited or not, a member or 
 		end
 		local d, member = warlock(BOB), warlock(CAL)
 		settle(w, 25)
-		eq(d.W.Locale.Active(), lang ~= "enUS", "WarlockExpress speaks " .. lang)
+		eq(d.W.Locale.Active(), lang ~= "enUS", "Wuber2.0 speaks " .. lang)
 		eq(member.W.community.state, "member", lang .. ": still found, without a word")
 		for _, c in ipairs({ d, member }) do
 			c.W.Char().wizard = true
@@ -278,7 +278,7 @@ test("community: nothing of it is drawn or printed, invited or not, a member or 
 		w:advance(1)
 		silent(d, lang .. ", invited, Simple", lang)
 		w:advance(60)
-		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by WarlockExpress")
+		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by Wuber2.0")
 		for k, v in pairs(lang ~= "enUS" and d.W.L or {}) do
 			ok(not wordIn(k, lang) and not wordIn(v, lang), lang .. ": no such text in the language: " .. tostring(k))
 		end
@@ -317,7 +317,7 @@ local function sent(w, kind, from)
 end
 
 test("end ride: the Found screen's End ride finishes an arrived ride, kept as an unpaid trip, nothing to the driver", function()
-	if not HAVE_UI then error("WarlockExpress's UI files are missing") end
+	if not HAVE_UI then error("Wuber2.0's UI files are missing") end
 	local w = newWorld()
 	local d = client(w, ANITA, { warlock = true })
 	local r = client(w, TESTCHAR)
@@ -336,7 +336,7 @@ test("end ride: the Found screen's End ride finishes an arrived ride, kept as an
 	w:advance(1)
 	eq(rideState(r), "done", "done")
 	eq(r.W.ride.endedBy, "rider")
-	eq(r.W.ride.unpaid, true, "never paid through WarlockExpress")
+	eq(r.W.ride.unpaid, true, "never paid through Wuber2.0")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")
@@ -439,7 +439,7 @@ test("end ride: a ride that times out in paying or arrived (no fare seen) is unp
 	w:advance(305)
 	eq(rideState(r), "done", "the paying clock ran out")
 	eq(r.W.ride.doneByTimeout, true, "ended by its clock")
-	eq(r.W.ride.unpaid, true, "never paid through WarlockExpress")
+	eq(r.W.ride.unpaid, true, "never paid through Wuber2.0")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")

@@ -1,4 +1,4 @@
--- Mixed players: the WarlockExpress of the last main commit (tests/lib/baseline.lua) and this tree's in one ride, each window as it
+-- Mixed players: the Wuber2.0 of the last main commit (tests/lib/baseline.lua) and this tree's in one ride, each window as it
 -- was built, its own version said. An old rider with a new driver, a new rider with an old driver, and crews with one of
 -- each, every ride from the click on Request to the stars: asked, invited, summoned by the driver's button, landed, paid by
 -- trade, thanked, rated, and what each side was told on the way. Loaded by tests/run.lua with its table T.
@@ -72,11 +72,11 @@ local function solo(driverSide, riderSide, version)
 	end)
 end
 
-test("mixed players: a rider with main's WarlockExpress and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
-test("mixed players: a rider with this tree's WarlockExpress and a driver with main's, one whole paid ride", function() solo("old", "new") end)
+test("mixed players: a rider with main's Wuber2.0 and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
+test("mixed players: a rider with this tree's Wuber2.0 and a driver with main's, one whole paid ride", function() solo("old", "new") end)
 
--- a test build of this tree says "3.0.0-rc1": main's WarlockExpress must read that as a version it can deal with
-test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's WarlockExpress", function()
+-- a test build of this tree says "3.0.0-rc1": main's Wuber2.0 must read that as a version it can deal with
+test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's Wuber2.0", function()
 	solo("new", "old", { old = "own", new = "3.0.0-rc1" })
 	solo("old", "new", { old = "own", new = "3.0.0-rc1" })
 end)
@@ -119,7 +119,7 @@ end
 test("mixed players: two test builds of this tree, one whole paid ride", function() solo("new", "new", RC) end)
 test("mixed players: a cancel and a place with a second driver, between test builds of this tree only", function() cancelAndPlace("new", "new", "new") end)
 test("mixed players: a cancel and a place with a second driver, a test build rides, one of each drives", function() cancelAndPlace("old", "new", "new") end)
-test("mixed players: a cancel and a place with a second driver, main's WarlockExpress rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
+test("mixed players: a cancel and a place with a second driver, main's Wuber2.0 rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
 
 -- a crew of two Warlocks and two clickers, one old and one new of each; the captain is asked, the Warlock at `by` casts
 local function crewRide(sides, riderSide, by)
@@ -141,9 +141,9 @@ local function crewRide(sides, riderSide, by)
 	end)
 end
 
-test("mixed players: a crew led by this tree's WarlockExpress, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
-test("mixed players: a crew led by main's WarlockExpress, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
-test("mixed players: a crew led by main's WarlockExpress casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
+test("mixed players: a crew led by this tree's Wuber2.0, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
+test("mixed players: a crew led by main's Wuber2.0, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
+test("mixed players: a crew led by main's Wuber2.0 casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
 
 -- Both Wubers have the board of clickers (kind H; version 3 keeps no tab for it). A main Warlock whose crew is short asks on it, a main player
 -- offers and says they can click. This tree's player beside them hears both, says nothing by itself, sees nothing open or pop up, and still

@@ -20,14 +20,14 @@ local function setup()
 	lock.W.Listen("DRIVE_RITUAL", function(name, phase, data)
 		if phase == "h" and type(data) == "table" then helped[#helped + 1] = tostring(data.helperName or data.helper) end
 	end)
-	local b = lock.env.WExpressDriveButton
+	local b = lock.env.Wuber2DriveButton
 	ok(b and H.visible(b), "the big button is not shown")
 	lock:click(b)
 	w:advance(1)
 	return w, lock, helped
 end
 
--- what the game does when a group member without WarlockExpress clicks or lets go of my portal:
+-- what the game does when a group member without Wuber2.0 clicks or lets go of my portal:
 -- UNIT_SPELLCAST_CHANNEL_START / _STOP for his party token (the fake only sends them for the caster)
 local function token(lock, name)
 	for i = 1, 4 do

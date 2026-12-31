@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WarlockExpress's own brand art, drawn from code (no image library needed): icon, badge, header, wordmark, and the
+"""Wuber2.0's own brand art, drawn from code (no image library needed): icon, badge, header, wordmark, and the
 window/phone backdrops in the Express palette. Writes uncompressed 32-bit TGA files (top-left origin).
 
     python3 make_art.py <Media folder>
@@ -83,6 +83,12 @@ FONT = {
     "X": ([[(0, 0), (1, 1)], [(1, 0), (0, 1)]], 0.95),
     "P": ([[(0, 1), (0, 0), (0.55, 0)] + arc(0.55, 0.27, 0.4, 0.27, -90, 90)[1:] + [(0, 0.54)]], 0.9),
     "S": ([arc(0.5, 0.26, 0.45, 0.26, -20, -270, 14)[::-1] + arc(0.5, 0.74, 0.45, 0.26, -90, 160, 14)], 0.9),
+    "U": ([[(0, 0), (0, 0.62)] + arc(0.5, 0.62, 0.5, 0.38, 180, 0, 14)[::-1][::-1][1:] + [(1, 0)]], 1.0),
+    "B": ([[(0, 0), (0, 1), (0.6, 1)] + arc(0.6, 0.75, 0.36, 0.25, 90, -90, 12)[1:] + [(0, 0.5), (0.55, 0.5)]
+           + arc(0.55, 0.25, 0.33, 0.25, 90, -90, 12)[1:] + [(0, 0)]], 0.9),
+    "2": ([arc(0.5, 0.3, 0.45, 0.3, 200, 360, 12) + arc(0.5, 0.3, 0.45, 0.3, 0, 60, 6)[1:] + [(0, 1), (1, 1)]], 0.9),
+    "0": ([arc(0.5, 0.5, 0.5, 0.5, 0, 360, 28)], 0.85),
+    ".": ([[(0.5, 0.97), (0.5, 1.0)]], 0.35),
     " ": ([], 0.5),
 }
 FONT["S"] = ([arc(0.5, 0.26, 0.46, 0.26, 340, 90, 14)[::-1][::-1] if False else
@@ -177,7 +183,7 @@ def badge():
     s = 512
     em = emblem(s * 0.70)
     off = s * 0.15
-    title, tw = layout("WARLOCK EXPRESS", 0, 0, s * 0.055, gap=0.35)
+    title, tw = layout("WUBER 2.0", 0, 0, s * 0.055, gap=0.35)
     tx, ty = (s - tw) / 2, s * 0.86
     title = [(a + tx, b + ty, c + tx, d + ty) for a, b, c, d in title]
     def fn(x, y):
@@ -197,13 +203,13 @@ def badge():
 
 def wordmark():
     w, h = 256, 64
-    segs1, w1 = layout("WARLOCK", 0, 0, 18, gap=0.32)
-    segs2, w2 = layout("EXPRESS", 0, 0, 30, gap=0.26)
+    segs1, w1 = layout("WUBER", 0, 0, 30, gap=0.26)
+    segs2, w2 = layout("2.0", 0, 0, 18, gap=0.32)
     scale = min(1.0, 248 / max(w1, w2))
-    segs1 = [(a * scale + 3, b * scale + 3, c * scale + 3, d * scale + 3) for a, b, c, d in segs1]
-    segs2 = [(a * scale + 3, b * scale + 28, c * scale + 3, d * scale + 28) for a, b, c, d in segs2]
+    segs1 = [(a * scale + 3, b * scale + 6, c * scale + 3, d * scale + 6) for a, b, c, d in segs1]
+    segs2 = [(a * scale + 3, b * scale + 42, c * scale + 3, d * scale + 42) for a, b, c, d in segs2]
     def fn(x, y):
-        cov = max(stroke_cover(x, y, segs1, 1.6, 0.7), stroke_cover(x, y, segs2, 2.6, 0.7))
+        cov = max(stroke_cover(x, y, segs1, 2.6, 0.7), stroke_cover(x, y, segs2, 1.6, 0.7))
         return (1, 1, 1, cov)
     return w, h, render(w, h, fn, ss=3)
 

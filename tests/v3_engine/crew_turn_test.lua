@@ -25,7 +25,7 @@ local function crew(o)
 		for _, n in ipairs(all) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 20, saved = { WarlockExpress = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 20, saved = { Wuber2 = { chars = { [key(me)] = {
 			crew = list, captain = me == ANA and "" or ANA, wizard = true, price = PRICE,
 			bookOwn = o.own and me == ANA and { [key(BEA)] = true, [key(CAL)] = true } or nil } } } } })
 	end
@@ -190,7 +190,7 @@ test("crew turn: no place a rider is told goes up when somebody else gets a turn
 	bot(w, EVE) s.watch(EVE) whisper(c[CAL], EVE)
 	local n = 0
 	s.run(200, function()
-		-- one with WarlockExpress asks every 40 seconds
+		-- one with Wuber2.0 asks every 40 seconds
 		if n < 5 and math.floor(w.time) % 40 == 0 then
 			n = n + 1
 			local who = "App" .. string.char(96 + n) .. " User"

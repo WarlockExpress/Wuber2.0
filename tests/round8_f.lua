@@ -1,4 +1,4 @@
--- Round 8 (WarlockExpress 2.3.0), agent F (engine): two-client scenarios over the real wire.
+-- Round 8 (Wuber2.0 2.3.0), agent F (engine): two-client scenarios over the real wire.
 -- A rider with the app and a 3-window crew: the live portal tracker (G from the engine's facts),
 -- the passphrase in a crew window (ST field 9), the PvP warning from a crew window's fight (HI
 -- field 11 -> beacon D field 18 -> the rider's driver list).
@@ -25,7 +25,7 @@ local function crewAndRider(riderVersion)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	if riderVersion then r.W.VERSION = riderVersion end
@@ -49,7 +49,7 @@ test("r8 F: the live portal tracker: the crew's facts reach a 2.3.0 rider as G, 
 	ok(r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide and c.state == "joined", "WarlockExpress joined Ana's group")
+	ok(c and c.wuberRide and c.state == "joined", "Wuber2.0 joined Ana's group")
 	eq(c.wuberVer, "2.3.0", "R field 6 reached the engine")
 	ana.W.Drive.CastWatch = function() end -- stub: (the facts are said by hand: a CAST with no real cast would be taken back)
 	local id = c.wuberRide
@@ -95,7 +95,7 @@ test("r8 F: the live portal tracker lives on after the driver's /reload (c.wuber
 	ok(r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide and c.state == "joined", "WarlockExpress joined Ana's group")
+	ok(c and c.wuberRide and c.state == "joined", "Wuber2.0 joined Ana's group")
 	local id = c.wuberRide
 	local ana2 = w:reload(ana)
 	w:advance(5)
@@ -125,7 +125,7 @@ test("r8 F: the passphrase: a crew window learns the ride id from ST and shows t
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
 	local cb = bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb, "Bea lists WarlockExpress")
+	ok(cb, "Bea lists Wuber2.0")
 	eq(cb.rideId, c.wuberRide, "Bea knows the ride id (ST field 9)")
 	eq(cb.wuberRide, nil, "Bea doesn't take the ride over")
 	local words = bea.W.Passphrase(cb.rideId, key(TESTCHAR))

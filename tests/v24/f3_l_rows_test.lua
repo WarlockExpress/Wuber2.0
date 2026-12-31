@@ -1,11 +1,11 @@
--- WarlockExpress 2.4 fix round 3, group L (stage B, surface 5): a settings row takes its height from its small text
+-- Wuber2.0 2.4 fix round 3, group L (stage B, surface 5): a settings row takes its height from its small text
 -- and pushes the rows below it down.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local TWO = "WarlockExpress keeps the window where you put it, even after a relog." -- a real-sized two line text
+local TWO = "Wuber2.0 keeps the window where you put it, even after a relog." -- a real-sized two line text
 -- about twice the longest real line
-local LONG = "WarlockExpress keeps the window where you put it, even after you log out and in again, and when the game window changes size. "
+local LONG = "Wuber2.0 keeps the window where you put it, even after you log out and in again, and when the game window changes size. "
 	.. "It also remembers which side of the screen it was on, and it never moves while you are in a fight or on a ride."
 
 local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTop(), b = f:GetBottom() } end

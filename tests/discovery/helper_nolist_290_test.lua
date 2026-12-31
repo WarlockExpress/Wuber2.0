@@ -1,5 +1,5 @@
 -- 2.9.0: the Wuber Helper's Data.lua is there and well-formed, but holds no list (the Helper runs with no character
--- ticked, or has not fetched a list yet). WarlockExpress 2.8.2 said "not installed" then; now the signal bars say the truth:
+-- ticked, or has not fetched a list yet). Wuber2.0 2.8.2 said "not installed" then; now the signal bars say the truth:
 -- installed, no character ticked in it, and what to do. Staleness does not apply: a Helper with nothing
 -- ticked rewrites the file only now and then.
 -- Loaded by tests/run.lua with its helper table T.
@@ -65,7 +65,7 @@ test("helper nolist 290: a file with only the feedbackSent line is 'nolist'", fu
 	T.clean(w)
 end)
 
-test("helper nolist 290: no file, or a file WarlockExpress cannot read, is still 'none'", function()
+test("helper nolist 290: no file, or a file Wuber2.0 cannot read, is still 'none'", function()
 	local w = T.newWorld({ realm = PVP })
 	local c = client(w, nil)
 	eq(c.W.HelperStatus(), "none", "no WuberHelperData at all")

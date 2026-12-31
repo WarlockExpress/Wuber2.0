@@ -1,14 +1,14 @@
 -- The gallery's drawing list: everything the fake game has on screen now, back to front, as plain data that
 -- tools/living-shots.py turns into a picture. Written at the same moment the layout check looks (tests/layout/run.lua).
 --   local Scene = assert(loadfile("tests/gallery/scene.lua"))(H, E)
---   Scene.take(c)            -> { crop, win, screen, px, items, of }, or nil when nothing of WarlockExpress's is on screen (of: { [text widget] = its
---                               item }; screen: its size; px: the screen pixels WarlockExpress takes one unit for, T.PixelScale. The fake game keeps
+--   Scene.take(c)            -> { crop, win, screen, px, items, of }, or nil when nothing of Wuber2.0's is on screen (of: { [text widget] = its
+--                               item }; screen: its size; px: the screen pixels Wuber2.0 takes one unit for, T.PixelScale. The fake game keeps
 --                               the game's own UI scale out of a frame's scale, so with one of 0.53 a picture is larger than on that screen)
 --   Scene.json(v)            -> v as JSON text
 --   Scene.write(path, scene)
 -- What is drawn and what is not: every shown texture, text and typed text, each cut to the scroll views it lies in, in the
 -- game's order (strata, level, layer). Texts are the lines the layout check measured, with their colours. HIGHLIGHT layers
--- (only under the mouse) and 3D models are left out; art that ships with the game, not with WarlockExpress, is a grey block.
+-- (only under the mouse) and 3D models are left out; art that ships with the game, not with Wuber2.0, is a grey block.
 -- Loaded with the harness H and the layout engine E.
 local H, E = ...
 local S = H.state
@@ -53,7 +53,7 @@ do
 end
 
 local LAYER = { BACKGROUND = 1, BORDER = 2, ARTWORK = 3, OVERLAY = 4, HIGHLIGHT = 5 }
-local MARGIN = 24 -- units of world around what WarlockExpress draws
+local MARGIN = 24 -- units of world around what Wuber2.0 draws
 
 ---------------------------------------------------------------------------
 -- JSON
@@ -299,14 +299,14 @@ function Scene.take(c)
 				if item and item.a > 0.004 then
 					items[#items + 1] = item
 					of[obj] = item
-					-- the picture holds what WarlockExpress draws, cut to its scroll views; a shade over the whole screen does not widen it
-					if E.tagOf(obj) == "WarlockExpress" and item.a > 0.03 and not (r.w >= up.w * 0.98 and r.h >= up.h * 0.98) then
+					-- the picture holds what Wuber2.0 draws, cut to its scroll views; a shade over the whole screen does not widen it
+					if E.tagOf(obj) == "Wuber2" and item.a > 0.03 and not (r.w >= up.w * 0.98 and r.h >= up.h * 0.98) then
 						local l, b, rr, t = r.l, r.b, r.l + r.w, r.b + r.h
 						if clip then l, b, rr, t = math.max(l, clip[1]), math.max(b, clip[2]), math.min(rr, clip[3]), math.min(t, clip[4]) end
 						if rr > l and t > b then
 							any = grow(any, l, b, rr, t)
-							-- WarlockExpress's own windows; its badge on the game's minimap stands far off and would shrink them
-							if E.tagOf(E.rootOf(obj, c.env.UIParent)) == "WarlockExpress" then own = grow(own, l, b, rr, t) end
+							-- Wuber2.0's own windows; its badge on the game's minimap stands far off and would shrink them
+							if E.tagOf(E.rootOf(obj, c.env.UIParent)) == "Wuber2" then own = grow(own, l, b, rr, t) end
 						end
 					end
 				end

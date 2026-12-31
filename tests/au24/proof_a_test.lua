@@ -22,7 +22,7 @@ local function world()
 end
 
 -- Promise: the anti-spam word list (gold selling, web addresses) never refuses a driver for naming a place by a
--- nickname WarlockExpress itself accepts for it (W.PLACES names: "uc", "org", "bb"...). "Org" is the game's everyday word
+-- nickname Wuber2.0 itself accepts for it (W.PLACES names: "uc", "org", "bb"...). "Org" is the game's everyday word
 -- for Orgrimmar, and W.FindPlace("org") is Orgrimmar, yet "org" is also a spam word (for ".org" addresses).
 test("AU24-23: a driver's advert or message naming a city by its nickname (Org) is not refused as spam", function()
 	local w, r = world()

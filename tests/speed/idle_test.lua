@@ -1,5 +1,5 @@
--- tests/speed/idle_test.lua (job 2749, speed-idle): what WarlockExpress does while nothing changes.
--- Closed window: no WarlockExpress OnUpdate runs unless something is animating (the founder's own crown over the head is the one
+-- tests/speed/idle_test.lua (job 2749, speed-idle): what Wuber2.0 does while nothing changes.
+-- Closed window: no Wuber2.0 OnUpdate runs unless something is animating (the founder's own crown over the head is the one
 -- that is: it is the shared FX driver). Open on Home, nothing clicked: the redraw each second makes (almost) no
 -- SetPoint / SetText calls, because the cards, rows and chips are already as they should be.
 local T = ...
@@ -37,7 +37,7 @@ test("speed: idle on Home makes under 30 SetPoint and 20 SetText calls a second"
 	T.clean(w)
 end)
 
-test("speed: with the window shut and nothing animating no WarlockExpress OnUpdate runs", function()
+test("speed: with the window shut and nothing animating no Wuber2.0 OnUpdate runs", function()
 	local w, c, sess = upTo("idle_closed", { name = "Plain Rider" })
 	local m = sess:measure(function() end, { settle = 5 })
 	sess:close()
@@ -93,7 +93,7 @@ end)
 
 -- guard: the late font (Theme.Tokens WatchFont -> T.RefreshText) must still re-set every row's words: the idle row cache
 -- (rowLayout) and the refresh's layout hold together must not leave a row title laid out with the fallback font ("tap Res...")
-test("speed: when the font arrives late, no shown WarlockExpress text stays laid out in the fallback font (list rows included)", function()
+test("speed: when the font arrives late, no shown Wuber2.0 text stays laid out in the fallback font (list rows included)", function()
 	local w = T.newWorld()
 	w.fontReadyAt = (w.time or 0) + 25
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, screenW = 1920, screenH = 1080 })

@@ -1,35 +1,35 @@
--- WarlockExpress Lab's Pioneer emblem check (WExpressLab/Emblem.lua, BRIEF15 agent B): the scene asks the tester Yes/No
--- about each look of WarlockExpress's local emblem preview and puts his own look back. Developer only; loaded
+-- Wuber2.0 Lab's Pioneer emblem check (Wuber2Lab/Emblem.lua, BRIEF15 agent B): the scene asks the tester Yes/No
+-- about each look of Wuber2.0's local emblem preview and puts his own look back. Developer only; loaded
 -- by tests/run.lua, skipped when the lab (or its Emblem.lua) isn't there.
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean, HAVE_UI = T.newWorld, T.settle, T.clean, T.HAVE_UI
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-if not (H.exists(LAB_DIR .. "/WExpressLab.toc") and H.exists(LAB_DIR .. "/Emblem.lua")) then
-	test("lab emblem: this WarlockExpress Lab has no Emblem.lua - skipped", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+if not (H.exists(LAB_DIR .. "/Wuber2Lab.toc") and H.exists(LAB_DIR .. "/Emblem.lua")) then
+	test("lab emblem: this Wuber2.0 Lab has no Emblem.lua - skipped", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local ANITA, FARRA = "Anita Lift", "Farra Way"
 local IDS = { "em_look1", "em_look2", "em_look3", "em_driver", "em_plate" }
 
 local function result(c, id)
-	local run = c.env.WExpressLabDB.run
+	local run = c.env.Wuber2LabDB.run
 	return run and run.results[id]
 end
 local function step(c)
-	local run = c.env.WExpressLabDB.run
+	local run = c.env.Wuber2LabDB.run
 	return run and not run.ended and run.steps[run.index] or nil
 end
 
 local function labWorld()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	w:addBot(FARRA, { spot = "Orgrimmar", class = "MAGE" })
 	settle(w)
-	return w, c, c.ns.WExpressLab
+	return w, c, c.ns.Wuber2Lab
 end
 
 test("lab emblem: five Yes/No checks in one loose, one-window scene of its own ('/lab run emblem', not in Start test run), judged where the tester answers", function()

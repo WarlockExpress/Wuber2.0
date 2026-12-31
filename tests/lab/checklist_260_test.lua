@@ -3,19 +3,19 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/Checklist.lua") then
 	test("lab checklist 260: Checklist.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 test("lab checklist 260: rider, driver, team start with the 8-step 2.6.0 check section", function()
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	local expectedIds = {
 		"v260_restart", "v260_chat1", "v260_shard", "v260_rows",
 		"v260_wrap", "v260_art", "v260_eats", "v260_trophy",

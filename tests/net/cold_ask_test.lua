@@ -75,7 +75,7 @@ test("coldAsk: returns false when rider already lists a driver", function()
 end)
 
 -- (2.9.17) A rider listens for a second before the first question, so that they hear another's. (3.0.0) The second counts from when
--- they are in the channel, not from WarlockExpress's first look at it: one who has been there for longer asks at the first look.
+-- they are in the channel, not from Wuber2.0's first look at it: one who has been there for longer asks at the first look.
 test("coldAsk: the second a rider listens counts from when they are in the channel", function()
 	local function asksAfter(been)
 		local w = slotWorld(1)

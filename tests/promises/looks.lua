@@ -1,7 +1,7 @@
 -- Promises about the LOOKS (owner NET): crowns and badges over heads, the Pioneers' emblem, the mouse-over line, and the
 -- screen effects (stopping in combat, on loading screens, with the Effects setting).
 -- Written from what the player was told: Settings > Sound and effects > Effects (Full / Light / Off tooltips), Settings >
--- Map (Crowns and badges over heads, Pioneer emblems), /wx emblem, the file headers of WarlockExpress/FX.
+-- Map (Crowns and badges over heads, Pioneer emblems), /w2 emblem, the file headers of Wuber2/FX.
 -- Stand-ins: the shipped Pioneer lists are empty today, so the emblem promises give the check's own list (a poke of the
 -- list, the way tests/fx/emblem_test.lua does); the arrival-over-a-loading-screen promise fires the game's own
 -- loading-screen events and the ride's arrival event (the real summon click is the ride dial's, not reachable here).
@@ -17,7 +17,7 @@ return function(Hunt)
 
 	local function fxMod(ctx)
 		local FX = ctx.W.FX
-		if not (type(FX) == "table" and type(FX.Stats) == "function") then ctx:cannot("this WarlockExpress has no effects (W.FX)") end
+		if not (type(FX) == "table" and type(FX.Stats) == "function") then ctx:cannot("this Wuber2.0 has no effects (W.FX)") end
 		return FX
 	end
 
@@ -303,8 +303,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "looks.founder_tooltip",
 		area = "Looks",
-		text = "Out of combat, pointing the mouse at the founder shows a WarlockExpress founder line in the tooltip, and at an ordinary player no WarlockExpress line.",
-		source = "FX.Nameplates header: the tooltip line 'WarlockExpress founder'",
+		text = "Out of combat, pointing the mouse at the founder shows a Wuber2.0 founder line in the tooltip, and at an ordinary player no Wuber2.0 line.",
+		source = "FX.Nameplates header: the tooltip line 'Wuber2.0 founder'",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -314,20 +314,20 @@ return function(Hunt)
 			bot(ctx, "Dee Nobody")
 			ctx:advance(1)
 			local a = ctx.me:hover(FOUNDER)
-			if not line(a, "WarlockExpress founder") then
-				ctx:fail("You point the mouse at Anita Lift (a founder) and her tooltip has no WarlockExpress founder line.", "tooltip: " .. table.concat(a, " / "))
+			if not line(a, "Wuber2.0 founder") then
+				ctx:fail("You point the mouse at Anita Lift (a founder) and her tooltip has no Wuber2.0 founder line.", "tooltip: " .. table.concat(a, " / "))
 			end
 			local b = ctx.me:hover("Dee Nobody")
-			local l = line(b, "WarlockExpress")
-			if l then ctx:fail("You point the mouse at an ordinary player and her tooltip has a WarlockExpress line: " .. l .. ".", "tooltip: " .. table.concat(b, " / ")) end
+			local l = line(b, "Wuber2")
+			if l then ctx:fail("You point the mouse at an ordinary player and her tooltip has a Wuber2.0 line: " .. l .. ".", "tooltip: " .. table.concat(b, " / ")) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "looks.driver_badge_and_line",
 		area = "Looks",
-		text = "An open WarlockExpress driver who picked a badge wears it over his head, and pointing the mouse at him shows a WarlockExpress driver line.",
-		source = "FX.Nameplates header: 'WarlockExpress driver · 50s to Undercity'; Settings > Map > Crowns and badges over heads",
+		text = "An open Wuber2.0 driver who picked a badge wears it over his head, and pointing the mouse at him shows a Wuber2.0 driver line.",
+		source = "FX.Nameplates header: 'Wuber2.0 driver · 50s to Undercity'; Settings > Map > Crowns and badges over heads",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return is(sit, "combat", "no") end,
@@ -346,11 +346,11 @@ return function(Hunt)
 			ctx:advance(3)
 			local ks = kinds(ctx, name)
 			if #ks == 0 then
-				ctx:fail("A WarlockExpress driver who picked the star badge is open, in view with his nameplate showing, and has no badge over his head.")
+				ctx:fail("A Wuber2.0 driver who picked the star badge is open, in view with his nameplate showing, and has no badge over his head.")
 			end
 			local l = ctx.me:hover(name)
-			if not line(l, "WarlockExpress driver") then
-				ctx:fail("You point the mouse at an open WarlockExpress driver and his tooltip has no WarlockExpress driver line.", "tooltip: " .. table.concat(l, " / "))
+			if not line(l, "Wuber2.0 driver") then
+				ctx:fail("You point the mouse at an open Wuber2.0 driver and his tooltip has no Wuber2.0 driver line.", "tooltip: " .. table.concat(l, " / "))
 			end
 		end,
 	}
@@ -399,7 +399,7 @@ return function(Hunt)
 
 	local function pioneers(ctx, riders, drivers)
 		local W = ctx.W
-		if not (type(W.Emblem) == "table" and type(W.Emblem.Command) == "function") then ctx:cannot("this WarlockExpress has no Pioneer emblem (W.Emblem)") end
+		if not (type(W.Emblem) == "table" and type(W.Emblem.Command) == "function") then ctx:cannot("this Wuber2.0 has no Pioneer emblem (W.Emblem)") end
 		if ctx.me.realm and W.OnFounderRuleset and not W.OnFounderRuleset() and W.Ruleset() == nil then ctx:cannot("the realm names no ruleset") end
 		local rs = W.Ruleset() or "EU-PvE"
 		W.PIONEERS = { riders = { [rs] = riders }, drivers = { [rs] = drivers } }
@@ -444,8 +444,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "looks.emblem_command_off",
 		area = "Looks",
-		text = "/wx emblem off takes every Pioneer emblem off your screen and /wx emblem on brings them back.",
-		source = "/wx help (emblem [on|off]); Settings > Map > Pioneer emblems over heads",
+		text = "/w2 emblem off takes every Pioneer emblem off your screen and /w2 emblem on brings them back.",
+		source = "/w2 help (emblem [on|off]); Settings > Map > Pioneer emblems over heads",
 		kind = "scenario",
 		when = EMBLEM_WHEN,
 		check = function(ctx)
@@ -455,16 +455,16 @@ return function(Hunt)
 			pioneers(ctx, { PIO_RIDER }, { PIO_DRIVER })
 			showAll(ctx, { PIO_RIDER, PIO_DRIVER })
 			if not emblemOf(ctx, PIO_RIDER) then ctx:na("no emblem to take away (see looks.emblem_colours)") end
-			ctx.me:slash("/wx emblem off")
-			ctx:note("/wx emblem off")
+			ctx.me:slash("/w2 emblem off")
+			ctx:note("/w2 emblem off")
 			ctx:advance(3)
 			if emblemOf(ctx, PIO_RIDER) or emblemOf(ctx, PIO_DRIVER) then
-				ctx:fail("You type /wx emblem off and Pioneer emblems are still over heads.")
+				ctx:fail("You type /w2 emblem off and Pioneer emblems are still over heads.")
 			end
-			ctx.me:slash("/wx emblem on")
-			ctx:note("/wx emblem on")
+			ctx.me:slash("/w2 emblem on")
+			ctx:note("/w2 emblem on")
 			showAll(ctx, { PIO_RIDER, PIO_DRIVER })
-			if not emblemOf(ctx, PIO_RIDER) then ctx:fail("You type /wx emblem on and the Pioneer emblems do not come back.") end
+			if not emblemOf(ctx, PIO_RIDER) then ctx:fail("You type /w2 emblem on and the Pioneer emblems do not come back.") end
 		end,
 	}
 
@@ -492,19 +492,19 @@ return function(Hunt)
 	Hunt.promise{
 		id = "looks.emblem_look_remembered",
 		area = "Looks",
-		text = "The emblem look you pick with /wx emblem 1, 2 or 3 is still your pick after a /reload.",
-		source = "/wx help (emblem [1|2|3]); FX.Emblem header ('the choice is remembered')",
+		text = "The emblem look you pick with /w2 emblem 1, 2 or 3 is still your pick after a /reload.",
+		source = "/w2 help (emblem [1|2|3]); FX.Emblem header ('the choice is remembered')",
 		kind = "scenario",
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
 			local W = ctx.W
 			if not (type(W.Emblem) == "table" and type(W.Emblem.Look) == "function") then ctx:cannot("no emblem look") end
 			local want = W.Emblem.Look() == 3 and 1 or 3
-			ctx.me:slash("/wx emblem " .. want)
-			ctx:note("/wx emblem " .. want)
+			ctx.me:slash("/w2 emblem " .. want)
+			ctx:note("/w2 emblem " .. want)
 			ctx:advance(1)
 			if W.Emblem.Look() ~= want then
-				ctx:fail(("You type /wx emblem %d and the look is %s."):format(want, tostring(W.Emblem.Look())))
+				ctx:fail(("You type /w2 emblem %d and the look is %s."):format(want, tostring(W.Emblem.Look())))
 			end
 			ctx:reload()
 			ctx:advance(2)

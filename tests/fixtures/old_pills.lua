@@ -1,7 +1,7 @@
 -- tests/fixtures/old_pills.lua: the code of two bugs the offline harness passed and the real client
 -- showed, as git has it. Each entry is one hunk of the fix commit: `fixed` is today's
 -- text (found exactly once in the file, else the test says this fixture is out of date) and `old` is
--- what the file said before the fix. tests/harness_draw.lua loads WarlockExpress with the old text put back
+-- what the file said before the fix. tests/harness_draw.lua loads Wuber2.0 with the old text put back
 -- (the client's opts.rewrite) and checks that the harness now draws the bug as the game did.
 -- Made from: git show <commit> -- <file> (the hunks listed); regenerate the same way if a file moves.
 return {

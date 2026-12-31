@@ -76,12 +76,12 @@ test("fr i HUNT-140: the Driving with another addon line wraps, never cut", func
 	local v = W.Driver.ui.provider
 	ok(v, "the provider screen exists")
 	local sub = v.sub
-	ok(sub:IsShown() and (sub:GetText() or ""):find("Other Rides answers your WarlockExpress requests", 1, true), "its words: " .. tostring(sub:GetText()))
+	ok(sub:IsShown() and (sub:GetText() or ""):find("Other Rides answers your Wuber2.0 requests", 1, true), "its words: " .. tostring(sub:GetText()))
 	ok(not sub:IsTruncated(), "the words are not cut")
 	T.clean(w)
 end)
 
--- ING-10: the Invite to WarlockExpress pill never lies on the row's Options button, at any row width and height
+-- ING-10: the Invite to Wuber2.0 pill never lies on the row's Options button, at any row width and height
 local function rowSetup()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -108,7 +108,7 @@ local function overlap(a, b)
 	return x > E.K.SLOP and y > E.K.SLOP, x, y
 end
 
-test("fr i ING-10: the Invite to WarlockExpress pill never lies on the row's Options button (rows 44 and 52 high, widths 220 to 420, across Fit.SIZES)", function()
+test("fr i ING-10: the Invite to Wuber2.0 pill never lies on the row's Options button (rows 44 and 52 high, widths 220 to 420, across Fit.SIZES)", function()
 	local w, D, parent = rowSetup()
 	for _, scale in ipairs(Fit.SIZES) do
 		for _, base in ipairs({ 44, 52 }) do

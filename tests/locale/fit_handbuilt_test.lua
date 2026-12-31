@@ -32,21 +32,21 @@ end
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and WarlockExpress are in loc (the language pack, the saved test switch on), or English (nil)
+-- a client whose game and Wuber2.0 are in loc (the language pack, the saved test switch on), or English (nil)
 -- (coachDone: the guide card has been seen, so it is not over the screen a probe reads)
 local function client(w, name, class, loc, spot, coachNew)
 	-- (the layout check's game window: 1920x1080 at UI scale 1, 768 units high)
 	local opts = { spot = spot or "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { WarlockExpress = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+		saved = { Wuber2 = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved.WarlockExpress.languageTest = true
+		opts.saved.Wuber2.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language WarlockExpress shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber2.0 shows")
 	return c
 end
 
@@ -55,7 +55,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- one control as the player sees it: its width, its words, whether they are cut or run out of it or off its card
 local function read(name, b, lab, card)
 	local br, lr = H.rect(b), H.rect(lab)
-	-- cut: the layout check's own rule (tests/layout/engine.lua): the game says the string is cut short (and WarlockExpress did not cut
+	-- cut: the layout check's own rule (tests/layout/engine.lua): the game says the string is cut short (and Wuber2.0 did not cut
 	-- it on purpose), or it was laid out before its font loaded
 	local okT, isT = pcall(lab.IsTruncated, lab)
 	local tr = H.truncation(lab)
@@ -206,7 +206,7 @@ PROBES[#PROBES + 1] = { name = "bird Book", run = function(loc)
 	w:advance(10)
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "WarlockExpress", heard = r.env.GetTime() }
+		service = "Wuber2", heard = r.env.GetTime() }
 	w:advance(5)
 	w:openTaxiMap(r, NODES)
 	w:advance(1)
@@ -386,7 +386,7 @@ test("fit handbuilt: in every language the crew offer that names a blocked playe
 			d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = { reason = "you left without paying last time", at = "1" }
 			d.W.UI.CrewOffer("Wilhelmina Thunderstrike", "")
 			w:advance(0.5)
-			local f = d.env.WExpressCrewOffer
+			local f = d.env.Wuber2CrewOffer
 			local t, y = H.rect(f.text), H.rect(f.yes)
 			local foot = t.b + t.h - (tonumber(f.text:GetStringHeight()) or 0) * H.effScale(f.text) -- the last line's
 			if f.text:IsTruncated() == true then bad[#bad + 1] = (loc or "enUS") .. ": cut: " .. f.text:GetText() end
@@ -414,7 +414,7 @@ test("fit handbuilt: in every language the crew offer's words begin under its ti
 				d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = o[2] and { reason = "you left without paying last time", at = "1" } or nil
 				d.W.UI.CrewOffer(o[1], "")
 				w:advance(0.5)
-				local f = d.env.WExpressCrewOffer
+				local f = d.env.Wuber2CrewOffer
 				local a, t = H.rect(f.title), H.rect(f.text)
 				local what = (loc or "enUS") .. ": " .. o[1] .. (o[2] and ", blocked" or "")
 				if o[1] ~= "Bo Li" then ok(f.title.wuberWrapped, what .. ": setup, two lines") end

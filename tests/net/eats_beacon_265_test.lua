@@ -1,4 +1,4 @@
--- The Express Eats courier beacon (kind E) on the 2.6.5 channel (13 Dec 2026, Fable's sweep and job 5202's follow-up): the
+-- The Wuber2.0 Eats courier beacon (kind E) on the 2.6.5 channel (13 Dec 2026, Fable's sweep and job 5202's follow-up): the
 -- send gate let only D, X, H and W through, so a delivering Mage's beacon was dropped on a healthy channel and no rider
 -- saw her. Then every other kind that goes on the channel, so that none is held without somebody having decided it.
 -- Loaded by tests/run.lua with its helper table T.
@@ -72,14 +72,14 @@ test("eats beacon 265: a delivering Mage with the window closed for 5 minutes st
 		most = math.max(most, ourNames(m))
 	end
 	ok(#T.msgs(w, "E", MAGE, "CHANNEL") >= before + 2, "beacons still go out, one a minute")
-	ok(most >= 1 and most <= 2, "one or two WarlockExpress channels, never more (" .. most .. ")")
+	ok(most >= 1 and most <= 2, "one or two Wuber2.0 channels, never more (" .. most .. ")")
 	eq(#b.W.Eats.Couriers(), 1, "and the rider's list still shows the courier")
 	-- the 2-minute tail after Delivering stops, then no name of ours is held
 	m.W.Eats.SetDelivering(false)
 	w:advance(100)
 	ok(ourNames(m) >= 1, "100 s after Delivering stopped the name is still held")
 	w:advance(40)
-	eq(ourNames(m), 0, "after the 2-minute tail no WarlockExpress channel is held")
+	eq(ourNames(m), 0, "after the 2-minute tail no Wuber2.0 channel is held")
 	T.clean(w)
 end)
 

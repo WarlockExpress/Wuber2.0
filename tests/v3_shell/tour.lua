@@ -2,7 +2,7 @@
 -- itself and says what an entry looks like. `at` is the place in the tour: a shot finds the game as the shot before left it.
 local TOUR = {}
 
--- (2.8) the line while WarlockExpress cannot get on its own channel
+-- (2.8) the line while Wuber2.0 cannot get on its own channel
 TOUR[#TOUR + 1] = { at = 880, file = "channel_note_screens.lua" }
 
 -- (2.8.2) the phone's signal tip while the Wuber Helper's list is for another realm type or side

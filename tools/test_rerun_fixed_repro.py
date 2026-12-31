@@ -1,4 +1,4 @@
-"""rerun-fixed.py with hunt repros: a fixed line whose proof is a repro/ file runs as "lua <repro> --addon <repo>/WarlockExpress"
+"""rerun-fixed.py with hunt repros: a fixed line whose proof is a repro/ file runs as "lua <repro> --addon <repo>/Wuber2"
 (cwd = repo, exit 0 = PASS, 1 = STILL FAILS); a tests/ part keeps the run.lua way. Fake lua = this python. Run from the repo root."""
 import unittest, os, sys, io, tempfile, contextlib
 import importlib.util
@@ -14,12 +14,12 @@ def load(fname, name):
 
 RF = load("rerun-fixed.py", "rf")
 
-# a repro that exits 0 only when --addon equals <cwd>/WarlockExpress, 1 otherwise (2 when it is not given at all)
+# a repro that exits 0 only when --addon equals <cwd>/Wuber2, 1 otherwise (2 when it is not given at all)
 REPRO = (
     "import sys, os\n"
     "a = sys.argv[sys.argv.index('--addon') + 1] if '--addon' in sys.argv else None\n"
     "if a is None: sys.exit(2)\n"
-    "sys.exit(0 if os.path.abspath(a) == os.path.abspath(os.path.join(os.getcwd(), 'WarlockExpress')) else 1)\n"
+    "sys.exit(0 if os.path.abspath(a) == os.path.abspath(os.path.join(os.getcwd(), 'Wuber2')) else 1)\n"
 )
 BADREPRO = "import sys\nsys.exit(1)\n"
 STUB = "import sys\nsys.exit(1 if any('bad_test' in a for a in sys.argv) else 0)\n"
@@ -29,8 +29,8 @@ class Repro(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
         self.out = tempfile.mkdtemp()  # a gauntlet folder outside the repo
-        os.makedirs(os.path.join(self.d, "WarlockExpress"))
-        open(os.path.join(self.d, "WarlockExpress", "WarlockExpress.toc"), "w").write("## Title: fake\n")
+        os.makedirs(os.path.join(self.d, "Wuber2"))
+        open(os.path.join(self.d, "Wuber2", "Wuber2.toc"), "w").write("## Title: fake\n")
         for rel, body in (("hunt/repro/good.lua", REPRO), ("hunt/repro/bad.lua", BADREPRO)):
             p = os.path.join(self.d, "tests", *rel.split("/"))
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -68,7 +68,7 @@ class Repro(unittest.TestCase):
         code, out = self.run_rf("--dry")
         self.assertEqual(code, 0)
         self.assertIn("--addon", out[0])
-        self.assertIn(os.path.join(os.path.abspath(self.d), "WarlockExpress"), out[0])
+        self.assertIn(os.path.join(os.path.abspath(self.d), "Wuber2"), out[0])
         self.assertIn("--files=r1/good_test", out[3])
 
 

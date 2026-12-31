@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Get WarlockExpress on CurseForge
-    url: https://www.curseforge.com/wow/addons/wuber
-    about: Download the latest WarlockExpress, read the page and leave a comment.
+  - name: Get Wuber2.0 on GitHub
+    url: https://github.com/WarlockExpress/Wuber2.0/releases
+    about: Download the latest Wuber2.0, and read the release notes.

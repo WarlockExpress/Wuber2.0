@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WarlockExpress earnings</title>
+<title>Wuber2.0 earnings</title>
 <style>
 :root {
 	--bg: #121117; --panel: #1a1921; --panel2: #201f29; --line: #2d2b38; --text: #ecebf2; --muted: #9a97a8; --faint: #6b6879;
@@ -74,7 +74,7 @@ td.n, th.n { text-align: right; }
 <main>
 	<header>
 		<div>
-			<h1><span>WarlockExpress</span> earnings heatmap <span id="demo" class="badge" hidden>demo data</span></h1>
+			<h1><span>Wuber2.0</span> earnings heatmap <span id="demo" class="badge" hidden>demo data</span></h1>
 			<div class="sub" id="sub"></div>
 		</div>
 		<div class="controls">
@@ -125,8 +125,8 @@ td.n, th.n { text-align: right; }
 	<section>
 		<div class="row">
 			<div>
-				<h2 id="h-wuber">WarlockExpress requests, by weekday and hour</h2>
-				<div class="note">Ride requests that reached you through the WarlockExpress app, per hour the game was running. Declined: closed, paused, another place, a price riders were not shown, or a blocked player.</div>
+				<h2 id="h-wuber">Wuber2.0 requests, by weekday and hour</h2>
+				<div class="note">Ride requests that reached you through the Wuber2.0 app, per hour the game was running. Declined: closed, paused, another place, a price riders were not shown, or a blocked player.</div>
 			</div>
 			<div class="seg" id="wuberMetric"><button data-m="wreq" class="on">Received</button><button data-m="wdec">Declined</button></div>
 		</div>
@@ -138,7 +138,7 @@ td.n, th.n { text-align: right; }
 		<div class="row">
 			<div>
 				<h2>Rival drivers online, by weekday and hour</h2>
-				<div class="note">Other WarlockExpress drivers (not your crew), the most seen at once in each hour, averaged over the days logged. Fewer rivals and many buyers: a good time to be open.</div>
+				<div class="note">Other Wuber2.0 drivers (not your crew), the most seen at once in each hour, averaged over the days logged. Fewer rivals and many buyers: a good time to be open.</div>
 			</div>
 		</div>
 		<div class="grid" id="rivals"></div>
@@ -347,13 +347,13 @@ function render() {
 		[t.match || 0, 'named your spot'], [t.noplace || 0, 'named no place'], [t.elsewhere || 0, 'wanted somewhere else'], [t.unclear || 0, 'unclear'],
 	].map(([n, k]) => `<div><b>${n}</b><span>${k}</span></div>`).join('');
 
-	// WarlockExpress requests
+	// Wuber2.0 requests
 	const wGrid = $('wuber');
 	header(wGrid);
 	const wm = state.wuberMetric;
 	const wval = (s) => s.seen >= 10 ? s[wm] / (s.seen / 60) : null;
 	const wsc = scale(week.flat().map(wval).filter((v) => v != null), TEAL_RAMP);
-	$('h-wuber').textContent = (wm === 'wreq' ? 'WarlockExpress requests' : 'WarlockExpress requests declined') + ', by weekday and hour';
+	$('h-wuber').textContent = (wm === 'wreq' ? 'Wuber2.0 requests' : 'Wuber2.0 requests declined') + ', by weekday and hour';
 	for (let wd = 0; wd < 7; wd++) {
 		wGrid.appendChild(Object.assign(document.createElement('div'), { className: 'lab', textContent: DAYS[wd] }));
 		for (let h = 0; h < 24; h++) {

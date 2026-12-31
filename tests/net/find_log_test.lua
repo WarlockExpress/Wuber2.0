@@ -1,4 +1,4 @@
--- Tests of Net.FindLog: local ring of the last 500 driver-discovery events, /wx findlog, and /wx findlog clear.
+-- Tests of Net.FindLog: local ring of the last 500 driver-discovery events, /w2 findlog, and /w2 findlog clear.
 -- Loaded by tests/run.lua with its helper table T. Never sends anything over the network.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -32,7 +32,7 @@ test("net.findlog: contract and never calls any send function", function()
 		["W.FindLog.Clear"] = "function",
 	})
 	ok(Mod, "W.Mod(\"Net.FindLog\")")
-	local src = T.readFile(T.dir .. "/../WarlockExpress/Net/FindLog.lua") or ""
+	local src = T.readFile(T.dir .. "/../Wuber2/Net/FindLog.lua") or ""
 	ok(not src:find("SendAddonMessage", 1, true), "no SendAddonMessage in FindLog.lua")
 	ok(not src:find("SendChatMessage", 1, true), "no SendChatMessage in FindLog.lua")
 	ok(not src:find("W%.Send", 1), "no W.Send* call in FindLog.lua")
@@ -161,7 +161,7 @@ test("net.findlog: 600 events keeps only newest 500 and stays under size bound",
 	T.clean(w)
 end)
 
-test("net.findlog: /wx findlog prints summary, fits chat width in enUS and deDE, clear empties, unknown opens Settings", function()
+test("net.findlog: /w2 findlog prints summary, fits chat width in enUS and deDE, clear empties, unknown opens Settings", function()
 	for _, loc in ipairs({ "enUS", "deDE" }) do
 		local w = world()
 		local r = T.rider(w, TESTCHAR, { locale = loc })
@@ -173,8 +173,8 @@ test("net.findlog: /wx findlog prints summary, fits chat width in enUS and deDE,
 		r:fire("CHAT_MSG_ADDON", W.PREFIX, dLine, "WHISPER", BOB)
 
 		local before = #r.chatLines
-		r:slash("/wx findlog")
-		ok(#r.chatLines > before, loc .. ": /wx findlog printed lines")
+		r:slash("/w2 findlog")
+		ok(#r.chatLines > before, loc .. ": /w2 findlog printed lines")
 
 		-- Measure chat width of every printed line
 		local fs = r.env.CreateFrame("Frame"):CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -185,11 +185,11 @@ test("net.findlog: /wx findlog prints summary, fits chat width in enUS and deDE,
 			ok(width <= 420, loc .. ": line fits chat width (" .. tostring(width) .. " <= 420): " .. tostring(line))
 		end
 
-		r:slash("/wx findlog clear")
-		eq(#W.db.findLog, 0, loc .. ": /wx findlog clear emptied findLog")
+		r:slash("/w2 findlog clear")
+		eq(#W.db.findLog, 0, loc .. ": /w2 findlog clear emptied findLog")
 
-		r:slash("/wx unknowncmd123")
-		ok(W.UI.IsShown(), loc .. ": unknown /wx command still opens Settings")
+		r:slash("/w2 unknowncmd123")
+		ok(W.UI.IsShown(), loc .. ": unknown /w2 command still opens Settings")
 
 		T.clean(w)
 	end

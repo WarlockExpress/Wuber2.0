@@ -51,7 +51,7 @@ class Clone:
     def words(self, *pairs):
         """new words, all at the end of the live part of the nine files: where everybody adds them"""
         for lang in LANGS:
-            path = "WarlockExpress/Locales/%s.lua" % lang
+            path = "Wuber2/Locales/%s.lua" % lang
             t = self.read(path)
             at = t.index("\n-- No longer in the code") + 1
             self.write(path, t[:at] + "".join('L["%s"] = "%s"\n' % (en, tr) for en, tr in pairs) + "\n" + t[at:])
@@ -70,31 +70,31 @@ def test_file(name, body="	T.ok(true, name)\n"):
 
 # name, what it does, expected answer, words that must be in it, edits
 def trips(c):
-    c.end("WarlockExpress/UI/Rider/Trips.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the trips page"] end\n')
+    c.end("Wuber2/UI/Rider/Trips.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the trips page"] end\n')
     c.words(("Rehearsal of the trips page", "x trips"))
     c.write("tests/v3_trips/a_test.lua", test_file("trips"))
 
 
 def drivers(c):
-    c.end("WarlockExpress/UI/Rider/Cards.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the driver list"] end\n')
+    c.end("Wuber2/UI/Rider/Cards.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the driver list"] end\n')
     c.words(("Rehearsal of the driver list", "x drivers"))
     c.write("tests/v3_drivers/a_test.lua", test_file("drivers"))
 
 
 def recap(c):
-    c.end("WarlockExpress/UI/Rider/Wrapped.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the trips page"] end\n')
+    c.end("Wuber2/UI/Rider/Wrapped.lua", '\n-- (rehearsal)\nMod.rehearsal = function() return W.L["Rehearsal of the trips page"] end\n')
     c.words(("Rehearsal of the trips page", "x recap says it in another way"))
 
 
 def maps(c):
-    c.end("WarlockExpress/UI/Map/Pins.lua", "-- (rehearsal)\n")
-    c.end("WarlockExpress/Theme/Widgets.lua", "-- (rehearsal)\n")
-    c.end("WarlockExpress/UI/Secure.lua", "-- (rehearsal)\n")
-    c.end("WarlockExpress/UI/Rider/Done.lua", "-- (rehearsal)\n")
+    c.end("Wuber2/UI/Map/Pins.lua", "-- (rehearsal)\n")
+    c.end("Wuber2/Theme/Widgets.lua", "-- (rehearsal)\n")
+    c.end("Wuber2/UI/Secure.lua", "-- (rehearsal)\n")
+    c.end("Wuber2/UI/Rider/Done.lua", "-- (rehearsal)\n")
 
 
 def slots(c):
-    c.end("WarlockExpress/UI/Secure.lua", "-- (rehearsal)\n")
+    c.end("Wuber2/UI/Secure.lua", "-- (rehearsal)\n")
 
 
 def commands(c):
@@ -121,7 +121,7 @@ def world(c):
 
 
 def earnings(c):
-    c.swap("WarlockExpress/UI/Driver/Earnings.lua", 'if e.state == "used" then used = used + 1 end', 'if e.state == "used" then used = used + 2 end')
+    c.swap("Wuber2/UI/Driver/Earnings.lua", 'if e.state == "used" then used = used + 1 end', 'if e.state == "used" then used = used + 2 end')
 
 
 def allowed(c, row):
@@ -163,10 +163,10 @@ def rows(c):
 
 BRANCHES = [
     ("claude/300-trips-page", "own file, new words, new test", "YES", ["tests passed"], trips),
-    ("claude/300-drivers", "own file, new words in the same spot", "YES", ["entry by entry", "WarlockExpress/Locales/deDE.lua"], drivers),
+    ("claude/300-drivers", "own file, new words in the same spot", "YES", ["entry by entry", "Wuber2/Locales/deDE.lua"], drivers),
     ("claude/300-recap", "a word trips added too, with another translation", "NO",
-     ["clashes", "WarlockExpress/Locales/ruRU.lua (every part writes in it: the same entry was changed in two ways: Rehearsal of the trips page)"], recap),
-    ("claude/300-maps", "two files of other parts and one that is lent out", "NO", ["WarlockExpress/Theme/Widgets.lua belongs to controls", "WarlockExpress/UI/Rider/Done.lua is lent to claude/300-cut-rehearsal", "WarlockExpress/UI/Secure.lua belongs to slots"], maps),
+     ["clashes", "Wuber2/Locales/ruRU.lua (every part writes in it: the same entry was changed in two ways: Rehearsal of the trips page)"], recap),
+    ("claude/300-maps", "two files of other parts and one that is lent out", "NO", ["Wuber2/Theme/Widgets.lua belongs to controls", "Wuber2/UI/Rider/Done.lua is lent to claude/300-cut-rehearsal", "Wuber2/UI/Secure.lua belongs to slots"], maps),
     ("claude/300-slots-pay", "a slot branch whose turn it is not", "NO", ["one branch at a time"], slots),
     ("claude/300-commands", "an old test deleted without a word", "NO", ["tests/ui/commands_test.lua is an old test and is deleted without a word"], commands),
     ("claude/300-commands-2", "the same, with the reason", "YES", ["old test deleted: tests/ui/commands_test.lua"], commands2),
@@ -206,7 +206,7 @@ def main():
     c.git("update-ref", "refs/remotes/origin/main", head)  # (some checks compare with it)
     if not os.path.exists(os.path.join(c.d, "tests/safety-tests.txt")):  # (nothing goes in before it: a short one stands in)
         c.write("tests/safety-tests.txt", "attacks/ask_test 1\n")
-    c.end("tools/v3/owners.txt", "  WarlockExpress/UI/Rider/Done.lua  claude/300-cut-rehearsal  rehearsal\n")  # (the loans are the last thing in it)
+    c.end("tools/v3/owners.txt", "  Wuber2/UI/Rider/Done.lua  claude/300-cut-rehearsal  rehearsal\n")  # (the loans are the last thing in it)
     c.git("add", "-A")
     c.git("commit", "-q", "-m", "Rehearsal: a list of safety tests, and a file that is lent out")
     head = c.git("rev-parse", "HEAD").strip()

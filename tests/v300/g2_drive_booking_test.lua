@@ -1,5 +1,5 @@
 -- 3.0.0: what a ride was accepted at stays with it: after the driver's /reload, on a second request while its summon runs, and when a rider
--- with an older WarlockExpress asks again although the fare is due. And the crew hears of another place for every rider.
+-- with an older Wuber2.0 asks again although the fare is due. And the crew hears of another place for every rider.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -18,7 +18,7 @@ local function booked()
 	return w, d, r
 end
 
-test("v300 booking: after a /reload the accepted request names what is still due, a gift and the EXPRESS HOUR lock", function()
+test("v300 booking: after a /reload the accepted request names what is still due, a gift and the WUBER2.0 HOUR lock", function()
 	local w, d = booked()
 	local c = P.row(d, P.RIDER)
 	c.paid, c.wuberHour = 4000, true
@@ -34,7 +34,7 @@ test("v300 booking: after a /reload the accepted request names what is still due
 	T.clean(w)
 end)
 
-test("v300 booking: asked again while my summon runs: the new yes keeps the EXPRESS HOUR lock", function()
+test("v300 booking: asked again while my summon runs: the new yes keeps the WUBER2.0 HOUR lock", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
 	c.wuberHour, c.tries, c.caster, c.castAt = true, 1, d.W.myKey, w.time
@@ -64,7 +64,7 @@ test("v300 booking: landed and the fare is due: a new request changes nothing, w
 	end
 end)
 
-test("v300 booking: the crew is told of another place for a rider with a new WarlockExpress too", function()
+test("v300 booking: the crew is told of another place for a rider with a new Wuber2.0 too", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
 	local said

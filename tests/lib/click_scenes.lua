@@ -1,4 +1,4 @@
--- One scene for each of WarlockExpress's invisible buttons, as a player gets there, and every sheet and card that can lie over the window. For the click tests in
+-- One scene for each of Wuber2.0's invisible buttons, as a player gets there, and every sheet and card that can lie over the window. For the click tests in
 -- tests/clicks/:   local C = assert(loadfile(T.dir .. "/lib/click_scenes.lua"))(T)
 --   C.languageTests(lang, locale)   registers a test for every button in that language
 --   C.BUTTONS[<global name of the invisible button>] = { { what the player sees, function(opts) ... end }, ... }
@@ -29,7 +29,7 @@ function C.anywhere(c)
 	return {
 		bug("Report a bug", UI.Bug.Open, UI.Bug.Close, UI.Bug.Shown),
 		bug("Send feedback", UI.Bug.OpenFeedback, UI.Bug.CloseFeedback, UI.Bug.FeedbackShown),
-		bug("Improve WarlockExpress", UI.Bug.OpenImprove, UI.Bug.CloseImprove, UI.Bug.ImproveShown),
+		bug("Improve Wuber2.0", UI.Bug.OpenImprove, UI.Bug.CloseImprove, UI.Bug.ImproveShown),
 		bug("Network report", UI.Bug.OpenNetReport, UI.Bug.CloseNetReport, UI.Bug.NetReportShown),
 		-- a card in the window that no list of sheets names: it lies over the page, and the page stays what it is
 		{ "A card", function()
@@ -71,7 +71,7 @@ function C.sheetSeen(c, f, when, ...)
 			for _, s in ipairs(skip) do b = b or s == h end
 			if not b then on = h break end
 		end
-		ok(O.name(on):find("WExpressSheet", 1, true), when .. ", the sheet is not what the player sees: " .. O.name(on) .. " lies there")
+		ok(O.name(on):find("Wuber2Sheet", 1, true), when .. ", the sheet is not what the player sees: " .. O.name(on) .. " lies there")
 	end
 end
 
@@ -186,7 +186,7 @@ function C.heard(opts)
 	return w, c, s
 end
 
--- a Mage who delivers, on the page of Express Eats ("Advertise deliveries" is pinned at its foot)
+-- a Mage who delivers, on the page of Wuber2.0 Eats ("Advertise deliveries" is pinned at its foot)
 function C.mage(opts)
 	local w = T.newWorld()
 	local m = E.mage(w, T.ANA, { locale = opts.locale, languageOn = opts.languageOn })
@@ -206,29 +206,29 @@ function C.mage(opts)
 end
 
 C.BUTTONS = {
-	WExpressRequestButton = { { "Request on a driver's card", function(opts)
+	Wuber2RequestButton = { { "Request on a driver's card", function(opts)
 		local w, c = card(opts)
-		return ready(w, c, "WExpressRequestButton", c.W.UI.state.screens.confirm.request)
+		return ready(w, c, "Wuber2RequestButton", c.W.UI.state.screens.confirm.request)
 	end } },
-	WExpressCancelButton = {
+	Wuber2CancelButton = {
 		{ "Cancel while a driver is looked for", function(opts)
 			local w, c = asked(opts)
-			return ready(w, c, "WExpressCancelButton", c.W.UI.state.screens.finding.cancel)
+			return ready(w, c, "Wuber2CancelButton", c.W.UI.state.screens.finding.cancel)
 		end },
 		{ "Cancel on the ride's page", function(opts)
 			local w, c = asked(opts, true)
-			return ready(w, c, "WExpressCancelButton", c.W.UI.state.screens.found.cancel)
+			return ready(w, c, "Wuber2CancelButton", c.W.UI.state.screens.found.cancel)
 		end },
 	},
-	WExpressGoButton = { { "Open on the Drive tab", function(opts)
+	Wuber2GoButton = { { "Open on the Drive tab", function(opts)
 		local w, c, v = drive(opts)
-		return ready(w, c, "WExpressGoButton", v.open)
+		return ready(w, c, "Wuber2GoButton", v.open)
 	end } },
-	WExpressAdvertButton = { { "Advertise on the Drive tab", function(opts)
+	Wuber2AdvertButton = { { "Advertise on the Drive tab", function(opts)
 		local w, c, v = drive(opts, true)
-		return ready(w, c, "WExpressAdvertButton", v.advert)
+		return ready(w, c, "Wuber2AdvertButton", v.advert)
 	end } },
-	WExpressScrollKickButton = { { "Kick & Block on the Drive tab", function(opts)
+	Wuber2ScrollKickButton = { { "Kick & Block on the Drive tab", function(opts)
 		local w, c, v = drive(opts, true)
 		w:addBot("Castmage", { class = "MAGE", spot = "Orgrimmar" })
 		w:group({ T.ANITA, "Castmage" })
@@ -237,13 +237,13 @@ C.BUTTONS = {
 		w:advance(1.5)
 		local pill = c.W.Driver.ScrollKickTarget()
 		if not pill then for _ = 1, 6 do c:wheelOn(v.scroll, -1) w:advance(0.6) pill = pill or c.W.Driver.ScrollKickTarget() end end
-		return ready(w, c, "WExpressScrollKickButton", pill)
+		return ready(w, c, "Wuber2ScrollKickButton", pill)
 	end } },
-	WExpressHeardButton = { { "Whisper beside a heard seller", function(opts)
+	Wuber2HeardButton = { { "Whisper beside a heard seller", function(opts)
 		local w, c, s = C.heard(opts)
-		return ready(w, c, "WExpressHeardButton", s.heardPool[1].button)
+		return ready(w, c, "Wuber2HeardButton", s.heardPool[1].button)
 	end } },
-	WExpressShareButton = { { "Tell a Warlock on an empty Home", function(opts)
+	Wuber2ShareButton = { { "Tell a Warlock on an empty Home", function(opts)
 		local w = T.newWorld()
 		local c = T.rider(w, T.TESTCHAR, { locale = opts.locale, languageOn = opts.languageOn })
 		c.player.guild = "Night Owls"
@@ -255,9 +255,9 @@ C.BUTTONS = {
 		ok(H.visible(pill), "Tell a Warlock is drawn")
 		c:scrollIntoView(pill)
 		w:advance(1.5)
-		return ready(w, c, "WExpressShareButton", pill)
+		return ready(w, c, "Wuber2ShareButton", pill)
 	end } },
-	WExpressScrollHopButton = { { "Hop with Scroll on Home", function(opts)
+	Wuber2ScrollHopButton = { { "Hop with Scroll on Home", function(opts)
 		local w = T.newWorld()
 		local on = { name = "the scroll hop's switch, off in the addon", edits = { { file = "Core/Base.lua", find = "W.SCROLL_HOP_ON = false", put = "W.SCROLL_HOP_ON = true" } } }
 		local c = A.with(on, function() return E.mage(w, T.ALICE, { locale = opts.locale, languageOn = opts.languageOn }) end)
@@ -276,22 +276,22 @@ C.BUTTONS = {
 			w:advance(0.6)
 		end
 		w:advance(1)
-		return ready(w, c, "WExpressScrollHopButton", pill)
+		return ready(w, c, "Wuber2ScrollHopButton", pill)
 	end } },
-	WExpressEatsAdvertButton = { { "Advertise deliveries on a Mage's page", function(opts)
+	Wuber2EatsAdvertButton = { { "Advertise deliveries on a Mage's page", function(opts)
 		local w, m, pill, clip = C.mage(opts)
 		local r, k = H.rect(pill), H.rect(clip)
 		ok(r.b >= k.b and r.b + r.h <= k.b + k.h, "the pill is wholly on the page")
-		return ready(w, m, "WExpressEatsAdvertButton", pill)
+		return ready(w, m, "Wuber2EatsAdvertButton", pill)
 	end } },
-	WExpressEatsTargetButton = { { "Target <buyer> on a Mage's page", function(opts)
+	Wuber2EatsTargetButton = { { "Target <buyer> on a Mage's page", function(opts)
 		local w, m = E.accepted({ mageOpts = opts })
 		calm(m)
 		m.W.Eats.OpenMage()
 		w:advance(4)
 		local pill = m.W.Eats.TargetPill()
 		ok(pill, "Target <buyer> is drawn")
-		return ready(w, m, "WExpressEatsTargetButton", pill)
+		return ready(w, m, "Wuber2EatsTargetButton", pill)
 	end } },
 }
 

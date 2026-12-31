@@ -1,24 +1,24 @@
--- WarlockExpress Lab (WExpressLab/Versions.lua): the small daily table of the WarlockExpress versions other players say they run.
+-- Wuber2.0 Lab (Wuber2Lab/Versions.lua): the small daily table of the Wuber2.0 versions other players say they run.
 -- Developer only; skipped when the Lab isn't there.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/Versions.lua") then
 	test("lab versions: Versions.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function world()
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
-	return w, c, c.ns.WExpressLab
+	return w, c, c.ns.Wuber2Lab
 end
 
--- on the prefix WarlockExpress really uses for that message: the crew hello goes to the group on the crew prefix
+-- on the prefix Wuber2.0 really uses for that message: the crew hello goes to the group on the crew prefix
 local function hear(c, sender, text)
 	if text:match("^HI~") then
 		c:fire("CHAT_MSG_ADDON", c.W.Drive.TPREFIX, text, "PARTY", sender)
@@ -29,7 +29,7 @@ end
 
 local function rows(c)
 	local out, n = {}, 0
-	for day, d in pairs((c.env.WExpressLabDB.versions or {}).days or {}) do
+	for day, d in pairs((c.env.Wuber2LabDB.versions or {}).days or {}) do
 		for id, row in pairs(d.rows) do
 			out[id], n = { day = day, first = row[1], last = row[2] }, n + 1
 		end

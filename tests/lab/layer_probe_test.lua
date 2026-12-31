@@ -1,4 +1,4 @@
--- Tests for lab/WExpressLab/LayerProbe.lua (hands-off 60 s layer GUID & API probe):
+-- Tests for lab/Wuber2Lab/LayerProbe.lua (hands-off 60 s layer GUID & API probe):
 --   1. Zero frames, events, or timers created at addon load; panel row before "Show the answers", LAYERPROBE in G.IDS,
 --      opt-in Auto check row "layer_probe" excluded from default runs and runnable via /lab auto layer_probe.
 --   2. ParseGUID: nil/non-string/empty, secret values, 7-part Creature/Vehicle/Pet/GameObject, 3-part Player, empty segment.
@@ -14,8 +14,8 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
 if not H.exists(LAB_DIR .. "/LayerProbe.lua") then
 	test("layer_probe: LayerProbe.lua not found (skipped)", function() end)
 	return
@@ -25,14 +25,14 @@ local NAMES = { "Anita Lift", "Farra Lock" }
 
 local function setup(extra)
 	extra = extra or {}
-	H.ADDONS.WExpressLab = LAB_DIR
-	H.ADDONS.WExpressLabBar = BAR_DIR
+	H.ADDONS.Wuber2Lab = LAB_DIR
+	H.ADDONS.Wuber2LabBar = BAR_DIR
 	local w = newWorld({})
 	local savedPEW = H.KNOWN_EVENTS.UNIT_PHASE
 	local savedShot = H.KNOWN_EVENTS.SCREENSHOT_FAILED
 	H.KNOWN_EVENTS.UNIT_PHASE = true
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
-	local addons = extra.withBar and { "WarlockExpress", "WExpressLab", "WExpressLabBar" } or { "WarlockExpress", "WExpressLab" }
+	local addons = extra.withBar and { "Wuber2", "Wuber2Lab", "Wuber2LabBar" } or { "Wuber2", "Wuber2Lab" }
 	local a = w:addClient(NAMES[1], {
 		spot = "Orgrimmar",
 		class = "WARLOCK",
@@ -48,7 +48,7 @@ local function setup(extra)
 		class = "MAGE",
 		level = 60,
 		money = 10000,
-		addons = { "WarlockExpress" },
+		addons = { "Wuber2" },
 	}) or nil
 	settle(w)
 	return w, a, b, function()
@@ -207,7 +207,7 @@ test("layer_probe: zero frames, events, or timers created at load", function()
 	fakeEnv._G = fakeEnv
 	local fn = assert(loadfile(LAB_DIR .. "/LayerProbe.lua"))
 	setfenv(fn, fakeEnv)
-	fn("WExpressLab", fakeL)
+	fn("Wuber2Lab", fakeL)
 	eq(frames, 0, "no frames created at load")
 	eq(#events, 0, "no events registered at load")
 	eq(timers, 0, "no timers created at load")
@@ -222,7 +222,7 @@ end)
 
 test("layer_probe: ParseGUID handles secret, nil, non-string, 7-part creatures, empty fields, and 3-part Player", function()
 	local w, a, _, done = setup()
-	local LP = a.ns.WExpressLab.LayerProbe
+	local LP = a.ns.Wuber2Lab.LayerProbe
 	local secretTok = { __secret = true }
 	a.env.issecretvalue = function(v) return v == secretTok end
 
@@ -263,7 +263,7 @@ end)
 
 test("layer_probe: Verdict handles NO DATA, SAME, DIFFERENT, dedupe, secret entries, and summarizes serverId/instanceId", function()
 	local w, a, _, done = setup()
-	local LP = a.ns.WExpressLab.LayerProbe
+	local LP = a.ns.Wuber2Lab.LayerProbe
 
 	local v0, d0 = LP.Verdict({})
 	eq(v0, "NO DATA", "0 creatures -> NO DATA")
@@ -322,7 +322,7 @@ end)
 
 test("layer_probe: 60s hands-off run saves DB (capped at 30), LAYERPROBE fact, candidates, and sends nothing", function()
 	local w, a, _, done = setup()
-	local LP = a.ns.WExpressLab.LayerProbe
+	local LP = a.ns.Wuber2Lab.LayerProbe
 	a:fire("PLAYER_ENTERING_WORLD", false, true)
 
 	local secretGuid = { __secret = true }
@@ -346,9 +346,9 @@ test("layer_probe: 60s hands-off run saves DB (capped at 30), LAYERPROBE fact, c
 	})
 
 	-- Pre-seed 30 old runs to prove the cap keeps the latest 30.
-	a.env.WExpressLabDB.layerProbes = {}
+	a.env.Wuber2LabDB.layerProbes = {}
 	for i = 1, 30 do
-		a.env.WExpressLabDB.layerProbes[i] = { v = 1, sessionId = "old-" .. i, verdict = "NO DATA" }
+		a.env.Wuber2LabDB.layerProbes[i] = { v = 1, sessionId = "old-" .. i, verdict = "NO DATA" }
 	end
 
 	eq(LP.Start(), true, "probe started")
@@ -365,7 +365,7 @@ test("layer_probe: 60s hands-off run saves DB (capped at 30), LAYERPROBE fact, c
 	eq(sent.chat, 0, "sent zero chat lines")
 	eq(sent.addon, 0, "sent zero addon messages")
 
-	local probes = a.env.WExpressLabDB.layerProbes
+	local probes = a.env.Wuber2LabDB.layerProbes
 	eq(#probes, 30, "capped at 30 runs")
 	eq(probes[1].sessionId, "old-2", "oldest run evicted")
 	local run = probes[#probes]
@@ -384,7 +384,7 @@ test("layer_probe: 60s hands-off run saves DB (capped at 30), LAYERPROBE fact, c
 	eq(run.candidates.UnitGUID_player.playerUid, nil, "playerUid not saved")
 	ok(not hasPlayerName(run), "no player names anywhere in saved run")
 
-	local facts = a.env.WExpressLabDB.facts and a.env.WExpressLabDB.facts.LAYERPROBE
+	local facts = a.env.Wuber2LabDB.facts and a.env.Wuber2LabDB.facts.LAYERPROBE
 	ok(type(facts) == "table" and #facts == 1, "LAYERPROBE saved in GameFacts")
 	ok(facts[1].line:find("^SAME "), "LAYERPROBE line starts with SAME: " .. tostring(facts[1].line))
 	done()
@@ -392,7 +392,7 @@ end)
 
 test("layer_probe: group state records UnitPhaseReason, parsed UnitGUID, secret safety, and no names", function()
 	local w, a, _, done = setup({ withSecond = true })
-	local LP = a.ns.WExpressLab.LayerProbe
+	local LP = a.ns.Wuber2Lab.LayerProbe
 	w:group(NAMES)
 	settle(w)
 
@@ -411,7 +411,7 @@ test("layer_probe: group state records UnitPhaseReason, parsed UnitGUID, secret 
 	a.env.GetNumGroupMembers = function() return 3 end
 
 	eq(LP.Start({ duration = 0 }), true, "instant probe ran")
-	local run = a.env.WExpressLabDB.layerProbes[#a.env.WExpressLabDB.layerProbes]
+	local run = a.env.Wuber2LabDB.layerProbes[#a.env.Wuber2LabDB.layerProbes]
 	eq(run.inGroup, true, "inGroup=true")
 	eq(run.groupSize, 3, "groupSize=3")
 	eq(#run.group, 2, "two other group members captured")
@@ -440,7 +440,7 @@ end)
 
 test("layer_probe: opt-in AutoCheck screen, /lab layerprobe stop, and Lab bar More menu", function()
 	local w, a, _, done = setup({ withBar = true })
-	local L = a.ns.WExpressLab
+	local L = a.ns.Wuber2Lab
 	local LP = L.LayerProbe
 	installWorldAPIs(a, {
 		units = {
@@ -466,16 +466,16 @@ test("layer_probe: opt-in AutoCheck screen, /lab layerprobe stop, and Lab bar Mo
 	ok(not LP.Running(), "layer probe did not start during /lab auto steps")
 
 	-- /lab layerprobe, /lab layerprobe status, and /lab layer stop.
-	a.env.SlashCmdList.WEXPRESSLAB("layerprobe")
+	a.env.SlashCmdList.WUBER2LAB("layerprobe")
 	eq(LP.Running(), true, "/lab layerprobe starts probe")
-	a.env.SlashCmdList.WEXPRESSLAB("layer status")
+	a.env.SlashCmdList.WUBER2LAB("layer status")
 	eq(LP.Running(), true, "/lab layer status does not stop probe")
-	a.env.SlashCmdList.WEXPRESSLAB("layer stop")
+	a.env.SlashCmdList.WUBER2LAB("layer stop")
 	eq(LP.Running(), false, "/lab layer stop stops probe")
-	eq(a.env.WExpressLabDB.layerProbes, nil, "stopped run is not saved")
+	eq(a.env.Wuber2LabDB.layerProbes, nil, "stopped run is not saved")
 
 	-- /lab auto layer_probe runs 60 s hands-off and saves DIFFERENT verdict.
-	a.env.SlashCmdList.WEXPRESSLAB("auto layer_probe")
+	a.env.SlashCmdList.WUBER2LAB("auto layer_probe")
 	eq(L.AutoRunning(), true, "/lab auto layer_probe started")
 	w:advance(1)
 	eq(LP.Running(), true, "LayerProbe active inside Auto check")
@@ -485,7 +485,7 @@ test("layer_probe: opt-in AutoCheck screen, /lab layerprobe stop, and Lab bar Mo
 	end
 	eq(L.AutoRunning(), false, "/lab auto layer_probe finished")
 	eq(LP.Running(), false, "LayerProbe finished inside Auto check")
-	local probes = a.env.WExpressLabDB.layerProbes
+	local probes = a.env.Wuber2LabDB.layerProbes
 	ok(type(probes) == "table" and #probes == 1, "completed auto layer_probe saved")
 	eq(probes[1].verdict, "DIFFERENT", "differing zoneUids -> DIFFERENT")
 	local foundInfo = false
@@ -497,8 +497,8 @@ test("layer_probe: opt-in AutoCheck screen, /lab layerprobe stop, and Lab bar Mo
 	ok(foundInfo, "Auto check recorded DIFFERENT verdict for layer_probe")
 
 	-- Bar More menu includes "Layer probe".
-	local reloadBtn = a.env.WExpressLabBarReload
-	ok(reloadBtn, "WExpressLabBarReload exists")
+	local reloadBtn = a.env.Wuber2LabBarReload
+	ok(reloadBtn, "Wuber2LabBarReload exists")
 	local menu = reloadBtn:GetParent()
 	local foundBtn = false
 	for _, ch in ipairs({ menu:GetChildren() }) do

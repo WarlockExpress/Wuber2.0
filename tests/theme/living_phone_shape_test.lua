@@ -1,4 +1,4 @@
--- Living themes keep WarlockExpress's phone (2.9.0, the maintainer: "please tell me it will still look like an iphone").
+-- Living themes keep Wuber2.0's phone (2.9.0, the maintainer: "please tell me it will still look like an iphone").
 -- Every look draws the same handset as the default: the same rounded body and corners, bezel, status bar, island,
 -- home bar and window boxes. A living skin draws nothing outside the handset's outline (19 Dec, the maintainer:
 -- "The edge of the phone needs to be crisp. It needs to look like the edge of a phone."): no glow, halo or box round

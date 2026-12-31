@@ -1,23 +1,23 @@
--- tests/lab/auto291_test.lua: the Lab's 2.9.1 rows (lab/WExpressLab/Auto291.lua: EXPRESS HOUR, Glass, GLOW UP)
+-- tests/lab/auto291_test.lua: the Lab's 2.9.1 rows (lab/Wuber2Lab/Auto291.lua: WUBER2.0 HOUR, Glass, GLOW UP)
 -- run as the Lab bar's Auto test runs them (the Auto check over the a291 rows), in the fake game, on one Warlock:
 --   * the check ends by itself, no row breaks, every row is shot (including on repeat runs)
 --   * zero sends (no addon message, whisper, chat post, invite, or SendChatMessage)
---   * exact WExpressDB restoration (including pre-seeded glow, theme, Glass, opt-in flags, and no leftover sample riders)
---   * GetGameTime / GetServerTime are never replaced; W.RealmClock is restored to WarlockExpress's own
---   * non-English locale (deDE) still builds the exact English EXPRESS HOUR advert line
---   * the EXPRESS HOUR row on the Drive page passes cleanly
+--   * exact Wuber2DB restoration (including pre-seeded glow, theme, Glass, opt-in flags, and no leftover sample riders)
+--   * GetGameTime / GetServerTime are never replaced; W.RealmClock is restored to Wuber2.0's own
+--   * non-English locale (deDE) still builds the exact English WUBER2.0 HOUR advert line
+--   * the WUBER2.0 HOUR row on the Drive page passes cleanly
 --   * tools/release.sh and tools/make_release_zip.py exclude lab/ from the player zip
 -- Skipped with one passing note when the Lab isn't there.
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/Auto291.lua") then
-	test("lab auto291: WarlockExpress Lab's Auto291.lua not found (skipped)", function() end)
+	test("lab auto291: Wuber2.0 Lab's Auto291.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local ME = "Anita Lift"
 
@@ -49,7 +49,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 
@@ -59,7 +59,7 @@ local function marks(w)
 	for _, k in ipairs(SENT_LOGS) do m[k] = #(w[k] or {}) end
 	return m
 end
--- (WarlockExpress's own guild/group ping, Q or K on GUILD/PARTY/RAID, in the tick the check ended in: not the check's)
+-- (Wuber2.0's own guild/group ping, Q or K on GUILD/PARTY/RAID, in the tick the check ended in: not the check's)
 local function sentDuring(w, m, endAt)
 	local out = {}
 	for _, k in ipairs(SENT_LOGS) do
@@ -79,7 +79,7 @@ local function makeClient(opts)
 	local c = w:addClient(ME, {
 		spot = opts.spot or "Undercity", class = "WARLOCK", money = 100000,
 		locale = opts.locale,
-		addons = { "WarlockExpress", "WExpressLab" },
+		addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080,
 	})
 	settle(w)
@@ -91,7 +91,7 @@ local function makeClient(opts)
 	end
 	local directChat = 0
 	c.env.SendChatMessage = function() directChat = directChat + 1 end
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	if type(L.Auto291Glass) == "function" then L.Auto291Glass() end
 	W.UI.Toggle(true)
 	w:advance(2)
@@ -162,7 +162,7 @@ test("lab auto291: the Auto test over the a291 rows ends by itself, shoots each 
 				local okN, r = pcall(s.need, W)
 				if okN and type(r) == "string" then d = r end
 			end
-			if not (d and d:find("this WarlockExpress has no", 1, true)) then
+			if not (d and d:find("this Wuber2.0 has no", 1, true)) then
 				problems[#problems + 1] = s.id .. ": no shot" .. (d and (" (skipped: " .. d:sub(1, 160) .. ")") or "")
 			end
 		end
@@ -176,11 +176,11 @@ test("lab auto291: the Auto test over the a291 rows ends by itself, shoots each 
 	eq(directChat(), 0, "SendChatMessage never called")
 
 	-- Exact state restoration
-	eq(dbText(c), before, "WExpressDB exact match after the 2.9.1 rows")
+	eq(dbText(c), before, "Wuber2DB exact match after the 2.9.1 rows")
 	ok(c.env.GetGameTime == gameTime, "GetGameTime is the game's own (never replaced)")
 	ok(c.env.GetServerTime == serverTime, "GetServerTime is the game's own (never replaced)")
-	ok(W.RealmClock == realmClock, "WarlockExpress's realm clock is its own again")
-	ok(W.Drive.Selling == origSelling, "Drive.Selling is WarlockExpress's own again")
+	ok(W.RealmClock == realmClock, "Wuber2.0's realm clock is its own again")
+	ok(W.Drive.Selling == origSelling, "Drive.Selling is Wuber2.0's own again")
 	eq(W.Plates.GlowSelf(), nil, "own glow hidden again when not selling")
 	for k in pairs(W.Drive.customers or {}) do
 		ok(not tostring(k):find("^sample rider "), "no leftover sample rider customer: " .. tostring(k))
@@ -224,14 +224,14 @@ test("lab auto291: the Auto test over the a291 rows ends by itself, shoots each 
 		ok(shot[id], id .. " ran and was shot")
 	end
 
-	-- Lab log recorded the exact English EXPRESS HOUR advert line
+	-- Lab log recorded the exact English WUBER2.0 HOUR advert line
 	local loggedAdvert = false
-	local wantLine = "[Wuber] It's gone 4:20pm, it's EXPRESS HOUR! Summons to Undercity 67s"
-	local charLog = (c.env.WExpressLabDB.chars or {})[ME]
+	local wantLine = "[Wuber] It's gone 4:20pm, it's WUBER2.0 HOUR! Summons to Undercity 67s"
+	local charLog = (c.env.Wuber2LabDB.chars or {})[ME]
 	for _, line in ipairs(type(charLog) == "table" and charLog.lines or {}) do
 		if type(line) == "string" and line:find(wantLine, 1, true) then loggedAdvert = true break end
 	end
-	ok(loggedAdvert, "Lab log recorded the exact English EXPRESS HOUR advert line")
+	ok(loggedAdvert, "Lab log recorded the exact English WUBER2.0 HOUR advert line")
 
 	-- Repeat run still takes screenshots (alwaysShot), still fires the 4:20 toast (nudgeSalt),
 	-- and single-row GLOW UP still restores GlowSelf to nil
@@ -254,7 +254,7 @@ test("lab auto291: the Auto test over the a291 rows ends by itself, shoots each 
 	clean(w)
 end)
 
-test("lab auto291: non-English locale (deDE) still composes exact English EXPRESS HOUR advert line", function()
+test("lab auto291: non-English locale (deDE) still composes exact English WUBER2.0 HOUR advert line", function()
 	local w, c, L, _, shotCount, directChat = makeClient({ locale = "deDE", spot = "Orgrimmar" })
 	local m = marks(w)
 	local endAt = runAuto(w, L, { words = { "a291_hour_advert" }, exact = true })
@@ -268,8 +268,8 @@ test("lab auto291: non-English locale (deDE) still composes exact English EXPRES
 	eq(#bad, 0, "deDE advert check zero looks: " .. list(bad, " | "))
 	ok(((L.lastAuto and L.lastAuto.counts and L.lastAuto.counts.pass) or 0) >= 4, "deDE advert check passed all 4 verify assertions")
 	local logged = false
-	local wantLine = "[Wuber] It's gone 4:20pm, it's EXPRESS HOUR! Summons to Orgrimmar 67s"
-	local charLog = (c.env.WExpressLabDB.chars or {})[ME]
+	local wantLine = "[Wuber] It's gone 4:20pm, it's WUBER2.0 HOUR! Summons to Orgrimmar 67s"
+	local charLog = (c.env.Wuber2LabDB.chars or {})[ME]
 	for _, line in ipairs(type(charLog) == "table" and charLog.lines or {}) do
 		if type(line) == "string" and line:find(wantLine, 1, true) then logged = true break end
 	end
@@ -290,12 +290,12 @@ test("lab auto291: tools/release.sh and tools/make_release_zip.py exclude lab/ f
 	local relSh = readAll("tools/release.sh")
 	local zipPy = readAll("tools/make_release_zip.py")
 	ok(relSh:find("tools/make_release_zip.py", 1, true) ~= nil, "release.sh builds zip via tools/make_release_zip.py")
-	-- (what is exported is said once: WarlockExpress/, less the tests a feature keeps in its own folder)
-	ok(zipPy:find('\nSHIPPED = ("WarlockExpress", ":(exclude,glob)WarlockExpress/Features/*/tests/**")', 1, true) ~= nil, "make_release_zip.py exports only WarlockExpress/")
+	-- (what is exported is said once: Wuber2/, less the tests a feature keeps in its own folder)
+	ok(zipPy:find('\nSHIPPED = ("Wuber2", ":(exclude,glob)Wuber2/Features/*/tests/**")', 1, true) ~= nil, "make_release_zip.py exports only Wuber2/")
 	ok(zipPy:find('git("archive", "--format=zip", "--mtime=@" + ctime, tree, *SHIPPED)', 1, true) ~= nil,
-		"make_release_zip.py stamped archive exports only WarlockExpress/")
+		"make_release_zip.py stamped archive exports only Wuber2/")
 	ok(zipPy:find('git("archive", "--format=zip", ref, *SHIPPED)', 1, true) ~= nil,
-		"make_release_zip.py plain archive exports only WarlockExpress/")
-	ok(zipPy:find("lab", 1, true) ~= nil and zipPy:find('not n.startswith("WarlockExpress/")', 1, true) ~= nil,
-		"make_release_zip.py rejects any file outside WarlockExpress/ or under lab/")
+		"make_release_zip.py plain archive exports only Wuber2/")
+	ok(zipPy:find("lab", 1, true) ~= nil and zipPy:find('not n.startswith("Wuber2/")', 1, true) ~= nil,
+		"make_release_zip.py rejects any file outside Wuber2/ or under lab/")
 end)

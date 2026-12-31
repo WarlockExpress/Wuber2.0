@@ -1,4 +1,4 @@
-"""WarlockExpress Arcane FX Pack — Item 9: Portal Key (24-frame seamless BLEND loop).
+"""Wuber2.0 Arcane FX Pack — Item 9: Portal Key (24-frame seamless BLEND loop).
 
 An heirloom 3D Warlock summon key ("summon unlocked / ready to accept"):
 - Ornate gothic burnished-gold & glossy obsidian trefoil/crescent bow cradling

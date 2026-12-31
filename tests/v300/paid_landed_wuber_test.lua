@@ -1,5 +1,5 @@
--- 3.0.0: a rider with WarlockExpress has landed and pays. Their ride is over at once in every window of the crew, also in a captain's window that
--- does not see them there: one ride, one fare, and they are not offered for a second summon. (Without WarlockExpress: paid_out_of_sight_test.)
+-- 3.0.0: a rider with Wuber2.0 has landed and pays. Their ride is over at once in every window of the crew, also in a captain's window that
+-- does not see them there: one ride, one fare, and they are not offered for a second summon. (Without Wuber2.0: paid_out_of_sight_test.)
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -56,7 +56,7 @@ local function crew()
 end
 
 for _, stay in ipairs({ true, false }) do
-	test("v300 paid by a rider with WarlockExpress who landed out of the captain's sight: the ride is over in both windows, " .. (stay and "they stay" or "they leave"), function()
+	test("v300 paid by a rider with Wuber2.0 who landed out of the captain's sight: the ride is over in both windows, " .. (stay and "they stay" or "they leave"), function()
 		local w, cap, lock, r = crew()
 		pays(w, r, lock)
 		if not stay then w:leave(EVE) w:advance(3) end

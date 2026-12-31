@@ -1,7 +1,7 @@
-# WarlockExpress's shared words
+# Wuber2.0's shared words
 
 From glossary.lua (tools/i18n/i18n.lua check warns where a translation of a text holding the term does not use
-the word). **client**: the game's own word in that language: use it. **wuber**: WarlockExpress's own word, a suggestion: keep
+the word). **client**: the game's own word in that language: use it. **wuber**: Wuber2.0's own word, a suggestion: keep
 ONE word for it in all of a language's lines. A form ending without its ending ("beschwör", "invoca") matches every
 form of the word. Blizzard's own names for classes, spells, items, zones and money symbols are taken from the client
 in the code, never translated in the files.

@@ -7,7 +7,7 @@
 # such files one was a regression, HUNT-127). Cheap enough to run after every fix round.
 # Needs WUBER_REC_DIR (a copy of the recorder addon) on the 2.4 tree; WUBER_LAB_DIR has a default here.
 cd "$(dirname "$0")/../.." || exit 9
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(pwd)/lab/WExpressLab}"
+export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(pwd)/lab/Wuber2Lab}"
 LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
 OUT="${1:-tests/out/hunt/repro-all.tsv}"
 mkdir -p "$(dirname "$OUT")"

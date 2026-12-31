@@ -1,12 +1,12 @@
 # Guard tests
 
-A **guard test** is a unit or integration test that fails when a specific line in `WarlockExpress/` is broken (mutated) and passes when the line is intact.
+A **guard test** is a unit or integration test that fails when a specific line in `Wuber2/` is broken (mutated) and passes when the line is intact.
 
 ## Finding lines nobody protects
 
 The mutation pipeline under `tools/audit/` (see `tools/audit/README.md`) finds lines that the existing test suite does not notice when broken:
 
-1. `tools/audit/gen_candidates.py` picks one-line mutation sites in `WarlockExpress/` (flip a comparison, return `nil`, negate an `if`, `nil` a local, drop a statement, swap `and`/`or`).
+1. `tools/audit/gen_candidates.py` picks one-line mutation sites in `Wuber2/` (flip a comparison, return `nil`, negate an `if`, `nil` a local, drop a statement, swap `and`/`or`).
 2. `tools/audit/instrument_fast.py` inserts hit markers in a scratch copy so a single suite run records which tests execute each site.
 3. `tools/audit/run_mutants_fast.py` runs each site's covering tests against the broken line; any `uncovered` or `survived` row is a line no test protects.
 
@@ -17,7 +17,7 @@ Write against **player or module promises**, not private implementation details:
 - Drive the public API, slash commands, events, or UI frames in `tests/harness.lua` (`T.newWorld()`, `T.driver()`, `T.rider()`, `T.clean(w)`).
 - Do not assert internal helper names or private upvalues unless they are part of the module's documented contract.
 - Add a comment immediately above each test naming every line it guards:
-  `-- guards WarlockExpress/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)`
+  `-- guards Wuber2/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)`
 
 ## Proving both halves
 
@@ -32,20 +32,20 @@ Run `tools/audit/prove_mutant.py` from the repository root (or worktree) against
 python tools/audit/prove_mutant.py . mutants.json 75 "mutation b2 mail: normal mail" --lua lua5.1
 ```
 
-`prove_mutant.py` temporarily applies the mutant, runs the matching tests, restores the file, and prints `KILLED` (exit 0) only when the mutant fails and the base passes. Never commit changes under `WarlockExpress/` from a proof run.
+`prove_mutant.py` temporarily applies the mutant, runs the matching tests, restores the file, and prints `KILLED` (exit 0) only when the mutant fails and the base passes. Never commit changes under `Wuber2/` from a proof run.
 
 ### Worked example
 
 From `tests/mutation/google_b2_mail_guards_test.lua`:
 
 ```lua
--- guards WarlockExpress/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
+-- guards Wuber2/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
 test("mutation b2 mail: normal mail is still read when issecretvalue is not defined", function()
 	local w, c, DR = setupClient()
 	local orig = c.env.issecretvalue
 	c.env.issecretvalue = false
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
-	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "WarlockExpress" })
+	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wuber2" })
 	w:openMailbox(c)
 	w:advance(1)
 	c.env.issecretvalue = orig
@@ -54,7 +54,7 @@ test("mutation b2 mail: normal mail is still read when issecretvalue is not defi
 end)
 ```
 
-When `WarlockExpress/Drive/Mail.lua:75` flips `~=` to `==`, `MailScan` treats normal mail as secret and skips it, so `DR.MailNote("Dan Miller")` is `nil` and the test fails (`KILLED`).
+When `Wuber2/Drive/Mail.lua:75` flips `~=` to `==`, `MailScan` treats normal mail as secret and skips it, so `DR.MailNote("Dan Miller")` is `nil` and the test fails (`KILLED`).
 
 ## What to skip (and why)
 

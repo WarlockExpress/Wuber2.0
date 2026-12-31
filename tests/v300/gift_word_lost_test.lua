@@ -1,5 +1,5 @@
 -- 3.0.0: a ride given away after the rider has landed, and the one message that tells them is lost: they still read the fare. As they open
--- the trade to pay it their WarlockExpress is told again, before any gold is in it. Who knows of the gift hears nothing more.
+-- the trade to pay it their Wuber2.0 is told again, before any gold is in it. Who knows of the gift hears nothing more.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)

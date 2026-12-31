@@ -47,7 +47,7 @@ X.same("a landed rider gives the fare to a stranger: the ride is not paid; then 
 	w:addBot(THIEF, { spot = P.SPOT, class = "ROGUE" })
 	local thief = w:player(THIEF)
 	local d, r = landed(w)
-	d.W.Drive.SetOpt("autoTrade", false) -- (or the driver's own trade window opens at once and hides what the rider's WarlockExpress made of this one)
+	d.W.Drive.SetOpt("autoTrade", false) -- (or the driver's own trade window opens at once and hides what the rider's Wuber2.0 made of this one)
 	if r.player.trade then w:tradeCancel(r) w:advance(1) end
 	ok(w:openTrade(thief, r), "a stranger opens a trade")
 	w:advance(1)

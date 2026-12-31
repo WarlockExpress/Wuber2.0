@@ -10,7 +10,7 @@ test("ChannelTestD returns false when not driving", function()
 		called = true
 		return true
 	end
-	eq(c.W.ChannelTestD("WExpressTest"), false, "returns false when not driving")
+	eq(c.W.ChannelTestD("Wuber2Test"), false, "returns false when not driving")
 	eq(called, false, "does not call SendChannelOn when not driving")
 	T.clean(w)
 end)
@@ -22,21 +22,21 @@ test("ChannelTestD forwards channel and D when driving and checks SendChannelOn 
 	c.W.SetDriving(true)
 
 	c.W.SendChannelOn = nil
-	eq(c.W.ChannelTestD("WExpressTest"), false, "returns false when SendChannelOn is not a function")
+	eq(c.W.ChannelTestD("Wuber2Test"), false, "returns false when SendChannelOn is not a function")
 
 	local gotName, gotTag, gotArgs
 	c.W.SendChannelOn = function(name, tag, ...)
 		gotName, gotTag, gotArgs = name, tag, { ... }
 		return false
 	end
-	eq(c.W.ChannelTestD("WExpressTest"), false, "returns false when SendChannelOn returns false")
+	eq(c.W.ChannelTestD("Wuber2Test"), false, "returns false when SendChannelOn returns false")
 
 	c.W.SendChannelOn = function(name, tag, ...)
 		gotName, gotTag, gotArgs = name, tag, { ... }
 		return true
 	end
-	eq(c.W.ChannelTestD("WExpressTest"), true, "returns true when SendChannelOn returns true")
-	eq(gotName, "WExpressTest", "passes channel name")
+	eq(c.W.ChannelTestD("Wuber2Test"), true, "returns true when SendChannelOn returns true")
+	eq(gotName, "Wuber2Test", "passes channel name")
 	eq(gotTag, "D", "passes D tag")
 	ok(#gotArgs > 0, "passes beacon args")
 

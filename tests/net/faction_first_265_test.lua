@@ -1,5 +1,5 @@
 -- 2.6.5, faction first (the maintainer's question of 13 Dec 2026, Claude's pick; the network spec's Walk, LIVE and B4):
--- place 1 is the faction's own first name and WuberNet is no place of a 2.6.5 walk. Never three WarlockExpress names; Horde and
+-- place 1 is the faction's own first name and WuberNet is no place of a 2.6.5 walk. Never three Wuber2.0 names; Horde and
 -- Alliance never share a name.
 -- 2.9.20, a new rule (the maintainer, 25 Dec 2026): 2.6.4 and older are not looked after any more, so nobody joins WuberNet.
 -- Until 2.9.19 a driver who heard a 2.6.4 client held it in NEXT's slot for 30 minutes (the bridge), and these tests asked for
@@ -26,7 +26,7 @@ local function inName(c, name)
 	return false
 end
 
--- How many of WarlockExpress's names are in her list (joined or on their way), and which.
+-- How many of Wuber2.0's names are in her list (joined or on their way), and which.
 local function ours(c)
 	local n, names = 0, {}
 	for _, ch in ipairs(c.player.channels) do
@@ -176,7 +176,7 @@ test("faction first: a driver who heard a 2.6.4 rider holds her two faction name
 	ok(lists(r, ANITA), "the rider lists her")
 	eq(joins[ANITA] or 0, 0, "the driver never joined WuberNet")
 	eq(joins[TESTCHAR] or 0, 0, "nor did the rider")
-	ok(most <= 2, "never three WarlockExpress names (" .. most .. ": " .. mostNames .. ")")
+	ok(most <= 2, "never three Wuber2.0 names (" .. most .. ": " .. mostNames .. ")")
 	eq(d.W.Mod("Net.ChannelSlots").status().stats.oldD, 0, "no D of hers on WuberNet")
 	T.clean(w)
 end)
@@ -239,7 +239,7 @@ test("faction first: a driver who heard a 2.6.4 rider and whose LIVE is refused 
 		if not movedAt and d.W.CHANNEL == C.Name(2) and inName(d, C.Name(2)) then movedAt = w.time - t0 end
 	end
 	ok(movedAt ~= nil and movedAt <= 15, "speaking on " .. C.Name(2) .. " within 15 s of her D on the refused name (" .. tostring(movedAt) .. ")")
-	ok(most <= 2, "never three WarlockExpress names (" .. most .. ": " .. mostNames .. ")")
+	ok(most <= 2, "never three Wuber2.0 names (" .. most .. ": " .. mostNames .. ")")
 	eq(joins[ANITA] or 0, 0, "WuberNet never joined")
 	T.clean(w)
 end)
@@ -261,7 +261,7 @@ test("faction first: a muted WuberNet is nothing to her: LIVE and NEXT all the t
 	ok(not C.skipped("WuberNet"), "so it is not skipped either")
 	eq(d.W.CHANNEL, C.Name(1), "her LIVE untouched")
 	eq(#(C.state().dead or {}), 0, "nothing dead")
-	ok(most <= 2, "never three WarlockExpress names (" .. most .. ")")
+	ok(most <= 2, "never three Wuber2.0 names (" .. most .. ")")
 	T.clean(w)
 end)
 

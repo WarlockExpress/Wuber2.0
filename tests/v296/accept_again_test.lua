@@ -1,5 +1,5 @@
 -- 2.9.6, a second "accepted" for the same ride (a request sent again is answered again): it may only lower what is due. A ride
--- without a fare and the EXPRESS HOUR lock stay as the first one said.
+-- without a fare and the WUBER2.0 HOUR lock stay as the first one said.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 accept again"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -30,7 +30,7 @@ test("296 accept again: a ride without a fare stays without one", function()
 	T.clean(w)
 end)
 
-test("296 accept again: the EXPRESS HOUR lock stays, and the total the rider was shown with it", function()
+test("296 accept again: the WUBER2.0 HOUR lock stays, and the total the rider was shown with it", function()
 	local w, r, accept = waiting(6700)
 	accept(6700, 5, "", "1")
 	eq(r.W.ride.wuberHour, true, "locked")

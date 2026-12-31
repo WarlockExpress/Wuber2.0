@@ -1,4 +1,4 @@
--- Round 12 (WarlockExpress 2.3.x fix round, TEST-FINDINGS-1119), agent C (rider): items 5, 8 and 9.
+-- Round 12 (Wuber2.0 2.3.x fix round, TEST-FINDINGS-1119), agent C (rider): items 5, 8 and 9.
 -- Test names start "r12 c:". Loaded by run.lua with the module tests' helpers.
 --   5. The Confirm dial: the verdict, the line under it and the knob agree (the author's screenshot:
 --      "Fly about 5 min / Summon ~2 min · 55s" said "Flying wins / 3 min faster").
@@ -16,7 +16,7 @@ local MIA = "Mia Runner"
 local function texts(c) return list(c:visibleTexts(), " | ") end
 
 -- a rider with one open driver to Undercity (50s, empty queue: the summon takes about 2 min),
--- a 10% tip (55s in all, as WarlockExpress's), flying `fly` seconds, the flight's price `cost` (nil: unknown)
+-- a 10% tip (55s in all, as Wuber2.0's), flying `fly` seconds, the flight's price `cost` (nil: unknown)
 local function riderWorld(fly, cost)
 	local w = newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768 })
@@ -61,7 +61,7 @@ local function inFare(W, fs)
 	return math.abs(r - x) + math.abs(g - y) + math.abs(b - z) < 0.01
 end
 
--- (3.0.0) WarlockExpress says no more what time is worth. With the summon ahead and no flight price known the verdict has said all: no line under it,
+-- (3.0.0) Wuber2.0 says no more what time is worth. With the summon ahead and no flight price known the verdict has said all: no line under it,
 -- and nothing on the page that reads as if flying were the faster one.
 local function noWorth(r, dial)
 	eq(dial.line.wuberText or "", "", "no line under the verdict")
@@ -123,7 +123,7 @@ test("r12 c: fold on a 4K-like screen - the window has its scale from login; ope
 	T.settle(w)
 	local W, UI = r.W, r.W.UI
 	W.db.coach = true
-	local win = r.env.WExpressFrame
+	local win = r.env.Wuber2Frame
 	ok(win, "the window is built at login")
 	local want = UI.WantedScale()
 	ok(math.abs(want - UI.DEFAULT_SCALE) < 0.001, "room for the usual 1.15 here: " .. tostring(want))

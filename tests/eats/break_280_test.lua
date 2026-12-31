@@ -1,4 +1,4 @@
--- Express Eats 2.8.0, two things a break test found (lua tests/run.lua "eats break"):
+-- Wuber2.0 Eats 2.8.0, two things a break test found (lua tests/run.lua "eats break"):
 --   1. a ride or booking that starts puts the Mages and the order screen away, as the other cards give way
 --      (the card comes back, closed, when the ride or booking is over and an order or Mage is still there);
 --   2. the Mage hand-over's "Open trade" is the main action of its screen, so it is gold ("primary") when lit and "dark"
@@ -23,7 +23,7 @@ local function eatsWorld()
 	local m = w:addClient("Ana", { spot = "Orgrimmar", class = "MAGE", money = 100000, level = 60, spells = { 5504, 587 } })
 	local d = w:addClient("Zed", { spot = { mapID = 1452, x = 0.61, y = 0.38, zone = "Winterspring", sub = "Everlook" }, class = "WARLOCK", money = 100000, level = 60 })
 	local b = w:addClient("Bea", { spot = "Orgrimmar", class = "PRIEST", money = 100000, level = 60,
-		saved = { WarlockExpress = { coach = true, helperNudgeOff = true, newsSeen = "2.8.0" } } })
+		saved = { Wuber2 = { coach = true, helperNudgeOff = true, newsSeen = "2.8.0" } } })
 	w:advance(0.1)
 	w:advance(2.5)
 	T.settle(w) -- wait for network join before the Mage sends its first beacon (off-net retry is 12s since 2.8.1)

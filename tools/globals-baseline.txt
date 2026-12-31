@@ -1,4 +1,4 @@
-# Globals WarlockExpress's files read and write (tools/check.lua check 3). Made with
+# Globals Wuber2.0's files read and write (tools/check.lua check 3). Made with
 # `lua5.1 tools/check.lua --write-globals`; adding a name is a reviewed change.
 read AcceptGroup
 read C_AddOns
@@ -146,9 +146,9 @@ read UnitOnTaxi
 read UnitRace
 read WorldFrame
 read WorldMapFrame
-read WExpressAPI
-read WExpressDB
-read WExpressFrame
+read Wuber2API
+read Wuber2DB
+read Wuber2Frame
 read _G
 read canaccessvalue
 read date
@@ -173,10 +173,10 @@ read tonumber
 read tostring
 read type
 read unpack
-write BINDING_HEADER_WEXPRESS
-write BINDING_NAME_WEXPRESS_TOGGLE
-write SLASH_WEXPRESS1
-write SLASH_WEXPRESS2
-write WarlockExpress
-write WExpressAPI
-write WExpressDB
+write BINDING_HEADER_WUBER2
+write BINDING_NAME_WUBER2_TOGGLE
+write SLASH_WUBER21
+write SLASH_WUBER22
+write Wuber2
+write Wuber2API
+write Wuber2DB

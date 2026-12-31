@@ -1,15 +1,15 @@
 -- Mutation run guards for newest UI card and mini-console features:
--- WarlockExpress/UI/Moments.lua (#158), WarlockExpress/UI/Driver/Mini.lua (#227, #217),
--- WarlockExpress/UI/Coach.lua (#217), WarlockExpress/UI/WhatsNew.lua (#217), WarlockExpress/UI/Window.lua (#217).
+-- Wuber2/UI/Moments.lua (#158), Wuber2/UI/Driver/Mini.lua (#227, #217),
+-- Wuber2/UI/Coach.lua (#217), Wuber2/UI/WhatsNew.lua (#217), Wuber2/UI/Window.lua (#217).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards WarlockExpress/UI/Window.lua:765 (if cond negated: simpleNote is cleared without toast when Advanced mode is on)
+-- guards Wuber2/UI/Window.lua:765 (if cond negated: simpleNote is cleared without toast when Advanced mode is on)
 test("mutation b11 window: simpler-now note is cleared without toast when Advanced mode is on", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, {
-		saved = { WarlockExpress = { coach = true, advanced = true, newsSeen = "99.0.0", simpleNote = true } },
+		saved = { Wuber2 = { coach = true, advanced = true, newsSeen = "99.0.0", simpleNote = true } },
 	})
 	w:advance(15)
 	local UI = c.W.UI

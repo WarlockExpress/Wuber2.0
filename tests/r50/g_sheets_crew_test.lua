@@ -41,7 +41,7 @@ test("r50 G: the share pill tip says it posts after the fight, then reads as bef
 end)
 
 -- guard: a crew with room still says that the clicker was added
--- (3.0.0) Who stands here counts at the first click, with WarlockExpress or without: "Add", no question first and no "Add anyway" after it, and
+-- (3.0.0) Who stands here counts at the first click, with Wuber2.0 or without: "Add", no question first and no "Add anyway" after it, and
 -- the row itself says it. "Add anyway" is for a typed name that did not answer.
 for _, here in ipairs({ false, true }) do
 	test("r50 G: Add anyway with room in the crew still toasts that the clicker was added" .. (here and "; one who stands here is added with Add" or ""), function()

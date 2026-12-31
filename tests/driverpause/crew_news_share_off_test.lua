@@ -1,7 +1,7 @@
 local T = ...
 local test, ok = T.test, T.ok
 
--- Crew page, a member's news line (WarlockExpress/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
+-- Crew page, a member's news line (Wuber2/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
 -- off: the card then has no "my window" switch, so the line is never given the 6% spare room the switch path gives it
 -- (Customers.lua CrewOwnMark, wuberSpare 1.06). Inter's measure said "not heard lately · not in your group" fits
 -- (187.6 of 190) while the game drew it at 203.5, so it was cut ("not heard lately · not in y..."), at every size.
@@ -10,7 +10,7 @@ local test, ok = T.test, T.ok
 local ANA, BEA = "Ana Smith", "Bea Jones"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
--- the nine sizes of the layout check: game window (pixels, game UI scale) x WarlockExpress size
+-- the nine sizes of the layout check: game window (pixels, game UI scale) x Wuber2.0 size
 local WINDOWS = { { 2662, 2089, 0.7353 }, { 1920, 1080, 1.0 }, { 3840, 2160, 1.0 } }
 local SCALES = { 1, 1.5, 2.2 }
 
@@ -20,11 +20,11 @@ local function crewPage(pw, ph, ui, sc, crew)
 	local unitW = pw / ph * unitH
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { WarlockExpress = { chars = chars, scale = sc, scaleV = 2 } } })
+		saved = { Wuber2 = { chars = chars, scale = sc, scaleV = 2 } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	DR.SetOpt("shareNotes", false)
-	-- a Warlock crew member with WarlockExpress, not heard from lately and not in the group (the crew-ready rule shows this often)
+	-- a Warlock crew member with Wuber2.0, not heard from lately and not in the group (the crew-ready rule shows this often)
 	DR.Crew = function()
 		if crew then return crew end
 		return { { name = BEA, key = key(BEA), role = "lock", app = true, silent = true, here = false } }

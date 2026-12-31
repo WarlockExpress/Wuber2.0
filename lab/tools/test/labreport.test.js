@@ -1,5 +1,5 @@
 // node --test tools/test   (or: node tools/test/labreport.test.js)
-// The sample under test/sample/WTF is real output: tests/lab.lua (WarlockExpress's harness) writes it
+// The sample under test/sample/WTF is real output: tests/lab.lua (Wuber2.0's harness) writes it
 // with LAB_DUMP=<dir> during a full Ritual Rides ride (four windows, four accounts).
 'use strict';
 
@@ -26,7 +26,7 @@ test('2.7.0 look: the newest result per character and check, fails first, blocke
   const put = (account, body) => {
     const f = path.join(dir, 'WTF', 'Account', account, 'SavedVariables');
     fs.mkdirSync(f, { recursive: true });
-    fs.writeFileSync(path.join(f, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = {}, ["look270"] = { ' + body + ' } }\n');
+    fs.writeFileSync(path.join(f, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = {}, ["look270"] = { ' + body + ' } }\n');
   };
   put('A1', '["Anita Lift"] = { ["stow_eyes"] = { ["status"] = "pass", ["value"] = "4 of 4", ["at"] = 10, ["blocked"] = 0, ["taintLog"] = "2" }, ' +
     '["fm_card"] = { ["status"] = "fail", ["value"] = "covers the map", ["at"] = 11 }, ["time_is_gold"] = { ["status"] = "skip", ["value"] = "not built", ["at"] = 12 } }');
@@ -46,7 +46,7 @@ test('2.7.0 look: the newest result per character and check, fails first, blocke
 test('parser: WoW SavedVariables syntax, safely', () => {
   const src = [
     '',
-    'WExpressLabDB = {',
+    'Wuber2LabDB = {',
     '\t["v"] = 1,',
     '\t["chars"] = {',
     '\t\t["Ana Smith"] = {',
@@ -65,8 +65,8 @@ test('parser: WoW SavedVariables syntax, safely', () => {
     '--[[ a block comment ]] Other = { 1, 2; 3, [4] = "four", }',
   ].join('\n');
   const g = R.parseLua(Buffer.from(src, 'utf8').toString('latin1'));
-  const ana = g.WExpressLabDB.chars['Ana Smith'];
-  assert.strictEqual(g.WExpressLabDB.v, 1);
+  const ana = g.Wuber2LabDB.chars['Ana Smith'];
+  assert.strictEqual(g.Wuber2LabDB.v, 1);
   assert.deepStrictEqual(ana.lines[0], '1794943000.123|Ana Smith|mark|say "hi" \\ back\nslash');
   assert.ok(ana.lines[1].startsWith('1794943001.000|Ana Smith|err|é'));
   assert.strictEqual(ana.dropped, -5);
@@ -112,7 +112,7 @@ test('report: merges four accounts, builds the ride, writes html and txt', () =>
   assert.match(txt, /Wuber Rocks \[rider\] account ROCKS1/);
   assert.match(txt, /Ride \w{6}: Wuber Rocks -> Anita Lift, Ratchet 5g, ended done/);
   assert.match(txt, /\[fail\] Looks \/ Crown over the team's heads - note: crown sits inside the cow/);
-  assert.match(txt, /block ADDON_ACTION_BLOCKED addon=WarlockExpress func=AcceptTrade\(\)/);
+  assert.match(txt, /block ADDON_ACTION_BLOCKED addon=Wuber2.0 func=AcceptTrade\(\)/);
   assert.match(txt, /== Last 400 lines/);
   // the shared plan: merged from the four files, last write wins
   assert.match(txt, /== Plan \(\d+\/\d+ ticked\)/);
@@ -135,10 +135,10 @@ test('report: merges four accounts, builds the ride, writes html and txt', () =>
 
 test('report: a broken or empty file is reported, not fatal', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labwtf-'));
-  for (const [acc, body] of [['A', 'WExpressLabDB = {'], ['B', 'WExpressLabDB = { ["chars"] = { ["X Y"] = { ["lines"] = { "nonsense", "12.5|X Y|mark|ok" } } } }']]) {
+  for (const [acc, body] of [['A', 'Wuber2LabDB = {'], ['B', 'Wuber2LabDB = { ["chars"] = { ["X Y"] = { ["lines"] = { "nonsense", "12.5|X Y|mark|ok" } } } }']]) {
     const sv = path.join(dir, 'WTF', 'Account', acc, 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), body);
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), body);
   }
   const out = path.join(dir, 'report');
   const r = R.main([dir, '--out', out]);
@@ -186,50 +186,50 @@ function zip(entries) {
   return Buffer.concat([...locals, cd, end]);
 }
 
-test('release check: fails on WarlockExpress Lab in a folder or a zip, passes clean ones', () => {
+test('release check: fails on Wuber2.0 Lab in a folder or a zip, passes clean ones', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'relcheck-'));
-  const clean = path.join(dir, 'clean', 'WarlockExpress');
+  const clean = path.join(dir, 'clean', 'Wuber2');
   fs.mkdirSync(clean, { recursive: true });
-  fs.writeFileSync(path.join(clean, 'WarlockExpress.toc'), '## Interface: 16001\nCore.lua\n');
+  fs.writeFileSync(path.join(clean, 'Wuber2.toc'), '## Interface: 16001\nCore.lua\n');
   fs.writeFileSync(path.join(clean, 'Core.lua'), 'local _, W = ...\n-- a label for the window\n');
   assert.deepStrictEqual(C.check(path.join(dir, 'clean')), []);
   // the addon folder itself
   const withLab = path.join(dir, 'withlab');
-  fs.mkdirSync(path.join(withLab, 'WExpressLab'), { recursive: true });
-  fs.writeFileSync(path.join(withLab, 'WExpressLab', 'Log.lua'), 'x');
-  assert.ok(C.check(withLab).some((p) => /WarlockExpress Lab file or folder/.test(p)));
+  fs.mkdirSync(path.join(withLab, 'Wuber2Lab'), { recursive: true });
+  fs.writeFileSync(path.join(withLab, 'Wuber2Lab', 'Log.lua'), 'x');
+  assert.ok(C.check(withLab).some((p) => /Wuber2 Lab file or folder/.test(p)));
   // a mention inside a shipped file
-  const ref = path.join(dir, 'ref', 'WarlockExpress');
+  const ref = path.join(dir, 'ref', 'Wuber2');
   fs.mkdirSync(ref, { recursive: true });
-  fs.writeFileSync(path.join(ref, 'WarlockExpress.toc'), '## Interface: 16001\n## OptionalDeps: WExpressLab\nCore.lua\n');
+  fs.writeFileSync(path.join(ref, 'Wuber2.toc'), '## Interface: 16001\n## OptionalDeps: Wuber2Lab\nCore.lua\n');
   const refProblems = C.check(path.join(dir, 'ref'));
-  assert.ok(refProblems.some((p) => /WarlockExpress.toc: mentions WarlockExpress Lab \(line 2\)/.test(p)), refProblems.join('; '));
+  assert.ok(refProblems.some((p) => /Wuber2.toc: mentions Wuber2.0 Lab \(line 2\)/.test(p)), refProblems.join('; '));
   // zips: clean, a lab folder, a deflated mention
   const zClean = path.join(dir, 'clean.zip');
-  fs.writeFileSync(zClean, zip([['WarlockExpress/', ''], ['WarlockExpress/WarlockExpress.toc', '## Interface: 16001\n', true], ['WarlockExpress/Core.lua', 'print(1)', false]]));
+  fs.writeFileSync(zClean, zip([['Wuber2/', ''], ['Wuber2/Wuber2.toc', '## Interface: 16001\n', true], ['Wuber2/Core.lua', 'print(1)', false]]));
   assert.deepStrictEqual(C.check(zClean), []);
   const zLab = path.join(dir, 'lab.zip');
-  fs.writeFileSync(zLab, zip([['WarlockExpress/Core.lua', 'x', false], ['WExpressLab/WExpressLab.toc', '## Title: lab', true]]));
+  fs.writeFileSync(zLab, zip([['Wuber2/Core.lua', 'x', false], ['Wuber2Lab/Wuber2Lab.toc', '## Title: lab', true]]));
   assert.ok(C.check(zLab).length >= 1);
   const zRef = path.join(dir, 'ref.zip');
-  fs.writeFileSync(zRef, zip([['WarlockExpress/Core.lua', 'if WExpressLab then end', true]]));
-  assert.ok(C.check(zRef).some((p) => /Core.lua: mentions WarlockExpress Lab/.test(p)));
+  fs.writeFileSync(zRef, zip([['Wuber2/Core.lua', 'if Wuber2Lab then end', true]]));
+  assert.ok(C.check(zRef).some((p) => /Core.lua: mentions Wuber2.0 Lab/.test(p)));
   // the real addons are clean, the lab is not
-  assert.deepStrictEqual(C.check('wuber/WarlockExpress').length === 0 || !fs.existsSync('wuber/WarlockExpress'), true);
-  assert.ok(C.check(path.join(__dirname, '..', '..', 'WExpressLab')).length > 0);
+  assert.deepStrictEqual(C.check('wuber/Wuber2').length === 0 || !fs.existsSync('wuber/Wuber2'), true);
+  assert.ok(C.check(path.join(__dirname, '..', '..', 'Wuber2Lab')).length > 0);
 });
 
 test('plan merge: newest write wins across accounts, a reset drops older ones', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labplan-'));
   const files = {
-    A: 'WExpressLabDB = { ["chars"] = {}, ["planSteps"] = { { ["id"] = "x1", ["sec"] = "S", ["text"] = "Step one" }, { ["id"] = "x2", ["sec"] = "S", ["text"] = "Step two" } }, ' +
+    A: 'Wuber2LabDB = { ["chars"] = {}, ["planSteps"] = { { ["id"] = "x1", ["sec"] = "S", ["text"] = "Step one" }, { ["id"] = "x2", ["sec"] = "S", ["text"] = "Step two" } }, ' +
       '["plan"] = { ["x1"] = { ["r"] = "pass", ["at"] = 100, ["who"] = "Anita Lift" }, ["x2"] = { ["r"] = "auto", ["at"] = 50, ["who"] = "Anita Lift" } } }',
-    B: 'WExpressLabDB = { ["chars"] = {}, ["plan"] = { ["x1"] = { ["r"] = "fail", ["at"] = 200, ["who"] = "Wuber Rocks", ["note"] = "late" }, ["_reset"] = { ["at"] = 60 } } }',
+    B: 'Wuber2LabDB = { ["chars"] = {}, ["plan"] = { ["x1"] = { ["r"] = "fail", ["at"] = 200, ["who"] = "Wuber Rocks", ["note"] = "late" }, ["_reset"] = { ["at"] = 60 } } }',
   };
   for (const [acc, body] of Object.entries(files)) {
     const sv = path.join(dir, 'WTF', 'Account', acc, 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), body);
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), body);
   }
   const data = R.load(R.findFiles(path.join(dir, 'WTF')));
   const rows = R.planRows(data.plan);
@@ -272,7 +272,7 @@ test('test run: the four windows\' files become one plain-English run summary an
     assert.ok(!r.data.login[n].checks.some((c) => c.r === 'fail'), `${n}: no login fail`);
   }
   const txt = fs.readFileSync(path.join(out, 'lab-latest.txt'), 'utf8');
-  assert.match(txt, /^== Test run \(the newest test run: .* started by Anita Lift, test mode \(no shards\), WarlockExpress [\d.]+, lab [\d.]+\)$/m);
+  assert.match(txt, /^== Test run \(the newest test run: .* started by Anita Lift, test mode \(no shards\), Wuber2.0 [\d.]+, lab [\d.]+\)$/m);
   assert.match(txt, /^It ran to the end at [\d:]+\. \d+ checks: \d+ passed, 0 failed, 1 to look at, 4 skipped, 0 not reached\.$/m);
   assert.match(txt, /^Every check that ran passed by itself\.$/m);
   assert.match(txt, /^ {2}- Earnings \(look\) \(ride_earnings\) on Anita's window: screenshot 1/m);
@@ -296,14 +296,14 @@ test('test run: fails, steps not reached, a stopped run and older runs read plai
   const runBshort = '{ ["sid"] = "bb2", ["by"] = "Wuber Rocks", ["started"] = 1795001000, ["lines"] = { "ride_open|Anita Lift|todo|x||||Anita open", ' +
     '"ride_trade|Wuber Rocks|todo|x||||Rider pays", "ride_paid|Anita Lift|todo|x||||Anita takes the fare" } }';
   const files = {
-    A: `WExpressLabDB = { ["chars"] = {}, ["runs"] = { ${runA}, ${runB} }, ["login"] = { ["Anita Lift"] = { ["at"] = 1795000000, ["wuber"] = "2.2.1", ` +
-      '["lines"] = { "login_channel|fail|not on WarlockExpress\'s channel after 60 s|1795000060.000|60.0", "login_saved|pass|the marker came back|1795000005.000|0.0" } } } }',
-    B: `WExpressLabDB = { ["chars"] = {}, ["runs"] = { ${runBshort} } }`,
+    A: `Wuber2LabDB = { ["chars"] = {}, ["runs"] = { ${runA}, ${runB} }, ["login"] = { ["Anita Lift"] = { ["at"] = 1795000000, ["wuber"] = "2.2.1", ` +
+      '["lines"] = { "login_channel|fail|not on Wuber2\'s channel after 60 s|1795000060.000|60.0", "login_saved|pass|the marker came back|1795000005.000|0.0" } } } }',
+    B: `Wuber2LabDB = { ["chars"] = {}, ["runs"] = { ${runBshort} } }`,
   };
   for (const [acc, body] of Object.entries(files)) {
     const sv = path.join(dir, 'WTF', 'Account', acc, 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), body);
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), body);
   }
   const data = R.load(R.findFiles(path.join(dir, 'WTF')));
   assert.strictEqual(data.runs.length, 2);
@@ -314,7 +314,7 @@ test('test run: fails, steps not reached, a stopped run and older runs read plai
   assert.match(txt, /Not reached:\n {2}- Anita takes the fare \(ride_paid\) on Anita's window: click the big button/);
   assert.ok(!/Every check that ran passed/.test(txt));
   assert.match(txt, /Earlier runs:\n {2}.* by Anita Lift: 1 passed, 0 failed, 0 to look at, 0 skipped, 0 not reached$/m);
-  assert.match(txt, /Anita Lift \(login .*\): 1 of 2 FAILED\n {2}FAIL login_channel: not on WarlockExpress's channel after 60 s/);
+  assert.match(txt, /Anita Lift \(login .*\): 1 of 2 FAILED\n {2}FAIL login_channel: not on Wuber2.0's channel after 60 s/);
   // nothing saved yet
   const none = R.runText({ runs: [], login: {} }).join('\n');
   assert.match(none, /No test run saved yet/);
@@ -327,7 +327,7 @@ test('photo tour: shots matched to Screenshots files by time (within 2 s), none 
   const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'T1', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
   const shot = (n, id, view, at) => `{ ["n"] = ${n}, ["id"] = "${id}", ["title"] = "Title ${id}", ["view"] = "${view}", ["at"] = ${at} }`;
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), `WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["photoTour"] = { ["started"] = ${base}, ["ended"] = ${base + 20}, ["shots"] = { ` +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), `Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["photoTour"] = { ["started"] = ${base}, ["ended"] = ${base + 20}, ["shots"] = { ` +
     [shot(1, 'rider_home', 'folded', base + 1.4), shot(2, 'rider_home', 'unfolded', base + 3.2), shot(3, 'driver_tab', 'folded', base + 5.9),
       shot(4, 'driver_tab', 'unfolded', base + 7.5), shot(5, 'late', 'folded', base + 9.5)].join(', ') + ' } } }');
   const shots = path.join(dir, '_forever_', 'Screenshots');
@@ -384,13 +384,13 @@ test('passive play: the sessions, their fails, and the release checklist as pass
   fs.mkdirSync(sv, { recursive: true });
   const t = 1795000000;
   const line = (kind, subject, r, why, at) => `"${kind}|${subject}|${r}|${why}|${at}|1.0"`;
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), `WExpressLabDB = { ["chars"] = { ["Wuber Rocks"] = { ["lines"] = {} } }, ["passive"] = { ["on"] = true, ` +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), `Wuber2LabDB = { ["chars"] = { ["Wuber Rocks"] = { ["lines"] = {} } }, ["passive"] = { ["on"] = true, ` +
     `["sessions"] = { { ["char"] = "Wuber Rocks", ["started"] = ${t}, ["ended"] = ${t + 3600}, ["wuber"] = "2.3.2-dev", ["lab"] = "1.3.0", ["taint"] = "1", ` +
     `["pass"] = 2, ["fail"] = 1, ["skip"] = 1, ["look"] = 0, ["lines"] = { ` +
-    [line('ride', 'Anita Lift to Ratchet', 'pass', 'done, paid 50s', t + 100), line('trade', 'Anita Lift', 'fail', 'paid 50s; WarlockExpress did not count it', t + 200),
-      line('tour', 'WarlockExpress 2.3.2-dev', 'pass', '69 of 69 screenshots', t + 300), line('ride', 'Anita Lift to Gadgetzan', 'skip', 'cancelled', t + 400)].join(', ') +
+    [line('ride', 'Anita Lift to Ratchet', 'pass', 'done, paid 50s', t + 100), line('trade', 'Anita Lift', 'fail', 'paid 50s; Wuber2.0 did not count it', t + 200),
+      line('tour', 'Wuber2.0 2.3.2-dev', 'pass', '69 of 69 screenshots', t + 300), line('ride', 'Anita Lift to Gadgetzan', 'skip', 'cancelled', t + 400)].join(', ') +
     ` } } }, ["release"] = { ["ride"] = { ["n"] = 2, ["pass"] = { ["at"] = ${t + 100}, ["why"] = "done, paid 50s", ["wuber"] = "2.3.2-dev", ["char"] = "Wuber Rocks" } }, ` +
-    `["trade"] = { ["n"] = 1, ["fail"] = { ["at"] = ${t + 200}, ["why"] = "paid 50s; WarlockExpress did not count it", ["wuber"] = "2.3.2-dev", ["char"] = "Wuber Rocks" } }, ` +
+    `["trade"] = { ["n"] = 1, ["fail"] = { ["at"] = ${t + 200}, ["why"] = "paid 50s; Wuber2.0 did not count it", ["wuber"] = "2.3.2-dev", ["char"] = "Wuber Rocks" } }, ` +
     `["tour"] = { ["n"] = 1, ["pass"] = { ["at"] = ${t + 300}, ["why"] = "69 of 69 screenshots", ["wuber"] = "2.3.2-dev", ["char"] = "Wuber Rocks" } } } } }`);
   const files = R.findFiles(path.join(dir, '_forever_', 'WTF'));
   const data = R.load(files);
@@ -399,11 +399,11 @@ test('passive play: the sessions, their fails, and the release checklist as pass
   const txt = R.passiveText(data).join('\n');
   assert.match(txt, /== Passive play/);
   assert.match(txt, /\[x\] A real ride ended as done[^\n]*done, paid 50s/);
-  assert.match(txt, /\[!\] A real trade[^\n]*FAILED last: paid 50s; WarlockExpress did not count it/);
+  assert.match(txt, /\[!\] A real trade[^\n]*FAILED last: paid 50s; Wuber2.0 did not count it/);
   assert.match(txt, /\[x\] Photo tour[^\n]*69 of 69/);
   assert.match(txt, /\[ \] A real portal click[^\n]*not seen yet/);
-  assert.match(txt, /Wuber Rocks [^\n]*WarlockExpress 2\.3\.2-dev, taint log 1: 2 passed, 1 FAILED, 1 skipped/);
-  assert.match(txt, /FAIL trade Anita Lift: paid 50s; WarlockExpress did not count it/);
+  assert.match(txt, /Wuber Rocks [^\n]*Wuber2.0 2\.3\.2-dev, taint log 1: 2 passed, 1 FAILED, 1 skipped/);
+  assert.match(txt, /FAIL trade Anita Lift: paid 50s; Wuber2.0 did not count it/);
   assert.match(txt, /passed: ride 1, tour 1/);
   assert.match(R.textReport(data, [], files, new Date()), /== Passive play/);
   assert.match(R.htmlReport(data, [], files, new Date()), /<h2>Passive play<\/h2>/);
@@ -416,22 +416,22 @@ test('blocked actions come from the game taint.log, listed by file and line', ()
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labtaint-'));
   const log = path.join(dir, 'taint.log');
   fs.writeFileSync(log, [
-    '11/19 10:12:03.957  An action was blocked because of taint from WarlockExpress - ',
+    '11/19 10:12:03.957  An action was blocked because of taint from Wuber2.0 - ',
     '11/19 10:12:03.957      pcall()',
-    '11/19 10:12:03.957      Interface/AddOns/WarlockExpress/Drive/Danger.lua:165 listen()',
-    '11/19 10:12:03.957      Interface/AddOns/WarlockExpress/Core/Runtime.lua:75',
-    '11/19 10:13:03.957  An action was blocked because of taint from WarlockExpress - ',
-    '11/19 10:13:03.957      Interface/AddOns/WarlockExpress/Drive/Danger.lua:165 listen()',
+    '11/19 10:12:03.957      Interface/AddOns/Wuber2/Drive/Danger.lua:165 listen()',
+    '11/19 10:12:03.957      Interface/AddOns/Wuber2/Core/Runtime.lua:75',
+    '11/19 10:13:03.957  An action was blocked because of taint from Wuber2.0 - ',
+    '11/19 10:13:03.957      Interface/AddOns/Wuber2/Drive/Danger.lua:165 listen()',
   ].join('\n'));
   const txt = R.blockedText({ taintLog: R.readTaintLog(log) }).join('\n');
   assert.match(txt, /2 blocked actions logged/);
-  assert.match(txt, /WarlockExpress WarlockExpress\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
+  assert.match(txt, /Wuber2 Wuber2\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
   assert.match(R.blockedText({ taintLog: R.readTaintLog(path.join(dir, 'none.log')) }).join('\n'), /\/console taintLog 1/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-// (job 105c) The sample under test/sample-auto is real output: lab/test/autocheck_test.lua (WarlockExpress's fake game) writes the
-// WExpressLabDB.autoCheck of a whole "/lab auto" there.
+// (job 105c) The sample under test/sample-auto is real output: lab/test/autocheck_test.lua (Wuber2.0's fake game) writes the
+// Wuber2LabDB.autoCheck of a whole "/lab auto" there.
 test('auto check: the saved run reads as passed / need a look, by manual step, with each screen\'s screenshot', () => {
   const SAMPLE_AUTO = sampleDir(path.join(__dirname, 'sample-auto'));
   const files = R.findFiles(path.join(SAMPLE_AUTO, 'WTF'));
@@ -453,7 +453,7 @@ test('auto check: the saved run reads as passed / need a look, by manual step, w
   const lines = R.autoText(data);
   const txt = lines.join('\n');
   assert.match(txt, /^== Auto check/);
-  assert.match(txt, /The last run: .* Anita Lift, WarlockExpress 2\.\d+/);
+  assert.match(txt, /The last run: .* Anita Lift, Wuber2.0 2\.\d+/);
   assert.match(txt, new RegExp('Result: ' + a.counts.pass + ' passed, ' + a.counts.look + ' need a look, ' + a.counts.skip + ' skipped'));
   assert.match(txt, /Manual steps it stood in for.*: \d+ done by the game/);
   assert.match(txt, /done by the game \(passed\): .*AUD-148.*HUNT-72/);
@@ -479,14 +479,14 @@ test('auto check: the saved run reads as passed / need a look, by manual step, w
   const ntxt = R.autoText(named).join('\n');
   assert.match(ntxt, /done by the game \(passed\): .*GL-02 \(the back arrow in Settings goes back to the page before/);
   assert.match(ntxt, /NEED A LOOK: .*GL-03 \(the Ride page's portal turns smoothly/);
-  assert.match(ntxt, /do these by hand\): .*GL-01 \(Options > AddOns > WarlockExpress/);
+  assert.match(ntxt, /do these by hand\): .*GL-01 \(Options > AddOns > Wuber2/);
   assert.match(R.htmlReport(named, [], files, new Date()), /GL-04 \(the Key Bindings entry/);
   assert.strictEqual(R.stepLabel('HUNT-72'), 'HUNT-72', 'an id with no name stays as it is');
   // nothing saved; a run stopped early; a step that needs a look and one skipped
   assert.match(R.autoText({ autoCheck: null }).join('\n'), /No Auto check saved yet/);
   const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'T1', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
     '["char"] = "Anita Lift", ["wuber"] = "2.3.4-dev", ["lab"] = "1.2.0", ["reason"] = "a click", ["planned"] = 160, ["done"] = 2, ["minutes"] = 1, ["taintLog"] = "0", ' +
     '["counts"] = { ["pass"] = 12, ["look"] = 2, ["skip"] = 1, ["info"] = 0 }, ["steps"] = { ["HUNT-72"] = "look", ["AUD-172"] = "skip", ["AUD-148"] = "pass" }, ' +
     '["screens"] = { { ["id"] = "home", ["view"] = "folded", ["title"] = "Rider home", ["n"] = 1, ["at"] = 1795300002.5, ["pass"] = "cut offscreen overlap under buttons scrollbar", ["texts"] = 20, ["tips"] = 5, ["secure"] = 0, ["scans"] = 1 } }, ' +
@@ -512,8 +512,8 @@ test('auto check quick mode: displays PASS and FAIL summary lines at the top of 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labautoquick-'));
     const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'Q1', 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'),
-      'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ' +
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'),
+      'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ' +
       '["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300012, ["char"] = "Anita Lift", ' +
       '["wuber"] = "2.9.1", ["lab"] = "1.2.0", ["planned"] = 4, ["done"] = 4, ["minutes"] = 0.2, ' +
       '["counts"] = { ["pass"] = 30, ["look"] = ' + extra.look + ', ["skip"] = 0, ["info"] = 0 }, ' +
@@ -594,7 +594,7 @@ test('game facts: one line per check with its newest answer and entry count, "no
   for (const [acct, t, line] of [['A1', 1795300000, 'older answer'], ['A2', 1795300500, 'newer answer']]) {
     const sv = path.join(dir, '_forever_', 'WTF', 'Account', acct, 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["L6"] = { { ["t"] = ' + t +
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["L6"] = { { ["t"] = ' + t +
       ', ["build"] = "1.60.1 (71037)", ["line"] = "' + line + '", ["a"] = { ["result"] = "name" } } }, ["Z9"] = { { ["t"] = ' + t + ', ["build"] = "b", ["line"] = "from a newer lab" } } } }');
   }
   const d2 = R.load(R.findFiles(path.join(dir, '_forever_', 'WTF')));
@@ -607,7 +607,7 @@ test('game facts: one line per check with its newest answer and entry count, "no
   const dirEats = fs.mkdtempSync(path.join(os.tmpdir(), 'labeats-'));
   const svEats = path.join(dirEats, '_forever_', 'WTF', 'Account', 'A1', 'SavedVariables');
   fs.mkdirSync(svEats, { recursive: true });
-  fs.writeFileSync(path.join(svEats, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["EATS"] = { { ["t"] = 1795300500, ["build"] = "1.60.1 (71037)", ["line"] = "items=14/14 spells=14/14 level=60 mage=no tradeInfo=yes tradeLink=yes" } }, ["SCROLL"] = { { ["t"] = 1795300600, ["build"] = "1.60.1 (71037)", ["line"] = "name=Scroll of Liminal Passage spell=Liminal Passage(444555) count=1 resting=yes uninvite=yes/no" } }, ["QUEST"] = { { ["t"] = 1795300700, ["build"] = "1.60.1 (71037)", ["line"] = "cql=4/2/2/1 classic=3/1/2/1 wuber=yes" } }, ["HEARTH"] = { { ["t"] = 1795300800, ["build"] = "1.60.1 (71037)", ["line"] = "bind=The Drag count=1 path=TooltipDataProcessor tipAdded=yes item=6948" } }, ["TAXI"] = { { ["t"] = 1795300900, ["build"] = "1.60.1 (71037)", ["line"] = "nodes=3 missing=20" } }, ["DOCK"] = { { ["t"] = 1795301000, ["build"] = "1.60.1 (71037)", ["line"] = "map=1413(The Barrens) xy=0.63,0.37 zone=The Barrens/Ratchet" } }, ["PITCH"] = { { ["t"] = 1795301100, ["build"] = "1.60.1 (71037)", ["line"] = "pitchCalls=0 pick=rising" } }, ["LINK"] = { { ["t"] = 1795301200, ["build"] = "1.60.1 (71037)", ["line"] = "status=PROVEN clicked=yes fired=2/1 blocked=0 err=0 hooks=SetItemRef" } }, ["POLESTAR"] = { { ["t"] = 1795301300, ["build"] = "1.60.1 (71037)", ["line"] = "polestar=yes v=0.4.3.1 api=1 codex=loaded ready=3 placed=2 unplaced=1 ms=1.2 errors=0 blocked=0" } }, ["LEAVE"] = { { ["t"] = 1795301400, ["build"] = "1.60.1 (71037)", ["line"] = "call=C_PartyInfo.LeaveParty result=ok before=true after=false blockedLeave=false blocked=0" } }, ["INVITE"] = { { ["t"] = 1795301500, ["build"] = "1.60.1 (71037)", ["line"] = "result=ok blocked=0" } }, ["CREWINVITE"] = { { ["t"] = 1795301600, ["build"] = "1.60.1 (71037)", ["line"] = "call=C_PartyInfo.InviteUnit result=ok arrived=yes blocked=0" } }, ["GROUP123"] = { { ["t"] = 1795301700, ["build"] = "1.60.1 (71037)", ["line"] = "event=CHAT_MSG_PARTY matched=123" } }, ["GROUPCAST"] = { { ["t"] = 1795301800, ["build"] = "1.60.1 (71037)", ["line"] = "outcome=succeeded group=party(5) inst=none fail=none" } }, ["DUNGEONCAST"] = { { ["t"] = 1795301900, ["build"] = "1.60.1 (71037)", ["line"] = "outcome=succeeded group=party(5) inst=party fail=none" } }, ["RELOADDATA"] = { { ["t"] = 1795302000, ["build"] = "1.60.1 (71037)", ["line"] = "v=1 made=1765093320 total=3 EU-PvE(H=2,A=1)" } } } }');
+  fs.writeFileSync(path.join(svEats, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["EATS"] = { { ["t"] = 1795300500, ["build"] = "1.60.1 (71037)", ["line"] = "items=14/14 spells=14/14 level=60 mage=no tradeInfo=yes tradeLink=yes" } }, ["SCROLL"] = { { ["t"] = 1795300600, ["build"] = "1.60.1 (71037)", ["line"] = "name=Scroll of Liminal Passage spell=Liminal Passage(444555) count=1 resting=yes uninvite=yes/no" } }, ["QUEST"] = { { ["t"] = 1795300700, ["build"] = "1.60.1 (71037)", ["line"] = "cql=4/2/2/1 classic=3/1/2/1 wuber=yes" } }, ["HEARTH"] = { { ["t"] = 1795300800, ["build"] = "1.60.1 (71037)", ["line"] = "bind=The Drag count=1 path=TooltipDataProcessor tipAdded=yes item=6948" } }, ["TAXI"] = { { ["t"] = 1795300900, ["build"] = "1.60.1 (71037)", ["line"] = "nodes=3 missing=20" } }, ["DOCK"] = { { ["t"] = 1795301000, ["build"] = "1.60.1 (71037)", ["line"] = "map=1413(The Barrens) xy=0.63,0.37 zone=The Barrens/Ratchet" } }, ["PITCH"] = { { ["t"] = 1795301100, ["build"] = "1.60.1 (71037)", ["line"] = "pitchCalls=0 pick=rising" } }, ["LINK"] = { { ["t"] = 1795301200, ["build"] = "1.60.1 (71037)", ["line"] = "status=PROVEN clicked=yes fired=2/1 blocked=0 err=0 hooks=SetItemRef" } }, ["POLESTAR"] = { { ["t"] = 1795301300, ["build"] = "1.60.1 (71037)", ["line"] = "polestar=yes v=0.4.3.1 api=1 codex=loaded ready=3 placed=2 unplaced=1 ms=1.2 errors=0 blocked=0" } }, ["LEAVE"] = { { ["t"] = 1795301400, ["build"] = "1.60.1 (71037)", ["line"] = "call=C_PartyInfo.LeaveParty result=ok before=true after=false blockedLeave=false blocked=0" } }, ["INVITE"] = { { ["t"] = 1795301500, ["build"] = "1.60.1 (71037)", ["line"] = "result=ok blocked=0" } }, ["CREWINVITE"] = { { ["t"] = 1795301600, ["build"] = "1.60.1 (71037)", ["line"] = "call=C_PartyInfo.InviteUnit result=ok arrived=yes blocked=0" } }, ["GROUP123"] = { { ["t"] = 1795301700, ["build"] = "1.60.1 (71037)", ["line"] = "event=CHAT_MSG_PARTY matched=123" } }, ["GROUPCAST"] = { { ["t"] = 1795301800, ["build"] = "1.60.1 (71037)", ["line"] = "outcome=succeeded group=party(5) inst=none fail=none" } }, ["DUNGEONCAST"] = { { ["t"] = 1795301900, ["build"] = "1.60.1 (71037)", ["line"] = "outcome=succeeded group=party(5) inst=party fail=none" } }, ["RELOADDATA"] = { { ["t"] = 1795302000, ["build"] = "1.60.1 (71037)", ["line"] = "v=1 made=1765093320 total=3 EU-PvE(H=2,A=1)" } } } }');
   const dEats = R.load(R.findFiles(path.join(dirEats, '_forever_', 'WTF')));
   const tEats = R.factsText(dEats).join('\n');
   assert.match(tEats, /\n  EATS \| Eats facts \(food, water, spells\) \| items=14\/14 spells=14\/14 level=60 mage=no tradeInfo=yes tradeLink=yes \| 1 entry \| /);
@@ -645,7 +645,7 @@ test('slide check: "== Slide check" part: not answered yet, then the answer, the
   const entry = (t, answer) => '{ ["t"] = ' + t + ', ["build"] = "1.60.1 (71037)", ["line"] = "move 1 (Translation, half-way): x", ["a"] = { ["answer"] = "' + answer +
     '", ["runs"] = 2, ["shots"] = { "taken", "taken", "blocked" }, ["moves"] = { { ["groupProgress"] = 0.5, ["groupPaused"] = true, ["clips"] = true, ["layoutOutside"] = 180, ' +
     '["page"] = { ["left"] = 540.5, ["right"] = 900.5 }, ["box"] = { ["left"] = 360.5, ["right"] = 720.5 } } } } }';
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["slide"] = { ' + entry(1795300000, 'stuck') + ', ' + entry(1795300500, 'cut') + ' } } }');
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["facts"] = { ["slide"] = { ' + entry(1795300000, 'stuck') + ', ' + entry(1795300500, 'cut') + ' } } }');
   const files = R.findFiles(path.join(dir, '_forever_', 'WTF'));
   const data = R.load(files);
   const txt = R.slideText(data).join('\n');
@@ -660,12 +660,12 @@ test('slide check: "== Slide check" part: not answered yet, then the answer, the
   assert.match(R.htmlReport(data, [], files, new Date()), /<h2>Slide check<\/h2><p><b>Cut off<\/b>/);
 });
 
-// (12 Dec 2026) the timing pass says where an open's time went, and how many strings of text WarlockExpress had made
+// (12 Dec 2026) the timing pass says where an open's time went, and how many strings of text Wuber2.0 had made
 test('speed: a row with parts prints where the call went, and the pass prints the count of strings', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labspeedparts-'));
   const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'T1', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
     '["char"] = "Anita Lift", ["counts"] = { ["pass"] = 1, ["look"] = 0, ["skip"] = 0, ["info"] = 0 }, ["screens"] = {}, ["results"] = {}, ["steps"] = {}, ["shots"] = {}, ' +
     '["speed"] = { ["v"] = 1, ["startKB"] = 2048.25, ["endKB"] = 2300.25, ["texts"] = 4321, ["rows"] = { ' +
     '{ ["id"] = "open1", ["label"] = "open the window", ["ms"] = 3979.9, ["frame"] = 4000, ["frames"] = 2, ["kb"] = 802, ["kbEnd"] = 802, ["parts"] = "ZoomIn 3890.2, RefreshNow 15.1, other 74.6" }, ' +
@@ -674,17 +674,17 @@ test('speed: a row with parts prints where the call went, and the pass prints th
   const txt = R.speedText(data).join('\n');
   assert.match(txt, /open1 \| open the window \| 3979\.9 ms \| worst frame 4000\.0 ms \| \+802 KB\n {6}where the call went \(ms\): ZoomIn 3890\.2, RefreshNow 15\.1, other 74\.6/);
   assert.ok(!/fold it again[^\n]*\n {6}where the call went/.test(txt), 'a row without parts prints no such line');
-  assert.match(txt, /Strings of text WarlockExpress had made when the pass began: 4321/);
+  assert.match(txt, /Strings of text Wuber2.0 had made when the pass began: 4321/);
   assert.match(R.speedHtml(data), /<th>where the call went \(ms\)<\/th>.*ZoomIn 3890\.2, RefreshNow 15\.1, other 74\.6/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-// (speed job 2749) The Auto check's timing pass: WExpressLabDB.autoCheck.speed -> the "Speed" section
+// (speed job 2749) The Auto check's timing pass: Wuber2LabDB.autoCheck.speed -> the "Speed" section
 test('speed: the timing pass reads as one row per screen change and the total memory; no pass says so', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labspeed-'));
   const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'T1', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = { ["Anita Lift"] = { ["lines"] = {} } }, ["autoCheck"] = { ["v"] = 1, ["started"] = 1795300000, ["ended"] = 1795300060, ' +
     '["char"] = "Anita Lift", ["counts"] = { ["pass"] = 1, ["look"] = 0, ["skip"] = 0, ["info"] = 0 }, ["screens"] = {}, ["results"] = {}, ["steps"] = {}, ["shots"] = {}, ' +
     '["speed"] = { ["v"] = 1, ["startKB"] = 2048.25, ["endKB"] = 2300.25, ["rows"] = { ' +
     '{ ["id"] = "open1", ["label"] = "open the window", ["ms"] = 12.345, ["frame"] = 48.2, ["frames"] = 60, ["kb"] = 150.4, ["kbEnd"] = 90 }, ' +
@@ -706,7 +706,7 @@ test('flight map facts: the census, the rows, the join per open, a new path, the
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labtaxi-'));
   const sv = path.join(dir, '_forever_', 'WTF', 'Account', 'T1', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = {}, ["taxi"] = { ["Anita Lift"] = { ' +
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = {}, ["taxi"] = { ["Anita Lift"] = { ' +
     '["closed"] = { ["at"] = 1795300000, ["rows"] = { { ["call"] = "NumTaxiNodes()", ["answer"] = "number:0" } } }, ' +
     '["opens"] = { { ["at"] = 1795300100, ["map"] = 1414, ["nodes"] = { ' +
     '{ ["slot"] = 1, ["name"] = "Orgrimmar, Durotar", ["type"] = "CURRENT", ["cost"] = 0, ["id"] = 23, ["rows"] = 1 }, ' +
@@ -723,7 +723,7 @@ test('flight map facts: the census, the rows, the join per open, a new path, the
   assert.match(txt, /no join: slot 2 Gadgetzan, Tanaris \(0 rows\)/);
   assert.match(txt, /slot 1 \| Orgrimmar, Durotar \| CURRENT \| cost 0 \| id 23/);
   assert.match(txt, /row \{name=Orgrimmar, Durotar nodeID=23 position=\{x=0\.5 y=0\.25\}\}/);
-  assert.match(txt, /WarlockExpress saved 0 of the 1 you can fly to \| not saved: Orgrimmar, Durotar/);
+  assert.match(txt, /Wuber2 saved 0 of the 1 you can fly to \| not saved: Orgrimmar, Durotar/);
   assert.match(txt, /nearest Gadgetzan \(4 yd\); a flight map opened within 2 s/);
   assert.match(txt, /Fastest ground speed seen: 14\.0 yd\/s \(Durotar/);
   assert.ok(R.textReport(data, [], R.findFiles(path.join(dir, '_forever_', 'WTF')), new Date()).includes('== Flight map facts'));
@@ -737,7 +737,7 @@ test('stowaways facts: clock agreement, the two factions, here, cursor inside, h
   const put = (account, body) => {
     const sv = path.join(dir, '_forever_', 'WTF', 'Account', account, 'SavedVariables');
     fs.mkdirSync(sv, { recursive: true });
-    fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), 'WExpressLabDB = { ["chars"] = {}, ["stow"] = { ' + body + ' } }');
+    fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), 'Wuber2LabDB = { ["chars"] = {}, ["stow"] = { ' + body + ' } }');
   };
   put('T1', '["Anita Lift"] = { ' +
     '["clock"] = { { ["at"] = 1795300000, ["server"] = 1795300001, ["pc"] = 1795300000, ["day"] = 20779 } }, ' +

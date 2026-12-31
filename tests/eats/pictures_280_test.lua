@@ -1,4 +1,4 @@
--- Tests of the 2.8.0 Express Eats pictures: the files are 128 x 128 32-bit TGAs. (3.0.0) The food, water, "Express Eats is here" and Mage tip cards
+-- Tests of the 2.8.0 Wuber2.0 Eats pictures: the files are 128 x 128 32-bit TGAs. (3.0.0) The food, water, "Wuber2.0 Eats is here" and Mage tip cards
 -- are gone; the picture of the Mage's first look is in tests/eats/v4_test.lua.
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "pictures 280"
 local T = ...
@@ -16,8 +16,8 @@ end
 
 test("pictures 280: the five card pictures are 128 x 128, 32-bit uncompressed TGAs", function()
 	for _, n in ipairs({ "hungry", "thirsty", "here", "magetip", "mage" }) do
-		local t = tga(H.root .. "/WarlockExpress/Media/eats_pic_" .. n .. ".tga")
-		ok(t ~= nil, "eats_pic_" .. n .. ".tga is in WarlockExpress/Media")
+		local t = tga(H.root .. "/Wuber2/Media/eats_pic_" .. n .. ".tga")
+		ok(t ~= nil, "eats_pic_" .. n .. ".tga is in Wuber2/Media")
 		if t then
 			eq(t.kind, 2, n .. ": uncompressed true colour")
 			eq(t.bits, 32, n .. ": 32 bits")

@@ -14,7 +14,7 @@ local function helperClient(w, name, opts)
 		faction = opts.faction or "Horde",
 		realm = opts.realm or "CAMWOW US4 Realm 1 PvE",
 		allowMissing = true,
-		saved = opts.db and { WarlockExpress = opts.db } or nil,
+		saved = opts.db and { Wuber2 = opts.db } or nil,
 	})
 	if opts.isMac then
 		c.env.IsMacClient = function() return true end

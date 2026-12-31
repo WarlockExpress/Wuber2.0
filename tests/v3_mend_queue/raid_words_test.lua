@@ -1,4 +1,4 @@
--- Raid summons have one name in German on the big button, and the line that starts them says that they are for the raid (WarlockExpress/Locales/deDE.lua).
+-- Raid summons have one name in German on the big button, and the line that starts them says that they are for the raid (Wuber2/Locales/deDE.lua).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

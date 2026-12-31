@@ -4,7 +4,7 @@
 -- ===============
 -- What it models:
 --   * Three or more fake-game windows in one World (rider, driver/captain, crew
---     helper/summoner, plus spoofed w:inject senders) running the real WarlockExpress addon.
+--     helper/summoner, plus spoofed w:inject senders) running the real Wuber2.0 addon.
 --   * An adversarial network shim wrapping w.sendAddon on the test's World instance:
 --     every outgoing WUBER addon message (WHISPER, CHANNEL, PARTY/RAID) is intercepted
 --     and subjected to seeded delays, reordering, duplication (2x-3x), or drops, while

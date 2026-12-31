@@ -1,8 +1,8 @@
 -- (3.0.0) Every place of W.PLACES x every language of the game: what a driver standing there says, and what riders in English, in the
 -- driver's language and in a third one read of it, with the map and position of a beacon and without (the lists of others carry
--- none). Not one "Unknown", not one wrong place. The spots: tests/lib/place_grid.lua. Drivers with an older WarlockExpress:
+-- none). Not one "Unknown", not one wrong place. The spots: tests/lib/place_grid.lua. Drivers with an older Wuber2.0:
 -- place_grid_old_test.lua. The names in each language: tests/lib/locales.
--- WUBER_GRID_FROM=<tag or commit> runs the same grid on that WarlockExpress instead (how many cells were wrong before).
+-- WUBER_GRID_FROM=<tag or commit> runs the same grid on that Wuber2.0 instead (how many cells were wrong before).
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local G = dofile(T.dir .. "/lib/place_grid.lua")(T)

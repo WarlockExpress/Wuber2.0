@@ -73,7 +73,7 @@ test("v300 shards: another summoner's shards count; a count nobody can tell neve
 	DR.peers["bea lock"].shards = -1
 	eq(DR.ShardsShort(), false, "not told")
 	DR.SummonerHasApp = function(k) return k == me end
-	eq(DR.ShardsShort(), false, "without WarlockExpress: cannot be told")
+	eq(DR.ShardsShort(), false, "without Wuber2.0: cannot be told")
 	DR.CastOrder, DR.SummonerHasApp, DR.peers["bea lock"] = order, has, nil
 end)
 
@@ -111,7 +111,7 @@ test("v300 shards: an invite the game turned away goes out again, but never whil
 	end
 end)
 
--- Bo is invited from a whisper and holds the last Soul Shard; then their WarlockExpress asks for the ride
+-- Bo is invited from a whisper and holds the last Soul Shard; then their Wuber2.0 asks for the ride
 local function lastOne(shards)
 	local w, a, DR = open(shards)
 	w:addBot(T.BOB, { spot = "Orgrimmar", acceptsInvites = false, faction = a.player.faction })

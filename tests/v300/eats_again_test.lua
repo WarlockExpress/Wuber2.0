@@ -1,4 +1,4 @@
--- Express Eats: a second order right after the first, and the small badge beside the minimap when Eats has switched itself off.
+-- Wuber2.0 Eats: a second order right after the first, and the small badge beside the minimap when Eats has switched itself off.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)

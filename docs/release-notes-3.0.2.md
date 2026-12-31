@@ -1,16 +1,16 @@
-# WarlockExpress 3.0.2 (CurseForge changelog box)
+# Wuber2.0 3.0.2 (CurseForge changelog box)
 
 Paste everything below the line into the CurseForge changelog box for version 3.0.2.
 
 ---
 
-# WarlockExpress 3.0.2
+# Wuber2.0 3.0.2
 
 ### Changed
-- **"Summon me" is ready again:** WarlockExpress opens on the place you usually go. If nobody is open there, it opens on the first place with an open driver. You can still pick any other place.
+- **"Summon me" is ready again:** Wuber2.0 opens on the place you usually go. If nobody is open there, it opens on the first place with an open driver. You can still pick any other place.
 - **Discounts for regulars are back:** drivers can give a lower price to riders who come back often, and the numbers you had set before are still there. It is under Settings, then Driving, and it never goes under 1g.
 - **Several drivers in one spot on the map:** clicking the spot now opens the list of everyone there, cheapest first.
-- **Where did Clickers go?** Hover over Express Eats and it tells you: open the Drive tab, then Crew.
+- **Where did Clickers go?** Hover over Wuber2.0 Eats and it tells you: open the Drive tab, then Crew.
 - **Danger warnings are off** unless you turn them on in Settings, under Riding.
 - **The shift timer is gone.** Last ride and Stop driving work as before.
 
@@ -20,4 +20,4 @@ Paste everything below the line into the CurseForge changelog box for version 3.
 
 Coming from a version older than 3.0.0? Close the game completely and start it again once after updating.
 
-More guides and details are on [wuber.io](https://wuber.io/) · [Get WarlockExpress on CurseForge](https://www.curseforge.com/wow/addons/wuber)
+More guides and details are on [wuber.io](https://wuber.io/) · [Get Wuber2.0 on CurseForge](https://www.curseforge.com/wow/addons/wuber)

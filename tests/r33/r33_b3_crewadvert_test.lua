@@ -12,7 +12,7 @@ local function team()
 	local names = { ANA, BEA }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { WarlockExpress = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wuber2 = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(3)
@@ -28,7 +28,7 @@ test("r33 b3 AUD-69: resetting the advert to default clears it on the crew windo
 	ok(D.SetTemplate("advert", nil), "reset to default")
 	w:advance(3)
 	eq(B.db.templates.advert, nil, "crew window back on the default")
-	eq(B.AdvertText():find("WarlockExpress addon", 1, true) ~= nil, true, "WarlockExpress's own line again: " .. B.AdvertText())
+	eq(B.AdvertText():find("Wuber2.0 addon", 1, true) ~= nil, true, "Wuber2.0's own line again: " .. B.AdvertText())
 	T.clean(w)
 end)
 

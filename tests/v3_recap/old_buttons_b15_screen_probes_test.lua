@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 1. WarlockExpress/UI/Rider/Wrapped.lua
+-- 1. Wuber2/UI/Rider/Wrapped.lua
 ---------------------------------------------------------------------------
 
 local function seedWrappedRides(ctx, monthsBack)

@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function world()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2" } })
 	return w, c
 end
 
@@ -78,9 +78,9 @@ test("#233 secret returns: client:secret(name) makes the flagged global and name
 	T.clean(w)
 end)
 
--- A secret boolean cannot fail "== true" or "if v" in plain Lua, so the source is read: no WarlockExpress or lab line may
+-- A secret boolean cannot fail "== true" or "if v" in plain Lua, so the source is read: no Wuber2.0 or lab line may
 -- compare the answer of IsEventRegistered or HasScript (secret on a foreign frame) with true / false / nil unless
--- issecretvalue (or the lab's isSecret, WarlockExpress's W.Plain) is on that line or the three above it. lab/WExpressLab/AutoKeys.lua
+-- issecretvalue (or the lab's isSecret, Wuber2.0's W.Plain) is on that line or the three above it. lab/Wuber2Lab/AutoKeys.lua
 -- line 108 was the real one (the API sweep of 26 Nov 2026).
 local function sources(dir, out)
 	for _, path in ipairs(H.listFiles(dir)) do
@@ -91,9 +91,9 @@ local function sources(dir, out)
 	return out
 end
 
-test("#233 secret boolean: no WarlockExpress or lab line compares IsEventRegistered / HasScript with true, false or nil unguarded", function()
+test("#233 secret boolean: no Wuber2.0 or lab line compares IsEventRegistered / HasScript with true, false or nil unguarded", function()
 	local root = T.dir .. "/.."
-	local files = sources(root .. "/WarlockExpress", {})
+	local files = sources(root .. "/Wuber2", {})
 	for _, f in ipairs(sources(root .. "/lab", {})) do files[#files + 1] = f end
 	ok(#files > 50, "found the sources: " .. #files)
 	local bad = {}

@@ -1,7 +1,7 @@
 -- Crew-rule bug-hunt repro (NOT a *_test.lua suite file).
--- Verdict: real bug (WarlockExpress/Drive/Net.lua:209-214, WarlockExpress/Drive/Net.lua:227-228, WarlockExpress/Drive/Net.lua:383-401)
--- Promise: If a WarlockExpress rider is already accepted and waiting in your queue when a crew member leaves or disconnects, WarlockExpress keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.
--- Run alone from the repo root: lua5.1 tests/hunt-b20/repro_crew_drop_strands_queued_app_rider.lua  [--verbose] [--addon <WarlockExpress folder>]
+-- Verdict: real bug (Wuber2/Drive/Net.lua:209-214, Wuber2/Drive/Net.lua:227-228, Wuber2/Drive/Net.lua:383-401)
+-- Promise: If a Wuber2.0 rider is already accepted and waiting in your queue when a crew member leaves or disconnects, Wuber2.0 keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.
+-- Run alone from the repo root: lua5.1 tests/hunt-b20/repro_crew_drop_strands_queued_app_rider.lua  [--verbose] [--addon <Wuber2.0 folder>]
 -- Exit 1 and the plain line while the bug exists, 0 when it is fixed, 2 when it cannot tell.
 local here = ((arg and arg[0]) or ""):gsub("\\", "/"):match("^(.*)/[^/]*$") or "tests/hunt-b20"
 local initPath = here .. "/init.lua"
@@ -12,7 +12,7 @@ os.exit(Hunt.repro({
 	id = "repro_crew_drop_strands_queued_app_rider",
 	promise = "crew20.queued_app_rider_when_crew_drops",
 	seed = 1206524964,
-	seen = 'A crew member left while Nora Bell had an accepted WarlockExpress ride in your queue: your driver sent X (unlisted from her WarlockExpress), yet her ride stays stuck on "accepted" (#1 in queue) with no invite possible.',
+	seen = 'A crew member left while Nora Bell had an accepted Wuber2.0 ride in your queue: your driver sent X (unlisted from her Wuber2.0), yet her ride stays stuck on "accepted" (#1 in queue) with no invite possible.',
 	situation = { crew_event = "app_asked", crew_flow = "group_full_party", crew_setup = "wuber_crew", opt_whisperMode = "off", role = "warlock" },
-	text = "If a WarlockExpress rider is already accepted and waiting in your queue when a crew member leaves or disconnects, WarlockExpress keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.",
+	text = "If a Wuber2.0 rider is already accepted and waiting in your queue when a crew member leaves or disconnects, Wuber2.0 keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.",
 }))

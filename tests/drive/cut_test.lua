@@ -21,7 +21,7 @@ local function team(extra, ver)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(name, names, ANA) } })
 		cs[i].W.VERSION = ver or "2.3.0" -- (the shift log is dormant before the release's version bump)
 	end
 	local all = { ANA, BEA, CAL }
@@ -224,7 +224,7 @@ test("drive.cut: HELP outside a summon, twice in one summon, or from the caster 
 	T.clean(w)
 end)
 
-test("drive.cut: a helper without WarlockExpress: the caster's window names them (HELP field 2), every window counts them", function()
+test("drive.cut: a helper without Wuber2.0: the caster's window names them (HELP field 2), every window counts them", function()
 	local w, ana, bea, cal = team({ "Dan Miller", "Bob Helper" })
 	local dr = ana.W.Drive
 	-- a rider in the group is summoned: Ana's own click casts
@@ -235,7 +235,7 @@ test("drive.cut: a helper without WarlockExpress: the caster's window names them
 	w:advance(1)
 	eq(dr.customers[key("Dan Miller")].state, "summoning")
 	ok(dr.cast and dr.cast.channel, "Ana channels")
-	-- Bob (no WarlockExpress) clicks: Ana's window sees his party unit channel and holds 2 s
+	-- Bob (no Wuber2.0) clicks: Ana's window sees his party unit channel and holds 2 s
 	local bob = w:player("Bob Helper")
 	w:unitEvent(bob, "UNIT_SPELLCAST_CHANNEL_START", "Help-Bob", 698)
 	w:advance(2.5)

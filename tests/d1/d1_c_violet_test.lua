@@ -1,4 +1,4 @@
--- WarlockExpress design round 1, group C: the colours of the theme's controls. One violet (accent = glow = magenta), flat
+-- Wuber2.0 design round 1, group C: the colours of the theme's controls. One violet (accent = glow = magenta), flat
 -- card colours, words on a violet fill are ink, sliders / bars / chosen segments are violet (not gold), one warning
 -- colour (red). Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -139,8 +139,8 @@ end
 
 test("d1 c: no control of the theme uses goldDeep, magenta, amber or teal; gold only where a caller asks", function()
 	local owned = {
-		["WarlockExpress/Theme/Widgets.lua"] = { "Chip", "Badge", "Toggle", "Slider", "segPaint", "Segmented", "Bar" },
-		["WarlockExpress/Theme/Forms.lua"] = { "Tag", "AlertCard", "ListButton", "Field", "Sheet" },
+		["Wuber2/Theme/Widgets.lua"] = { "Chip", "Badge", "Toggle", "Slider", "segPaint", "Segmented", "Bar" },
+		["Wuber2/Theme/Forms.lua"] = { "Tag", "AlertCard", "ListButton", "Field", "Sheet" },
 	}
 	for path, names in pairs(owned) do
 		local src = "\n" .. T.readFile(T.dir .. "/../" .. path):gsub("\r", "")
@@ -153,7 +153,7 @@ test("d1 c: no control of the theme uses goldDeep, magenta, amber or teal; gold 
 		end
 	end
 	-- T.C itself: each of the names that left the phone is defined exactly once and never read in Tokens.lua
-	local tok = T.readFile(T.dir .. "/../WarlockExpress/Theme/Tokens.lua")
+	local tok = T.readFile(T.dir .. "/../Wuber2/Theme/Tokens.lua")
 	for _, word in ipairs({ "goldDeep", "amber" }) do
 		local n = 0
 		for _ in tok:gmatch('"' .. word .. '"') do n = n + 1 end

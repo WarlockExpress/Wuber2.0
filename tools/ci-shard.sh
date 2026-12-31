@@ -10,7 +10,7 @@
 # Exit: the shard's own exit code, or 2 when the shard died without printing its "shard K/N:" summary line.
 k="$1"; n="$2"; shift 2
 LUA="${WUBER_LUA:-lua5.1}"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WExpressLab}"
+export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/Wuber2Lab}"
 cd "$(dirname "$0")/.." || exit 2
 mkdir -p tests/out
 log="tests/out/shard-$k-of-$n.log"

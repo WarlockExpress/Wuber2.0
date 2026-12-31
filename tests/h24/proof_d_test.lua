@@ -1,4 +1,4 @@
--- H24 group D: flight-map price tags and WarlockExpress's window (E3b-07). Loaded by tests/run.lua with its helper table T.
+-- H24 group D: flight-map price tags and Wuber2.0's window (E3b-07). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -25,7 +25,7 @@ local function overlaps(a, b)
 	return not (a.l + a.w <= b.l + 0.5 or b.l + b.w <= a.l + 0.5 or a.b + a.h <= b.b + 0.5 or b.b + b.h <= a.b + 0.5)
 end
 
--- the map open with one tag, WarlockExpress open; returns world, rider, the pins module, the window, the phone and the tag's first rect
+-- the map open with one tag, Wuber2.0 open; returns world, rider, the pins module, the window, the phone and the tag's first rect
 local function setup()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -56,7 +56,7 @@ local function tagUnderWindow(Mod, ph)
 	return t and H.visible(t) and overlaps(H.rect(t), H.rect(ph))
 end
 
-proof("H24-04", "dragging WarlockExpress by the phone's status bar or pill over a price tag leaves the tag under the window until the next 1 s check", function()
+proof("H24-04", "dragging Wuber2.0 by the phone's status bar or pill over a price tag leaves the tag under the window until the next 1 s check", function()
 	local w, r, Mod, win, ph, tr = setup()
 	local grip = r.W.UI.state.phone.island
 	assert(grip and grip:GetScript("OnDragStart"), "the pill is a drag handle")
@@ -64,7 +64,7 @@ proof("H24-04", "dragging WarlockExpress by the phone's status bar or pill over 
 	dropOverTag(r, win, tr)
 	grip:GetScript("OnDragStop")(grip)
 	w:advance(0.1)
-	assert(not tagUnderWindow(Mod, ph), "a price tag is drawn under WarlockExpress's window after a drop by the pill")
+	assert(not tagUnderWindow(Mod, ph), "a price tag is drawn under Wuber2.0's window after a drop by the pill")
 	T.clean(w)
 end)
 
@@ -86,17 +86,17 @@ local function header(path)
 end
 
 proof("H24-08", "Bird.lua's header still names the Settings row 'Flight master tip', which is now 'Flight offers'", function()
-	local h = header("WarlockExpress/UI/Bird.lua")
+	local h = header("Wuber2/UI/Bird.lua")
 	assert(not h:find('"Flight master tip"', 1, true), "the header sends the reader to a Settings row that no longer exists")
 end)
 
 proof("H24-08", "Commands.lua's header still names the Settings row 'Login tips', which is now 'Tips'", function()
-	local h = header("WarlockExpress/UI/Commands.lua")
+	local h = header("Wuber2/UI/Commands.lua")
 	assert(not h:find("Riding > Login tips", 1, true), "the header names a Settings row that no longer exists")
 end)
 
 proof("H24-08", "FlightPins.lua's header lists no Listen FOLD / Listen PAGE and none of the new window helpers", function()
-	local h = header("WarlockExpress/UI/FlightPins.lua")
+	local h = header("Wuber2/UI/FlightPins.lua")
 	assert(h:find("Listen FOLD", 1, true) and h:find("Listen PAGE", 1, true), "the Events line omits the two new listeners")
 	assert(h:find("windowRect", 1, true) and h:find("hookWin", 1, true), "the Internals line omits the new helpers")
 end)

@@ -1,4 +1,4 @@
--- tests/v3_engine/has_wuber_mark_test.lua: the driver's book remembers that a rider runs WarlockExpress (rec.wuber) when WarlockExpress learns it,
+-- tests/v3_engine/has_wuber_mark_test.lua: the driver's book remembers that a rider runs Wuber2.0 (rec.wuber) when Wuber2.0 learns it,
 -- not when the driver opens a menu or points at a row, and never for words that anybody can type.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -17,7 +17,7 @@ local function driverWorld()
 	return w, d, DR, function() DR.GetAppState = real return asked end
 end
 
-test("v3 engine: a rider with a note is marked once a WarlockExpress message of theirs arrives, and a /reload keeps it", function()
+test("v3 engine: a rider with a note is marked once a Wuber2.0 message of theirs arrives, and a /reload keeps it", function()
 	local w, d, DR, asked = driverWorld()
 	DR.SetNote(BOB, "regular")
 	local rec = DR.BookEntry(BOB)
@@ -42,7 +42,7 @@ test("v3 engine: a note written after the message is marked at once", function()
 	T.clean(w)
 end)
 
-test("v3 engine: a rider in the queue who booked with WarlockExpress is marked when the ride moves on; one who only chats is not", function()
+test("v3 engine: a rider in the queue who booked with Wuber2.0 is marked when the ride moves on; one who only chats is not", function()
 	local w, d, DR, asked = driverWorld()
 	w:botWhisper(CAL, d, "need a summon")
 	w:botWhisper(DAN, d, "summon pls")
@@ -51,7 +51,7 @@ test("v3 engine: a rider in the queue who booked with WarlockExpress is marked w
 	ok(cal and dan, "control: both are in the queue")
 	DR.SetNote(CAL, "slow") DR.SetNote(DAN, "slow")
 	eq(DR.BookEntry(CAL).wuber, nil, "control: nothing known yet")
-	cal.rideId = "abcdef" -- (as Drive.Queue sets it when another window of the crew says which WarlockExpress ride this is)
+	cal.rideId = "abcdef" -- (as Drive.Queue sets it when another window of the crew says which Wuber2.0 ride this is)
 	d.W.Fire("DRIVE_STATE", cal, cal.state) -- (the engine's own word that a ride moved on)
 	d.W.Fire("DRIVE_STATE", dan, dan.state)
 	ok(DR.BookEntry(CAL).wuber, "marked when the ride moves on")
@@ -60,8 +60,8 @@ test("v3 engine: a rider in the queue who booked with WarlockExpress is marked w
 	T.clean(w)
 end)
 
--- The WarlockExpress request line and the [Wuber] tag are only words: anybody can type them. They count while the row stands, but the book
--- keeps no mark for them: it would take "Get WarlockExpress" from that player for good and let whispers meant for WarlockExpress users reach them.
+-- The Wuber2.0 request line and the [Wuber] tag are only words: anybody can type them. They count while the row stands, but the book
+-- keeps no mark for them: it would take "Get Wuber2.0" from that player for good and let whispers meant for Wuber2.0 users reach them.
 for _, said in ipairs({ "wtb summon to Ratchet for 5g pls", "summon pls, what is [Wuber]?" }) do
 	test("v3 engine: words alone leave no mark in the book, whoever looks: " .. said, function()
 		local w = T.newWorld()
@@ -88,14 +88,14 @@ for _, said in ipairs({ "wtb summon to Ratchet for 5g pls", "summon pls, what is
 		w:advance(2)
 		cal = DR.customers[d.W.Key(CAL)]
 		ok(cal, "control: in the queue again after the /reload")
-		eq(DR.HasWuber(cal), nil, "nothing says that he runs WarlockExpress")
-		eq(DR.GetAppState(cal), "ok", "Get WarlockExpress can be offered")
-		eq(DR.WhisperAllowed("busyWhisper", cal), false, "a whisper for WarlockExpress users only stays away")
+		eq(DR.HasWuber(cal), nil, "nothing says that he runs Wuber2.0")
+		eq(DR.GetAppState(cal), "ok", "Get Wuber2.0 can be offered")
+		eq(DR.WhisperAllowed("busyWhisper", cal), false, "a whisper for Wuber2.0 users only stays away")
 		T.clean(w)
 	end)
 end
 
-test("v3 engine: a rider who typed the request line and runs WarlockExpress all the same is marked", function()
+test("v3 engine: a rider who typed the request line and runs Wuber2.0 all the same is marked", function()
 	local w, d, DR = driverWorld()
 	w:botWhisper(CAL, d, "WTB summon to Orgrimmar for 1g")
 	w:advance(2)
@@ -104,14 +104,14 @@ test("v3 engine: a rider who typed the request line and runs WarlockExpress all 
 	DR.SetNote(CAL, "slow")
 	eq(DR.BookEntry(CAL).wuber, nil, "not marked for it")
 	d.W.db.peers = d.W.db.peers or {}
-	d.W.db.peers[d.W.Key(CAL)] = { name = CAL, addr = CAL, at = d.env.time() } -- a saved WarlockExpress contact
+	d.W.db.peers[d.W.Key(CAL)] = { name = CAL, addr = CAL, at = d.env.time() } -- a saved Wuber2.0 contact
 	eq(DR.HasWuber(cal), "line", "control: the line is still named first")
 	d.W.Fire("DRIVE_STATE", cal, cal.state)
 	ok(DR.BookEntry(CAL).wuber, "marked for what is behind it")
 	T.clean(w)
 end)
 
-test("v3 engine: my own crew is not marked as riders with WarlockExpress", function()
+test("v3 engine: my own crew is not marked as riders with Wuber2.0", function()
 	local w, d, DR = driverWorld()
 	local real = DR.IsCrewKey
 	DR.IsCrewKey = function(k) return k == d.W.Key(BOB) or real(k) end -- stub: Bob is in my crew

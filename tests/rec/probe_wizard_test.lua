@@ -1,8 +1,8 @@
--- WExpressProbe 1.1 (job 2907, Fable "Probe pack" 1-5, 8-10 and feature B layer 1): the wizard, the write-ahead markers, the frame budget, the cleanup
+-- Wuber2Probe 1.1 (job 2907, Fable "Probe pack" 1-5, 8-10 and feature B layer 1): the wizard, the write-ahead markers, the frame budget, the cleanup
 -- watchdog, completion-based guided steps, the build fingerprint that arms the auto tier by itself, "Save and reload", the importer naming
--- a probe that never finished, and tools/rec/probe-diff.lua. The addon is the developer-only one (lab repo, WExpressProbe folder): part B
--- needs it (WUBER_PROBE_DIR or ../WExpressProbe), as tests/rec/probe_test.lua does; without it only the diff tool is tested.
--- Every test here fails on the WExpressProbe 1.0 addon (no wizard, no markers, no watchdog, no fingerprint) unless it carries a "-- guard:" line.
+-- a probe that never finished, and tools/rec/probe-diff.lua. The addon is the developer-only one (lab repo, Wuber2Probe folder): part B
+-- needs it (WUBER_PROBE_DIR or ../Wuber2Probe), as tests/rec/probe_test.lua does; without it only the diff tool is tested.
+-- Every test here fails on the Wuber2Probe 1.0 addon (no wizard, no markers, no watchdog, no fingerprint) unless it carries a "-- guard:" line.
 local T = ...
 local H, test, eq, ok = T.H, T.testOutside or T.test, T.eq, T.ok
 
@@ -59,25 +59,25 @@ end)
 ---------------------------------------------------------------------------
 -- Part B: the addon in the fake game
 ---------------------------------------------------------------------------
-local function exists(p) local f = io.open(p .. "/WExpressProbe.toc", "rb") if f then f:close() return true end end
+local function exists(p) local f = io.open(p .. "/Wuber2Probe.toc", "rb") if f then f:close() return true end end
 local PROBE_DIR
-for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../WExpressProbe", T.dir .. "/../WExpressProbe" }) do
+for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../Wuber2Probe", T.dir .. "/../Wuber2Probe" }) do
 	if d and d ~= "" and exists(d) then PROBE_DIR = d break end
 end
 if not PROBE_DIR then
-	test("wprobe wizard: part B skipped (the WExpressProbe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
+	test("wprobe wizard: part B skipped (the Wuber2Probe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
 	return
 end
-H.ADDONS.WExpressProbe = PROBE_DIR
+H.ADDONS.Wuber2Probe = PROBE_DIR
 
 local function probeClient(w, opts)
 	opts = opts or {}
-	opts.addons, opts.allowMissing = { "WExpressProbe" }, true
+	opts.addons, opts.allowMissing = { "Wuber2Probe" }, true
 	opts.spot, opts.class, opts.money = "Orgrimmar", "MAGE", 1000
 	return w:addClient("Wuber Rocks", opts)
 end
-local function dbOf(c) return c.env.WExpressProbeDB end
-local function api(c) return c.env.WExpressProbeAPI end
+local function dbOf(c) return c.env.Wuber2ProbeDB end
+local function api(c) return c.env.Wuber2ProbeAPI end
 local function lastRun(c) return dbOf(c).runs[#dbOf(c).runs] end
 local function cleanWorld(w) w.missingFiles = {} T.clean(w) end
 
@@ -171,8 +171,8 @@ test("wprobe wizard: one click on the Probe button and Start runs the auto tier 
 	local c = probeClient(w)
 	local P = api(c)
 	local Wz = P.wizard
-	ok(Wz and c.env.WExpressProbeButton, "the small button and the wizard exist")
-	c:clickOn(c.env.WExpressProbeButton)
+	ok(Wz and c.env.Wuber2ProbeButton, "the small button and the wizard exist")
+	c:clickOn(c.env.Wuber2ProbeButton)
 	ok(Wz.panel:IsShown(), "the button opens the wizard")
 	c:clickOn(Wz.mainBtn) -- Start
 	ok(dbOf(c).on, "Start switched the probe on by itself: no /probe on")
@@ -204,7 +204,7 @@ test("wprobe wizard: Save and reload, blocked: the marker says blocked and the w
 	local P = api(c)
 	c:slash("/probe on")
 	P.wizard.stage = 5
-	c:clickOn(c.env.WExpressProbeButton)
+	c:clickOn(c.env.Wuber2ProbeButton)
 	c:clickOn(P.wizard.mainBtn)
 	w:advance(0.3)
 	eq(dbOf(c).reload.result, "blocked")
@@ -219,7 +219,7 @@ test("wprobe wizard: Save and reload, allowed: the marker is found on the next l
 	local P = api(c)
 	c:slash("/probe on")
 	P.wizard.stage = 5
-	c:clickOn(c.env.WExpressProbeButton)
+	c:clickOn(c.env.Wuber2ProbeButton)
 	c:clickOn(P.wizard.mainBtn)
 	ok(dbOf(c).reload and dbOf(c).reload.result == nil, "marker, no answer yet")
 	w:advance(0.5)
@@ -237,7 +237,7 @@ test("wprobe wizard: a changed GetBuildInfo runs the auto tier by itself 5 s aft
 	local fp = api(first).fingerprint()
 	w:logout(first)
 	w:advance(1)
-	local saved = { WExpressProbe = { v = 1, on = false, runs = {}, last = { fp = fp, epoch = 1, id = "old" } } }
+	local saved = { Wuber2Probe = { v = 1, on = false, runs = {}, last = { fp = fp, epoch = 1, id = "old" } } }
 	-- the same build: nothing happens
 	local same = probeClient(w, { saved = saved })
 	w:advance(30)
@@ -246,7 +246,7 @@ test("wprobe wizard: a changed GetBuildInfo runs the auto tier by itself 5 s aft
 	w:logout(same)
 	w:advance(1)
 	-- a new build
-	local c = probeClient(w, { saved = { WExpressProbe = { v = 1, on = false, runs = {}, last = { fp = fp, epoch = 1, id = "old" } } }, buildInfo = { "1.60.2", "71200", "Dec 02 2026", 16001, "1.60.2", "release" } })
+	local c = probeClient(w, { saved = { Wuber2Probe = { v = 1, on = false, runs = {}, last = { fp = fp, epoch = 1, id = "old" } } }, buildInfo = { "1.60.2", "71200", "Dec 02 2026", 16001, "1.60.2", "release" } })
 	w:advance(4)
 	eq(#dbOf(c).runs, 0, "not before 5 s")
 	w:advance(2)
@@ -265,7 +265,7 @@ end)
 
 test("wprobe wizard: the auto-arm switch off keeps it quiet on a changed client", function()
 	local w = T.newWorld()
-	local c = probeClient(w, { saved = { WExpressProbe = { v = 1, on = false, runs = {}, autoArm = false, last = { fp = "old|1|1|enGB|1" } } } })
+	local c = probeClient(w, { saved = { Wuber2Probe = { v = 1, on = false, runs = {}, autoArm = false, last = { fp = "old|1|1|enGB|1" } } } })
 	w:advance(20)
 	eq(#dbOf(c).runs, 0)
 	eq(dbOf(c).due, nil)

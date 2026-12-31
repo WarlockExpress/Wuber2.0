@@ -7,13 +7,13 @@ Needs git (with the history of --ref) and gh, logged in. It only reads. Dates ar
 script, unchanged, measures at the start, after each milestone and after the release; a changed definition means measuring the start again.
 
 WORDS
-  screen line        a line added or removed in a Lua file under WarlockExpress/UI/ or WarlockExpress/Theme/.
+  screen line        a line added or removed in a Lua file under Wuber2/UI/ or Wuber2/Theme/.
   test line          a line added or removed under tests/ or tools/, but not in tests/fixtures/ (recorded data) and not in the choice
                      map or time lists.
-  other addon code   any other file under WarlockExpress/. Words are counted apart: a file under WarlockExpress/Locales/ holds only words.
+  other addon code   any other file under Wuber2/. Words are counted apart: a file under Wuber2/Locales/ holds only words.
   small change       a merged pull request into --base with 1 to 40 screen lines. Three groups, from strict to wide:
-                       strict      no other file under WarlockExpress/ at all
-                       with words  WarlockExpress/Locales/ may change too (a new label needs its nine languages), nothing else  <- the headline
+                       strict      no other file under Wuber2/ at all
+                       with words  Wuber2/Locales/ may change too (a new label needs its nine languages), nothing else  <- the headline
                        any         whatever else it changes
                      Pull requests from release/... branches and by bots are left out of all three.
   run                a finished run of the workflow "checks" (ci.yml) for a pull request, cancelled runs left out. It is red when
@@ -42,8 +42,8 @@ import re
 import subprocess
 import sys
 
-SCREEN = re.compile(r"^WarlockExpress/(UI|Theme)/.*\.lua$")
-WORDS = re.compile(r"^WarlockExpress/Locales/")
+SCREEN = re.compile(r"^Wuber2/(UI|Theme)/.*\.lua$")
+WORDS = re.compile(r"^Wuber2/Locales/")
 TEST = re.compile(r"^(tests|tools)/(?!fixtures/)")
 FIT = re.compile(r"^tests/(locale/fit_[^/]*|layout/(?!.*_test\.lua$).*|click-ratchet\.txt|fixtures/scene-budgets\.lua)$")
 SMALL = 40
@@ -65,7 +65,7 @@ def sums(files):
     screen = sum(n for p, n in files if SCREEN.match(p))
     test = sum(n for p, n in files if TEST.match(p))
     words = any(WORDS.match(p) for p, _ in files)
-    other = any(p.startswith("WarlockExpress/") and not SCREEN.match(p) and not WORDS.match(p) for p, _ in files)
+    other = any(p.startswith("Wuber2/") and not SCREEN.match(p) and not WORDS.match(p) for p, _ in files)
     return screen, test, words, other, any(FIT.match(p) for p, _ in files)
 
 
@@ -269,7 +269,7 @@ def main(argv=None):
     start = dt.datetime.combine(a.since, dt.time(), dt.timezone.utc)
     res = measure(prs, runs, commits(a.ref, a.since, a.until), of_heads([r for r in runs if r["start"] >= start], heads))
     tip = run("git", "rev-parse", "--short=10", a.ref).strip()
-    head = "WarlockExpress pull request speed, %s up to %s (not in it), into %s, commits up to %s" % (a.since, a.until, " and ".join(a.base), tip)
+    head = "Wuber2.0 pull request speed, %s up to %s (not in it), into %s, commits up to %s" % (a.since, a.until, " and ".join(a.base), tip)
     text = report(res, head)
     print(text)
     if a.out:

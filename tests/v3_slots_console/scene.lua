@@ -5,7 +5,7 @@
 --   simple, closed, short (the crew is not in the group), paused, auto ("away" "flight" "instance" "crew"), helper, me (a class other than
 --   Warlock is told in the declaration), pioneer (its number)
 --   last (riders to go on a last ride), left (minutes left of the raid end card's 15)
---   price, dest, places (2 or more: one price for so many places), hour (EXPRESS HOUR), today = { rides, copper }, shards
+--   price, dest, places (2 or more: one price for so many places), hour (WUBER2.0 HOUR), today = { rides, copper }, shards
 --   advert: "ready" "due" "wait" "channel" "crew" "spam" "combat"
 --   plan = { title, sub, color, size }: what the big button says. next: the rider that Skip or Gift ride is about, S.rider(...)
 --   raid = { run, lead (false: neither lead nor assist), locks = { member }, queue = { raider }, away = { raider }, tonight, paused }
@@ -53,7 +53,7 @@ local function adverts(W, DR, D, kind)
 	D.realPlan = D.realPlan or D.AdvertPlan -- (one window may be given one state after the other)
 	D.AdvertPlan = kind == "crew" and function() return nil, "crew" end or D.realPlan
 	DR.NextAd, DR.AdvertText = always(nil), always(nil)
-	DR.AdvertDue, DR.WExpressHourAdvertDue = always(kind == "due"), always(false)
+	DR.AdvertDue, DR.Wuber2HourAdvertDue = always(kind == "due"), always(false)
 end
 
 local function scrolls(DR, list)
@@ -122,7 +122,7 @@ function S.data(g)
 		return out
 	end
 	DR.Shards = always(d.shards or 14)
-	DR.WExpressHourActive = always(d.hour == true)
+	DR.Wuber2HourActive = always(d.hour == true)
 	ch.price = d.price or 10000 -- (nobody drives for less than 1g)
 	DR.EffectivePrice = always(d.price or 10000)
 	W.DestHere = always(d.dest or "Undercity")

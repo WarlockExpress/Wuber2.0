@@ -16,7 +16,7 @@ local function team()
 		local crew = {}
 		for _, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		c[i] = w:addClient(me, { spot = "Undercity", class = "WARLOCK",
-			saved = { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
+			saved = { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
 	end
 	w:addBot(DAN, { spot = "Orgrimmar" })
 	w:addBot(EVE, { spot = "Orgrimmar" })
@@ -27,7 +27,7 @@ local function team()
 	return w, c[1], c[2], c[3]
 end
 
--- (all in one moment: a second later the caster's WarlockExpress looks for the real cast of the game)
+-- (all in one moment: a second later the caster's Wuber2.0 looks for the real cast of the game)
 local function summon(w, rider, caster, clicker)
 	caster.W.Drive.Do("CAST", rider) w:advance(0.1)
 	if clicker then clicker.W.Drive.Do("HELP", rider) w:advance(0.1) end

@@ -17,7 +17,7 @@ raw = open(path, 'rb').read()
 L = raw.decode('utf-8').split('\n')
 if L[c['line'] - 1].rstrip('\r') != c['old'].rstrip('\r'):
     print('REFUSED %d: %s:%d is not the old line any more' % (mid, c['file'], c['line'])); sys.exit(1)
-env = dict(os.environ, WUBER_LAB_DIR=os.path.join(wt, 'lab', 'WExpressLab'))
+env = dict(os.environ, WUBER_LAB_DIR=os.path.join(wt, 'lab', 'Wuber2Lab'))
 def run():
     r = subprocess.run([lua, 'tests/run.lua', filt], cwd=wt, env=env, capture_output=True, timeout=900)
     out = r.stdout.decode('utf-8', 'replace')

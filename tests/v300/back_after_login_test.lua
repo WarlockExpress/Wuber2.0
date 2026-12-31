@@ -42,7 +42,7 @@ local function toBox(w, d, r)
 	w:advance(2)
 	ok(r.player.pendingSummon, "control: the box is up")
 end
--- how many messages of a kind the rider's WarlockExpress sent since `from`
+-- how many messages of a kind the rider's Wuber2.0 sent since `from`
 local function sent(w, kind, from)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
@@ -208,7 +208,7 @@ test("back after a login: a short time away, the place in the line is kept: one 
 	T.clean(w)
 end)
 
--- the driver's WarlockExpress: this one, and the last main's
+-- the driver's Wuber2.0: this one, and the last main's
 local function each(sides, fn)
 	X.withOld(function()
 		for _, side in ipairs(sides) do
@@ -286,7 +286,7 @@ test("back after a login: word from the driver since: nothing is asked again", f
 end)
 
 test("back after a login: nobody answers: over, with the way to another driver", function()
-	for _, how in ipairs({ "no WarlockExpress", "gone" }) do
+	for _, how in ipairs({ "no Wuber2.0", "gone" }) do
 		local w, d, r = start()
 		d.W.Drive.SetOpt("autoInvite", false)
 		P.request(w, r, P.DRIVER)

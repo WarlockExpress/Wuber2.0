@@ -1,12 +1,12 @@
--- Does Express Eats work? (2.8.2) One order end to end between two game windows, the way the game runs it: the 2.6.5
+-- Does Wuber2.0 Eats work? (2.8.2) One order end to end between two game windows, the way the game runs it: the 2.6.5
 -- channel walk and slots ON (every older Eats test runs on the one-name network of 2.6.4), both windows shut most of the
--- time, the buttons pressed inside the real WarlockExpress window (the older screen tests draw the card in a plain holder), and
+-- time, the buttons pressed inside the real Wuber2.0 window (the older screen tests draw the card in a plain holder), and
 -- Simple mode, where every player starts (the fake game starts a window in Advanced unless the test asks).
 --   Buyer orders -> the order reaches the Mage by addon whisper -> chat line, toast and sound -> Accept -> both sides
 --   share their spot -> the trade -> delivered, counted and rated on both sides; then the ways it can go wrong: no answer,
 --   decline, cancel, the 30-minute limit, a Mage who reloads or logs out, a Mage too low to conjure, the buyer changing
---   zone, a second Mage, a rider without WarlockExpress, Eats switched off, both factions and every sender spelling.
--- The two fixes this file proves (WarlockExpress/UI/Eats/Card.lua; the tests named below failed before):
+--   zone, a second Mage, a rider without Wuber2.0, Eats switched off, both factions and every sender spelling.
+-- The two fixes this file proves (Wuber2/UI/Eats/Card.lua; the tests named below failed before):
 --   1. Simple mode: Ride home opened on the "Where to?" tiles with no Eats card, so a buyer found no Order and a Mage no
 --      Start delivering and no Accept (cardPage; the three "Simple mode" tests).
 --   2. A card with nothing to show when Ride home was drawn (no Mage heard yet) had no place on the page when the first
@@ -77,7 +77,7 @@ local function offerRow(m)
 	return rows and rows[1] or nil
 end
 
--- the Mage opens WarlockExpress once (her channel name is joined), signs up and starts delivering with water and food in the bags
+-- the Mage opens Wuber2.0 once (her channel name is joined), signs up and starts delivering with water and food in the bags
 local function deliver(w, m)
 	m:setBag(5350, 60)
 	m:setBag(5349, 40)
@@ -87,7 +87,7 @@ local function deliver(w, m)
 	eq(m.W.Eats.SetDelivering(true), true, "setup: Delivering on")
 end
 
--- a delivering Mage and a buyer (a Warrior) who opened WarlockExpress and heard her
+-- a delivering Mage and a buyer (a Warrior) who opened Wuber2.0 and heard her
 local function pair(seed, buyerOpts, worldOpts)
 	local w = realWorld(seed, worldOpts)
 	local m = E.mage(w, MAGE)
@@ -98,7 +98,7 @@ local function pair(seed, buyerOpts, worldOpts)
 	deliver(w, m)
 	b.W.UI.Show("home")
 	local t = until_(w, 120, function() return #b.W.Eats.Couriers() >= 1 end)
-	ok(t ~= nil, "setup: the buyer hears the Mage's beacon within two minutes of opening WarlockExpress")
+	ok(t ~= nil, "setup: the buyer hears the Mage's beacon within two minutes of opening Wuber2.0")
 	return w, m, b, t
 end
 
@@ -127,12 +127,12 @@ test("eats works: with the 2.6.5 channel walk on, an order runs end to end with 
 	w:advance(200) -- (the Mage delivers with her window shut, past the two-minute tail a rider's channel name has)
 	ok(m.W.OnNetwork(), "a delivering Mage keeps her channel name with the window shut")
 	ok(#T.msgs(w, "E", MAGE, "CHANNEL") >= 3, "her beacon goes out about once a minute")
-	-- the buyer logs in and opens WarlockExpress
+	-- the buyer logs in and opens Wuber2.0
 	local b = T.rider(w, BUYER, { class = "WARRIOR" })
 	w:advance(20)
 	b.W.UI.Show("home")
 	local t = until_(w, 120, function() return #b.W.Eats.Couriers() >= 1 end)
-	ok(t ~= nil, "the buyer lists the Mage within two minutes of opening WarlockExpress")
+	ok(t ~= nil, "the buyer lists the Mage within two minutes of opening Wuber2.0")
 	if not t then T.clean(w) return end
 	eq(m.W.CHANNEL, b.W.CHANNEL, "both in the same channel name of the faction")
 	local c = b.W.Eats.Couriers()[1]
@@ -172,13 +172,13 @@ test("eats works: with the 2.6.5 channel walk on, an order runs end to end with 
 	eq(tm.rated, 1, "rated")
 	eq(tm.stars, 5, "five stars")
 	eq(tb.got, 1, "the buyer's count: got")
-	eq(type(m.W.db.eats), "table", "the counts are saved (WExpressDB.eats)")
+	eq(type(m.W.db.eats), "table", "the counts are saved (Wuber2DB.eats)")
 	eq(m.W.Eats.Stock().water, 20, "40 of the Mage's 60 water went")
 	eq(#w.errors, 0, "no Lua error")
 	T.clean(w)
 end)
 
-test("eats works: the whole order by the buttons a player presses inside the WarlockExpress window: the Eats tab, Start delivering, a Mage's name, Order, Accept; nobody is asked to rate, and a rating still counts", function()
+test("eats works: the whole order by the buttons a player presses inside the Wuber2.0 window: the Eats tab, Start delivering, a Mage's name, Order, Accept; nobody is asked to rate, and a rating still counts", function()
 	if not T.HAVE_UI then return end
 	local w = realWorld(3)
 	local m = E.mage(w, MAGE)
@@ -243,14 +243,14 @@ end)
 -- Simple mode, where every player starts (these failed before 2.8.2: no Eats card on Ride home at all)
 ---------------------------------------------------------------------------
 
-test("eats works: Simple mode buyer: asking for Express Eats (the minimap mark, a food or water card) opens the Eats tab, and Order sends the order", function()
+test("eats works: Simple mode buyer: asking for Wuber2.0 Eats (the minimap mark, a food or water card) opens the Eats tab, and Order sends the order", function()
 	if not T.HAVE_UI then return end
 	local w, m, b = pair(4, { simple = true })
 	eq(b.W.Advanced(), false, "setup: the buyer is in Simple mode")
 	eq(b.W.Eats.OpenOrder({ water = true }), true, "Eats.OpenOrder (what the mark and the cards call)")
 	w:advance(2)
 	local card = homeCard(b)
-	ok(card ~= nil and H.visible(card), "the page of Express Eats is up")
+	ok(card ~= nil and H.visible(card), "the page of Wuber2.0 Eats is up")
 	if not (card and H.visible(card)) then T.clean(w) return end
 	local order = card.shop and card.shop.order
 	ok(order ~= nil and H.visible(order), "with the order screen and its Order button")
@@ -276,7 +276,7 @@ test("eats works: Simple mode Mage: Deliver as a Mage (Settings, the Mage tip) o
 	eq(m.W.Eats.OpenMage(), true, "Eats.OpenMage (Settings' Show and the Mage tip's Set it up)")
 	w:advance(3)
 	local card = homeCard(m)
-	ok(card ~= nil and H.visible(card), "the page of Express Eats is up")
+	ok(card ~= nil and H.visible(card), "the page of Wuber2.0 Eats is up")
 	local start = card and button(card, m.W.L["Start delivering"])
 	ok(start ~= nil, "with Start delivering")
 	if not start then T.clean(w) return end
@@ -297,11 +297,11 @@ test("eats works: Simple mode Mage: Deliver as a Mage (Settings, the Mage tip) o
 	local toast = m.W.UI.ToastFrames()[1]
 	ok(toast ~= nil, "the Mage gets the toast")
 	if not toast then T.clean(w) return end
-	m:clickOn(toast) -- ("... Open WarlockExpress to answer.")
+	m:clickOn(toast) -- ("... Open Wuber2.0 to answer.")
 	w:advance(2)
-	ok(m.W.UI.IsShown(), "a press on the toast opens WarlockExpress")
+	ok(m.W.UI.IsShown(), "a press on the toast opens Wuber2.0")
 	-- (3.0.0) on the page with Accept at once: no row on Ride home to press first
-	ok(m.W.Mod("UI.Eats.Card").page:IsOpen(), "the page of Express Eats is open")
+	ok(m.W.Mod("UI.Eats.Card").page:IsOpen(), "the page of Wuber2.0 Eats is open")
 	local row = offerRow(m)
 	ok(row ~= nil and H.visible(row.accept), "on the page with Accept")
 	if not (row and H.visible(row.accept)) then T.clean(w) return end
@@ -408,7 +408,7 @@ test("eats works: a Mage who reloads mid-order: the buyer's order ends within a 
 	ok(t ~= nil, "the buyer's order ended within a minute of the Mage's reload")
 	eq(state(b, id), "mcancel", "Your Mage cancelled the order")
 	eq(m.W.Eats.Delivering(), true, "(3.0.0) after a reload she goes on delivering by herself")
-	-- she opens WarlockExpress and starts again (a fresh beacon reaches the buyer), then switches Eats off
+	-- she opens Wuber2.0 and starts again (a fresh beacon reaches the buyer), then switches Eats off
 	local sentE = #T.msgs(w, "E", MAGE, "CHANNEL")
 	m.W.UI.Show("home")
 	ok(until_(w, 90, function() return m.W.OnNetwork() end) ~= nil, "after the reload she holds a channel name again")
@@ -416,22 +416,22 @@ test("eats works: a Mage who reloads mid-order: the buyer's order ends within a 
 	ok(until_(w, 90, function() return #T.msgs(w, "E", MAGE, "CHANNEL") > sentE end) ~= nil, "her beacon goes out again")
 	w:advance(2)
 	eq(#b.W.Eats.Couriers(), 1, "the buyer lists her")
-	m:slash("/wx eats off")
+	m:slash("/w2 eats off")
 	w:advance(3)
 	eq(#b.W.Eats.Couriers(), 0, "Eats off on the Mage's side: her row goes at once")
 	local id2, why2 = b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })
 	eq(id2, nil, "no order to a Mage who is not delivering")
 	eq(why2, "mage", "the reason")
-	b:slash("/wx eats off")
+	b:slash("/w2 eats off")
 	eq(b.W.Eats.OpenOrder(nil), false, "Eats off on the buyer's side: no order screen")
 	eq(select(2, b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })), "off", "and no order")
 	eq(#w.errors, 0, "no Lua error")
 	T.clean(w)
 end)
 
-test("eats works: a Mage who logged out: the order to her ends at once (she went offline); a rider without WarlockExpress trades with a Mage and nothing is counted", function()
+test("eats works: a Mage who logged out: the order to her ends at once (she went offline); a rider without Wuber2.0 trades with a Mage and nothing is counted", function()
 	local w, m, b = pair(10)
-	-- a player without WarlockExpress whispers and trades: no order, no count, no error
+	-- a player without Wuber2.0 whispers and trades: no order, no count, no error
 	w:addBot("Bob Nowuber", { class = "WARRIOR", spot = "Orgrimmar" })
 	w:botWhisper("Bob Nowuber", m, "water pls")
 	w:advance(1)

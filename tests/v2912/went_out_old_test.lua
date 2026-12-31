@@ -14,20 +14,20 @@ local function play(old, fn)
 	local dir, why = release(BEFORE)
 	if not dir then print("SKIP v2912 summon went out, " .. BEFORE .. ": " .. tostring(why)) return end
 	local w = T.newWorld()
-	local add, before, check = w.addClient, H.ADDONS.WExpressBefore, H.checkFile
+	local add, before, check = w.addClient, H.ADDONS.Wuber2Before, H.checkFile
 	w.addClient = function(self, name, o)
 		local own = {}
 		for k, v in pairs(o or {}) do own[k] = v end
-		if old[name] then own.addonDirs = { WarlockExpress = dir } end
+		if old[name] then own.addonDirs = { Wuber2 = dir } end
 		return add(self, name, own)
 	end
-	H.ADDONS.WExpressBefore = dir
+	H.ADDONS.Wuber2Before = dir
 	H.checkFile = function(client, ...)
-		if client.addonDirs and client.addonDirs.WarlockExpress == dir then return true end
+		if client.addonDirs and client.addonDirs.Wuber2 == dir then return true end
 		return check(client, ...)
 	end
 	local good, err = xpcall(function() fn(w) end, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
-	H.ADDONS.WExpressBefore, H.checkFile = before, check
+	H.ADDONS.Wuber2Before, H.checkFile = before, check
 	if not good then error(err, 0) end
 end
 

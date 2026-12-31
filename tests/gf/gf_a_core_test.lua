@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "WarlockExpress summons to Ashenvale"
+local NOTE = "Wuber2.0 summons to Ashenvale"
 
 -- a driver online, a rider who hears him; on: the rider's setting
 local function world(on)
@@ -63,7 +63,7 @@ test("gf a1: setting off (default): Search says off and no Group Finder call hap
 	T.clean(w)
 end)
 
-test("gf a2: a known driver whose note mentions WarlockExpress is listed with his zone after a search from a click", function()
+test("gf a2: a known driver whose note mentions Wuber2.0 is listed with his zone after a search from a click", function()
 	local w, d, r = world(true)
 	ok(r.W.drivers[r.W.Key(T.ANITA)], "the rider hears the driver")
 	d:lfgPost(NOTE, 1001, "Ashenvale")
@@ -83,7 +83,7 @@ test("gf a3: the GROUPFINDER message fires when the listed drivers change", func
 	T.clean(w)
 end)
 
-test("gf b1: a known driver whose note does not mention WarlockExpress is not listed", function()
+test("gf b1: a known driver whose note does not mention Wuber2.0 is not listed", function()
 	local w, d, r = world(true)
 	d:lfgPost("LFM dungeon run", 1001, "Ashenvale")
 	search(r)
@@ -92,7 +92,7 @@ test("gf b1: a known driver whose note does not mention WarlockExpress is not li
 	T.clean(w)
 end)
 
-test("gf b2: an unknown leader whose note mentions WarlockExpress only adds to the count, no driver entry", function()
+test("gf b2: an unknown leader whose note mentions Wuber2.0 only adds to the count, no driver entry", function()
 	local w, d, r = world(true)
 	local bob = T.rider(w, T.BOB)
 	T.settle(w)
@@ -115,7 +115,7 @@ test("gf c1: Search outside a click is refused by the game (the screens must cal
 	T.clean(w)
 end)
 
-test("gf c2: ten minutes of timers and events with the setting on: WarlockExpress never searches by itself", function()
+test("gf c2: ten minutes of timers and events with the setting on: Wuber2.0 never searches by itself", function()
 	local w, d, r = world(true)
 	d:lfgPost(NOTE, 1001, "Ashenvale")
 	for _ = 1, 10 do
@@ -259,7 +259,7 @@ test("gf i4: StillListed: offline but listed (setting on); not while online", fu
 	T.clean(w)
 end)
 
-test("gf j1: WarlockExpress never calls CreateListing or UpdateListing in a full session", function()
+test("gf j1: Wuber2.0 never calls CreateListing or UpdateListing in a full session", function()
 	local w, d, r = world(true)
 	d.W.db.groupFinder = true
 	d:lfgPost(NOTE, 1001, "Ashenvale")

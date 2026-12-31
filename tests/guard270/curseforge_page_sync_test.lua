@@ -6,8 +6,8 @@ local test, ok = T.test, T.ok
 
 local REQUIRED_PILLS = {
 	"https://wuber.io/",
-	"https://www.youtube.com/@WExpressAddon/live",
-	"https://github.com/WuberAddon/wx",
+	"https://www.youtube.com/@Wuber2Addon/live",
+	"https://github.com/WuberAddon/w2",
 	"https://ko-fi.com/wuber",
 }
 
@@ -179,7 +179,7 @@ test("curseforge page sync: GitHub-safe HTML and players-only text", function()
 	-- Players-only text: no repo file paths, PR numbers, or maintainer notes.
 	local forbidden = {
 		{ pat = "contributing%.md", label = "CONTRIBUTING.md" },
-		{ pat = "wuber/license", label = "WarlockExpress/LICENSE" },
+		{ pat = "wuber/license", label = "Wuber2/LICENSE" },
 		{ pat = "docs/", label = "docs/ path" },
 		{ pat = "release/", label = "release/ path" },
 		{ pat = "tests/", label = "tests/ path" },

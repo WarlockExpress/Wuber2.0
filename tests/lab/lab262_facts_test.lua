@@ -1,26 +1,26 @@
--- Tests for 2.6.2 Game facts in lab/WExpressLab/GameFacts6.lua:
+-- Tests for 2.6.2 Game facts in lab/Wuber2Lab/GameFacts6.lua:
 --   1. Panel rows ("2.6.2 facts", "Flight facts", "Sound test") before "Show the answers" and QUEST/HEARTH/TAXI/DOCK/PITCH in G.IDS
 --   2. Nothing is made at load (no frames, events, timers, or tooltip hooks)
 --   3. "2.6.2 facts": QUEST (both ways, W.PLACES header match, never quest titles or player names) and HEARTH (bind, cooldown both ways, TooltipDataProcessor and OnTooltipSetItem fallback)
---   4. "Flight facts": TAXI (exact node types, WarlockExpress place match, missing flight places count) and DOCK (map, coords, zone, subzone)
+--   4. "Flight facts": TAXI (exact node types, Wuber2.0 place match, missing flight places count) and DOCK (map, coords, zone, subzone)
 --   5. "Sound test": PITCH (pitch calls, built-in sound ids only, Rising / Not rising buttons)
 --   6. Missing, erroring, and secret values; nothing sent
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup(class)
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "WarlockExpress", "WExpressLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wuber2", "Wuber2Lab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -39,7 +39,7 @@ end
 
 test("lab 262 facts: panel rows before Show the answers and ids in G.IDS", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local names = {}
 	for i, row in ipairs(G.PANEL) do names[row[1]] = i end
 	ok(names["2.6.2 facts"], "2.6.2 facts button in the panel")
@@ -59,7 +59,7 @@ end)
 
 test("lab 262 facts: QUEST and HEARTH with TooltipDataProcessor, never quest titles or player names", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.Facts262Press) == "function", "G.Facts262Press exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -118,14 +118,14 @@ test("lab 262 facts: QUEST and HEARTH with TooltipDataProcessor, never quest tit
 	eq(#postCallbacks, 1, "TooltipDataProcessor registered only once")
 
 	-- Simulate hovering Hearthstone
-	local tip = c.env.CreateFrame("GameTooltip", "WExpressLabTestTip", c.env.UIParent)
+	local tip = c.env.CreateFrame("GameTooltip", "Wuber2LabTestTip", c.env.UIParent)
 	tip:AddLine("Hearthstone")
 	postCallbacks[1].fn(tip, { id = 6948 })
 
 	local hlist = facts(c, "HEARTH")
 	local hlast = hlist[#hlist]
 	ok(hlast.a.tooltipLineAdded, "tooltip line added via TooltipDataProcessor")
-	eq(hlast.a.tooltipLastLine, "WarlockExpress Lab: tooltip line")
+	eq(hlast.a.tooltipLastLine, "Wuber2.0 Lab: tooltip line")
 	eq(hlast.a.tooltipItemId, 6948)
 
 	-- Verify QUEST counts and no quest titles or player names stored
@@ -160,7 +160,7 @@ end)
 
 test("lab 262 facts: HEARTH falls back to GameTooltip OnTooltipSetItem when TooltipDataProcessor absent", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	c.env.TooltipDataProcessor = false
 	local hookedScript = nil
 	local origHook = c.env.GameTooltip.HookScript
@@ -187,7 +187,7 @@ end)
 
 test("lab 262 facts: Flight facts TAXI and DOCK", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.Flight262Press) == "function", "G.Flight262Press exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -215,7 +215,7 @@ test("lab 262 facts: Flight facts TAXI and DOCK", function()
 	eq(rec.taxi.nodes[1].isWuberPlace, true)
 	eq(rec.taxi.nodes[3].type, "UNREACHABLE")
 	eq(rec.taxi.nodes[3].isWuberPlace, false)
-	ok(rec.taxi.missingFlightPlaces > 0, "counts WarlockExpress flight places not in list")
+	ok(rec.taxi.missingFlightPlaces > 0, "counts Wuber2.0 flight places not in list")
 
 	eq(rec.dock.mapId, 1413)
 	eq(rec.dock.mapName, "The Barrens")
@@ -233,7 +233,7 @@ end)
 
 test("lab 262 facts: Sound test plays only built-in ids and stores Rising / Not rising", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.SoundTestPress) == "function", "G.SoundTestPress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -255,12 +255,12 @@ test("lab 262 facts: Sound test plays only built-in ids and stores Rising / Not 
 		eq(type(id), "number", "only built-in numeric sound ids played")
 	end
 
-	local risingBtn = c.env.WExpressLabSoundRising
-	local notRisingBtn = c.env.WExpressLabSoundNotRising
+	local risingBtn = c.env.Wuber2LabSoundRising
+	local notRisingBtn = c.env.Wuber2LabSoundNotRising
 	ok(risingBtn ~= nil and notRisingBtn ~= nil, "Rising and Not rising buttons created")
 
-	local prompt = c.env.WExpressLabSoundPrompt
-	ok(prompt ~= nil, "WExpressLabSoundPrompt created")
+	local prompt = c.env.Wuber2LabSoundPrompt
+	ok(prompt ~= nil, "Wuber2LabSoundPrompt created")
 	eq(prompt:GetFrameStrata(), "DIALOG", "sound prompt strata above HIGH panel")
 
 	c:clickOn(risingBtn)
@@ -292,7 +292,7 @@ end)
 
 test("lab 262 facts: missing, erroring, and secret values handled safely", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 
 	c.env.C_QuestLog = false
 	c.env.GetNumQuestLogEntries = function() error("boom") end

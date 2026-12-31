@@ -20,10 +20,10 @@ return function(Hunt)
 			ctx:advance(2)
 			ctx:note("join a party Danfield leads")
 			if W.Drive and W.Drive.IsLeader and W.Drive.IsLeader() then ctx:na("the fake group made me the leader") end
-			ctx.me:slash("/wx help")
+			ctx.me:slash("/w2 help")
 			ctx:advance(2.4)
 			local st = W.UI and W.UI.settings
-			if not (st and st.controls) then ctx:cannot("/wx help did not open Settings") end
+			if not (st and st.controls) then ctx:cannot("/w2 help did not open Settings") end
 			if W.UI.OpenSettings then W.UI.OpenSettings("window") ctx:advance(1) end
 			local b = st.controls.check
 			if not b then ctx:cannot("no Check my game button") end

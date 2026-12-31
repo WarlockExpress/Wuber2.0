@@ -1,4 +1,4 @@
--- Many riders who open WarlockExpress in the same few seconds (2.9.17, Net.ChannelSlots coldPublic, coldHold): the drivers' few
+-- Many riders who open Wuber2.0 in the same few seconds (2.9.17, Net.ChannelSlots coldPublic, coldHold): the drivers' few
 -- whispers do not reach them all, so one driver answers on the name for everybody, soon, and says it again for who comes later;
 -- a rider who hears others ask waits for that answer. One rider alone is answered by whisper within a few seconds, as before.
 -- Loaded by tests/run.lua with its helper table T.

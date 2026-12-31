@@ -42,7 +42,7 @@ return {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
 		{ kind = "clipped", state = "looks,mixing,changed,kept,themes,picked,skins,size,end,wide", words = { "Choose your look", "Undo", "Reset", "Moving looks" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "skins", locale = "zhCN,zhTW", words = { "Size" }, reason = "the heading under the skins crosses the lower edge of the page, which scrolls" },
-		{ kind = "clipped", state = "size", words = { "Advanced mode", "Server type", "Choose", "WarlockExpress's own text in English instead of your game's language; a change takes effect after a /reload.", "Other players show as Rider 1 or Driver 2 in WarlockExpress.", "A tiny mark the WarlockExpress Streamer Kit looks for." }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "end,wide", words = { "Wide pages", "Some pages open out to two panes.", "Auto", "Advanced mode", "Every setting, and WarlockExpress's extra tools." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "size", words = { "Advanced mode", "Server type", "Choose", "Wuber2.0's own text in English instead of your game's language; a change takes effect after a /reload.", "Other players show as Rider 1 or Driver 2 in Wuber2.0.", "A tiny mark the Wuber2.0 Streamer Kit looks for." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "end,wide", words = { "Wide pages", "Some pages open out to two panes.", "Auto", "Advanced mode", "Every setting, and Wuber2.0's extra tools." }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

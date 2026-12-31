@@ -2,15 +2,15 @@ local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local HAVE_UI = T.HAVE_UI
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab buttons: WarlockExpress Lab not found (skipped)", function() end)
+	test("lab buttons: Wuber2.0 Lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
-local function labOf(c) return c.ns.WExpressLab end
+H.ADDONS.Wuber2Lab = LAB_DIR
+local function labOf(c) return c.ns.Wuber2Lab end
 local function client(w, name, class)
-	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -123,17 +123,17 @@ end
 local function runBack(step, inset)
 	local w, c = fresh()
 	if inset then stripOf(c).GetHitRectInsets = function() return 120, 0, 0, 0 end -- the fix the author chose: a left hit inset on the strip
-	elseif inset == false then stripOf(c).GetHitRectInsets = function() return 0, 0, 0, 0 end end -- main's WarlockExpress: no inset (the fix on claude/back-arrow is switched off)
+	elseif inset == false then stripOf(c).GetHitRectInsets = function() return 0, 0, 0, 0 end end -- main's Wuber2.0: no inset (the fix on claude/back-arrow is switched off)
 	return w, c, backRows(autoRun(c, w, { "a_back" }, step))
 end
 
-test("lab buttons: Back on every page FAILS on main's WarlockExpress: the header strip covers the arrow, named in the row", function()
+test("lab buttons: Back on every page FAILS on main's Wuber2.0: the header strip covers the arrow, named in the row", function()
 	local w, c, rs = runBack(nil, false)
 	ok(#rs >= 12, "a row per page and view: " .. #rs .. "\n" .. listRows(rs))
 	for _, r in ipairs(rs) do
-		eq(r.status, "look", "every page's arrow is under the strip on main's WarlockExpress: " .. r.kind .. ": " .. tostring(r.detail))
+		eq(r.status, "look", "every page's arrow is under the strip on main's Wuber2.0: " .. r.kind .. ": " .. tostring(r.detail))
 		ok(r.detail:find("is covered at its centre", 1, true), "the row says the arrow is covered: " .. r.detail)
-		ok(r.detail:find("the top WarlockExpress frame there, an unnamed Frame (no clip", 1, true) and r.detail:find("in WExpressFrame", 1, true), "the row names the header strip, a child of WExpressFrame: " .. r.detail)
+		ok(r.detail:find("the top Wuber2.0 frame there, an unnamed Frame (no clip", 1, true) and r.detail:find("in Wuber2Frame", 1, true), "the row names the header strip, a child of Wuber2Frame: " .. r.detail)
 		eq(r.steps, "BUTTONS-BACK", "the row carries the step id for labreport")
 	end
 	clean(w)

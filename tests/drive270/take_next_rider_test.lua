@@ -1,4 +1,4 @@
--- Item 4: a driver takes the next rider while one is on the way (3.0.0: always; only an older WarlockExpress can have it off)
+-- Item 4: a driver takes the next rider while one is on the way (3.0.0: always; only an older Wuber2.0 can have it off)
 local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,7 +26,7 @@ local function setupWorld()
 	return w, a, b, c, d, e, h1, h2, a.W.Drive
 end
 
-test("takeNextRider: a driver with an older WarlockExpress who has it off: busy on the 1st rider, no D field 28, and the rider reads it so", function()
+test("takeNextRider: a driver with an older Wuber2.0 who has it off: busy on the 1st rider, no D field 28, and the rider reads it so", function()
 	local w, a, b, _, _, _, _, _, DR = setupWorld()
 	Old.switch(a, false)
 
@@ -97,7 +97,7 @@ test("takeNextRider: 2 riders book back to back, both invited, big button summon
 	-- Start 1st ritual for Rider 1 (cast + channel)
 	local plan1 = DR.Plan()
 	ok(plan1 and plan1.up and plan1.up.key == "bea jones", "Plan targets Rider 1")
-	a:clickOn(a.env.WExpressDriveButton)
+	a:clickOn(a.env.Wuber2DriveButton)
 	w:advance(6)
 	eq(DR.customers["bea jones"].state, "summoning", "Rider 1 is summoning")
 

@@ -1,6 +1,6 @@
-# Contributing to WarlockExpress
+# Contributing to Wuber2.0
 
-Thank you for helping. WarlockExpress is a World of Warcraft addon (Lua 5.1) with a fake game, so every change can be proven without the game.
+Thank you for helping. Wuber2.0 is a World of Warcraft addon (Lua 5.1) with a fake game, so every change can be proven without the game.
 
 ## Licence of contributions
 By opening a pull request you agree that your contribution is licensed under the GNU General Public License, version 3 only (GPL-3.0-only), as in LICENSE.
@@ -33,11 +33,11 @@ Run `tools/check.lua` after every change and a filtered `tests/run.lua` while yo
 - No pushes to main, no force pushes, no tags or releases: those are the maintainer's.
 
 ## Translations
-WarlockExpress has translations for German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. They are machine-made and not yet read by a native speaker, so corrections are welcome.
-- To correct a text, edit the file for that language in `WarlockExpress/Locales/` (`deDE.lua`, `frFR.lua`, `esES.lua`, `esMX.lua`, `ptBR.lua`, `ruRU.lua`, `koKR.lua`, `zhCN.lua`, `zhTW.lua`). Each line is `L["English text"] = "translation"`: change only the part after the equals sign, never the English key.
+Wuber2.0 has translations for German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. They are machine-made and not yet read by a native speaker, so corrections are welcome.
+- To correct a text, edit the file for that language in `Wuber2/Locales/` (`deDE.lua`, `frFR.lua`, `esES.lua`, `esMX.lua`, `ptBR.lua`, `ruRU.lua`, `koKR.lua`, `zhCN.lua`, `zhTW.lua`). Each line is `L["English text"] = "translation"`: change only the part after the equals sign, never the English key.
 - Keep every `%s`, `%d` and colour code of the English, in the same kind and order, and use the shared words in [docs/localisation/GLOSSARY.md](docs/localisation/GLOSSARY.md).
 - Check your file with `lua5.1 tools/i18n/i18n.lua check <locale>`; it must say 0 failures. [docs/localisation/README.md](docs/localisation/README.md) explains the files and the tools, and `docs/localisation/KEYS.md` lists every text and where it shows.
-- To see a language in the game, play a client in that language (WarlockExpress follows the game's language). "Show WarlockExpress in English" in Settings, or `/wx language off` and a `/reload`, shows English; `/wx language on` goes back. Say in the pull request which language you checked and how.
+- To see a language in the game, play a client in that language (Wuber2.0 follows the game's language). "Show Wuber2.0 in English" in Settings, or `/w2 language off` and a `/reload`, shows English; `/w2 language on` goes back. Say in the pull request which language you checked and how.
 - A new text players see goes through `W.L` or `W.Lf` in the code and needs all nine translations before it is merged.
 
 Read AGENTS.md and CODE-RULES.md for the code rules.

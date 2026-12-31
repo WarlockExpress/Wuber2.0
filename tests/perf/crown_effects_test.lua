@@ -57,7 +57,7 @@ end
 
 local function setUp()
 	local w = T.newWorld()
-	local c = w:addClient(T.BOB, { spot = "Ratchet", class = "MAGE", addons = { "WarlockExpress" } }) -- no crown of his own
+	local c = w:addClient(T.BOB, { spot = "Ratchet", class = "MAGE", addons = { "Wuber2" } }) -- no crown of his own
 	w:advance(2)
 	local W, env = c.W, c.env
 	W.db.fx = "full"

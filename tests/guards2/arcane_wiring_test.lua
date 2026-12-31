@@ -18,7 +18,7 @@ local function findRankCard(c)
 	return nil
 end
 
--- guards WarlockExpress/UI/Driver/Console.lua:34, WarlockExpress/UI/Driver/Console.lua:51
+-- guards Wuber2/UI/Driver/Console.lua:34, Wuber2/UI/Driver/Console.lua:51
 test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows founder crest, updates rung and hides on nil rung", function()
 	-- 1. Founder driver gets title_founder on unfolded console rank card
 	local wf = T.newWorld({ realm = T.H.FOUNDER_REALM })
@@ -68,7 +68,7 @@ test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows found
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Draw.lua:148, WarlockExpress/UI/Driver/Draw.lua:169, WarlockExpress/UI/Driver/Draw.lua:633, WarlockExpress/UI/Driver/Draw.lua:645
+-- guards Wuber2/UI/Driver/Draw.lua:148, Wuber2/UI/Driver/Draw.lua:169, Wuber2/UI/Driver/Draw.lua:633, Wuber2/UI/Driver/Draw.lua:645
 test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourglass follows queued/invited/joined", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity", shards = 10 })
@@ -108,8 +108,8 @@ test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourgla
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Rows.lua:747, WarlockExpress/UI/Driver/Rows.lua:806, WarlockExpress/UI/Driver/Rows.lua:814,
--- WarlockExpress/UI/Driver/Rows.lua:835, WarlockExpress/UI/Driver/Rows.lua:847, WarlockExpress/UI/Driver/Rows.lua:867
+-- guards Wuber2/UI/Driver/Rows.lua:747, Wuber2/UI/Driver/Rows.lua:806, Wuber2/UI/Driver/Rows.lua:814,
+-- Wuber2/UI/Driver/Rows.lua:835, Wuber2/UI/Driver/Rows.lua:847, Wuber2/UI/Driver/Rows.lua:867
 test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light, skips walked/combat/stale landings and hides key after 2.6s", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity" })
@@ -168,10 +168,10 @@ test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Rider/Confirm.lua:291, WarlockExpress/UI/Rider/Confirm.lua:292, WarlockExpress/UI/Rider/Confirm.lua:774,
--- WarlockExpress/UI/Rider/Ride.lua:317, WarlockExpress/UI/Rider/Ride.lua:318, WarlockExpress/UI/Rider/Ride.lua:344, WarlockExpress/UI/Rider/Ride.lua:355,
--- WarlockExpress/UI/Rider/Ride.lua:364, WarlockExpress/UI/Rider/Ride.lua:367, WarlockExpress/UI/Rider/Ride.lua:370, WarlockExpress/UI/Rider/Ride.lua:383,
--- WarlockExpress/UI/Rider/Ride.lua:392, WarlockExpress/UI/Rider/Ride.lua:403, WarlockExpress/UI/Rider/Ride.lua:414
+-- guards Wuber2/UI/Rider/Confirm.lua:291, Wuber2/UI/Rider/Confirm.lua:292, Wuber2/UI/Rider/Confirm.lua:774,
+-- Wuber2/UI/Rider/Ride.lua:317, Wuber2/UI/Rider/Ride.lua:318, Wuber2/UI/Rider/Ride.lua:344, Wuber2/UI/Rider/Ride.lua:355,
+-- Wuber2/UI/Rider/Ride.lua:364, Wuber2/UI/Rider/Ride.lua:367, Wuber2/UI/Rider/Ride.lua:370, Wuber2/UI/Rider/Ride.lua:383,
+-- Wuber2/UI/Rider/Ride.lua:392, Wuber2/UI/Rider/Ride.lua:403, Wuber2/UI/Rider/Ride.lua:414
 test("guards2 b20 fx 4: Confirm shard", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Undercity" })

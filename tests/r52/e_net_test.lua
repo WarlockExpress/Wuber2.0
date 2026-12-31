@@ -4,31 +4,31 @@ local ANA, BEA, PIA, CAL = "Ana Smith", "Bea Jones", "Pia Rose", "Cal Brown"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- Promise (r52 #7): an open driver always has some window that sends the beacon; a crew
--- leader without WarlockExpress never silences it.
-test("r52 e7: a Warlock crew leader without WarlockExpress leaves the captain's window on the network", function()
+-- leader without Wuber2.0 never silences it.
+test("r52 e7: a Warlock crew leader without Wuber2.0 leaves the captain's window on the network", function()
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { WarlockExpress = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber2 = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = false }, { name = PIA, role = "helper", app = true } },
 		captain = "", wizard = true } } } } })
 	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK" })
 	local pia = w:addClient(PIA, { spot = "Orgrimmar", class = "PRIEST" })
-	w:group({ BEA, ANA, PIA }) -- Bea (no WarlockExpress) leads
+	w:group({ BEA, ANA, PIA }) -- Bea (no Wuber2.0) leads
 	settle(w)
 	local DM = ana.W.Drive
 	ok(DM.SetOpen(true), "the captain opens")
 	w:advance(3)
 	ok(DM.IsCrewKey(key(BEA)), "control: Bea is crew")
-	eq(DM.NetDriver(), true, "the leader runs no WarlockExpress: the captain's window is the one on the network")
+	eq(DM.NetDriver(), true, "the leader runs no Wuber2.0: the captain's window is the one on the network")
 	T.clean(w)
 end)
 
--- guard: the same crew with Bea running WarlockExpress keeps the leader's window the one on the network
-test("r52 e7 guard: a Warlock crew leader with WarlockExpress still gets the network window", function()
+-- guard: the same crew with Bea running Wuber2.0 keeps the leader's window the one on the network
+test("r52 e7 guard: a Warlock crew leader with Wuber2.0 still gets the network window", function()
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { WarlockExpress = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber2 = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = "", wizard = true } } } } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { WarlockExpress = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber2 = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = ANA, wizard = true } } } } })
 	local pia = w:addClient(PIA, { spot = "Orgrimmar", class = "PRIEST" })
@@ -37,7 +37,7 @@ test("r52 e7 guard: a Warlock crew leader with WarlockExpress still gets the net
 	ana.W.Drive.SetOpen(true)
 	bea.W.Drive.SetOpen(true)
 	w:advance(3)
-	eq(ana.W.Drive.NetDriver(), false, "Bea (WarlockExpress) leads: her window drives")
+	eq(ana.W.Drive.NetDriver(), false, "Bea (Wuber2.0) leads: her window drives")
 	eq(bea.W.Drive.NetDriver(), true)
 	T.clean(w)
 end)
@@ -58,7 +58,7 @@ local function rebookWith(ver)
 	local DR = d.W.Drive
 	local key = d.W.Key("Wuber TestCharacter")
 	local c = DR.customers[key]
-	ok(c, "setup: the driver has WarlockExpress's row")
+	ok(c, "setup: the driver has Wuber2.0's row")
 	DR.SetState(c, "paid")
 	local rs = w:messages("R", T.TESTCHAR, "WHISPER")
 	local f = T.fields(rs[#rs])

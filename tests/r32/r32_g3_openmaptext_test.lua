@@ -1,6 +1,6 @@
 local T = ...
 -- Round 32 group G (HUNT-09, HUNT-10): Settings, Help and the Home tip no longer say pins and the
--- route need OpenMap (WarlockExpress also draws them on the game's own world map), and the OpenMap row no
+-- route need OpenMap (Wuber2.0 also draws them on the game's own world map), and the OpenMap row no
 -- longer promises a glide on a card click (nothing calls W.Map.ShowDriver).
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -32,13 +32,13 @@ end)
 
 test("r32 g3: no text promises a glide on a card click; Settings and Help say OpenMap is a bonus, Home does not name it", function()
 	local base = root()
-	local panel = slurp(base .. "/WarlockExpress/UI/Settings/Panel.lua") .. slurp(base .. "/WarlockExpress/UI/Settings/Rows.lua") -- (the Map row is in Rows.lua)
-	local home = slurp(base .. "/WarlockExpress/UI/Rider/Home.lua")
+	local panel = slurp(base .. "/Wuber2/UI/Settings/Panel.lua") .. slurp(base .. "/Wuber2/UI/Settings/Rows.lua") -- (the Map row is in Rows.lua)
+	local home = slurp(base .. "/Wuber2/UI/Rider/Home.lua")
 	ok(not panel:find("glides the map", 1, true), "no glide promise in Settings")
 	ok(not panel:find("Needs the free OpenMap", 1, true), "Settings tooltip does not say needs")
 	ok(panel:find("Best with OpenMap; works without it.", 1, true), "Settings says OpenMap is a bonus, never a need (the 20 rewrites, W-1: it no longer names the game's own world map)")
 	-- (word rule) Help's card 7 is "World map: best with the free OpenMap addon.": it no longer names the game's own
 	-- world map; it still says OpenMap is a bonus, never a need
-	ok(slurp(base .. "/WarlockExpress/UI/Settings/Panel.lua"):find("World map: best with the free OpenMap addon.", 1, true), "Help's map card says best with, not needs")
+	ok(slurp(base .. "/Wuber2/UI/Settings/Panel.lua"):find("World map: best with the free OpenMap addon.", 1, true), "Help's map card says best with, not needs")
 	ok(not home:find("OpenMap", 1, true), "(3.0.0) the page about rides says nothing about a map addon: the Map page of Settings does")
 end)

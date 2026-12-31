@@ -28,7 +28,7 @@ test("google net: a chat line without a Book link is not rewritten: the filter g
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	local f = r.W.BookChatFilter
-	for _, line in ipairs({ "WTS [Black Lotus] 40g", "[Wuber] Selling summons to Undercity, 50s.", "[Express Eats] water 10s" }) do
+	for _, line in ipairs({ "WTS [Black Lotus] 40g", "[Wuber] Selling summons to Undercity, 50s.", "[Wuber2.0 Eats] water 10s" }) do
 		eq(select("#", f(nil, "CHAT_MSG_CHANNEL", line, "Bob Stone", "", "2. Trade - City", "", "", 0, 2, "Trade")), 1, line)
 		eq(select("#", f(nil, "CHAT_MSG_SAY", line, "Bob Stone")), 1, "said: " .. line)
 	end
@@ -41,7 +41,7 @@ test("google net: a rider with no channel finds a driver who was paused and open
 	w.wuberNamesDead = true -- (every name refuses: whispers are all there is)
 	local d = T.driver(w, T.BOB, { spot = "Ratchet" })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
-	local quiet = w:addClient("Cal Reed", { spot = "Ratchet", class = "WARLOCK" }) -- (runs WarlockExpress, does not drive)
+	local quiet = w:addClient("Cal Reed", { spot = "Ratchet", class = "WARLOCK" }) -- (runs Wuber2.0, does not drive)
 	w:advance(20)
 	T.goOnline(d)
 	T.goOnline(quiet)

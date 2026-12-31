@@ -17,7 +17,7 @@ T.test("pr-scope: a new test file in an existing folder is small (fast with --mo
 	eq(r.parts[1], "mutation/b7_new_guards_test")
 end)
 
-T.test("pr-scope: a changed Markdown file outside WarlockExpress/ is small (fast-able) and is listed for the tests that name it", function()
+T.test("pr-scope: a changed Markdown file outside Wuber2/ is small (fast-able) and is listed for the tests that name it", function()
 	local r = decide({ "M\tdocs/RUNNING-TESTS.md", "A\ttests/front/x_test.lua" })
 	eq(r.mode, "small")
 	eq(r.fastOk, true)
@@ -44,7 +44,7 @@ end)
 T.test("pr-scope: the layout check is skipped only when nothing it draws with changed", function()
 	eq(decide({ "M\ttools/check.lua" }).layout, false)
 	eq(decide({ "M\ttests/mutation/old_test.lua" }).layout, false)
-	for _, path in ipairs({ "WarlockExpress/UI/Kit.lua", "WarlockExpress/Core/Base.lua", "tools/layout-check.lua", "tests/layout/allow.lua", "tests/harness_draw.lua", "tests/lib/x.lua" }) do
+	for _, path in ipairs({ "Wuber2/UI/Kit.lua", "Wuber2/Core/Base.lua", "tools/layout-check.lua", "tests/layout/allow.lua", "tests/harness_draw.lua", "tests/lib/x.lua" }) do
 		eq(decide({ "M\t" .. path }).layout, true, path)
 	end
 end)
@@ -58,7 +58,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wx-prgate-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/w2-prgate-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -83,9 +83,9 @@ local function put(path, text)
 end
 
 local function tree()
-	local d = tmpbase() .. "/wx-prgate-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/WarlockExpress" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
-	put(d .. "/WarlockExpress/a.lua", "return 1\n")
+	local d = tmpbase() .. "/w2-prgate-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Wuber2" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
+	put(d .. "/Wuber2/a.lua", "return 1\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true,\n\tfixtures = true }\n")
 	-- the fake Lua: pr-scope.lua runs for real, everything else "passes" and leaves its arguments in calls.txt
@@ -120,7 +120,7 @@ end)
 -- the faster release workflow (the maintainer, 4 Dec 2026): changed code takes the fast gate for changed code, never a refusal
 T.test("pr-checks: --mode fast on a branch that changes addon code plans the fast gate for changed code: changed-file tests, changed screens", function()
 	local d = tree()
-	put(d .. "/WarlockExpress/a.lua", "return 2\n")
+	put(d .. "/Wuber2/a.lua", "return 2\n")
 	local out = checks(d, "--mode fast --plan")
 	ok(not out:find("REFUSED", 1, true), out)
 	ok(out:find("plan mode=fast suite=changed-files layout=changed", 1, true), out)

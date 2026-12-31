@@ -1,7 +1,7 @@
 -- Crew-rule bug-hunt repro (NOT a *_test.lua suite file).
 -- Verdict: duplicate (pre-existing folded Confirm map-box overlap family, HUNT-116 in tests/hunt/KNOWN.md:80, unrelated to the crew rule)
 -- Promise: universal.layout
--- Run alone from the repo root: lua5.1 tests/hunt-b20/repro_confirm_folded_mappin_overlap.lua  [--verbose] [--addon <WarlockExpress folder>]
+-- Run alone from the repo root: lua5.1 tests/hunt-b20/repro_confirm_folded_mappin_overlap.lua  [--verbose] [--addon <Wuber2.0 folder>]
 -- Exit 1 while the layout overlap exists, 0 when it is fixed, 2 when it cannot tell.
 local here = ((arg and arg[0]) or ""):gsub("\\", "/"):match("^(.*)/[^/]*$") or "tests/hunt-b20"
 local initPath = here .. "/init.lua"

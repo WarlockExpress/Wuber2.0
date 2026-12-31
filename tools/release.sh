@@ -13,11 +13,11 @@
 #      be the tree main gets), no tag v<x.y.z> yet, and the release texts are committed: release/CHANGELOG-<x.y.z>.md and
 #      docs/release-notes-<x.y.z>.md. And nothing open says hold (tools/release-holds.py: a review with "Verdict: hold" for this version
 #      without a "Hold lifted:" line, in WUBER_HOLD_DIR / git config wuber.holdDir or release/, or an open pull request into this
-#      branch). It is asked again just before READY and at the start of --ship. And WarlockExpress/Core/Proof.lua holds the maintainer's public
+#      branch). It is asked again just before READY and at the start of --ship. And Wuber2/Core/Proof.lua holds the maintainer's public
 #      number, not the test key (tools/vig-issue.py release-check).
-#      Then the current Pioneer Drivers (tools/pioneer-list.py: WarlockExpress/Core/PioneerList.lua from the service, every name checked), one
+#      Then the current Pioneer Drivers (tools/pioneer-list.py: Wuber2/Core/PioneerList.lua from the service, every name checked), one
 #      commit when the list changed. No answer, or an odd one: the list of the last release stays, it says so, and the release goes on.
-#   2. the version bump: ## Version in every WarlockExpress/*.toc and W.VERSION in WarlockExpress/Core/Base.lua, one commit "Release <x.y.z>: set the
+#   2. the version bump: ## Version in every Wuber2/*.toc and W.VERSION in Wuber2/Core/Base.lua, one commit "Release <x.y.z>: set the
 #      version" (none when they already say it). That commit is the release commit; nothing is committed after it.
 #   3. ONE push of the branch and ONE release pull request into main (opened, or its text updated). Its text carries the line
 #      "release-gate: running on <commit>", which tools/pr-gate-check.py accepts for a release/<x.y.z> branch.
@@ -30,7 +30,7 @@
 #   5. green: the pull request text gets "release-gate: PASS on <commit>" (with --local-wide also "pr-checks: PASS (full gate)"), then LAST, from that exact
 #      commit: the zip (tools/make_release_zip.py --version <x.y.z> --smoke <commit>), its sha256, the release notes and the CurseForge
 #      texts (git show <commit>:<file>), the GitHub release body github-release-<x.y.z>.md (tools/release-body.py: only the part of
-#      docs/release-notes-<x.y.z>.md after its first "---" line, never the CurseForge paste instructions), checked by tools/release-text-check.py, in the out folder (default ../wx-release/<x.y.z>,
+#      docs/release-notes-<x.y.z>.md after its first "---" line, never the CurseForge paste instructions), checked by tools/release-text-check.py, in the out folder (default ../w2-release/<x.y.z>,
 #      outside the repository), with TESTED.txt (commit, tree, pull request, gate lines, time).
 #   It never pushes a second commit after the checks start, and never merges, tags, uploads or releases.
 #
@@ -77,17 +77,17 @@ START_WAIT="${RELEASE_START_WAIT:-900}"
 branch="release/$ver"
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "release: run it inside the repository"; exit 2; }
 cd "$top" || exit 2
-[ -n "$out" ] || out="$(cd .. && pwd)/wx-release/$ver"
-lock="${WUBER_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/wx-suite-lock}"
+[ -n "$out" ] || out="$(cd .. && pwd)/w2-release/$ver"
+lock="${WUBER_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/w2-suite-lock}"
 gate_line="WUBER_SUITE_LOCK=$lock bash tools/pr-checks.sh . --wide${private:+ --private <private list>}"
 [ -n "$RELEASE_GATE" ] && gate_line="$RELEASE_GATE (RELEASE_GATE)"
 
 if [ "$plan" = 1 ]; then
   if [ "$ship" = 0 ]; then
     say "plan prepare $ver on $branch (out: $out)"
-    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in WarlockExpress/Core/Proof.lua"
-    say "plan 1b the current Pioneer Drivers into WarlockExpress/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
-    say "plan 2 bump: ## Version $ver in WarlockExpress/*.toc and W.VERSION in WarlockExpress/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
+    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Wuber2/Core/Proof.lua"
+    say "plan 1b the current Pioneer Drivers into Wuber2/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
+    say "plan 2 bump: ## Version $ver in Wuber2/*.toc and W.VERSION in Wuber2/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
     say "plan 3 push $branch once to $remote; open or update the one release pull request into main"
     if [ "$localwide" = 1 ]; then
       say "plan 4 at the same time on that commit: the hosted checks (gh pr checks --watch) and the local gate: $gate_line"
@@ -140,22 +140,22 @@ if [ "$ship" = 0 ]; then
   h=$("$PY" tools/vig-issue.py release-check . 2>&1) || die "$ver may not go out: $(printf '%s\n' "$h" | tail -n 1 | tr -d '\r')"
   no_holds
   # the Pioneer Drivers of today; whatever goes wrong with them, the last release's list stays and the release goes on
-  if [ -f WarlockExpress/Core/PioneerList.lua ]; then
+  if [ -f Wuber2/Core/PioneerList.lua ]; then
     PYTHONIOENCODING=utf-8 bash -c "${RELEASE_PIONEERS:-\"$PY\" tools/pioneer-list.py}" 2>&1 | tr -d '\r' | sed 's/^/release: /'
     if [ "${PIPESTATUS[0]}" != 0 ]; then
-      git checkout -q -- WarlockExpress/Core/PioneerList.lua
+      git checkout -q -- Wuber2/Core/PioneerList.lua
       say "NOTE: this release carries the Pioneer list of the last one (run tools/pioneer-list.py by hand to see why)"
     elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-      git add WarlockExpress/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
+      git add Wuber2/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
     fi
   fi
   # 2. the version bump
   shopt -s nullglob
-  for t in WarlockExpress/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
-  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" WarlockExpress/Core/Base.lua
-  grep -q "^W\.VERSION = \"$ver\"" WarlockExpress/Core/Base.lua || die "WarlockExpress/Core/Base.lua has no line W.VERSION = \"...\" to set"
+  for t in Wuber2/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
+  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Wuber2/Core/Base.lua
+  grep -q "^W\.VERSION = \"$ver\"" Wuber2/Core/Base.lua || die "Wuber2/Core/Base.lua has no line W.VERSION = \"...\" to set"
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    git add -u WarlockExpress && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
+    git add -u Wuber2.0 && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
     say "version $ver set and committed"
   else
     say "version already $ver"
@@ -272,7 +272,7 @@ if [ "$ship" = 0 ]; then
     fi
   } > "$bodyf.done"
   "$GH" pr edit "$n" --body-file "$bodyf.done" >/dev/null || say "note: could not update the text of #$n (the checks passed anyway)"
-  zip="$out/WarlockExpress-$ver.zip"
+  zip="$out/Wuber2-$ver.zip"
   build_zip "$sha" "$zip" > "$out/zip.txt" 2>&1 || die "the zip build from $sha failed: $(tail -n 1 "$out/zip.txt" | tr -d '\r') (log: $out/zip.txt)"
   sha256 "$zip" > "$zip.sha256"
   git show "$sha:release/CHANGELOG-$ver.md" > "$out/CHANGELOG-$ver.md"
@@ -318,15 +318,15 @@ done
 git fetch -q "$remote" main || die "git fetch $remote main failed after the merge"
 git merge-base --is-ancestor "$merged" "$remote/main" || die "the merge commit $merged is not on $remote/main: tag nothing"
 [ "$(git rev-parse "$merged^{tree}")" = "$(git rev-parse "$sha^{tree}")" ] || die "the merged main commit $merged is NOT the tested tree of $sha: nothing tagged, nothing built"
-git tag -a "v$ver" "$merged" -m "WarlockExpress $ver" || die "git tag v$ver failed"
+git tag -a "v$ver" "$merged" -m "Wuber2.0 $ver" || die "git tag v$ver failed"
 git push -q "$remote" "refs/tags/v$ver" || die "git push of the tag v$ver failed"
 say "merged #$n into main as $merged (tree identical to $sha) and tagged v$ver"
 mkdir -p "$out/ship"
-zip="$out/ship/WarlockExpress-$ver.zip"
+zip="$out/ship/Wuber2-$ver.zip"
 build_zip "v$ver" "$zip" > "$out/ship/zip.txt" 2>&1 || die "the zip build from v$ver failed (log: $out/ship/zip.txt)"
 sha256 "$zip" > "$zip.sha256"
-if [ -f "$out/WarlockExpress-$ver.zip" ]; then
-  "$PY" - "$out/WarlockExpress-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
+if [ -f "$out/Wuber2-$ver.zip" ]; then
+  "$PY" - "$out/Wuber2-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
 import sys, zipfile
 a, b = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 fa = {i.filename: a.read(i) for i in a.infolist()}

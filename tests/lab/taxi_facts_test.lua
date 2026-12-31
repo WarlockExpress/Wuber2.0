@@ -1,22 +1,22 @@
--- lab/WExpressLab/TaxiFacts.lua: the flight map watchers save the right shape from the fake game's flight map, a_taxi_closed
+-- lab/Wuber2Lab/TaxiFacts.lua: the flight map watchers save the right shape from the fake game's flight map, a_taxi_closed
 -- survives every call being nil or erroring, and nothing is sent.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") then
-	test("lab taxi facts: WExpressLab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") then
+	test("lab taxi facts: Wuber2Lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI })
+		addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
-	return w, c, c.ns.WExpressLab
+	return w, c, c.ns.Wuber2Lab
 end
 
 local NODES = {
@@ -37,7 +37,7 @@ local function rows(c)
 end
 
 local function saved(c)
-	return (c.env.WExpressLabDB.taxi or {})["Anita Lift"]
+	return (c.env.Wuber2LabDB.taxi or {})["Anita Lift"]
 end
 
 test("lab taxi facts: an open flight map saves its slots, its rows, the name join and the comparison; ten are kept", function()
@@ -55,7 +55,7 @@ test("lab taxi facts: an open flight map saves its slots, its rows, the name joi
 	eq(o.rows[1].position.y, 0.25, "with every key")
 	eq(o.join.one, 2) eq(o.join.slots, 3)
 	eq(o.nodes[1].id, 23) eq(o.nodes[3].rows, 0, "no row for Gadgetzan")
-	-- (2.7.0) WarlockExpress learns the flight paths from the open map itself, so by now it knows both
+	-- (2.7.0) Wuber2.0 learns the flight paths from the open map itself, so by now it knows both
 	eq(o.compare.can, 2) eq(o.compare.known, 2)
 	eq(#o.compare.missing, 0)
 	eq(o.compare.outside[1], "9999")

@@ -50,7 +50,7 @@ test("v3 crew data: a member's line gives the news, red only when it is bad; the
 		{ name = "Oda Reed", role = "helper", app = false, silent = true },
 	})
 	DR.CrewOffline = function(k) return k == "lou marsh" end
-	-- three taken without WarlockExpress whose WarlockExpress was heard since: waiting for their Yes, said no, not asked yet
+	-- three taken without Wuber2.0 whose Wuber2.0 was heard since: waiting for their Yes, said no, not asked yet
 	for _, k in ipairs({ "moe hill", "ned ford", "oda reed" }) do DR.apps[k] = { name = k } end
 	DR.offers["moe hill"] = { state = "waiting" }
 	DR.offers["ned ford"] = { state = "no" }
@@ -77,8 +77,8 @@ test("v3 crew data: a member's line gives the news, red only when it is bad; the
 	T.clean(w)
 end)
 
--- (3.0.0) one on a trial account has WarlockExpress: it hears, and can send nothing. This window can't tell them from somebody without it.
-test("v3 crew data: a clicker taken with Add anyway clicks by hand: never red for it, and no text says that they have no WarlockExpress", function()
+-- (3.0.0) one on a trial account has Wuber2.0: it hears, and can send nothing. This window can't tell them from somebody without it.
+test("v3 crew data: a clicker taken with Add anyway clicks by hand: never red for it, and no text says that they have no Wuber2.0", function()
 	local w, a, W, DR = C.driver()
 	C.stubCrew(a, {
 		{ name = "Ida Fern", role = "helper", app = false, silent = true },
@@ -90,12 +90,12 @@ test("v3 crew data: a clicker taken with Add anyway clicks by hand: never red fo
 	})
 	DR.CrewOffline = function(k) return k == "kim vale" end
 	DR.apps["moe hill"] = { name = "moe hill" } -- (heard since: theirs does talk)
-	local BY_HAND = "Their WarlockExpress can't talk to yours, or they don't have it. They still count as a clicker: they click the portal themselves."
+	local BY_HAND = "Their Wuber2.0 can't talk to yours, or they don't have it. They still count as a clicker: they click the portal themselves."
 	local want = {
 		{ "clicks by hand", nil, BY_HAND },
 		{ "clicks by hand" .. DOT .. "not in your group", "bad", BY_HAND },
 		{ "clicks by hand" .. DOT .. "offline", "bad", BY_HAND },
-		{ "no WarlockExpress", "bad", "A Warlock: summons and clicks the portal." }, -- (it decides that they are asked in chat)
+		{ "no Wuber2.0", "bad", "A Warlock: summons and clicks the portal." }, -- (it decides that they are asked in chat)
 		{ "Clicks the portal", nil, "Any other class: clicks the portal." },
 		{ "Clicks the portal", nil, "Any other class: clicks the portal." },
 	}
@@ -174,7 +174,7 @@ test("v3 crew data: people in the group and names added by hand, with the button
 		{ "Ben Oak", "Clicks the portal", nil, "Add", "take" },
 		{ "Cal Brown", "Waiting", nil, "Add", "take" },
 		{ "Dan Pike", "Said no", "bad", "Add", "take" },
-		{ "Eve Moss", "No WarlockExpress?", "bad", "Add", "take" },
+		{ "Eve Moss", "No Wuber2.0?", "bad", "Add", "take" },
 		{ "Gus Reed", "Clicks the portal", nil, "Add", "ask" },
 	}
 	eq(#d.others, #want, "a name added by hand who is in the group stands there once: " .. C.titles(d.others))
@@ -210,12 +210,12 @@ test("v3 crew data: Fair split only for a captain with Advanced on; the casters'
 	T.clean(w)
 end)
 
-test("v3 crew data: the my window switch: with WarlockExpress only, as saved, also while notes are not shared", function()
+test("v3 crew data: the my window switch: with Wuber2.0 only, as saved, also while notes are not shared", function()
 	local w, a, W, DR = C.driver({ crew = { { T.BEA, "lock" }, { T.CAL, "helper", false } }, group = { T.BEA, T.CAL } })
 	local d = crew(a)
 	local own = C.find(d.members, "bea jones").own
 	eq(own.label, "This is my own character") eq(own.on, false) eq(own.arg.on, true)
-	eq(C.find(d.members, "cal brown").own, nil, "nobody without WarlockExpress")
+	eq(C.find(d.members, "cal brown").own, nil, "nobody without Wuber2.0")
 	ok(d.ownNote and d.ownNote:find("^Share customer notes"), "the note under the cards")
 	DR.SetBookOwn("bea jones", true)
 	own = C.find(crew(a).members, "bea jones").own

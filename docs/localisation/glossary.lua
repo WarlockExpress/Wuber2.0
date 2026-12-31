@@ -1,6 +1,6 @@
--- WarlockExpress's shared words in each language (tools/i18n/i18n.lua check warns where a translation of a text holding
+-- Wuber2.0's shared words in each language (tools/i18n/i18n.lua check warns where a translation of a text holding
 -- the English term does not use the word; docs/localisation/GLOSSARY.md explains each). source: "client" = the
--- game's own word for it (the translator must use it), "wuber" = WarlockExpress's own word (a suggestion: keep one word
+-- game's own word for it (the translator must use it), "wuber" = Wuber2.0's own word (a suggestion: keep one word
 -- for it everywhere). Keys are the English term in lower case, matched as a whole word.
 return {
 	["warlock"] = { source = "client", deDE = "Hexenmeister", esES = "brujo", esMX = "brujo", frFR = "démoniste", koKR = "흑마법사", ptBR = "bruxo", ruRU = "чернокнижник", zhCN = "术士", zhTW = "術士" },

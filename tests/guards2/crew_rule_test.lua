@@ -21,7 +21,7 @@ local function makeCrewDriver(grouped, extraSaved)
 	if type(extraSaved) == "table" then
 		for k, v in pairs(extraSaved) do saved[k] = v end
 	end
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = saved } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = saved } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -40,7 +40,7 @@ local function tipText(b)
 	return text
 end
 
--- guards WarlockExpress/Drive/Service.lua:105, WarlockExpress/Drive/Service.lua:114, WarlockExpress/Drive/Service.lua:120, WarlockExpress/Drive/Service.lua:121
+-- guards Wuber2/Drive/Service.lua:105, Wuber2/Drive/Service.lua:114, Wuber2/Drive/Service.lua:120, Wuber2/Drive/Service.lua:121
 test("guards2 b20 crew 1: CrewHere and CrewOffline distinguish online, disconnected and ungrouped crew", function()
 	local w, a, DR, g = makeCrewDriver({ ANA, BEA })
 	-- CAL is not in the group (unit is nil): not offline, just not here
@@ -69,7 +69,7 @@ test("guards2 b20 crew 1: CrewHere and CrewOffline distinguish online, disconnec
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/Service.lua:88, WarlockExpress/Drive/Service.lua:129, WarlockExpress/Drive/Service.lua:130, WarlockExpress/Drive/Service.lua:167
+-- guards Wuber2/Drive/Service.lua:88, Wuber2/Drive/Service.lua:129, Wuber2/Drive/Service.lua:130, Wuber2/Drive/Service.lua:167
 test("guards2 b20 crew 2: AutoPauseReason returns crew even when autoPause setting is false", function()
 	local w, a, DR, g = makeCrewDriver({ ANA, BEA, CAL })
 	DR.opts().autoPause = false
@@ -100,7 +100,7 @@ test("guards2 b20 crew 2: AutoPauseReason returns crew even when autoPause setti
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/Service.lua:184, WarlockExpress/Drive/Service.lua:186, WarlockExpress/Drive/Service.lua:700
+-- guards Wuber2/Drive/Service.lua:184, Wuber2/Drive/Service.lua:186, Wuber2/Drive/Service.lua:700
 test("guards2 b20 crew 3: SetOpen refuses captain when CrewShort and AdvertDue is false when CrewShort", function()
 	local w, a, DR = makeCrewDriver({ ANA, BEA })
 	local okOpen, why = DR.SetOpen(true)
@@ -124,7 +124,7 @@ test("guards2 b20 crew 3: SetOpen refuses captain when CrewShort and AdvertDue i
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/Net.lua:211, WarlockExpress/Drive/Net.lua:228, WarlockExpress/Drive/Net.lua:234, WarlockExpress/Drive/Net.lua:531
+-- guards Wuber2/Drive/Net.lua:211, Wuber2/Drive/Net.lua:228, Wuber2/Drive/Net.lua:234, Wuber2/Drive/Net.lua:531
 test("guards2 b20 crew 4: NetBeacon nil without active ride, paused with active ride, and onRequest declines closed", function()
 	local w, a, DR = makeCrewDriver({ ANA, BEA, CAL })
 	local r = T.rider(w, TESTCHAR, { spot = "Orgrimmar" })
@@ -166,7 +166,7 @@ test("guards2 b20 crew 4: NetBeacon nil without active ride, paused with active 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/Plan.lua:48, WarlockExpress/Drive/Plan.lua:69, WarlockExpress/Drive/Plan.lua:83, WarlockExpress/Drive/Plan.lua:542, WarlockExpress/Drive/Plan.lua:543
+-- guards Wuber2/Drive/Plan.lua:48, Wuber2/Drive/Plan.lua:69, Wuber2/Drive/Plan.lua:83, Wuber2/Drive/Plan.lua:542, Wuber2/Drive/Plan.lua:543
 test("guards2 b20 crew 5: Plan shows CREW_LINE when closed or crew-paused and keeps away wording for AFK", function()
 	local w, a, DR = makeCrewDriver({ ANA, BEA })
 	local pClosed = DR.Plan()
@@ -205,7 +205,7 @@ test("guards2 b20 crew 5: Plan shows CREW_LINE when closed or crew-paused and ke
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/Ready.lua:213, WarlockExpress/Drive/Ready.lua:238, WarlockExpress/Drive/Ready.lua:241
+-- guards Wuber2/Drive/Ready.lua:213, Wuber2/Drive/Ready.lua:238, Wuber2/Drive/Ready.lua:241
 test("guards2 b20 crew 6: Readiness excludes offline crew and offers Crew action opening crew screen", function()
 	local w, a, DR, g = makeCrewDriver({ ANA, BEA, CAL }, { coach = true })
 	w:player(BEA).online = false
@@ -232,8 +232,8 @@ test("guards2 b20 crew 6: Readiness excludes offline crew and offers Crew action
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Drive/LineTest.lua:23, WarlockExpress/Drive/Commands.lua:223
-test("guards2 b20 crew 7: LineTest WouldDo and /wx drive ad report crew pause", function()
+-- guards Wuber2/Drive/LineTest.lua:23, Wuber2/Drive/Commands.lua:223
+test("guards2 b20 crew 7: LineTest WouldDo and /w2 drive ad report crew pause", function()
 	local w, a, DR = makeCrewDriver({ ANA, BEA, CAL })
 	DR.opts().watchPublic = true
 	ok(DR.SetOpen(true), "open")
@@ -246,18 +246,18 @@ test("guards2 b20 crew 7: LineTest WouldDo and /wx drive ad report crew pause", 
 	eq(res.reason, "paused: your crew is not complete", "PAUSE_WORDS.crew used in LineTest")
 
 	a.chatBox = nil
-	a:slash("/wx drive ad")
+	a:slash("/w2 drive ad")
 	w:advance(0.5)
 	eq(a.chatBox, nil, "no advert placed in chatBox while crew-paused")
-	ok(a:said(NO_AD_LINE), "/wx drive ad prints NO_AD_LINE")
+	ok(a:said(NO_AD_LINE), "/w2 drive ad prints NO_AD_LINE")
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/State.lua:437, WarlockExpress/UI/Driver/State.lua:482, WarlockExpress/UI/Driver/State.lua:548,
--- WarlockExpress/UI/Driver/Build.lua:463, WarlockExpress/UI/Driver/Build.lua:503, WarlockExpress/UI/Driver/Build.lua:800, WarlockExpress/UI/Driver/Build.lua:848,
--- WarlockExpress/UI/Driver/Draw.lua:297, WarlockExpress/UI/Driver/Draw.lua:312,
--- WarlockExpress/UI/Driver/Mini.lua:259, WarlockExpress/UI/Driver/Mini.lua:466, WarlockExpress/UI/Driver/Mini.lua:468,
--- WarlockExpress/UI/Driver/Wizard.lua:39, WarlockExpress/UI/Driver/Wizard.lua:40
+-- guards Wuber2/UI/Driver/State.lua:437, Wuber2/UI/Driver/State.lua:482, Wuber2/UI/Driver/State.lua:548,
+-- Wuber2/UI/Driver/Build.lua:463, Wuber2/UI/Driver/Build.lua:503, Wuber2/UI/Driver/Build.lua:800, Wuber2/UI/Driver/Build.lua:848,
+-- Wuber2/UI/Driver/Draw.lua:297, Wuber2/UI/Driver/Draw.lua:312,
+-- Wuber2/UI/Driver/Mini.lua:259, Wuber2/UI/Driver/Mini.lua:466, Wuber2/UI/Driver/Mini.lua:468,
+-- Wuber2/UI/Driver/Wizard.lua:39, Wuber2/UI/Driver/Wizard.lua:40
 test("guards2 b20 crew 8: console Open, Advertise, Mini Open and the setup follow the crew rule", function()
 	-- 1. A Warlock with nobody there: the setup says how many are missing, and never promises driving alone (3.0.0: one page)
 	local w0 = T.newWorld()

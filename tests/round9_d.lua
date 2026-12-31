@@ -1,5 +1,5 @@
--- WarlockExpress 2.3.0 round nine, agent D (driver features, BRIEF9 "D"): the ride passphrase setting (off by
--- default), the "Get WarlockExpress" reply (Y1), the customer book (Y3) and its sync between the driver's own crew
+-- Wuber2.0 2.3.0 round nine, agent D (driver features, BRIEF9 "D"): the ride passphrase setting (off by
+-- default), the "Get Wuber2.0" reply (Y1), the customer book (Y3) and its sync between the driver's own crew
 -- windows. Loaded by run.lua with the round-six helpers. Test names start "r9 driver:".
 
 local T = ...
@@ -26,7 +26,7 @@ local function crew(names, o)
 	local w = o.world or newWorld()
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(name, names, names[1]) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(name, names, names[1]) } })
 	end
 	if o.group ~= false then w:group(names) end
 	w:advance(15)

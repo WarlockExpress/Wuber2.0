@@ -1,5 +1,5 @@
 #!/bin/bash
-# The full WarlockExpress suite split over N processes at once (tests/lib/shard.lua), then joined into the
+# The full Wuber2.0 suite split over N processes at once (tests/lib/shard.lua), then joined into the
 # result a serial run gives: the same counts, failures and tests/out/transcript.txt, byte for byte.
 # Usage: tools/suite-par.sh <repo or worktree> [N] [filter] [run.lua flags, e.g. --compare-transcript]
 # N defaults to the core count, at most 16, and at most half of it while other suites are queued or running
@@ -13,11 +13,11 @@
 # Exit code: non-zero on any failure, a transcript difference, or a shard that did not finish.
 # Lua 5.1 is lua5.1 on the PATH (or $LUA) unless WUBER_LUA says otherwise. tools/suite-win.sh is the serial run.
 # How many: the run takes about (all tests' CPU) / N, but never less than its longest test. Until the speed
-# round that was drive.book's "Get WarlockExpress" (a day of game frames, about 120 s); it is now five tests of under
+# round that was drive.book's "Get Wuber2.0" (a day of game frames, about 120 s); it is now five tests of under
 # 5 s and the slowest test (lab photo) is about 25-45 s, so the run is CPU-bound: 16 shards (this PC's 16
 # cores) took 83-95 s on 21 Nov (1275 tests), 12 took 106 s, 8 took 156 s. When other runs share the CPU, fewer. The 5 slowest tests of the run are printed at the end.
 # LuaJIT (WUBER_LUA=.../luajit) runs the suite about 1.5x faster but is NOT a substitute: its pairs() order
-# and math.random differ from Lua 5.1, which changes what WarlockExpress does in some tests (another crew member
+# and math.random differ from Lua 5.1, which changes what Wuber2.0 does in some tests (another crew member
 # whispered first, one test fails), so its transcript never matches. Use Lua 5.1.
 # One run per tree: tests/out/.suite-lock holds "<pid> <start epoch>". A second run in the same tree refuses
 # (exit 3, one line) while that pid is alive (kill -0 only tests, nothing is ever killed) and the lock is under
@@ -54,7 +54,7 @@ done
 set -- "${rest[@]}"
 LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
 . "$(dirname "$0")/suite-guard.sh"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WExpressLab}"
+export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/Wuber2Lab}"
 cd "$dir" || exit 2
 mkdir -p tests/out
 # a suite started BY a test of a running suite (tests/lessons/l25) has no queue and no cache: it would wait for its own parent

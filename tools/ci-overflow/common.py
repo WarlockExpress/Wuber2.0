@@ -32,7 +32,7 @@ def long_branches(path=LONG_BRANCHES):
 
 
 def title(repo, run_id, attempt, sha):
-    """The overflow run's name: how WarlockExpress's run and the dispatcher find each other."""
+    """The overflow run's name: how Wuber2.0's run and the dispatcher find each other."""
     return "%s run %s.%s %s" % (repo, run_id, attempt, sha)
 
 

@@ -75,7 +75,7 @@ test("book from chat: confirmed open driver [Wuber] advert gets violet [Book] li
 	T.clean(w)
 end)
 
-test("book from chat: unconfirmed, heard seller, Express Eats, paused, hidden, self, our channel, and other events get no link", function()
+test("book from chat: unconfirmed, heard seller, Wuber2.0 Eats, paused, hidden, self, our channel, and other events get no link", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)
@@ -97,10 +97,10 @@ test("book from chat: unconfirmed, heard seller, Express Eats, paused, hidden, s
 	local _, outSeller = runFilters(r, "CHAT_MSG_CHANNEL", sellerLine, T.ANITA, "", "2. Trade - City", "", "", 0, 2, "Trade")
 	eq(outSeller, sellerLine, "line without [Wuber] tag gets no link even from open driver")
 
-	-- [Express Eats] advert
-	local eatsLine = "[Express Eats] Conjured water in Orgrimmar!"
+	-- [Wuber2.0 Eats] advert
+	local eatsLine = "[Wuber2.0 Eats] Conjured water in Orgrimmar!"
 	local _, outEats = runFilters(r, "CHAT_MSG_CHANNEL", eatsLine, T.ANITA, "", "2. Trade - City", "", "", 0, 2, "Trade")
-	eq(outEats, eatsLine, "[Express Eats] line gets no link")
+	eq(outEats, eatsLine, "[Wuber2.0 Eats] line gets no link")
 
 	-- Our own advert (sender == self)
 	local _, outSelf = runFilters(r, "CHAT_MSG_CHANNEL", line, T.TESTCHAR, "", "2. Trade - City", "", "", 0, 2, "Trade")
@@ -113,9 +113,9 @@ test("book from chat: unconfirmed, heard seller, Express Eats, paused, hidden, s
 	local _, outGuild = r.W.BookChatFilter(nil, "CHAT_MSG_GUILD", line, T.ANITA)
 	eq(outGuild, nil, "guild event: nothing given back, the game keeps its line")
 
-	-- Our own hidden WarlockExpress channel
+	-- Our own hidden Wuber2.0 channel
 	local _, outOwnChan = r.W.BookChatFilter(nil, "CHAT_MSG_CHANNEL", line, T.ANITA, "", "4. " .. r.W.CHANNEL, "", "", 0, 4, r.W.CHANNEL)
-	eq(outOwnChan, nil, "our own WarlockExpress channel: nothing given back, the game keeps its line")
+	eq(outOwnChan, nil, "our own Wuber2.0 channel: nothing given back, the game keeps its line")
 
 	-- Paused driver
 	r.W.drivers[key].state = "paused"
@@ -163,7 +163,7 @@ test("book from chat: secret values pass through untouched with no string calls 
 
 	-- Secret link clicked
 	r.env.EventRegistry:TriggerEvent("SetItemRef", H.SECRET, H.SECRET, "LeftButton")
-	eq(r.W.UI.IsShown(), false, "secret link click does not open WarlockExpress")
+	eq(r.W.UI.IsShown(), false, "secret link click does not open Wuber2.0")
 
 	eq(#w.errors, 0, "no Lua errors on secret values")
 	T.clean(w)
@@ -186,7 +186,7 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 	eq(r.W.UI.IsShown(), false, "window starts closed")
 	r.env.EventRegistry:TriggerEvent("SetItemRef", "item:6948", "|Hitem:6948|h[Hearthstone]|h", "LeftButton")
 	r.env.EventRegistry:TriggerEvent("SetItemRef", "addon:other:book:" .. key, "|Haddon:other:book:" .. key .. "|h[Book]|h", "LeftButton")
-	eq(r.W.UI.IsShown(), false, "unrelated links do not open WarlockExpress")
+	eq(r.W.UI.IsShown(), false, "unrelated links do not open Wuber2.0")
 
 	-- Direct edge cases on W.BookLinkClick
 	eq(r.W.BookLinkClick(nil), false, "nil link returns false")
@@ -205,7 +205,7 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 	w:leaveCombat(r)
 	r.env.EventRegistry:TriggerEvent("SetItemRef", link, full, "LeftButton")
 	w:advance(2.5)
-	eq(r.W.UI.IsShown(), true, "click opens WarlockExpress from closed window")
+	eq(r.W.UI.IsShown(), true, "click opens Wuber2.0 from closed window")
 	eq(r.W.UI.state.screen, "confirm", "opens confirm screen")
 	eq(r.W.UI.state.confirmKey, key, "confirmKey matches driver")
 	ok(hasText(r, dest) ~= nil, "confirm page shows driver's destination")
@@ -220,7 +220,7 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 
 	r.env.EventRegistry:TriggerEvent("SetItemRef", link, full, "LeftButton")
 	w:advance(0.5)
-	eq(r.W.UI.IsShown(), true, "click opens WarlockExpress for gone driver")
+	eq(r.W.UI.IsShown(), true, "click opens Wuber2.0 for gone driver")
 	eq(r.W.UI.state.screen, "confirm", "opens confirm screen for gone driver")
 	ok(hasText(r, r.W.L["This driver went offline"]) ~= nil, "confirm page shows driver went offline")
 

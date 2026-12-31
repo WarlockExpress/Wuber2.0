@@ -68,7 +68,7 @@ end)
 
 test("17e: At once removes rider paid 61s ago unthanked, caps at 2 per click, respects 8s cooldown, never removes crew", function()
 	local w, a, DR = makeDriver({
-		saved = { WarlockExpress = { chars = { ["ana smith"] = { crew = { { name = "Crew One", role = "lock", app = true } }, wizard = true } } } }
+		saved = { Wuber2 = { chars = { ["ana smith"] = { crew = { { name = "Crew One", role = "lock", app = true } }, wizard = true } } } }
 	})
 	addGroupBots(w, a, { "Crew One", "Bob Two", "Cal Three", "Dan Four" })
 	DR.opts().kickAfter = true
@@ -119,7 +119,7 @@ test("17e: Off never uninvites in step 3 even when kickNow is true or group is f
 	local plan1 = DR.Plan()
 	ok(not (plan1.macrotext or ""):find("/uninvite", 1, true), "Off (kickNow=false) never uninvites: " .. tostring(plan1.macrotext))
 
-	-- Off with kickNow = true (e.g. after /wx drive kick off)
+	-- Off with kickNow = true (e.g. after /w2 drive kick off)
 	DR.opts().kickNow = true
 	local plan2 = DR.Plan()
 	ok(not (plan2.macrotext or ""):find("/uninvite", 1, true), "Off (kickNow=true) never uninvites: " .. tostring(plan2.macrotext))
@@ -128,7 +128,7 @@ end)
 
 test("17e: saved kickAfter = true with no kickNow shows At once in Settings (3.0.0)", function()
 	local w, a, DR = makeDriver({
-		saved = { WarlockExpress = { drive = { opts = { kickAfter = true } } } }
+		saved = { Wuber2 = { drive = { opts = { kickAfter = true } } } }
 	})
 	local st = openDriving(w, a)
 	local seg = st.controls["drive.kickAfter"]
@@ -140,7 +140,7 @@ test("17e: saved kickAfter = true with no kickNow shows At once in Settings (3.0
 	T.clean(w)
 end)
 
-test("17e: clicking the three real segments sets, saves, and sends one CFG per click; /wx drive kick syncs control", function()
+test("17e: clicking the three real segments sets, saves, and sends one CFG per click; /w2 drive kick syncs control", function()
 	local w, a, DR = makeDriver()
 	local st = openDriving(w, a)
 	local seg = st.controls["drive.kickAfter"]
@@ -186,18 +186,18 @@ test("17e: clicking the three real segments sets, saves, and sends one CFG per c
 	eq(DR.opts().kickNow, false, "When full sets kickNow=false")
 	eq(cfgCount, 1, "one click on When full sends exactly ONE CFG")
 
-	-- /wx drive kick off updates control to Off; /wx drive kick on returns to When full
-	a:slash("/wx drive kick off")
+	-- /w2 drive kick off updates control to Off; /w2 drive kick on returns to When full
+	a:slash("/w2 drive kick off")
 	w:advance(0.5)
 	a.W.UI.UpdateSettings()
-	eq(DR.opts().kickAfter, false, "/wx drive kick off sets kickAfter=false")
-	eq(seg.value, "off", "control reflects /wx drive kick off")
+	eq(DR.opts().kickAfter, false, "/w2 drive kick off sets kickAfter=false")
+	eq(seg.value, "off", "control reflects /w2 drive kick off")
 
-	a:slash("/wx drive kick on")
+	a:slash("/w2 drive kick on")
 	w:advance(0.5)
 	a.W.UI.UpdateSettings()
-	eq(DR.opts().kickAfter, true, "/wx drive kick on sets kickAfter=true")
-	eq(seg.value, "full", "control reflects /wx drive kick on")
+	eq(DR.opts().kickAfter, true, "/w2 drive kick on sets kickAfter=true")
+	eq(seg.value, "full", "control reflects /w2 drive kick on")
 
 	T.clean(w)
 end)
@@ -205,9 +205,9 @@ end)
 test("17e: crew follows captain At once/When full/Off via CFG (2/1/0), crew click changes nothing, leaving restores own", function()
 	local w = H.NewWorld({ restricted = true })
 	local cap = w:addClient("Cap One", { spot = SPOT, class = "WARLOCK", shards = 10,
-		saved = { WarlockExpress = { chars = { ["cap one"] = { crew = { { name = "Crew Two", role = "click", app = true } }, wizard = true } } } } })
+		saved = { Wuber2 = { chars = { ["cap one"] = { crew = { { name = "Crew Two", role = "click", app = true } }, wizard = true } } } } })
 	local crew = w:addClient("Crew Two", { spot = SPOT, class = "MAGE",
-		saved = { WarlockExpress = { chars = { ["crew two"] = { captain = "Cap One", wizard = true } }, drive = { opts = { kickAfter = false, kickNow = false } } } } })
+		saved = { Wuber2 = { chars = { ["crew two"] = { captain = "Cap One", wizard = true } }, drive = { opts = { kickAfter = false, kickNow = false } } } } })
 	w:group({ "Cap One", "Crew Two" })
 	w:advance(15)
 

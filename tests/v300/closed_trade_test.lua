@@ -31,11 +31,11 @@ local function landed(how, place)
 	end
 	w:advance(2)
 	eq(DR.Button.Docked() == true, place == "docked", "control: the card is " .. place)
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	local function still(what)
 		if how == "closed" then eq(DR.IsOpen(), false, what .. ": not opened") else eq(DR.IsPaused(), true, what .. ": not resumed") end
 	end
-	if not r.player.trade then ok(w:openTrade(r, d), "control: the trade window opens") end -- (WarlockExpress may have opened it itself)
+	if not r.player.trade then ok(w:openTrade(r, d), "control: the trade window opens") end -- (Wuber2.0 may have opened it itself)
 	w:advance(1)
 	return w, d, r, b, still
 end

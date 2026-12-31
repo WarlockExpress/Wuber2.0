@@ -1,18 +1,18 @@
--- Job 2894 (feature D): lab/WExpressLab/CallLog.lua notes, for the curated names only, each call of WarlockExpress's own code: inside a click handler,
+-- Job 2894 (feature D): lab/Wuber2Lab/CallLog.lua notes, for the curated names only, each call of Wuber2.0's own code: inside a click handler,
 -- in combat, and whether a blocked event followed in the same frame. No arguments, no names. Driven here with stack texts (the fake game
 -- has no real debugstack).
 -- guard: CallLog.lua is a new file, so on the base commit this test file skips ("file not found"); the tests below fail on any CallLog that does not log as described.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local path = (os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")) .. "/CallLog.lua"
+local path = (os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")) .. "/CallLog.lua"
 if not H.exists(path) then test("lab calllog: file not found (skipped)", function() end) return end
 local function load()
 	local L = { On = function() end }
-	assert(loadfile(path))("WExpressLab", L)
+	assert(loadfile(path))("Wuber2Lab", L)
 	return L.CallLog
 end
-local CLICK = "Interface\\AddOns\\WarlockExpress\\UI\\Rider\\Cards.lua:10: in function <Interface\\AddOns\\WarlockExpress\\UI\\Rider\\Cards.lua:8> (OnClick)"
-local PLAIN = "Interface\\AddOns\\WarlockExpress\\Core\\Base.lua:99: in function 'tick'"
+local CLICK = "Interface\\AddOns\\Wuber2\\UI\\Rider\\Cards.lua:10: in function <Interface\\AddOns\\Wuber2\\UI\\Rider\\Cards.lua:8> (OnClick)"
+local PLAIN = "Interface\\AddOns\\Wuber2\\Core\\Base.lua:99: in function 'tick'"
 test("lab calllog: the 30 names are exactly the guard's curated list", function()
 	local S = dofile(H.root .. "/tests/surface/apisurface.lua")
 	local C = load()
@@ -20,16 +20,16 @@ test("lab calllog: the 30 names are exactly the guard's curated list", function(
 	for name in pairs(S.curated) do want = want + 1 ok((function() for _, n in ipairs(C.NAMES) do if n == name then return true end end end)(), name .. " is logged") end
 	eq(#C.NAMES, want, "no extra name")
 end)
-test("lab calllog: a call of WarlockExpress's code inside a click handler, in combat, is noted", function()
+test("lab calllog: a call of Wuber2.0's code inside a click handler, in combat, is noted", function()
 	local C = load()
 	local r = C.Note("InviteUnit", CLICK, true)
 	ok(r and r.click == true and r.combat == true, "click and combat")
 	local r2 = C.Note("InviteUnit", PLAIN, false)
 	ok(r2 and r2.click == false and r2.combat == false, "not a click, not combat")
 end)
-test("lab calllog: another addon's call (WExpressLab, a Blizzard frame) is never noted", function()
+test("lab calllog: another addon's call (Wuber2Lab, a Blizzard frame) is never noted", function()
 	local C = load()
-	eq(C.Note("Logout", "Interface\\AddOns\\WExpressLab\\Run.lua:5: in function x", false), nil)
+	eq(C.Note("Logout", "Interface\\AddOns\\Wuber2Lab\\Run.lua:5: in function x", false), nil)
 	eq(C.Note("Logout", "Interface\\FrameXML\\Foo.lua:5", false), nil)
 	eq(C.count, 0)
 end)

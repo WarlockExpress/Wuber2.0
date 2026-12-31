@@ -1,5 +1,5 @@
 -- What a word stands on, as the game draws it: every texture below the text in draw order that covers the sample point, back to front - colour
--- fills, the real art (WarlockExpress/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
+-- fills, the real art (Wuber2/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
 -- Each text is sampled at five points of its ink; the worst one counts. A text's own alpha mixes it into what is under it.
 --   local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 --   Drawn.behind(1)                          what lies behind a see-through window from now on: 0 night (at first), 1 snow
@@ -16,7 +16,7 @@ local LAYER = { BACKGROUND = 1, BORDER = 2, ARTWORK = 3, OVERLAY = 4, HIGHLIGHT 
 local ROOT = T.dir .. "/.."
 
 ---------------------------------------------------------------------------
--- TGA files (WarlockExpress's media: 32-bit, raw or run-length), read once into a plain RGBA byte string, top row first
+-- TGA files (Wuber2.0's media: 32-bit, raw or run-length), read once into a plain RGBA byte string, top row first
 ---------------------------------------------------------------------------
 local tga = {}
 local function readTga(rel)
@@ -59,14 +59,14 @@ local function readTga(rel)
 	return img
 end
 
--- r, g, b, a (0..1) of a texture file at u, v (0..1, v down); nil for a file that is not WarlockExpress's own media.
+-- r, g, b, a (0..1) of a texture file at u, v (0..1, v down); nil for a file that is not Wuber2.0's own media.
 -- wrap: the texture repeats (a "REPEAT" layer whose window runs past 1 or below 0 wraps round, as the game draws it);
 -- else a point outside 0..1 takes the edge texel (clamped)
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/warlockexpress/", 1, true)
+	local i = p:lower():find("addons/wuber2/", 1, true)
 	if not i then return nil end
-	local rel = "WarlockExpress/" .. p:sub(i + 13)
+	local rel = "Wuber2/" .. p:sub(i + 13)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -88,8 +88,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/warlockexpress/", 1, true)
-	local img = i and (readTga("WarlockExpress/" .. p:sub(i + 13)) or readTga("WarlockExpress/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/wuber2/", 1, true)
+	local img = i and (readTga("Wuber2/" .. p:sub(i + 13)) or readTga("Wuber2/" .. p:sub(i + 13) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba

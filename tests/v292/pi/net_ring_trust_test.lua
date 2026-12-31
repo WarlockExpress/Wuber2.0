@@ -1,4 +1,4 @@
--- 20261219-080615-H-WarlockExpress-Net-RingTrust-lua
+-- 20261219-080615-H-Wuber2-Net-RingTrust-lua
 local T = ...
 local test, eq = T.test, T.eq
 

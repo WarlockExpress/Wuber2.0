@@ -43,7 +43,7 @@ return function(Hunt)
 		end
 	end
 
-	-- the mouse wheel on every visible scroll view of WarlockExpress's (what a player does with the page)
+	-- the mouse wheel on every visible scroll view of Wuber2.0's (what a player does with the page)
 	local function wheel(ctx, delta)
 		local c = ctx.me
 		for _, f in ipairs(c.frames) do

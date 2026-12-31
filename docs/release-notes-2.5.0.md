@@ -4,9 +4,9 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# WarlockExpress 2.5.0
+# Wuber2.0 2.5.0
 
-WarlockExpress 2.5.0 brings WarlockExpress in nine languages (on for every player) and a new Clickers board.
+Wuber2.0 2.5.0 brings Wuber2.0 in nine languages (on for every player) and a new Clickers board.
 
 ### Important
 
@@ -14,12 +14,12 @@ WarlockExpress 2.5.0 brings WarlockExpress in nine languages (on for every playe
 
 ### New
 
-* **WarlockExpress now follows your game client's language:** German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. An English client sees no change; any other client reads English as before. Every translation is machine-made, and corrections are welcome (see CONTRIBUTING.md, "Translations"). Russian, Korean and Chinese use the game's own font. Prefer English? Turn on "Show WarlockExpress in English" in Settings (This window), or type `/wx language off` and `/reload`; `/wx language on` goes back. (#417, #418, #419, #420, #421)
+* **Wuber2.0 now follows your game client's language:** German, French, Spanish (Spain and Latin America), Brazilian Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. An English client sees no change; any other client reads English as before. Every translation is machine-made, and corrections are welcome (see CONTRIBUTING.md, "Translations"). Russian, Korean and Chinese use the game's own font. Prefer English? Turn on "Show Wuber2.0 in English" in Settings (This window), or type `/w2 language off` and `/reload`; `/w2 language on` goes back. (#417, #418, #419, #420, #421)
 * **Clickers board:** a Warlock whose crew is short can ask for clickers on the Crew page, and other players can offer to click from the new Clickers tab. On by default; Settings, Riding, "Show the Clickers board" turns it off. (#415)
 
 ### Fixed
 
-* **Paused drivers (drivers):** a driver WarlockExpress has paused by itself (away, in an instance, on a flight, crew short) now shows as paused to riders, in the console, the small console and `/wx drive status`, and declines app requests. (#393, #416)
+* **Paused drivers (drivers):** a driver Wuber2.0 has paused by itself (away, in an instance, on a flight, crew short) now shows as paused to riders, in the console, the small console and `/w2 drive status`, and declines app requests. (#393, #416)
 * **Earnings (drivers):** the "Try <day> <hour>" hint is no longer shown for a period with no rides and no open time, and on a German, French, Spanish (Spain), Portuguese or Russian client, the figures use a decimal comma.
 * **Advertise (drivers):** greyed while the crew is not complete. (#371)
 * **Advertise on other-language clients (drivers):** the button finds the game's channels by their local names. (#369)

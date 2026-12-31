@@ -1,5 +1,5 @@
 -- The cards and notes that open a driver's page say a fare, as a row of the driver list does: "Skip the bird" beside the flight map,
--- the note that a favourite drives, and a pin of the world map in WarlockExpress's window. A fare that changed since is said
+-- the note that a favourite drives, and a pin of the world map in Wuber2.0's window. A fare that changed since is said
 -- first, and no quick click on Request asks at it (UI.Rider.Cards, Acts.open). The map beside Ride home and Explore: price_seen_test.lua.
 -- Loaded by tests/run.lua.
 local T = ...

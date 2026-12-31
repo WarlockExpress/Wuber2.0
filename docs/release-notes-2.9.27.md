@@ -1,14 +1,14 @@
-# WarlockExpress 2.9.27 (CurseForge changelog box)
+# Wuber2.0 2.9.27 (CurseForge changelog box)
 
 Paste everything below the line into the CurseForge changelog box for version 2.9.27.
 
 ---
 
-# WarlockExpress 2.9.27
+# Wuber2.0 2.9.27
 
 ### Fixes
-- The trade opens sooner: about one second after your rider lands. If their screen is still loading, WarlockExpress tries again by itself two seconds later.
+- The trade opens sooner: about one second after your rider lands. If their screen is still loading, Wuber2.0 tries again by itself two seconds later.
 - Drivers in quieter places could be missing from the map. They get their pin now.
 - Drivers now see their own pin on the game's map while they are open.
 
-More guides and details are on [wuber.io](https://wuber.io/) · [Get WarlockExpress on CurseForge](https://www.curseforge.com/wow/addons/wuber)
+More guides and details are on [wuber.io](https://wuber.io/) · [Get Wuber2.0 on CurseForge](https://www.curseforge.com/wow/addons/wuber)

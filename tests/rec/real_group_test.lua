@@ -19,7 +19,7 @@ local function arrived(opts)
 	d.W.Drive.SetOpt("autoTrade", false) -- (d4 x4) the summon now counts as ours, so the driver would open the trade 3 s after landing: this test is about the group exit
 	r.W.RequestRide("anita lift")
 	w:advance(1)
-	w:advance(3) -- (WarlockExpress's engine takes the rider and invites by itself)
+	w:advance(3) -- (Wuber2.0's engine takes the rider and invites by itself)
 	r.W.UI.Toggle(true)
 	w:advance(2.5)
 	r:clickText("Accept invite")
@@ -50,7 +50,7 @@ end
 -- follows the 18 of 20.)
 local function exitShape(rec, line)
 	local names = rec.names()
-	-- (REC 22 Nov, WExpressRec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires between it and the roster update
+	-- (REC 22 Nov, Wuber2Rec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires between it and the roster update
 	eq(names, 'GROUP_LEFT(1,<->) CHANNEL_UI_UPDATE GROUP_ROSTER_UPDATE CANCEL_SUMMON', line)
 	local gru, cancel = rec.find("GROUP_ROSTER_UPDATE"), rec.find("CANCEL_SUMMON")
 	local dt = cancel[2] - gru[2]
@@ -64,7 +64,7 @@ test("rec: real: removed from the group after an accepted summon: CANCEL_SUMMON 
 	w:uninvite(d, RIDER)
 	w:advance(1)
 	exitShape(rec, "removed")
-	eq(T.rideState(r), "arrived", "WarlockExpress leaves an arrived ride alone on CANCEL_SUMMON")
+	eq(T.rideState(r), "arrived", "Wuber2.0 leaves an arrived ride alone on CANCEL_SUMMON")
 	T.clean(w)
 end)
 

@@ -1,5 +1,5 @@
 -- 2.9.24: the hidden channel carries players of other realm types, whom no whisper of mine reaches. They stood in the list of a player
--- whose own type WarlockExpress did not know, and every Mage of theirs did (a Mage's word named no type at all).
+-- whose own type Wuber2.0 did not know, and every Mage of theirs did (a Mage's word named no type at all).
 -- What must hold: they go by themselves, with nothing to answer; nobody who can be reached goes.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -94,7 +94,7 @@ test("other worlds 2924: with my type not known, drivers who name one are checke
 	T.clean(w)
 end)
 
-test("other worlds 2924: Mages who name no type (every version before) are checked once while WarlockExpress is open", function()
+test("other worlds 2924: Mages who name no type (every version before) are checked once while Wuber2.0 is open", function()
 	local w, r = rider(7401, "EU-RP")
 	w:addBot("Near Mage", { faction = "Alliance" })
 	mage(w, r, "Far Mage")

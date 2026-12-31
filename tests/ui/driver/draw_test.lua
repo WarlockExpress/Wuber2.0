@@ -169,7 +169,7 @@ local function crewOf3()
 	return { { name = "Vex Shade", key = "vex shade", role = "lock", app = true, here = true, shards = 14 },
 		{ name = "Nyla Dusk", key = "nyla dusk", role = "lock", app = true, here = true, shards = 9 },
 		{ name = "Bea Jones", key = "bea jones", role = "helper", app = true, here = true },
-		-- not here, or no WarlockExpress (nobody sees their shards): not counted
+		-- not here, or no Wuber2.0 (nobody sees their shards): not counted
 		{ name = "Ivy Moss", key = "ivy moss", role = "lock", app = true, here = false, shards = 20 },
 		{ name = "Kai Ash", key = "kai ash", role = "lock", app = false, here = true } }
 end
@@ -245,7 +245,7 @@ test("ui.driver.draw: r18 unfolded layout - riders right under the buttons, crew
 	local D = W.Driver
 	ok(D.Wide("console"), "unfolded")
 	local v = D.ui.console
-	local frame = a.env.WExpressFrame
+	local frame = a.env.Wuber2Frame
 	-- no gap: the first rider's top is within 60 px of where the scroll (right under the buttons) starts
 	local first = v.rows[1]
 	ok(first and first:IsShown(), "the first rider is listed on the left")

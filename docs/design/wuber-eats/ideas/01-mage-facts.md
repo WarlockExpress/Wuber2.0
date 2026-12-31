@@ -1,6 +1,6 @@
 # L1: What a Mage Can Really Make (WoW Forever, Interface 16001)
 
-Fact sheet for Express Eats covering every Mage conjure spell, item rules, class/pet needs, the water ladder, and client/addon boundaries on WoW Forever (Interface 16001, Classic/TBC-era client).
+Fact sheet for Wuber2.0 Eats covering every Mage conjure spell, item rules, class/pet needs, the water ladder, and client/addon boundaries on WoW Forever (Interface 16001, Classic/TBC-era client).
 
 > **Note on WoW Forever (16001) vs. Classic/TBC:** Interface 16001 runs on a modernised Classic/TBC-era client. Classic Era (1–60) spells are standard; TBC (65–70) ranks and `Ritual of Refreshment` exist in TBC-era data, but whether WoW Forever enables level 61–70 content or customizes conjured yields is marked `UNVERIFIED` until confirmed in the live client.
 
@@ -123,6 +123,6 @@ Cast time: **3.0 sec**. Stack size: **1 (Unique per gem name)**. Tradeable: **No
 | Casting Conjure Water / Food / Gems | **No** | `CastSpellByID` and `CastSpellByName` are protected; only executable via `SECURE_ACTIONS.spell` / `SECURE_ACTIONS.macro` on a real hardware click of a secure button created out of combat | Blizzard UI source: Interface/AddOns/Blizzard_FrameXML/SecureTemplates.lua:396-405 |
 | Casting from Spellbook | **No** | `C_SpellBook.CastSpellBookItem` requires untainted execution (`SecretArguments = "AllowedWhenUntainted"`) | Blizzard UI source: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua:21-31 |
 | Running macros / `/target` / chat | **No** | `SECURE_ACTIONS.macro` requires a real hardware click; no `SendChatMessage` from addon code | Blizzard UI source: Interface/AddOns/Blizzard_FrameXML/SecureTemplates.lua:450 |
-| Putting gold in the trade window | **No (Forbidden)** | `C_TradeInfo.SetTradeMoney`, `AddTradeMoney`, and `PickupTradeMoney` have `HasRestrictions = true`, and WarlockExpress explicitly forbids `C_TradeInfo.SetTradeMoney` — the player must type the gold amount | Blizzard UI source: Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeInfoDocumentation.lua:10-38 |
+| Putting gold in the trade window | **No (Forbidden)** | `C_TradeInfo.SetTradeMoney`, `AddTradeMoney`, and `PickupTradeMoney` have `HasRestrictions = true`, and Wuber2.0 explicitly forbids `C_TradeInfo.SetTradeMoney` — the player must type the gold amount | Blizzard UI source: Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeInfoDocumentation.lua:10-38 |
 | Accepting a trade | **No** | Trade-accept happens only on a real hardware click; never one-click automated payment | Repo doc: CODE-RULES.md:20-23 |
-| Sending/attaching mail or COD | **No (WarlockExpress rule)** | `SetSendMailMoney`, `SetSendMailCOD`, `SendMail`, `ClickSendMailItemButton` are forbidden in WarlockExpress | Repo doc: tools/forbidden.lua:49-56 |
+| Sending/attaching mail or COD | **No (Wuber2.0 rule)** | `SetSendMailMoney`, `SetSendMailCOD`, `SendMail`, `ClickSendMailItemButton` are forbidden in Wuber2.0 | Repo doc: tools/forbidden.lua:49-56 |

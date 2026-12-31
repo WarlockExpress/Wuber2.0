@@ -1,4 +1,4 @@
--- 20261220-104437-H-WarlockExpress-Net-RingTurn-lua
+-- 20261220-104437-H-Wuber2-Net-RingTurn-lua
 local T = ...
 local test, ok = T.test, T.ok
 local TESTCHAR = T.TESTCHAR

@@ -17,10 +17,10 @@ end
 
 -- log in with the coach marks done, spend a minute, then /reload (the saved data kept)
 local function reloaded(w)
-	local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true } } })
 	w:advance(60)
 	if r.alive then r:fire("PLAYER_LOGOUT") end
-	local saved = { WarlockExpress = rawget(r.env, "WExpressDB") }
+	local saved = { Wuber2 = rawget(r.env, "Wuber2DB") }
 	w:closeClient(r, false)
 	r.player.online = true
 	local r2 = w:addClient(T.TESTCHAR, { saved = saved, prepare = function(_, client) asReload(client) end })

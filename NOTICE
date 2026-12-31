@@ -1,8 +1,8 @@
-WarlockExpress
-Copyright (c) 2026 the WarlockExpress authors. Licensed under the GNU General Public License, version 3 only
-(SPDX: GPL-3.0-only). The full text is in LICENSE; the release zip carries a copy as WarlockExpress/LICENSE.
+Wuber2.0 (formerly WarlockExpress)
+Copyright (c) 2026 the Wuber2.0 authors. Licensed under the GNU General Public License, version 3 only
+(SPDX: GPL-3.0-only). The full text is in LICENSE; the release zip carries a copy as Wuber2/LICENSE.
 
-WarlockExpress is a modified version ("fork") of Wuber (https://github.com/WuberAddon/wuber, release 4.2.0,
+Wuber2.0 (released as WarlockExpress up to 0.0.2) is a modified version ("fork") of Wuber (https://github.com/WuberAddon/wuber, release 4.2.0,
 commit f4aa6ca0ac08060a9aef9475abd73c8d6741bc67), Copyright (c) 2026 Anita Lift, licensed GPL-3.0-only.
 As GPL-3.0 section 5 asks, here is what was changed, and when:
   2026-12-31 (WarlockExpress 0.0.1)
@@ -17,11 +17,16 @@ As GPL-3.0 section 5 asks, here is what was changed, and when:
     WarlockExpress's own (W.APP_VERSION).
   - Removed: the Wuber logo and brand art (brand/), the website (site/), the streamer kit and Wuber's CI and release
     workflows; new GitHub workflows in .github/workflows.
+  2026-12-31 (Wuber2.0 0.0.3)
+  - Renamed WarlockExpress to Wuber2.0: the addon folder (Wuber2), title, saved variables (Wuber2DB), global frame names
+    (Wuber2...), slash commands (/w2, /wuber2), key bindings, the backup channels (Wuber2AH, Wuber2BH, ... /
+    Wuber2AA, ...), the wordmark and badge art, and the words players see.
 
-WarlockExpress is released without any warranty; see the licence.
+Wuber2.0 is released without any warranty; see the licence.
 
-WarlockExpress is not made, endorsed or supported by the authors of Wuber. "Wuber" names the upstream project and the
-network WarlockExpress is compatible with; no Wuber logo or wordmark is included.
+Wuber2.0 is an independent fork. It is not made, endorsed or supported by the authors of Wuber, and it is not an
+official new version of Wuber. "Wuber" names the upstream project and the network Wuber2.0 is compatible with; no
+Wuber logo or wordmark is included.
 
 The upstream notice follows, unchanged except that the brand art it names (brand/) is not part of this repository.
 --------------------------------------------------------------------------------------------------------------------

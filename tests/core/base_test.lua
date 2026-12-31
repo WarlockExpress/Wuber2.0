@@ -9,7 +9,7 @@ local TESTCHAR, BOB, BEA, CAL = T.TESTCHAR, T.BOB, T.BEA, T.CAL
 local US = "CAMWOW US2 Realm 1 PvE"
 
 -- the fake lists: EU-PvE has riders Bob (with a realm) and Mia, drivers Cal and Mia (on both);
--- US-PvE has rider Bea and driver WarlockExpress
+-- US-PvE has rider Bea and driver Wuber2.0
 local function fake()
 	return {
 		riders = { ["EU-PvE"] = { "Bob Stone-CAMWOW EU5 Realm 5", "Mia Lift" }, ["US-PvE"] = { "Bea Jones" } },
@@ -62,8 +62,8 @@ test("Core.Base: Pioneers come from this ruleset's list (any spelling), a driver
 	local names = W.PioneerNames()
 	eq(list(names.drivers), "Cal; Mia", "drivers, short, sorted")
 	eq(list(names.riders), "Bob", "riders: Mia is credited once, as a driver")
-	-- WarlockExpress is a US driver: on an EU client that is somebody else
-	eq(W.PioneerKind(TESTCHAR), nil, "WarlockExpress's own character on an EU client: only the EU list counts, so not here")
+	-- Wuber2.0 is a US driver: on an EU client that is somebody else
+	eq(W.PioneerKind(TESTCHAR), nil, "Wuber2.0's own character on an EU client: only the EU list counts, so not here")
 	eq(W.IsPioneer(TESTCHAR, "driver"), false, "nor as a driver")
 	W.PIONEERS = shipped
 	eq(W.PioneerKind("Mia Lift"), nil, "the shipped lists back")
@@ -79,9 +79,9 @@ test("Core.Base: on a US client only the US list counts; with no ruleset only my
 	local shipped = W.PIONEERS
 	W.PIONEERS = fake()
 	eq(W.PioneerKind(BEA), "rider", "me, on my ruleset's list")
-	eq(W.PioneerKind(TESTCHAR), "driver", "WarlockExpress, a US driver")
+	eq(W.PioneerKind(TESTCHAR), "driver", "Wuber2.0, a US driver")
 	eq(W.PioneerKind("Mia Lift"), nil, "an EU name: somebody else here")
-	eq(list(W.PioneerNames().drivers), "WarlockExpress")
+	eq(list(W.PioneerNames().drivers), "Wuber2")
 	eq(list(W.PioneerNames().riders), "Bea")
 	r.realm = "Somewhere Odd"
 	eq(W.Ruleset(), nil, "a realm name that names no ruleset")
@@ -94,7 +94,7 @@ end)
 
 test("Core.Base: saved data or a network field claiming Pioneer gives nothing; only the shipped list does", function()
 	local w = T.newWorld()
-	local saved = { WExpressDB = { PIONEERS = { riders = { ["EU-PvE"] = { TESTCHAR } }, drivers = { ["EU-PvE"] = { TESTCHAR } } },
+	local saved = { Wuber2DB = { PIONEERS = { riders = { ["EU-PvE"] = { TESTCHAR } }, drivers = { ["EU-PvE"] = { TESTCHAR } } },
 		pioneer = true, pioneers = { [TESTCHAR:lower()] = "driver" } } }
 	local r = T.rider(w, TESTCHAR, { saved = saved })
 	T.settle(w)

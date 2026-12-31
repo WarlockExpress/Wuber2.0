@@ -1,4 +1,4 @@
--- Tests for 2.6.5: what WarlockExpress does when the game refuses our sends to the hidden channel.
+-- Tests for 2.6.5: what Wuber2.0 does when the game refuses our sends to the hidden channel.
 -- Real traffic (11 Dec 2026): a driver's every channel message was answered "not in that channel" (result 7) for the
 -- rest of the session, 109 in a row, while the game's own list still showed the channel (so nothing noticed). Two refused
 -- sends in a row give the channel up: left once, then one quiet join after 10 min, 30 min, then hourly, and the find log
@@ -92,7 +92,7 @@ test("channel 2.6.5: sends refused with 'not in that channel' -> given up after 
 	ok(member(w, d), "in the channel to start with")
 	local before = entry(d)
 	ok(ghostChannel(w, d), "the server drops her from the channel; the game's list still shows it")
-	eq(d.W.ChannelIndex(), before.index, "WarlockExpress still sees a channel number")
+	eq(d.W.ChannelIndex(), before.index, "Wuber2.0 still sees a channel number")
 	local left0 = d.leftChannels or 0
 	local mark = #w.addonLog
 	w:advance(400)

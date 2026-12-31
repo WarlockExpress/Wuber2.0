@@ -1,15 +1,15 @@
--- tests/lib/scenecount.lua: what WarlockExpress DOES in one scene of the fake game, as counts (A4 of the testing review).
+-- tests/lib/scenecount.lua: what Wuber2.0 DOES in one scene of the fake game, as counts (A4 of the testing review).
 --   local SC = dofile(T.dir .. "/lib/scenecount.lua")(H)
 --   local watch = SC.watch(client)        -- counts this client's output from now on
 --   ... play the scene (w:advance, w:chatFrom, w:summon) ...
 --   local n = watch:counts()              -- { chat, sound, alert, raid, auto }
 --   SC.over(n, budget)                    -- -> list of "name: 7 over 5" lines (empty = inside the budget)
 --   SC.mode()                             -- "warn" or "fail" for TIMES only (WUBER_TIME_BUDGETS; CI is always "warn")
--- chat    lines WarlockExpress put into the client's chat window (other players' chat is not counted: the fake game does not print it)
+-- chat    lines Wuber2.0 put into the client's chat window (other players' chat is not counted: the fake game does not print it)
 -- sound   PlaySound / PlaySoundFile calls
 -- alert   lines on the red error frame (UIErrorsFrame) and popups opened
 -- raid    raid-warning lines (RaidNotice_AddMessage calls, the raid-warning sound)
--- auto    things WarlockExpress did without a click: addon messages sent, rule violations the fake game logged
+-- auto    things Wuber2.0 did without a click: addon messages sent, rule violations the fake game logged
 -- Counts are exact in the fake game, so they gate. Wall time is not: it is measured and only warns.
 return function(H)
 local SC = {}

@@ -1,15 +1,15 @@
--- Tests for 2.6.3 fix step 06: lab/WExpressLab/NetWatch.lua
+-- Tests for 2.6.3 fix step 06: lab/Wuber2Lab/NetWatch.lua
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup(opts)
 	opts = opts or {}
 	local w = newWorld({})
-	local addons = opts.addons or { "WarlockExpress", "WExpressLab" }
+	local addons = opts.addons or { "Wuber2", "Wuber2Lab" }
 	local c = w:addClient(opts.name or "Anita Lift", {
 		spot = opts.spot or "Orgrimmar",
 		class = opts.class or "WARLOCK",
@@ -22,16 +22,16 @@ local function setup(opts)
 	})
 	settle(w)
 	if not opts.noPassive then
-		c.ns.WExpressLab.GameFacts.StartPassive(true)
+		c.ns.Wuber2Lab.GameFacts.StartPassive(true)
 	end
 	return w, c, function() clean(w) end
 end
 
--- (17 Dec 2026, lab/WExpressLab/ChanGuard.lua) a roster read or a join of the Lab is a channel test: on the live game it runs only after /lab chantests on
-local function chanTestsOn(c) c.env.WExpressLabChanGuard.setSwitch(true) end
+-- (17 Dec 2026, lab/Wuber2Lab/ChanGuard.lua) a roster read or a join of the Lab is a channel test: on the live game it runs only after /lab chantests on
+local function chanTestsOn(c) c.env.Wuber2LabChanGuard.setSwitch(true) end
 
 local function lines(c, kind, part)
-	local db = c.env.WExpressLabDB
+	local db = c.env.Wuber2LabDB
 	local ch = db and db.chars and db.chars[c.player.name]
 	local out = {}
 	for _, l in ipairs(ch and ch.lines or {}) do
@@ -44,7 +44,7 @@ local function lines(c, kind, part)
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -63,8 +63,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WExpressLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WExpressLabFactsPanel, label)
+	c.ns.Wuber2Lab.GameFacts.Open()
+	local b = findButtonIn(c.env.Wuber2LabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -102,7 +102,7 @@ end)
 
 test("lab 263fix netwatch: 60s ticker logs only on flag change and LeaveChannelByName logs rejoin", function()
 	local w, c, done = setup()
-	c.ns.WarlockExpress.net.rejoined = true
+	c.ns.Wuber2.net.rejoined = true
 	setChannelList(c, 6, "WuberNet", true)
 	c:fire("CHAT_MSG_CHANNEL_NOTICE", "NOT_ALLOWED_IN_CHANNEL", "", "", "6. WuberNet", "", "", 0, 6, "WuberNet")
 	local atStart = #lines(c, "chan", "WuberNet index=")
@@ -113,9 +113,9 @@ test("lab 263fix netwatch: 60s ticker logs only on flag change and LeaveChannelB
 	w:advance(65)
 	eq(#lines(c, "chan", "WuberNet index=6 off=false"), 1, "changed flag writes one line within a minute")
 
-	-- (the NOT_ALLOWED_IN_CHANNEL above makes WarlockExpress itself leave and join WuberNet again, Net.Base joinRefused: that
+	-- (the NOT_ALLOWED_IN_CHANNEL above makes Wuber2.0 itself leave and join WuberNet again, Net.Base joinRefused: that
 	-- leave of OUR channel is logged by the hook, so only the lines added from here on are the other channel's)
-	eq(#lines(c, "chan", "WuberNet rejoin: left, off-before=true why=refused"), 1, "WarlockExpress's own repair of the refused join is logged, once, with why")
+	eq(#lines(c, "chan", "WuberNet rejoin: left, off-before=true why=refused"), 1, "Wuber2.0's own repair of the refused join is logged, once, with why")
 	eq(#lines(c, "chan", "rejoin: left"), 1, "one rejoin line for that repair") -- (2.6.5: the refused-sends repair shares it, no second line)
 	local leftBefore = #lines(c, "chan", "rejoin: left")
 	c.env.LeaveChannelByName("General")
@@ -141,7 +141,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 	}
 	for _, cs in ipairs(cases) do
 		local w, c, done = setup()
-		local W = c.ns.WarlockExpress
+		local W = c.ns.Wuber2
 		local t = c.env.GetTime()
 		W.net.rejoined = false
 		W.InCombat = function() return false end
@@ -149,7 +149,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 		W.fallback.pingAt = t + 1
 		W.fallback.rejoinAt = nil
 		W.fallback.chanOthersAt = nil
-		if cs.name == "not a rider" then c.ns.WarlockExpress.Drive.SetOpen(true) else cs.prep(W, t) end
+		if cs.name == "not a rider" then c.ns.Wuber2.Drive.SetOpen(true) else cs.prep(W, t) end
 		setChannelList(c, 6, "WuberNet", true)
 		c:fire("CHAT_MSG_CHANNEL_NOTICE", "NOT_ALLOWED_IN_CHANNEL", "", "", "6. WuberNet", "", "", 0, 6, "WuberNet")
 		eq(#lines(c, "chan", "rejoin-watch joined"), 1, cs.name .. ": joined line written")
@@ -163,7 +163,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 	-- All true -> rule (b) true
 	do
 		local w, c, done = setup()
-		local W = c.ns.WarlockExpress
+		local W = c.ns.Wuber2
 		local t = c.env.GetTime()
 		W.net.rejoined = false
 		W.DriverBeacon = function() return nil end
@@ -185,12 +185,12 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 		done()
 	end
 
-	-- No WarlockExpress -> no line and no fault
+	-- No Wuber2.0 -> no line and no fault
 	do
-		local w, c, done = setup({ addons = { "WExpressLab" }, allowMissing = true })
+		local w, c, done = setup({ addons = { "Wuber2Lab" }, allowMissing = true })
 		w:advance(90)
-		eq(#lines(c, "chan", "rejoin-watch"), 0, "no WarlockExpress: no rejoin-watch line")
-		eq(#lines(c, "laberr"), 0, "no WarlockExpress: no lab fault")
+		eq(#lines(c, "chan", "rejoin-watch"), 0, "no Wuber2.0: no rejoin-watch line")
+		eq(#lines(c, "laberr"), 0, "no Wuber2.0: no lab fault")
 		done()
 	end
 end)
@@ -222,9 +222,9 @@ test("lab 263fix netwatch: member count once a minute when off=false, skipped wh
 	done2()
 end)
 
-test("lab 263fix netwatch: counter lines every 5 min and at logout, with and without results and WarlockExpress", function()
+test("lab 263fix netwatch: counter lines every 5 min and at logout, with and without results and Wuber2.0", function()
 	local w, c, done = setup()
-	local W = c.ns.WarlockExpress
+	local W = c.ns.Wuber2
 	W.net.sent = 17
 	W.net.results = { WHISPER = { ["0"] = 12, ["3"] = 2 }, CHANNEL = { ["0"] = 5 } }
 	w:advance(305)
@@ -242,16 +242,16 @@ test("lab 263fix netwatch: counter lines every 5 min and at logout, with and wit
 	ok(#f >= 1, "NETWATCH fact recorded")
 	done()
 
-	local w2, c2, done2 = setup({ addons = { "WExpressLab" }, allowMissing = true })
+	local w2, c2, done2 = setup({ addons = { "Wuber2Lab" }, allowMissing = true })
 	w2:advance(305)
-	eq(#lines(c2, "net", "no WarlockExpress"), 1, "no WarlockExpress logs no WarlockExpress")
-	eq(#lines(c2, "laberr"), 0, "no WarlockExpress logs no lab fault")
+	eq(#lines(c2, "net", "no Wuber2.0"), 1, "no Wuber2.0 logs no Wuber2.0")
+	eq(#lines(c2, "laberr"), 0, "no Wuber2.0 logs no lab fault")
 	done2()
 end)
 
 test("lab 263fix netwatch: push line counts 330s riders and 60s D whispers, ignores community channel", function()
 	local w, c, done = setup()
-	local W = c.ns.WarlockExpress
+	local W = c.ns.Wuber2
 	local t = c.env.GetTime()
 	setChannelList(c, 6, "WuberNet", false)
 	W.fallback.riders = {
@@ -324,7 +324,7 @@ test("lab 263fix netwatch: hooks preserve arguments and return values", function
 			end
 		end,
 	})
-	c.ns.WExpressLab.GameFacts.StartPassive(true)
+	c.ns.Wuber2Lab.GameFacts.StartPassive(true)
 	local r1, r2 = c.env.C_ChatInfo.SendAddonMessage("FGI", "payload", "WHISPER", "Bob")
 	eq(seenArgs[1], "FGI", "SendAddonMessage arg1 preserved")
 	eq(seenArgs[4], "Bob", "SendAddonMessage arg4 preserved")
@@ -347,7 +347,7 @@ test("lab 263fix netwatch: realm, normalized realm, restricted flag, active flag
 		end,
 	})
 	setChannelList(c, 6, "WuberNet", true)
-	c.ns.WExpressLab.GameFacts.StartPassive(true)
+	c.ns.Wuber2Lab.GameFacts.StartPassive(true)
 	eq(#lines(c, "chan", "realm=Test Realm normalized=TestRealm restricted=true"), 1, "logs realm, normalized realm, and restricted")
 
 	c:fire("CHAT_MSG_CHANNEL_NOTICE", "NOT_ALLOWED_IN_CHANNEL", "", "", "6. WuberNet", "", "", 0, 6, "WuberNet")
@@ -367,7 +367,7 @@ test("lab 263fix netwatch: realm, normalized realm, restricted flag, active flag
 			env.GetChannelDisplayInfo = nil
 		end,
 	})
-	c2.ns.WExpressLab.GameFacts.StartPassive(true)
+	c2.ns.Wuber2Lab.GameFacts.StartPassive(true)
 	eq(#lines(c2, "chan", "normalized=none restricted=none"), 1, "missing realm/restricted APIs handled nil-safely")
 	eq(#lines(c2, "laberr"), 0, "no laberr when optional APIs are missing")
 	done2()
@@ -386,14 +386,14 @@ test("lab 263fix netwatch: probe button joins on 1st press, sends on 2nd, handle
 		if e.prefix == "WLABN" then sentWlabn = sentWlabn + 1 end
 	end
 	eq(sentWlabn, 0, "no WLABN sent in 10 min without press")
-	eq(c.env.GetChannelName("WExpressLabNet"), 0, "WExpressLabNet not joined without press")
+	eq(c.env.GetChannelName("Wuber2LabNet"), 0, "Wuber2LabNet not joined without press")
 
-	-- First press: joins WExpressLabNet, sends nothing
+	-- First press: joins Wuber2LabNet, sends nothing
 	c:clickOn(btn)
 	w:advance(3.5)
-	local idx = c.env.GetChannelName("WExpressLabNet")
-	ok(idx > 0, "first press joined WExpressLabNet")
-	eq(#lines(c, "chan", "probe joined WExpressLabNet"), 1, "probe joined line written")
+	local idx = c.env.GetChannelName("Wuber2LabNet")
+	ok(idx > 0, "first press joined Wuber2LabNet")
+	eq(#lines(c, "chan", "probe joined Wuber2LabNet"), 1, "probe joined line written")
 
 	-- Second press: sends one WLABN message on CHANNEL at idx
 	c:clickOn(btn)
@@ -408,7 +408,7 @@ test("lab 263fix netwatch: probe button joins on 1st press, sends on 2nd, handle
 	eq(#lines(c, "chan", "probe echo="), 1, "15s later probe echo line written")
 	done()
 
-	-- Refused join (index 0): second press writes probe not in WExpressLabNet and sends nothing
+	-- Refused join (index 0): second press writes probe not in Wuber2LabNet and sends nothing
 	local w2, c2, done2 = setup()
 	chanTestsOn(c2)
 	local btn2 = findPanelButton(c2, "Channel probe")
@@ -417,7 +417,7 @@ test("lab 263fix netwatch: probe button joins on 1st press, sends on 2nd, handle
 	c2:clickOn(btn2)
 	w2:advance(3.5)
 	c2:clickOn(btn2)
-	eq(#lines(c2, "chan", "probe not in WExpressLabNet"), 1, "refused join second press writes probe not in WExpressLabNet")
+	eq(#lines(c2, "chan", "probe not in Wuber2LabNet"), 1, "refused join second press writes probe not in Wuber2LabNet")
 	local sent2 = 0
 	for _, e in ipairs(w2.addonLog or {}) do
 		if e.prefix == "WLABN" then sent2 = sent2 + 1 end

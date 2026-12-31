@@ -20,7 +20,7 @@ local function drive()
 	w:advance(1.5)
 	local v = W.Driver.ui.console
 	local function whole(when)
-		for _, p in ipairs({ { "the big button", v.slot, d.env.WExpressDriveButton }, { "the advert button", v.advert, d.env.WExpressAdvertButton } }) do
+		for _, p in ipairs({ { "the big button", v.slot, d.env.Wuber2DriveButton }, { "the advert button", v.advert, d.env.Wuber2AdvertButton } }) do
 			local all, got = O.reach(d, p[2], p[3])
 			ok(all > 0 and got == all, when .. ": " .. p[1] .. " takes the click at " .. got .. " of " .. all .. " points")
 		end
@@ -137,7 +137,7 @@ test("clicks decor: in every theme each point of Request reaches the invisible b
 		Th.SetTheme(id)
 		w:advance(1.2)
 		eq(Th.current or c.W.db.theme or id, id, "the theme is on")
-		local all, got = O.reach(c, c.W.UI.state.screens.confirm.request, c.env.WExpressRequestButton)
+		local all, got = O.reach(c, c.W.UI.state.screens.confirm.request, c.env.Wuber2RequestButton)
 		ok(all == O.ALL and got == O.ALL, id .. ": Request takes the click at " .. got .. " of " .. all .. " points")
 		local f = O.faults(c)
 		ok(#f == 0, id .. ": " .. table.concat(f, "; "))
@@ -177,11 +177,11 @@ test("clicks rows: two drivers in the list: a row opens its own driver's card, o
 		w:advance(1)
 		local over = O.faults(r)
 		ok(#over == 0, "the list: " .. table.concat(over, "; "))
-		ok(not r.env.WExpressRequestButton:IsShown(), "no invisible Request button lies on the list")
+		ok(not r.env.Wuber2RequestButton:IsShown(), "no invisible Request button lies on the list")
 		r:clickOn(card)
 		w:advance(1.5)
 		eq(r.W.UI.state.confirmKey, key, "the row's own driver's card")
-		local all, got = O.reach(r, r.W.UI.state.screens.confirm.request, r.env.WExpressRequestButton)
+		local all, got = O.reach(r, r.W.UI.state.screens.confirm.request, r.env.Wuber2RequestButton)
 		ok(all == O.ALL and got == O.ALL, "Request takes the click all over (" .. got .. " of " .. all .. ")")
 		r:clickOn(r.W.UI.state.screens.confirm.request)
 		w:advance(1)

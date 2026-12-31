@@ -1,14 +1,14 @@
--- Guard tests for WarlockExpress/Net/Community.lua lines unprotected on origin/main.
+-- Guard tests for Wuber2/Net/Community.lua lines unprotected on origin/main.
 -- Each test guards one line that no other test noticed when it was broken.
 local T = ...
 local test, eq = T.test, T.eq
 local H = T.H
 local TESTCHAR, ANITA = T.TESTCHAR, T.ANITA
 
--- guards WarlockExpress/Net/Community.lua:89 (drop statement: non-string club or channel name crashes lowerTrim instead of being ignored)
+-- guards Wuber2/Net/Community.lua:89 (drop statement: non-string club or channel name crashes lowerTrim instead of being ignored)
 test("mutation b4 community: non-string club or channel name is ignored without error", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "WarlockExpress", members = { [ANITA] = 1, [TESTCHAR] = 4 } })
+	w:addClub({ id = 77, name = "Wuber2", members = { [ANITA] = 1, [TESTCHAR] = 4 } })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE" })
 	T.settle(w, 25)
 	eq(r.W.IsCommunityChannel(0, 123), false, "non-string channel name returns false without error")
@@ -19,7 +19,7 @@ test("mutation b4 community: non-string club or channel name is ignored without 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Net/Community.lua:102 (swap or->and: non-table GetSubscribedClubs return crashes findClub)
+-- guards Wuber2/Net/Community.lua:102 (swap or->and: non-table GetSubscribedClubs return crashes findClub)
 test("mutation b4 community: non-table GetSubscribedClubs result is treated as not a member", function()
 	local w = H.NewWorld({ clubs = true })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE" })
@@ -30,10 +30,10 @@ test("mutation b4 community: non-table GetSubscribedClubs result is treated as n
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Net/Community.lua:155 (swap or->and: nil channel name still calls GetChannelName)
+-- guards Wuber2/Net/Community.lua:155 (swap or->and: nil channel name still calls GetChannelName)
 test("mutation b4 community: club with no stream does not query GetChannelName with nil", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "WarlockExpress", streams = {}, members = { [TESTCHAR] = 4 } })
+	w:addClub({ id = 77, name = "Wuber2", streams = {}, members = { [TESTCHAR] = 4 } })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE" })
 	T.settle(w, 25)
 	local nilCalls = 0
@@ -47,10 +47,10 @@ test("mutation b4 community: club with no stream does not query GetChannelName w
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Net/Community.lua:178 (return -> nil: IsCommunityChannel returns nil instead of boolean on name match)
+-- guards Wuber2/Net/Community.lua:178 (return -> nil: IsCommunityChannel returns nil instead of boolean on name match)
 test("mutation b4 community: IsCommunityChannel returns boolean by channel name when index is unknown", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "WarlockExpress", members = { [TESTCHAR] = 4 } })
+	w:addClub({ id = 77, name = "Wuber2", members = { [TESTCHAR] = 4 } })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE" })
 	T.settle(w, 25)
 	eq(r.W.IsCommunityChannel(0, "  community:77:1  "), true, "matches community channel name case-insensitively")

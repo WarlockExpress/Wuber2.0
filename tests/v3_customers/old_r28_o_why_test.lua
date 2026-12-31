@@ -31,7 +31,7 @@ local function customersPane()
 end
 local function invitePill(a)
 	for _, f in ipairs(a.frames) do
-		if f.label and f.label.GetText and f.label:GetText() == "Invite to WarlockExpress" and H.visible(f) then return f end
+		if f.label and f.label.GetText and f.label:GetText() == "Invite to Wuber2.0" and H.visible(f) then return f end
 	end
 	return nil
 end
@@ -40,7 +40,7 @@ local function repaint(w, W)
 	w:advance(1)
 end
 
-test("r28 REC-01: /wx why says why the Customers pane has no Invite to WarlockExpress pill, rule by rule", function()
+test("r28 REC-01: /w2 why says why the Customers pane has no Invite to Wuber2.0 pill, rule by rule", function()
 	local w, a, W, DR, dan = customersPane()
 	local Cust = W.Mod("UI.Driver.Customers")
 	ok(type(Cust.WhyInvite) == "function", "UI.Driver.Customers.WhyInvite")
@@ -53,40 +53,40 @@ test("r28 REC-01: /wx why says why the Customers pane has no Invite to WarlockEx
 		ok(not invitePill(a), "no pill: " .. what)
 		eq(Cust.WhyInvite(), line, what)
 	end
-	-- the Get WarlockExpress text cleans to nothing
+	-- the Get Wuber2.0 text cleans to nothing
 	W.db.drive.templates.getapp = "||"
-	hidden("empty text", "Invite to WarlockExpress: your whisper text is empty.")
+	hidden("empty text", "Invite to Wuber2.0: your whisper text is empty.")
 	W.db.drive.templates.getapp = nil
 	repaint(w, W)
 	ok(invitePill(a), "back with its text")
 	-- whispers off
 	local chat = DR.ChatMode
 	DR.ChatMode = function() return "off" end
-	hidden("whispers off", "Invite to WarlockExpress: whispers to customers are off.")
+	hidden("whispers off", "Invite to Wuber2.0: whispers to customers are off.")
 	DR.ChatMode = chat
 	-- raid mode
 	local mode = DR.ModeNow
 	DR.ModeNow = function() return "raid" end
-	hidden("raid", "Invite to WarlockExpress: not in raid mode.")
+	hidden("raid", "Invite to Wuber2.0: not in raid mode.")
 	DR.ModeNow = mode
-	-- already has WarlockExpress
+	-- already has Wuber2.0
 	local has = DR.HasWuber
 	DR.HasWuber = function() return "heard" end
-	hidden("has WarlockExpress", "Invite to WarlockExpress: this rider already has WarlockExpress.")
+	hidden("has Wuber2.0", "Invite to Wuber2.0: this rider already has Wuber2.0.")
 	DR.HasWuber = function() return "crew" end
-	hidden("crew", "Invite to WarlockExpress: this rider is one of your crew.")
+	hidden("crew", "Invite to Wuber2.0: this rider is one of your crew.")
 	DR.HasWuber = has
 	repaint(w, W)
 	ok(invitePill(a), "the pill once more")
 	-- sent today
 	DR.GetAppSent(dan)
-	hidden("sent today", "Invite to WarlockExpress: already sent today.")
+	hidden("sent today", "Invite to Wuber2.0: already sent today.")
 	-- a past customer, not in the queue
 	a:click(s.pool.list[2])
 	w:advance(1)
 	eq(s.picked, EVE, "Eve picked")
 	ok(not invitePill(a), "no pill for a past customer")
-	eq(Cust.WhyInvite(), "Invite to WarlockExpress: only for a rider in your queue now.", "not in the queue")
+	eq(Cust.WhyInvite(), "Invite to Wuber2.0: only for a rider in your queue now.", "not in the queue")
 	-- folded: no pane, nothing to say
 	W.UI.Fold.Toggle()
 	w:advance(2)

@@ -5,13 +5,13 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local MIA, BEA, SPOT = "Mia Frost", "Bea Jones", "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Mia (Mage runner, leader of an eight-player raid) sells summons; Bea (Warlock with WarlockExpress) starts summoning Dan.
+-- Mia (Mage runner, leader of an eight-player raid) sells summons; Bea (Warlock with Wuber2.0) starts summoning Dan.
 -- Mia then switches to raid summons and Bea's window closes before it says the summon ended.
 local function run(switch)
 	local w = T.newWorld()
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { WarlockExpress = { chars = { [key(MIA)] = {
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber2 = { chars = { [key(MIA)] = {
 		crew = { { name = BEA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = { chars = { [key(BEA)] = {
 		crew = { { name = MIA, role = "lock", app = true } }, captain = MIA, wizard = true } } } } })
 	local names = { MIA, BEA, "Dan Moss" }
 	w:addBot("Dan Moss", { spot = "Orgrimmar" })
@@ -30,7 +30,7 @@ local function run(switch)
 	w:advance(3)
 	local c = D.customers["dan moss"]
 	ok(c, "Dan is Mia's customer")
-	local b = bea.env.WExpressDriveButton
+	local b = bea.env.Wuber2DriveButton
 	ok(b and H.visible(b), "Bea's button is shown: " .. tostring(bea.W.Drive.Plan().title))
 	bea:click(b)
 	w:advance(2)
@@ -70,7 +70,7 @@ local DRU, LEA, CAL = "Dru Oak", "Lea Dorn", T.CAL or "Cal Brown"
 local RAIDSPOT = "Blackrock Mountain"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- the setup of tests/drive/raid_test.lua: a Druid assist runs raid summons, Cal (Warlock, WarlockExpress) summons
+-- the setup of tests/drive/raid_test.lua: a Druid assist runs raid summons, Cal (Warlock, Wuber2.0) summons
 local function raid()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })

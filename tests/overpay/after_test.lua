@@ -1,5 +1,5 @@
 -- UI.Overpay after the trade (version 3): the note and the chat line of the rider who paid far too much and of the driver whose window got the
--- gold, once a trade, gone by itself. And the chat line of a rider blocked by WarlockExpress itself for not paying. Loaded by tests/run.lua.
+-- gold, once a trade, gone by itself. And the chat line of a rider blocked by Wuber2.0 itself for not paying. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
@@ -31,7 +31,7 @@ local function trade(w, a, b, copper, cancel)
 	w:advance(4)
 end
 
--- a driver and a rider with WarlockExpress, the rider in the group (landed: at the driver's)
+-- a driver and a rider with Wuber2.0, the rider in the group (landed: at the driver's)
 local function both(order, landed, prepare)
 	local w = T.newWorld()
 	w.tradeOrder = order
@@ -63,7 +63,7 @@ local function both(order, landed, prepare)
 	return w, d, r, ride
 end
 
--- a driver alone and riders with no WarlockExpress, in the group
+-- a driver alone and riders with no Wuber2.0, in the group
 local function plain(names)
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -178,7 +178,7 @@ test("overpay after: a second trade once the fare is paid is a gift, not a slip 
 	T.clean(w)
 end)
 
-test("overpay after: a rider without WarlockExpress - the driver's note works alone", function()
+test("overpay after: a rider without Wuber2.0 - the driver's note works alone", function()
 	local w, d, DR = plain({ DAN })
 	trade(w, d, w:player(DAN), 850000)
 	eq(DR.customers[key(DAN)] and DR.customers[key(DAN)].paid, 850000, "control: counted")
@@ -225,7 +225,7 @@ test("overpay after: BALLER MODE and a chosen tip are what the rider meant to pa
 	trade(w, d, r, r.W.UI.PayTotal(ride))
 	eq(note(r), nil, "the rider") eq(note(d), nil, "the driver")
 	T.clean(w)
-	-- (half of the fare is paid: the rest and the 5g on top are 11 times what is left, and just what their WarlockExpress asked for)
+	-- (half of the fare is paid: the rest and the 5g on top are 11 times what is left, and just what their Wuber2.0 asked for)
 	w, d, r, ride = both(nil, true)
 	trade(w, d, r, 5000)
 	ok(r.W.SetBaller(true), "BALLER MODE")
@@ -269,7 +269,7 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	local ANA, BEA = "Ana Smith", "Bea Jones"
 	local w = H.NewWorld({})
 	local function member(name, other, captain)
-		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { WarlockExpress = { chars = { [key(name)] = {
+		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber2 = { chars = { [key(name)] = {
 			crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true } } } } })
 	end
 	local a, b = member(ANA, BEA, ""), member(BEA, ANA, ANA)
@@ -293,8 +293,8 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	T.clean(w)
 end)
 
-test("overpay after: WarlockExpress types, changes and presses nothing", function()
-	local f = assert(io.open(T.dir .. "/../WarlockExpress/UI/Overpay.lua", "rb"))
+test("overpay after: Wuber2.0 types, changes and presses nothing", function()
+	local f = assert(io.open(T.dir .. "/../Wuber2/UI/Overpay.lua", "rb"))
 	local code = f:read("*a"):gsub("%-%-[^\n]*", "")
 	f:close()
 	for _, name in ipairs({ "SetTradeMoney", "AcceptTrade", "CancelTrade", "CloseTrade", "MoneyInputFrame", "SendChatMessage", "%.Send%(" }) do
@@ -335,7 +335,7 @@ test("blocked for not paying: one line in the driver's own chat says who, how mu
 	eq(lines(a, BLOCKED), 1, "never again")
 	T.clean(w)
 end)
-test("blocked for not paying: no line when nobody was blocked by WarlockExpress itself", function()
+test("blocked for not paying: no line when nobody was blocked by Wuber2.0 itself", function()
 	local w, a, DR = unpaid({ autoBlock = false })
 	eq(DR.BlockEntry(key(DAN)), nil, "control: not blocked")
 	eq(lines(a, "blocked now"), 0)

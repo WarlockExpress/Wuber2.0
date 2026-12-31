@@ -39,8 +39,8 @@ test("rec: real: mapBlank: C_Map.GetBestMapForUnit and GetPlayerMapPosition give
 	T.clean(w2)
 end)
 
--- What WarlockExpress shows then: its self-test fails the same two items as in the game, and passes again when C_Map answers.
-test("rec: real: while C_Map is blank WarlockExpress's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
+-- What Wuber2.0 shows then: its self-test fails the same two items as in the game, and passes again when C_Map answers.
+test("rec: real: while C_Map is blank Wuber2.0's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
 	local w = T.newWorld()
 	local r = make(w, 10)
 	w:advance(5)

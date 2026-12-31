@@ -1,6 +1,6 @@
 -- 2.7.0: crew offers to a big crew that is mostly offline. Full names (crew alts often share a first name), one summary
--- line instead of one per name, the game's "No player named" line hidden for WarlockExpress's own crew whispers only, no whisper
--- to a member WarlockExpress already knows is offline, and the polite pace. Loaded by tests/run.lua with its helper table T.
+-- line instead of one per name, the game's "No player named" line hidden for Wuber2.0's own crew whispers only, no whisper
+-- to a member Wuber2.0 already knows is offline, and the polite pace. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -77,13 +77,13 @@ test("crew offers: many offline characters give one summary line", function()
 	T.clean(w)
 end)
 
-test("crew offers: the game's line stays for a whisper the player typed, and for a name WarlockExpress did not ask", function()
+test("crew offers: the game's line stays for a whisper the player typed, and for a name Wuber2.0 did not ask", function()
 	local w, ana, DR = setup()
 	ana:chatEvent("CHAT_MSG_SYSTEM", "No player named 'Moss Runner' is currently playing.")
 	eq(shownNotFound(ana), 1, "no offer sent: shown")
 	DR.OfferCrew("Moss Walker")
 	w:advance(1)
-	eq(shownNotFound(ana), 1, "WarlockExpress's own whisper: hidden")
+	eq(shownNotFound(ana), 1, "Wuber2.0's own whisper: hidden")
 	ana:chatEvent("CHAT_MSG_SYSTEM", "No player named 'Moss Walker' is currently playing.")
 	eq(shownNotFound(ana), 2, "a second line about that name is the player's own /w: shown")
 	DR.OfferCrew("Moss Jumper")
@@ -150,7 +150,7 @@ test("crew names: a crew character is named in full", function()
 	T.clean(w)
 end)
 
--- (2.9.5) A clicker taken with "Add anyway" who has WarlockExpress after all: one player, several windows, 20 s are over before the next
+-- (2.9.5) A clicker taken with "Add anyway" who has Wuber2.0 after all: one player, several windows, 20 s are over before the next
 -- window is reached. Their window's hello brings them the normal crew offer, once a session; only their own Yes counts.
 local function plainWorld(class, before)
 	local w = T.newWorld()
@@ -164,14 +164,14 @@ local function plainWorld(class, before)
 	ok(DR.OfferCrew(T.BEA), "setup: the driver offers")
 	w:advance(21)
 	ok(DR.AddPlainHelper(T.BEA), "setup: Add anyway")
-	eq(DR.CrewEntry(ana.W.Key(T.BEA)).app, false, "setup: a helper without WarlockExpress")
+	eq(DR.CrewEntry(ana.W.Key(T.BEA)).app, false, "setup: a helper without Wuber2.0")
 	return w, ana, bea, DR, ana.W.Key(T.BEA)
 end
 local function toBea(w) return #offersSent(w, T.ANA) end -- (every offer in these scenes is for her)
 local function lines(c) return #c.chatShown end
 
 for _, class in ipairs({ "MAGE", "WARLOCK" }) do
-	test("crew offers 2.9.5: Add anyway, then their WarlockExpress is heard: one quiet offer, and their Yes makes them a member (" .. class .. ")", function()
+	test("crew offers 2.9.5: Add anyway, then their Wuber2.0 is heard: one quiet offer, and their Yes makes them a member (" .. class .. ")", function()
 		local w, ana, bea, DR, k = plainWorld(class)
 		local before = toBea(w)
 		local shown = lines(ana)
@@ -251,7 +251,7 @@ test("crew offers 2.9.5: no offer by itself in raid summons, from a member, or t
 	T.clean(w)
 end)
 
-test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plain helper whose WarlockExpress is heard", function()
+test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plain helper whose Wuber2.0 is heard", function()
 	local w, ana, bea, DR, k = plainWorld("WARLOCK")
 	T.openDrive(ana)
 	ana.W.Driver.ShowScreen("crew")
@@ -269,7 +269,7 @@ test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plai
 	w:advance(3)
 	eq(row(), "Said no", "her answer")
 	DR.offers[k] = nil
-	ok(not tostring(row()):find("no WarlockExpress", 1, true), "never 'no WarlockExpress' while it is heard: " .. tostring(row()))
+	ok(not tostring(row()):find("no Wuber2.0", 1, true), "never 'no Wuber2.0' while it is heard: " .. tostring(row()))
 	DR.apps[k] = nil
 	local says = ana.W.Mod("UI.Driver.Wizard").plainState(k, T.BEA)
 	eq(says, nil, "not heard: the old words stay")

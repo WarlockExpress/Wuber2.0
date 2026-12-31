@@ -1,4 +1,4 @@
--- The minimap icon and WarlockExpress's window. The icon lay above the window (DIALOG over HIGH), so that a click on it still reached it when a
+-- The minimap icon and Wuber2.0's window. The icon lay above the window (DIALOG over HIGH), so that a click on it still reached it when a
 -- player had dragged the window over the minimap; but then it was drawn over the window's rows and cards as if it were a part of them.
 -- (3.0.0) It lies under the window, in the layer of every other button round the minimap: the window covers it whole or in part, its
 -- own x shuts the window there, and the icon can be clicked again as soon as it shows.
@@ -9,13 +9,13 @@ local function nm(f) return f and f.GetName and (f:GetName() or "unnamed") or to
 
 test("minimap icon: a window dragged over it covers it, every part of it, and is shut with its own x; where the icon shows, a click on it closes the window", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "WarlockExpress" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2" } })
 	w:advance(2)
 	local env = a.env
 	a.W.Drive.SetOpen(true)
 	a.W.UI.Show("drive")
 	w:advance(1)
-	local f, b = env.WExpressFrame, env.WExpressMinimapButton
+	local f, b = env.Wuber2Frame, env.Wuber2MinimapButton
 	ok(f and f:IsShown(), "the window is open while hosting")
 	-- away from the icon: the icon answers
 	local hit = a:clickOn(b)

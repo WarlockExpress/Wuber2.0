@@ -4,7 +4,7 @@
 # part <name>        one piece of work. Its branches: claude/300-<name> and claude/300-<name>-<anything>.
 #   does             what it is, for people
 #   owns  <path>     files only this part may change, add or delete. * = any name, ** = any depth. When two lines match a file the
-#                    more exact one wins, so "WarlockExpress/UI/Clickers.lua" beats "WarlockExpress/UI/**".
+#                    more exact one wins, so "Wuber2/UI/Clickers.lua" beats "Wuber2/UI/**".
 #   shares <path>    files it may change beside their owner, unless a more exact line gives them to one part
 #   sorts old-tests  may take away any old test, not only those about its own files
 #   branches <name>  more branch names that count as this part (* allowed)
@@ -21,204 +21,204 @@
 
 part riderparts
   does   Pieces the rider's screens share: dial, chips, watch bell
-  owns   WarlockExpress/UI/Rider/Booking.lua
+  owns   Wuber2/UI/Rider/Booking.lua
 
 part home
   does   Ride home: the first screen, its search and its map strip
-  owns   WarlockExpress/UI/Rider/Home.lua
-  owns   WarlockExpress/UI/Rider/HomeMap.lua
+  owns   Wuber2/UI/Rider/Home.lua
+  owns   Wuber2/UI/Rider/HomeMap.lua
   proof  tests/ui/share_test.lua
   proof  tests/attacks/*_test.lua
 
 part drivers
   does   The driver list: cards, sorting
-  owns   WarlockExpress/UI/Rider/Cards.lua
-  owns   WarlockExpress/UI/Rider/ListBar.lua
+  owns   Wuber2/UI/Rider/Cards.lua
+  owns   Wuber2/UI/Rider/ListBar.lua
 
 part done
   does   The screens after a ride: done, sorry, say thanks
-  owns   WarlockExpress/UI/Rider/Done.lua
+  owns   Wuber2/UI/Rider/Done.lua
   proof  tests/ui/share_test.lua
   proof  tests/attacks/*_test.lua
 
 part trips
   does   Trips and trophies
-  owns   WarlockExpress/UI/Rider/Trips.lua
-  owns   WarlockExpress/UI/Rider/Shelf.lua
+  owns   Wuber2/UI/Rider/Trips.lua
+  owns   Wuber2/UI/Rider/Shelf.lua
 
 part recap
   does   The monthly and the weekly recap
-  owns   WarlockExpress/UI/Rider/Wrapped.lua
-  owns   WarlockExpress/UI/Weekly.lua
+  owns   Wuber2/UI/Rider/Wrapped.lua
+  owns   Wuber2/UI/Weekly.lua
   proof  tests/ui/share_test.lua
   proof  tests/attacks/*_test.lua
 
 part world
   does   The world map in the wide window
-  owns   WarlockExpress/UI/Rider/WorldMap.lua
-  owns   WarlockExpress/UI/Rider/SeaRoute.lua
+  owns   Wuber2/UI/Rider/WorldMap.lua
+  owns   Wuber2/UI/Rider/SeaRoute.lua
 
 part maps
   does   The pins and routes on the game's own maps
-  owns   WarlockExpress/UI/Map/**
-  owns   WarlockExpress/UI/FlightPins.lua
+  owns   Wuber2/UI/Map/**
+  owns   Wuber2/UI/FlightPins.lua
 
 part explore
   does   Explore and Stowaways
-  owns   WarlockExpress/UI/Rider/FlightMap.lua
-  owns   WarlockExpress/UI/Stow/**
+  owns   Wuber2/UI/Rider/FlightMap.lua
+  owns   Wuber2/UI/Stow/**
 
 part eats
-  does   Express Eats: its card, offers and map (ordering and handing over are slots)
-  owns   WarlockExpress/UI/Eats/Card.lua
-  owns   WarlockExpress/UI/Eats/Offer.lua
-  owns   WarlockExpress/UI/Eats/Tracker.lua
+  does   Wuber2.0 Eats: its card, offers and map (ordering and handing over are slots)
+  owns   Wuber2/UI/Eats/Card.lua
+  owns   Wuber2/UI/Eats/Offer.lua
+  owns   Wuber2/UI/Eats/Tracker.lua
 
 # --- what comes up by itself
 
 part bird
   does   The flight, dock and next-stop card
-  owns   WarlockExpress/UI/Bird.lua
+  owns   Wuber2/UI/Bird.lua
 
 part inflight
   does   Offers in flight, Helper cards, copy box, Mage tip, realm question
-  owns   WarlockExpress/UI/InFlight.lua
+  owns   Wuber2/UI/InFlight.lua
 
 part toasts
   does   Toasts, the minimap button, the stream mark
-  owns   WarlockExpress/UI/Toasts.lua
-  owns   WarlockExpress/UI/Minimap.lua
-  owns   WarlockExpress/UI/StreamMark.lua
+  owns   Wuber2/UI/Toasts.lua
+  owns   Wuber2/UI/Minimap.lua
+  owns   Wuber2/UI/StreamMark.lua
 
 part cards
   does   First steps and tips
-  owns   WarlockExpress/UI/Coach.lua
-  owns   WarlockExpress/UI/Tips.lua
-  owns   WarlockExpress/UI/TipTexts.lua
+  owns   Wuber2/UI/Coach.lua
+  owns   Wuber2/UI/Tips.lua
+  owns   Wuber2/UI/TipTexts.lua
 
 part moments
   does   Big moments and what sets them off
-  owns   WarlockExpress/UI/Moments.lua
-  owns   WarlockExpress/FX/Moments.lua
+  owns   Wuber2/UI/Moments.lua
+  owns   Wuber2/FX/Moments.lua
 
 part commands
-  does   The /wx commands, report a bug, notes
-  owns   WarlockExpress/UI/Commands.lua
-  owns   WarlockExpress/UI/Bug.lua
-  owns   WarlockExpress/UI/Notes.lua
+  does   The /w2 commands, report a bug, notes
+  owns   Wuber2/UI/Commands.lua
+  owns   Wuber2/UI/Bug.lua
+  owns   Wuber2/UI/Notes.lua
 
 part plates
   does   Crowns and badges over heads
-  owns   WarlockExpress/FX/Nameplates.lua
-  owns   WarlockExpress/FX/Emblem.lua
+  owns   Wuber2/FX/Nameplates.lua
+  owns   Wuber2/FX/Emblem.lua
 
 # --- the driver's screens
 
 part queue
   does   The rows of the queue, and "can riders see you"
-  owns   WarlockExpress/UI/Driver/Rows.lua
-  owns   WarlockExpress/UI/Driver/Reach.lua
+  owns   Wuber2/UI/Driver/Rows.lua
+  owns   Wuber2/UI/Driver/Reach.lua
 
 part driveparts
   does   Gauge, open header, goal bar, welcome, first shift
-  owns   WarlockExpress/UI/Driver/Build.lua
+  owns   Wuber2/UI/Driver/Build.lua
 
 part consolebody
   does   The page body of Drive: notes, cards, queue, crew, side pane
-  owns   WarlockExpress/UI/Driver/Draw.lua
+  owns   Wuber2/UI/Driver/Draw.lua
 
 part earnings
   does   Earnings
-  owns   WarlockExpress/UI/Driver/Earnings.lua
+  owns   Wuber2/UI/Driver/Earnings.lua
 
 part customers
   does   The customer book
-  owns   WarlockExpress/UI/Driver/Customers.lua
+  owns   Wuber2/UI/Driver/Customers.lua
 
 part places
   does   Places right now, and what riders want
-  owns   WarlockExpress/UI/Driver/Demand.lua
+  owns   Wuber2/UI/Driver/Demand.lua
 
 part messages
   does   Messages and the Blocked list
-  owns   WarlockExpress/UI/Driver/Messages.lua
+  owns   Wuber2/UI/Driver/Messages.lua
 
 part crew
   does   The crew page and its wizard
-  owns   WarlockExpress/UI/Driver/Crew.lua
-  owns   WarlockExpress/UI/Driver/Wizard.lua
+  owns   Wuber2/UI/Driver/Crew.lua
+  owns   Wuber2/UI/Driver/Wizard.lua
   proof  tests/ui/share_test.lua
   proof  tests/attacks/*_test.lua
 
 part sheets
   does   The driver's sheets: price and place, summoners, row menu
-  owns   WarlockExpress/UI/Driver/Sheets.lua
+  owns   Wuber2/UI/Driver/Sheets.lua
   proof  tests/ui/share_test.lua
   proof  tests/attacks/*_test.lua
 
 part mini
   does   The floating mini console and the crew offer
-  owns   WarlockExpress/UI/Driver/Mini.lua
+  owns   Wuber2/UI/Driver/Mini.lua
 
 part decide
-  does   You Drive, You Decide, and the EXPRESS HOUR pop-up
-  owns   WarlockExpress/UI/Driver/Decide.lua
+  does   You Drive, You Decide, and the WUBER2.0 HOUR pop-up
+  owns   Wuber2/UI/Driver/Decide.lua
 
 part clickers
   does   What is left of the Clickers page: the share line, the question to stay, the count of clicks
-  owns   WarlockExpress/UI/Clickers.lua
+  owns   Wuber2/UI/Clickers.lua
 
 part findclickers
   does   Find clickers: the network part, the driver's page and "I can click"
-  owns   WarlockExpress/Net/Clickers.lua
-  owns   WarlockExpress/UI/Driver/FindClickers.lua
-  owns   WarlockExpress/UI/Driver/ICanClick.lua
+  owns   Wuber2/Net/Clickers.lua
+  owns   Wuber2/UI/Driver/FindClickers.lua
+  owns   Wuber2/UI/Driver/ICanClick.lua
   proof  tests/v3_find_clickers/*_test.lua
 
 part overpay
   does   Far too much gold in a trade: the card before it, the notes after it
-  owns   WarlockExpress/UI/Overpay.lua
+  owns   Wuber2/UI/Overpay.lua
 
 # --- Settings
 
 part setrows
   does   The parts Settings rows are made of; Riding, Map, Sound and About
-  owns   WarlockExpress/UI/Settings/Rows.lua
+  owns   Wuber2/UI/Settings/Rows.lua
 
 part setdriving
   does   The Driving rows
-  owns   WarlockExpress/UI/Settings/Pages.lua
+  owns   Wuber2/UI/Settings/Pages.lua
 
 part setshell
   does   The Settings page itself, its search and Help
-  owns   WarlockExpress/UI/Settings/Panel.lua
-  owns   WarlockExpress/UI/Settings/Find.lua
+  owns   Wuber2/UI/Settings/Panel.lua
+  owns   Wuber2/UI/Settings/Find.lua
 
 part look
   does   Settings > Look, and the first choice of a look
-  owns   WarlockExpress/UI/Settings/ThemePicker.lua
-  owns   WarlockExpress/UI/QuickSetup.lua
+  owns   Wuber2/UI/Settings/ThemePicker.lua
+  owns   Wuber2/UI/QuickSetup.lua
 
 # --- the slot line: every button that asks, spends or casts, one branch after another
 
 part slots
   does   Every button that asks, spends or casts, and the screens they sit on
-  owns   WarlockExpress/UI/Secure.lua
-  owns   WarlockExpress/UI/Share.lua
-  owns   WarlockExpress/UI/Rider/Ride.lua
-  owns   WarlockExpress/UI/Rider/Pay.lua
-  owns   WarlockExpress/UI/Rider/Confirm.lua
-  owns   WarlockExpress/UI/Rider/HeardRows.lua
-  owns   WarlockExpress/UI/Rider/ScrollHop.lua
-  owns   WarlockExpress/UI/Eats/Shop.lua
-  owns   WarlockExpress/UI/Eats/Console.lua
-  owns   WarlockExpress/UI/Eats/Handover.lua
-  owns   WarlockExpress/UI/Driver/State.lua
-  owns   WarlockExpress/UI/Driver/Console.lua
-  owns   WarlockExpress/UI/Driver/Raid.lua
-  owns   WarlockExpress/Drive/Button.lua
-  owns   WarlockExpress/Drive/Cast.lua
-  owns   WarlockExpress/Drive/Trade.lua
+  owns   Wuber2/UI/Secure.lua
+  owns   Wuber2/UI/Share.lua
+  owns   Wuber2/UI/Rider/Ride.lua
+  owns   Wuber2/UI/Rider/Pay.lua
+  owns   Wuber2/UI/Rider/Confirm.lua
+  owns   Wuber2/UI/Rider/HeardRows.lua
+  owns   Wuber2/UI/Rider/ScrollHop.lua
+  owns   Wuber2/UI/Eats/Shop.lua
+  owns   Wuber2/UI/Eats/Console.lua
+  owns   Wuber2/UI/Eats/Handover.lua
+  owns   Wuber2/UI/Driver/State.lua
+  owns   Wuber2/UI/Driver/Console.lua
+  owns   Wuber2/UI/Driver/Raid.lua
+  owns   Wuber2/Drive/Button.lua
+  owns   Wuber2/Drive/Cast.lua
+  owns   Wuber2/Drive/Trade.lua
   owns   tests/v3_slots_*/**
   turn   claude/300-slots-base
   proof  tests/attacks/*_test.lua
@@ -226,33 +226,33 @@ part slots
   proof  tests/oldnew/*_test.lua
   proof  tests/ride/*_test.lua
   proof  tests/reload/*_test.lua
-  note   WarlockExpress/** : This file asks, spends or casts, and only the slot line changes it. Give your screen a place for the button; the slot line puts it there.
+  note   Wuber2/** : This file asks, spends or casts, and only the slot line changes it. Give your screen a place for the button; the slot line puts it there.
 
 # --- what every screen stands on. When these are done they become the one part foundation.
 
 part kit
   does   The rider app's kit: actions, blocks, floating cards
-  owns   WarlockExpress/UI/Kit.lua
+  owns   Wuber2/UI/Kit.lua
   owns   tests/v3_foundation/kit_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part layout
   does   Columns, gaps and measuring
-  owns   WarlockExpress/Theme/Stack.lua
-  owns   WarlockExpress/Theme/Flow.lua
+  owns   Wuber2/Theme/Stack.lua
+  owns   Wuber2/Theme/Flow.lua
   owns   tests/v3_foundation/layout_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part looktable
   does   Looks, themes, colours, pictures
-  owns   WarlockExpress/Theme/Tokens.lua
-  owns   WarlockExpress/Theme/Skins/**
-  owns   WarlockExpress/Media/**
+  owns   Wuber2/Theme/Tokens.lua
+  owns   Wuber2/Theme/Skins/**
+  owns   Wuber2/Media/**
   owns   tests/v3_foundation/looktable_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part art
   does   The version 3 pictures (their code stays with foundation and safety; this part has its test folder only)
@@ -331,7 +331,7 @@ part late
 part picked
   does   "Where to?" stays with the place the player tapped or the button has named. A file of the slots part and its safety tests, by the joiner's word
   owns   tests/ui/rider/picked_place_test.lua
-  shares WarlockExpress/UI/Rider/Confirm.lua
+  shares Wuber2/UI/Rider/Confirm.lua
   shares tests/attacks/breaks.lua
   shares tests/attacks/contracts.lua
   shares tests/attacks/unread_test.lua
@@ -343,44 +343,44 @@ part picked
 part relog
   does   A driver who dropped offline and is back is heard on the channel again (an engine file, by the joiner's word)
   owns   tests/v2912/**
-  shares WarlockExpress/Net/Beacons.lua
+  shares Wuber2/Net/Beacons.lua
   proof  tests/net/*_test.lua
 
 part controls
   does   Buttons, rows, lists, fields, sheets
-  owns   WarlockExpress/Theme/Widgets.lua
-  owns   WarlockExpress/Theme/Forms.lua
+  owns   Wuber2/Theme/Widgets.lua
+  owns   Wuber2/Theme/Forms.lua
   owns   tests/v3_foundation/controls_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part motion
   does   Motion, the portal, living themes
-  owns   WarlockExpress/Theme/Anim.lua
-  owns   WarlockExpress/FX/Effects.lua
-  owns   WarlockExpress/FX/Living/**
+  owns   Wuber2/Theme/Anim.lua
+  owns   Wuber2/FX/Effects.lua
+  owns   Wuber2/FX/Living/**
   owns   tests/v3_foundation/motion_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part shell
   does   The window, the phone, folding, pages
-  owns   WarlockExpress/UI/Window.lua
-  owns   WarlockExpress/UI/Phone.lua
-  owns   WarlockExpress/UI/Fold.lua
-  owns   WarlockExpress/UI/Driver/Screens.lua
+  owns   Wuber2/UI/Window.lua
+  owns   Wuber2/UI/Phone.lua
+  owns   Wuber2/UI/Fold.lua
+  owns   Wuber2/UI/Driver/Screens.lua
   owns   tests/v3_foundation/shell_*
   shares tests/v3_foundation/**
-  note   WarlockExpress/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
+  note   Wuber2/** : Every screen uses this. Ask its builder for what your screen lacks; do not copy the part into your screen.
 
 part foundation
   does   The keeper of the shared parts: load order, features, layout check, gallery
-  owns   WarlockExpress/*
-  owns   WarlockExpress/UI/**
-  owns   WarlockExpress/Theme/**
-  owns   WarlockExpress/FX/**
-  owns   WarlockExpress/Features/**
-  owns   WarlockExpress/Core/Registry.lua
+  owns   Wuber2/*
+  owns   Wuber2/UI/**
+  owns   Wuber2/Theme/**
+  owns   Wuber2/FX/**
+  owns   Wuber2/Features/**
+  owns   Wuber2/Core/Registry.lua
   owns   docs/MODULE-GUIDE.md
   owns   docs/FEATURES.md
   owns   tests/features/**
@@ -398,7 +398,7 @@ part foundation
   owns   tools/features.lua
   owns   tools/gallery*
   owns   tools/test_gallery.py
-  note   WarlockExpress/** : No screen part owns this file. A new addon file is missing after a /reload, so put the code in a file you own; for a new feature see docs/FEATURES.md.
+  note   Wuber2/** : No screen part owns this file. A new addon file is missing after a /reload, so put the code in a file you own; for a new feature see docs/FEATURES.md.
   note   tests/layout/** : Declare your screens in tests/gallery/screens/<your part>.lua: they are found by themselves.
 
 # --- always there
@@ -406,11 +406,11 @@ part foundation
 part engine
   branches claude/300-engine2*
   does   Rides, drivers, prices, messages, casting rules, saved data
-  owns   WarlockExpress/Core/**
-  owns   WarlockExpress/Net/**
-  owns   WarlockExpress/Drive/**
-  owns   WarlockExpress/Eats/**
-  owns   WarlockExpress/Stow/**
+  owns   Wuber2/Core/**
+  owns   Wuber2/Net/**
+  owns   Wuber2/Drive/**
+  owns   Wuber2/Eats/**
+  owns   Wuber2/Stow/**
   owns   docs/POLITE-SENDING.md
   owns   tests/core/**
   owns   tests/net/**
@@ -425,7 +425,7 @@ part engine
   proof  tests/oldnew/*_test.lua
   proof  tests/ride/*_test.lua
   proof  tests/reload/*_test.lua
-  note   WarlockExpress/** : Screen work changes no message, casting, trading or saved setting. What a screen needs from here is an engine pull request of its own.
+  note   Wuber2/** : Screen work changes no message, casting, trading or saved setting. What a screen needs from here is an engine pull request of its own.
   note   tests/net/rings_rider_test.lua : The files that read the driver table are in tests/net/driver-readers.txt now, one a line: change your line there.
   note   tests/** : This test guards the engine. If your screen makes it fail, the screen is wrong until the engine builder says otherwise.
 
@@ -468,7 +468,7 @@ part safety
   shares tests/v3_*/**
   shares tests/gallery/screens/**
   shares tests/layout/extra_screens.lua
-  note   tests/fixtures/client/api/** : A game call WarlockExpress did not make before needs a row here. Ask the safety builder for the row, or the joiner to lend you the file.
+  note   tests/fixtures/client/api/** : A game call Wuber2.0 did not make before needs a row here. Ask the safety builder for the row, or the joiner to lend you the file.
   note   tests/net/rings_rider_test.lua : The files that read the driver table are in tests/net/driver-readers.txt now, one a line: change your line there.
   note   tests/** : This is a safety test or the fake game every test plays in. If your screen makes it fail, the screen is wrong until the safety builder says otherwise.
 
@@ -491,7 +491,7 @@ part joiner
 # Lists every part may add to and take from. Two branches that do so do not clash: join.py merges them entry by entry, in the way
 # named behind the path (tools/v3/merge_lists.py, tools/merge-drivers/). Only the same entry changed in two ways is a clash.
 merged
-  WarlockExpress/Locales/*.lua               language
+  Wuber2/Locales/*.lua               language
   tests/fixtures/test-times.txt     test-times
   tests/locale/fit_known.lua        fit-known
   tests/locale/fit_coverage.txt     fit-coverage

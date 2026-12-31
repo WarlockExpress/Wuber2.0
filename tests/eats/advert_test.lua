@@ -1,5 +1,5 @@
--- Express Eats E5, the Mage's advert (WarlockExpress/Eats/Advert.lua, the third secure overlay WExpressEatsAdvertButton in
--- WarlockExpress/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
+-- Wuber2.0 Eats E5, the Mage's advert (Wuber2/Eats/Advert.lua, the third secure overlay Wuber2EatsAdvertButton in
+-- Wuber2/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
 -- sent in English; it goes out only through the overlay's PreClick on the Mage's own left-button release; nothing on
 -- Delivering: on, on a timer or on an event; SendChatMessage is never called by Eats Lua; the 15-minute wait is shared
 -- with the driver advert; refused in combat and in the test addon's test mode; a heard Eats line counts no driver
@@ -58,9 +58,9 @@ end
 local function durotar(x, y) return { mapID = 1411, x = x, y = y, zone = "Durotar", sub = "" } end
 
 local S = H.state
-local LINE = "[Express Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me."
+local LINE = "[Wuber2.0 Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me."
 
--- SendChatMessage counted on a client (before WarlockExpress loads, so any copy WarlockExpress keeps is the spy)
+-- SendChatMessage counted on a client (before Wuber2.0 loads, so any copy Wuber2.0 keeps is the spy)
 local function spyChat(counter)
 	return function(env)
 		local real = env.SendChatMessage
@@ -119,22 +119,22 @@ test("eats advert: the line is the approved one with the fee, in English, under 
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
 	eq(Em.AdvertText(), LINE, "the approved line with 50s")
 	Em.SetFee(25000)
-	eq(Em.AdvertText(), "[Express Eats] Conjured food & water, up to 6 stacks for 2g 50s. I come to you. Whisper me.", "the Mage's own fee")
+	eq(Em.AdvertText(), "[Wuber2.0 Eats] Conjured food & water, up to 6 stacks for 2g 50s. I come to you. Whisper me.", "the Mage's own fee")
 	Em.SetFee(5000)
 	local plan = Em.AdvertPlan()
 	ok(type(plan) == "table", "a plan out of combat with Trade joined")
-	ok(plan and plan.macro:match("^/%d+ %[Express Eats%] ") ~= nil, "the macro: " .. tostring(plan and plan.macro))
+	ok(plan and plan.macro:match("^/%d+ %[Wuber2.0 Eats%] ") ~= nil, "the macro: " .. tostring(plan and plan.macro))
 	eq(plan and plan.text, LINE, "the plan's text")
 	ok(plan and #plan.text <= 200 and not plan.text:find("[|\r\n]"), "200 bytes at most, one line, no codes")
 	ok(plan and not plan.text:lower():find("[wuber]", 1, true), "never the driver tag")
 	T.clean(w)
 end)
 
-test("eats advert: only through WExpressEatsAdvertButton on the Mage's own left-button release", function()
+test("eats advert: only through Wuber2EatsAdvertButton on the Mage's own left-button release", function()
 	local w, m, con, chat = mage()
 	local Em = m.W.Eats
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
-	local b = m.env.WExpressEatsAdvertButton
+	local b = m.env.Wuber2EatsAdvertButton
 	ok(b ~= nil, "the third overlay exists after login")
 	if not b then T.clean(w) return end
 	local s = S[b]

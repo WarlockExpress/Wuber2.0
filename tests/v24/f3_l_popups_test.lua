@@ -1,4 +1,4 @@
--- WarlockExpress 2.4 fix round 3, group L (stage B, surface 2): the crew offer popup takes its height from its text.
+-- Wuber2.0 2.4 fix round 3, group L (stage B, surface 2): the crew offer popup takes its height from its text.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -15,7 +15,7 @@ test("v24 f3l: the crew offer holds a very long service line whole; the card gro
 	local UI = wub.W.UI
 	ok(UI.CrewOffer("Anaid-Realm", SERVICE), "the offer shows")
 	w:advance(2)
-	local f = wub.env.WExpressCrewOffer
+	local f = wub.env.Wuber2CrewOffer
 	ok(f and f:IsShown(), "the card is up")
 	ok(f.text:GetText():find(SERVICE, 1, true), "the text is whole")
 	local tr = H.truncation(f.text, true)
@@ -35,6 +35,6 @@ test("v24 f3l: a real crew offer keeps its size (168 high)", function()
 	w:advance(5)
 	wub.W.UI.CrewOffer("Anaid-Realm", "Orgrimmar to Stormwind")
 	w:advance(2)
-	eq(wub.env.WExpressCrewOffer:GetHeight(), 168, "unchanged height")
+	eq(wub.env.Wuber2CrewOffer:GetHeight(), 168, "unchanged height")
 	T.clean(w)
 end)

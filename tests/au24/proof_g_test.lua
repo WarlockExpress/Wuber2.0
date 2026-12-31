@@ -17,7 +17,7 @@ end
 
 
 ---------------------------------------------------------------------------
--- A raid at Blackrock (as tests/drive/raid_test.lua): Dru runs raid summons, Cal (Warlock, WarlockExpress) is a summoner.
+-- A raid at Blackrock (as tests/drive/raid_test.lua): Dru runs raid summons, Cal (Warlock, Wuber2.0) is a summoner.
 local DRU, LEA, CAL, RAY = "Dru Oak", "Lea Dorn", T.CAL, "Ray Ash"
 local RAIDSPOT = "Blackrock Mountain"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end

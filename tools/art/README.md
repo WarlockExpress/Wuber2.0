@@ -27,8 +27,8 @@ Python 3 with Pillow and numpy; ffmpeg and ffprobe on PATH.
 
 ### Where a sheet goes
 
-The tool writes nothing into the addon. A sheet would be copied to WarlockExpress/Media/fx/ and the printed line pasted into
-the SHEETS table in WarlockExpress/FX/Effects.lua, with a BOOKS entry using the same count. A new media file needs a full game restart.
+The tool writes nothing into the addon. A sheet would be copied to Wuber2/Media/fx/ and the printed line pasted into
+the SHEETS table in Wuber2/FX/Effects.lua, with a BOOKS entry using the same count. A new media file needs a full game restart.
 
 ### Clips on green (--green-key, --crop)
 
@@ -52,7 +52,7 @@ The same key as --green-key, for one picture. Not square: padded with green to a
 - stills finds the six badges left to right on green (in the order bolt, star, flame, moon, crystal, skull), squares
   each with a margin, keys it and resizes it. It prints each box and the --crop to use for that badge's clip frames.
 - sheet takes six 10-frame flipbook sheets (flipbook.py --frames 10 --cell 64 --green-key) and puts them at frames
-  0, 10, 20, 30, 40, 50 of a 512 x 512 sheet of 64 px cells, 8 columns: BADGE_FIRST in WarlockExpress/FX/Effects.lua.
+  0, 10, 20, 30, 40, 50 of a 512 x 512 sheet of 64 px cells, 8 columns: BADGE_FIRST in Wuber2/FX/Effects.lua.
 
 ## The coin (coin_paste.py)
 
@@ -79,21 +79,21 @@ small). The Driver Build welcome (132 px) draws the whole logo, Media/badge.tga.
   2 px soft edge; the logo's dark sky inside the circle stays opaque (normal blend; not still.py, which would make dark
   parts see-through).
 - It writes previews at 62, 74 and 132 px beside the TGA (out/crest-62.png ...): write it outside the addon, look, then
-  copy the TGA to WarlockExpress/Media/crest.tga.
+  copy the TGA to Wuber2/Media/crest.tga.
 
 ## Checks before art goes in (clipcheck.py, contact.py, budget.py)
 
     python tools/art/contact.py clip.mp4 contact.png                 # 16 tiles, one each half second: find --start, --end, the still time
     python tools/art/clipcheck.py sheet.tga --kind oneshot --book arrival
     python tools/art/clipcheck.py sheet.tga --kind loop --frames 16 --cell 64 --cols 8
-    python tools/art/clipcheck.py WarlockExpress/Media/portal_still.tga --kind still --corners --preview-dir scratch
-    python tools/art/budget.py                                         # zip of WarlockExpress/ at HEAD; fails over 16 MB
+    python tools/art/clipcheck.py Wuber2/Media/portal_still.tga --kind still --corners --preview-dir scratch
+    python tools/art/budget.py                                         # zip of Wuber2/ at HEAD; fails over 16 MB
 
 - clipcheck.py, every file: uncompressed 32-bit TGA, 8 alpha bits, power-of-two sides (at most 2048), size = w x h x 4 + 18.
-- --book reads the BOOKS entry and its SHEETS entry from WarlockExpress/FX/Effects.lua with Lua 5.1 (lua5.1 on PATH or WUBER_LUA):
+- --book reads the BOOKS entry and its SHEETS entry from Wuber2/FX/Effects.lua with Lua 5.1 (lua5.1 on PATH or WUBER_LUA):
   the sheet size must match the file, and --frames, --cell, --cols (when given) must match the book.
 - oneshot: the last frame's mean alpha is under 4. loop: the seam ratio is under 1.5, read from flipbook.py's .json beside the
-  sheet (or --report), else worked out from the sheet. still: 16 and 40 px previews; for a file inside WarlockExpress/ they go to the
+  sheet (or --report), else worked out from the sheet. still: 16 and 40 px previews; for a file inside Wuber2/ they go to the
   temp folder (or --preview-dir), never into the addon. --corners: the d4 portal rule (corners alpha 0, middle over 200).
 - Exit 0 all pass, 1 a check failed, 2 bad use. budget.py: 1 MB = 1,048,576 bytes; commit first, it measures a commit.
 
@@ -111,7 +111,7 @@ and the Effects.lua parts of test_clipcheck without Lua 5.1. The Lua suite (test
 test_flipbook makes its own small test clip with ffmpeg. The other four build synthetic pictures in a temp folder
 and need no ffmpeg. The Lua suite (tests/run.lua) does not run python tests, so run this by hand.
 
-## Express Eats: the gnome courier (make_eats_art.py)
+## Wuber2.0 Eats: the gnome courier (make_eats_art.py)
 
 Python 3 with Pillow.
 
@@ -119,22 +119,22 @@ Python 3 with Pillow.
     python tools/art/make_eats_art.py --sheet look.png   also a look sheet: every size, real pixels, on dark and light
 
 - Source: tools/art/eats-gnome-source.jpg, a 560 x 560 crop of the approved gnome courier painting (water flask and bread).
-- WarlockExpress/Media/eats_gnome.tga, 128 x 128: the card picture (Eats.Picture: the Ride home card, the Mage's first look, the
-  "Express Eats is here" card), rounded corners.
-- WarlockExpress/Media/eats_head.tga, 64 x 64: the painted head in a gold ring (Eats.Mark above 24 px).
-- WarlockExpress/Media/eats_head_flat.tga, 32 x 32: the same head drawn in plain shapes (Eats.Mark up to 24 px: the "Express Eats"
+- Wuber2/Media/eats_gnome.tga, 128 x 128: the card picture (Eats.Picture: the Ride home card, the Mage's first look, the
+  "Wuber2.0 Eats is here" card), rounded corners.
+- Wuber2/Media/eats_head.tga, 64 x 64: the painted head in a gold ring (Eats.Mark above 24 px).
+- Wuber2/Media/eats_head_flat.tga, 32 x 32: the same head drawn in plain shapes (Eats.Mark up to 24 px: the "Wuber2.0 Eats"
   row, the minimap mark). The painted head does not read at 16 px.
-- WarlockExpress/Media/eats_sign.tga, 256 x 128: the painted "Express Eats" sign of site/assets/img/eats-banner-1280.webp, cut out along
+- Wuber2/Media/eats_sign.tga, 256 x 128: the painted "Wuber2.0 Eats" sign of site/assets/img/eats-banner-1280.webp, cut out along
   its frame (the Eats tab).
 - 32-bit TGA, powers of two, as tools/make_media.py writes. A new media file needs a full game restart.
 
-## Express Eats: the 2.8.0 card pictures (make_280_art.py)
+## Wuber2.0 Eats: the 2.8.0 card pictures (make_280_art.py)
 
 Python 3 with Pillow.
 
     python tools/art/make_280_art.py             writes the five card textures from tools/art/picks-280.txt
 
-- WarlockExpress/Media/eats_pic_hungry.tga: the food card. eats_pic_thirsty.tga: the water card. eats_pic_here.tga: the "Express Eats
+- Wuber2/Media/eats_pic_hungry.tga: the food card. eats_pic_thirsty.tga: the water card. eats_pic_here.tga: the "Wuber2.0 Eats
   is here" card and the card for both kinds. eats_pic_magetip.tga: the Mage tip. eats_pic_mage.tga: the Mage's first look.
 - Each is 128 x 128, 32-bit TGA (Eats.Picture(parent, size, kind) picks eats_pic_<kind>; no kind = eats_gnome, the Ride
   home card). A new media file needs a full game restart.

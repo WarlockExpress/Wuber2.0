@@ -4,16 +4,16 @@
 Please report a security problem **privately**, not in a public issue:
 
 1. Open the **Security** tab of this repository and choose **Report a vulnerability** (GitHub private vulnerability reporting).
-2. Say what you found, the WarlockExpress version, and the steps to see it. A short test or a log is enough.
+2. Say what you found, the Wuber2.0 version, and the steps to see it. A short test or a log is enough.
 
 Do not post the details in an issue, a pull request or a comment until the maintainer has answered.
 
 ## How fast we answer
-The maintainer aims to answer a private report within 7 days and to publish a fix, or say why not, within 90 days. These are goals, not guarantees: WarlockExpress is a hobby project kept by one person.
+The maintainer aims to answer a private report within 7 days and to publish a fix, or say why not, within 90 days. These are goals, not guarantees: Wuber2.0 is a hobby project kept by one person.
 
 ## What counts
-WarlockExpress is a client-side game addon with no server. Examples that count:
-- a way to make WarlockExpress send chat, cast, target or accept a trade without a real click;
+Wuber2.0 is a client-side game addon with no server. Examples that count:
+- a way to make Wuber2.0 send chat, cast, target or accept a trade without a real click;
 - a way for another player's addon message to run code, change your saved settings or crash your game on purpose;
 - a leak of personal data (account ids, paths, e-mail addresses) in a file of this repository or in a release.
 

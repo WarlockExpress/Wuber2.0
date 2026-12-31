@@ -63,7 +63,7 @@ end)
 end
 
 do
--- Tests of FX.RiderGold in WarlockExpress/FX/Moments.lua.
+-- Tests of FX.RiderGold in Wuber2/FX/Moments.lua.
 local T = ...
 local test, eq = T.test, T.eq
 

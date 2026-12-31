@@ -3,11 +3,11 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards WarlockExpress/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
--- guards WarlockExpress/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
--- guards WarlockExpress/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
--- guards WarlockExpress/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
-test("mutation b10 mini: WExpressDriveMini hides on WorldMapFrame Show and returns on Hide", function()
+-- guards Wuber2/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
+-- guards Wuber2/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
+-- guards Wuber2/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
+-- guards Wuber2/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
+test("mutation b10 mini: Wuber2DriveMini hides on WorldMapFrame Show and returns on Hide", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -21,14 +21,14 @@ test("mutation b10 mini: WExpressDriveMini hides on WorldMapFrame Show and retur
 	d.W.UI.Toggle(false)
 	w:advance(2)
 
-	local mini = d.env.WExpressDriveMini
+	local mini = d.env.Wuber2DriveMini
 	local wm = d.env.WorldMapFrame
-	ok(mini and mini:IsShown(), "WExpressDriveMini shown before WorldMapFrame opens")
+	ok(mini and mini:IsShown(), "Wuber2DriveMini shown before WorldMapFrame opens")
 	ok(wm ~= nil, "WorldMapFrame exists")
 
 	wm:Show()
-	ok(not mini:IsShown(), "WExpressDriveMini hides immediately when WorldMapFrame:Show() runs")
+	ok(not mini:IsShown(), "Wuber2DriveMini hides immediately when WorldMapFrame:Show() runs")
 	wm:Hide()
-	ok(mini:IsShown(), "WExpressDriveMini returns immediately when WorldMapFrame:Hide() runs")
+	ok(mini:IsShown(), "Wuber2DriveMini returns immediately when WorldMapFrame:Hide() runs")
 	T.clean(w)
 end)

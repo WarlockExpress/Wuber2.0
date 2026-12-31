@@ -24,7 +24,7 @@ X.same("Summon me on Ride home: a no, then the second driver drives", function(w
 	P.answer(w, r)
 	r:clickText("^" .. P.SPOT .. "$", { pattern = true }) -- the tile
 	w:advance(1)
-	P.clickWords(r, "Summon me", "WExpressRequestButton")
+	P.clickWords(r, "Summon me", "Wuber2RequestButton")
 	w:advance(0.3)
 	local b = r.W.Booking.State()
 	eq(b.active and b.place, P.SPOT, "a booking for the place")
@@ -77,7 +77,7 @@ X.same("a place with a price limit: a driver above it is not asked, a yes above 
 	for _, d in ipairs({ d1, d2, d3 }) do P.open(w, d) end
 	r.W.db.bookMaxGold = 10 -- (3.0.0 reads none: 10g for everybody)
 	P.wouldAsk(w, r, P.SPOT, { P.SECOND, P.THIRD })
-	-- the second driver's window crashed; a yes comes in their name with a fare of 1g 50s (no WarlockExpress so far sends one above the
+	-- the second driver's window crashed; a yes comes in their name with a fare of 1g 50s (no Wuber2.0 so far sends one above the
 	-- fare that was asked)
 	w:closeClient(d2, false)
 	local ride = P.requestPlace(w, r, P.SPOT)

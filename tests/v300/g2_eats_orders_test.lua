@@ -1,4 +1,4 @@
--- Express Eats: the answers a window gives by itself never fill its line of messages, and the Mage of my own server stays on the list as she
+-- Wuber2.0 Eats: the answers a window gives by itself never fill its line of messages, and the Mage of my own server stays on the list as she
 -- said it herself.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

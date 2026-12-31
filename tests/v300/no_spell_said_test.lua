@@ -8,7 +8,7 @@ local SHORT = "No summoning spell on this Warlock"
 local LONG = "The summoning spell isn't known yet: a Warlock trainer teaches it at level 20."
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives; Cal (o: class, level, knowsRitual) and Dot the Warrior are the crew, all with WarlockExpress; Ana looks at the Crew page
+-- Ana drives; Cal (o: class, level, knowsRitual) and Dot the Warrior are the crew, all with Wuber2.0; Ana looks at the Crew page
 local function page(o)
 	local w = H.NewWorld({})
 	w.helperEvents = false
@@ -17,7 +17,7 @@ local function page(o)
 		for _, m in ipairs({ { ANA, "lock" }, { CAL, o.class == "MAGE" and "helper" or "lock" }, { DOT, "helper" } }) do
 			if m[1] ~= me then crew[#crew + 1] = { name = m[1], role = m[2], app = true } end
 		end
-		return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 9, saved = saved(ANA) })
 	local cal = w:addClient(CAL, { spot = "Ratchet", class = o.class or "WARLOCK", level = o.level, knowsRitual = o.knows == true, shards = 5, saved = saved(CAL) })

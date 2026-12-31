@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, the word rule on four more screens: the shift card, Earnings, Help, one Settings tooltip. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, the word rule on four more screens: the shift card, Earnings, Help, one Settings tooltip. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -155,9 +155,9 @@ end)
 test("v24 words c: 5 Help shows its short cards, what to do first, no title lines, no overlap", function()
 	local NEW = {
 		"Nobody there? Click Ping drivers, or Tell me when a driver opens.",
-		"You see every open driver on your realm who uses WarlockExpress.",
+		"You see every open driver on your realm who uses Wuber2.0.",
 		"Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character.",
-		"Drivers: WarlockExpress adds the [Wuber] tag to your advert for you. Other players' WarlockExpress reads it.",
+		"Drivers: Wuber2.0 adds the [Wuber] tag to your advert for you. Other players' Wuber2.0 reads it.",
 		"You only see drivers on your own server type.",
 		"World map: best with the free OpenMap addon.",
 	}

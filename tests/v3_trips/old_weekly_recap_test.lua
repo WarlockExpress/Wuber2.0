@@ -23,7 +23,7 @@ local function saved(extra)
 		tierSeen = 1,
 	}
 	for k, v in pairs(extra or {}) do db[k] = v end
-	return { WarlockExpress = db }
+	return { Wuber2 = db }
 end
 
 local function world(extra, opts)

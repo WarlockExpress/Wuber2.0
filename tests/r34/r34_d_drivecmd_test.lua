@@ -1,28 +1,28 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("r34 d: /wx drive msg thanks reset puts the default message back", function()
+test("r34 d: /w2 drive msg thanks reset puts the default message back", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	w:advance(15)
 	local DR = d.W.Drive
-	d:slash("/wx drive msg thanks Cheers {name}, safe travels!")
+	d:slash("/w2 drive msg thanks Cheers {name}, safe travels!")
 	eq(DR.Template("thanks"), "Cheers {name}, safe travels!", "control: a custom message is saved")
-	d:slash("/wx drive msg thanks reset")
+	d:slash("/w2 drive msg thanks reset")
 	ok(DR.Template("thanks") == DR.TEMPLATES.thanks, "reset left '" .. tostring(DR.Template("thanks")) .. "'")
 	T.clean(w)
 end)
 
-test("r34 d: /wx drive spell with no word keeps the saved spell", function()
+test("r34 d: /w2 drive spell with no word keeps the saved spell", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	w:advance(15)
 	local DR = d.W.Drive
-	d:slash("/wx drive spell Ritual of Summoning")
+	d:slash("/w2 drive spell Ritual of Summoning")
 	eq(DR.opts().ritual, "Ritual of Summoning", "control: a spell name is saved")
-	d:slash("/wx drive spell")
+	d:slash("/w2 drive spell")
 	eq(DR.opts().ritual, "Ritual of Summoning", "the saved spell was erased")
-	d:slash("/wx drive spell reset")
+	d:slash("/w2 drive spell reset")
 	eq(DR.opts().ritual, "", "reset still clears it")
 	T.clean(w)
 end)

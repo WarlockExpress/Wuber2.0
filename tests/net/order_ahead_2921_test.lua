@@ -92,7 +92,7 @@ test("order ahead: messages without a number are read as they come, also among n
 	T.clean(w)
 end)
 
--- what this WarlockExpress itself sends
+-- what this Wuber2.0 itself sends
 local function pair(seed)
 	local w = T.newWorld({ seed = seed })
 	local d = R.driver(w, T.ANITA, { netOnly = true, version = NEW })

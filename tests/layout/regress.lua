@@ -1,16 +1,16 @@
 -- The layout checker's regression cases (tools/layout-check.lua --regress): this week's real layout
--- bugs, each run on its OLD code (the WarlockExpress folder at the commit before its fix, from git) must fail with its
+-- bugs, each run on its OLD code (the Wuber2.0 folder at the commit before its fix, from git) must fail with its
 -- known problem, and today's code (this checkout) must not show it. Needs git and tar on the PATH.
 --   lua tools/layout-check.lua --regress [--screen <case id>] [--verbose] [--jobs N]
 --   lua tools/layout-check.lua --regress --clean     deletes the cache of old trees, runs nothing
--- Each old WarlockExpress folder is unpacked once into %TEMP%/wx-layout-old/<commit> and stays there for the next run
+-- Each old Wuber2.0 folder is unpacked once into %TEMP%/w2-layout-old/<commit> and stays there for the next run
 -- (a few MB each; --clean removes them). Each run is a whole layout-check, at most 4 at once (--jobs).
 -- Exit 0: every case behaves; 1: a case does not; 2: could not run (a run that did not end with its
 -- "layout-check: result" line, or ended "result 2", is never read as a verdict).
 local R = {}
 
 -- (revisions say ~1, not ^: cmd.exe eats a caret)
--- id, the commit whose WarlockExpress has the bug, the shots to run, what the checker must report there (Lua patterns on
+-- id, the commit whose Wuber2.0 has the bug, the shots to run, what the checker must report there (Lua patterns on
 -- a result line: "<shot> | x<scale> | <window> | <frame> | <kind>: <problem>"), and where the bug came from
 R.CASES = {
 	{ id = "paused_bar", rev = "a35c66b", screen = "login_paused", expect = "login_paused/folded .* Button%.lua:%d+%(Tokens%.lua%) sub .*cut: laid out before its font",
@@ -52,7 +52,7 @@ end
 
 local function tmpdir()
 	local t = os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
-	return (t:gsub("\\", "/")) .. "/wx-layout-old"
+	return (t:gsub("\\", "/")) .. "/w2-layout-old"
 end
 
 local function rmdir(dir)
@@ -68,22 +68,22 @@ local function exists(path)
 	return false
 end
 
--- the old WarlockExpress folder for a commit (cached by its hash): <tmp>/<sha>/WarlockExpress. Unpacked into <sha>.tmp and renamed
+-- the old Wuber2.0 folder for a commit (cached by its hash): <tmp>/<sha>/Wuber2. Unpacked into <sha>.tmp and renamed
 -- once whole, so a run stopped halfway never leaves a cache entry that looks done.
 local function oldTree(root, rev)
 	local sha = sh(("git -C %s rev-parse %s"):format(q(root), rev)):match("^(%x+)")
 	if not sha then return nil, "git rev-parse " .. rev .. " failed" end
 	local dir = tmpdir() .. "/" .. sha:sub(1, 12)
-	if exists(dir .. "/WarlockExpress/WarlockExpress.toc") then return dir .. "/WarlockExpress" end
+	if exists(dir .. "/Wuber2/Wuber2.toc") then return dir .. "/Wuber2" end
 	local part = dir .. ".tmp"
 	rmdir(part)
 	rmdir(dir)
 	mkdir(part)
-	local out = sh(("git -C %s archive --format=tar %s WarlockExpress | tar -x -C %s"):format(q(root), sha, q(part)))
-	if not exists(part .. "/WarlockExpress/WarlockExpress.toc") then return nil, "could not unpack " .. rev .. ": " .. out end
+	local out = sh(("git -C %s archive --format=tar %s Wuber2.0 | tar -x -C %s"):format(q(root), sha, q(part)))
+	if not exists(part .. "/Wuber2/Wuber2.toc") then return nil, "could not unpack " .. rev .. ": " .. out end
 	local ok, err = os.rename(part, dir)
 	if not ok then return nil, "could not rename " .. part .. ": " .. tostring(err) end
-	return dir .. "/WarlockExpress"
+	return dir .. "/Wuber2"
 end
 
 -- a layout-check run's verdict: its last line "layout-check: result <n>"; nil when it never got there

@@ -1,9 +1,9 @@
-"""Shared Blender 5.x Cycles GPU helpers for the WarlockExpress Arcane FX Pack.
+"""Shared Blender 5.x Cycles GPU helpers for the Wuber2.0 Arcane FX Pack.
 
 Provides:
 - GPU Cycles setup (CUDA/OptiX on NVIDIA RTX with CPU fallback + OpenImageDenoise)
 - Blender 5.x node helpers (no deprecated Material.use_nodes calls)
-- WarlockExpress signature palette (royal violet, orchid, magenta, burnished gold, arcane teal, fel green)
+- Wuber2.0 signature palette (royal violet, orchid, magenta, burnished gold, arcane teal, fel green)
 - Physically based shaders: trichromatic dispersive glass, subsurface crystal, 3D volumetric
   nebula/caustics, brushed/hammered metals, Fresnel-boosted arcane emission
 - Pure-Python 3D geometry builders (no PIL/skimage required inside Blender): bevelled rings,
@@ -90,7 +90,7 @@ class GPUSlot:
         return False
 
 # ---------------------------------------------------------------------------
-# WarlockExpress Arcane Palette (linear-friendly vibrant RGB tuples)
+# Wuber2.0 Arcane Palette (linear-friendly vibrant RGB tuples)
 # ---------------------------------------------------------------------------
 PALETTE = {
     "night": (0.004, 0.004, 0.012),

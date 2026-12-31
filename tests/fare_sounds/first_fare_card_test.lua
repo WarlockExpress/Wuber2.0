@@ -1,5 +1,5 @@
 -- 2.6.2 step 09c: The "First fare!" card on a driver's first paid ride ever. (3.0.0) It never comes over the game: the fare waits as a line at the
--- top of WarlockExpress's window for the next time it is open, and a click on the line opens the card.
+-- top of Wuber2.0's window for the next time it is open, and a click on the line opens the card.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -69,8 +69,8 @@ test("first fare card: first paid ride ever waits in the window, a click shows t
 	shownTexts(d, "First fare!", "50s from Dan", "Learner \194\183 1 of 10 to Cabbie", "Tell the guild")
 	eq(d.W.Char().firstFareSeen, true, "firstFareSeen saved")
 	eq(#(w.guildPosts or {}), 0, "no guild post without clicking Tell the guild")
-	local b = d.env.WExpressShareButton
-	ok(b and b:IsVisible(), "real WExpressShareButton overlay is visible over Tell the guild")
+	local b = d.env.Wuber2ShareButton
+	ok(b and b:IsVisible(), "real Wuber2ShareButton overlay is visible over Tell the guild")
 	d:clickOn(b)
 	eq(#(w.guildPosts or {}), 1, "one guild post after clicking Tell the guild")
 	ok(w.guildPosts[1].text:find("%[Wuber%] Anita"), "guild post names Anita")
@@ -123,7 +123,7 @@ test("first fare card: Tell the guild pill tooltip describes the first fare and 
 	local pill = pillOf(d):GetParent()
 	local firstTip = pill.wuberTip and pill.wuberTip.text or ""
 	ok(not firstTip:find("new title", 1, true), "first fare pill tooltip must not say new title (got: " .. firstTip .. ")")
-	ok(firstTip:find("first WarlockExpress fare", 1, true) ~= nil, "first fare pill tooltip describes first WarlockExpress fare (got: " .. firstTip .. ")")
+	ok(firstTip:find("first Wuber2.0 fare", 1, true) ~= nil, "first fare pill tooltip describes first Wuber2.0 fare (got: " .. firstTip .. ")")
 	local rankCard = cardOf(pill)
 	ok(rankCard ~= nil, "found rankCard")
 	rankCard:Close(true)

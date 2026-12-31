@@ -42,14 +42,14 @@ return function(Hunt)
 			if overlayOpen(ctx) then ctx:na("Settings, Help or the report stays on top after a tab is clicked") end
 		end
 	end
-	-- the player opens WarlockExpress with /wx, lets the splash end and stands on the Ride tab's Home page
+	-- the player opens Wuber2.0 with /w2, lets the splash end and stands on the Ride tab's Home page
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wx")
-			ctx:note("/wx")
+			ctx.me:slash("/w2")
+			ctx:note("/w2")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wx") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /w2") end
 			ctx:advance(2.2)
 		end
 		leaveOverlays(ctx, "Ride")
@@ -67,7 +67,7 @@ return function(Hunt)
 	end
 	local function worldMod(ctx)
 		local m = ctx:mod("UI.Rider.WorldMap")
-		if not (m and m.cache and m.cache.maps) then ctx:cannot("this WarlockExpress has no World view (UI.Rider.WorldMap)") end
+		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wuber2.0 has no World view (UI.Rider.WorldMap)") end
 		return m
 	end
 	-- the world view that is on screen now (nil when none)
@@ -97,7 +97,7 @@ return function(Hunt)
 
 	local DRIVERS = { "Mia Runner", "Bea Jones", "Cal Brown", "Dee Price", "Eli Stone", "Fay Ward" }
 
-	-- another window: a WarlockExpress driver opens for business where I stand (his beacon reaches me by addon message)
+	-- another window: a Wuber2.0 driver opens for business where I stand (his beacon reaches me by addon message)
 	local function addDriver(ctx, spot, tag)
 		local name
 		for _, n in ipairs(DRIVERS) do if not ctx.w:player(n) then name = n break end end
@@ -394,7 +394,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "maps.world_choice_kept",
 		area = "Maps",
-		text = "Tap Here, close WarlockExpress, even /reload and open it again: it opens on Here, not World.",
+		text = "Tap Here, close Wuber2.0, even /reload and open it again: it opens on Here, not World.",
 		source = "WorldMap header (your Here/World choice is remembered)",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
@@ -415,7 +415,7 @@ return function(Hunt)
 			ctx:advance(1)
 			if not unfolded(ctx) then ctx:na("the phone is folded after the reload") end
 			if shownWorld(ctx) then
-				ctx:fail("You tap Here, /reload, open WarlockExpress and it shows the World view again.", onScreen(ctx))
+				ctx:fail("You tap Here, /reload, open Wuber2.0 and it shows the World view again.", onScreen(ctx))
 			end
 		end,
 	}
@@ -469,7 +469,7 @@ return function(Hunt)
 			end
 			-- (2.4) the login tip is a sheet that rises over the page and takes the click: a player taps "Don't show again" on it first
 			do
-				local card = rawget(ctx.me.env, "WExpressTipCard")
+				local card = rawget(ctx.me.env, "Wuber2TipCard")
 				if card and ctx:visible(card) then
 					local dont = card.never or ctx.me:button("Don't show again")
 					if dont and ctx:visible(dont) then
@@ -616,7 +616,7 @@ return function(Hunt)
 				ctx:fail(("You open the game's world map on %s, where %s is open, and his pin is not there."):format(tostring(d.dest), tostring(d.short)),
 					"pins shown: " .. #pins)
 			end
-			-- the pin can sit under WarlockExpress's own open window (Settings, Help, the bug card): a click lands on that, as in the game
+			-- the pin can sit under Wuber2.0's own open window (Settings, Help, the bug card): a click lands on that, as in the game
 			do
 				local pr = ctx.H.rect(mine)
 				local hit = pr and ctx.me:frameAt(pr.l + pr.w / 2, pr.b + pr.h / 2)
@@ -628,7 +628,7 @@ return function(Hunt)
 						if not okp then break end
 						cur, n = par, n + 1
 					end
-					if not inside then ctx:na("the pin is under another open window (WarlockExpress's own, drawn over the map)") end
+					if not inside then ctx:na("the pin is under another open window (Wuber2.0's own, drawn over the map)") end
 				end
 			end
 			ctx.me:clickOn(mine)
@@ -643,16 +643,16 @@ return function(Hunt)
 	Hunt.promise{
 		id = "maps.game_map_pins_off",
 		area = "Maps",
-		text = "With Drivers on the world map switched off, the game's world map shows no WarlockExpress pins.",
-		source = "Settings > Map (Drivers on the world map); /wx map",
+		text = "With Drivers on the world map switched off, the game's world map shows no Wuber2.0 pins.",
+		source = "Settings > Map (Drivers on the world map); /w2 map",
 		kind = "scenario",
 		needs = { mapPins = "off" },
 		when = function(sit) return sit.net ~= "none" and sit.session ~= "first" end,
 		check = function(ctx)
-			if not (ctx.W.db and ctx.W.db.mapPins == false) then ctx:cannot("the saved mapPins = false did not reach WarlockExpress") end
+			if not (ctx.W.db and ctx.W.db.mapPins == false) then ctx:cannot("the saved mapPins = false did not reach Wuber2.0") end
 			local d, pins = gameMapAt(ctx)
 			if #pins > 0 then
-				ctx:fail("You switched Drivers on the world map off and the game's world map still shows WarlockExpress pins.", "pins shown: " .. #pins)
+				ctx:fail("You switched Drivers on the world map off and the game's world map still shows Wuber2.0 pins.", "pins shown: " .. #pins)
 			end
 		end,
 	}

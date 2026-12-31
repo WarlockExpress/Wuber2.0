@@ -1,9 +1,9 @@
--- 2.9.8: whom WarlockExpress offers when a rider picks a place: fares close to the cheapest count as one fare, and those drivers share
+-- 2.9.8: whom Wuber2.0 offers when a rider picks a place: fares close to the cheapest count as one fare, and those drivers share
 -- the riders evenly (Net/DriverList.lua shareCloseFares; W.DriverList.OpenFor, W.Booking.Plan).
 --   close         at most 1 gold above the cheapest, and at most half as much again; dearer ones after them, the cheapest first.
 --                 The cheapest counts as the next full step (10 silver below 1 gold, 25 silver from there on)
 --   one rider     has the same driver first at every click (W.TieRank), and who is asked is who was shown
---   before that   as it was: heard first-hand, open, who let this player down last, a proven VIG, EXPRESS HOUR
+--   before that   as it was: heard first-hand, open, who let this player down last, a proven VIG, WUBER2.0 HOUR
 --   never         through a claim, a mark nobody has proven, a queue, a full group, a price lowered for a moment, over the limit
 --   the lists     stay cheapest first
 -- WUBER_CLOSE_SAY=1 prints the shares. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "298 close fares"
@@ -187,10 +187,10 @@ test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a de
 	T.clean(w)
 end)
 
-test("298 close fares: a EXPRESS HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
+test("298 close fares: a WUBER2.0 HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
 	for i, o in ipairs({ { vig = true }, { f = HOUR } }) do
 		local w, r = rider(55 + i)
-		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (EXPRESS HOUR runs)
+		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WUBER2.0 HOUR runs)
 		sayAll(w, r, { { "First Aa", 6700, o }, { "Two Aa", 20000 }, { "Three Aa", 30000 } })
 		if o.f then eq(row(r, "First Aa").wuberHour, true, "setup: wears the mark") end
 		local second = {}

@@ -1,5 +1,5 @@
--- The same messages as main: a crew of four WarlockExpress windows (two Warlocks, two clickers) and their riders: a summon the
--- rider's game never showed (V nosummon, FAIL to the crew), both Warlocks at work, EXPRESS HOUR (the settings' field 17), a
+-- The same messages as main: a crew of four Wuber2.0 windows (two Warlocks, two clickers) and their riders: a summon the
+-- rider's game never showed (V nosummon, FAIL to the crew), both Warlocks at work, WUBER2.0 HOUR (the settings' field 17), a
 -- crew window that reloads in the middle. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
@@ -50,7 +50,7 @@ X.same("a crew ride with clickers: a summon that never came (FAIL), cast again, 
 	P.idle(w, 20)
 end, "R 2, V, V:nosummon, S:failed, S:paid 2, WUBERT.FAIL, WUBERT.CAST 3, WUBERT.END 3, WUBERT.HELP, WUBERT.CFG, WUBERT.SVC, WUBERT.PAID 2")
 
-X.same("a crew in EXPRESS HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
+X.same("a crew in WUBER2.0 HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
 	local hour, minute = 16, 18
 	local function clock(env) env.GetGameTime = function() return hour, minute end end
 	local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { price = 10000, wuberHourAuto = true }, prepare = clock })
@@ -61,7 +61,7 @@ X.same("a crew in EXPRESS HOUR: the settings carry field 17, the rider pays 67s,
 	hour, minute = 16, 21
 	P.idle(w, 30)
 	ok(cfgSaid(w, P.DRIVER, 17, "1") > 0, "16:21: field 17 says so")
-	for _, c in ipairs(crew) do eq(c.W.Drive.WExpressHourActive(), true, c.player.name .. " heard it") end
+	for _, c in ipairs(crew) do eq(c.W.Drive.Wuber2HourActive(), true, c.player.name .. " heard it") end
 	P.knows(w, r, P.DRIVER)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
@@ -75,5 +75,5 @@ X.same("a crew in EXPRESS HOUR: the settings carry field 17, the rider pays 67s,
 	P.stars(w, r, 5)
 	eq(r.player.money, 493300, "67s")
 	P.idle(w, 20)
-	eq(cfgSaid(w, P.DRIVER, 17, "1") > 0 and cap.W.Drive.WExpressHourActive(), false, "over at 17:21")
+	eq(cfgSaid(w, P.DRIVER, 17, "1") > 0 and cap.W.Drive.Wuber2HourActive(), false, "over at 17:21")
 end, "R, A, S:paid, WUBERT.CFG 3, WUBERT.CAST, WUBERT.END, WUBERT.PAID", { advanced = true })

@@ -15,14 +15,14 @@ It is **opt-in**: it loads only with `WUBER_SURFACE=1`, so the normal suite is u
 
 ## Evidence
 Every curated entry in `apisurface.lua` carries `ev`: `"measured:<build>"` (a row for the function in `tests/fixtures/probe/measured-blocked.lua`), `"docs"` (the API docs flag it protected or secure-only) or `"brief"` (from a brief only). Only measured and docs hits fail a test; a "brief" hit is a lead (kind L in `WUBER_SURFACE_LOG`). A real blocked log makes an entry measured:
-`lua5.1 tools/rec/probe-import.lua --wtf <WTF folder> --blocked-out tests/fixtures/probe/measured-blocked.lua` (rows: function, BLOCKED or FORBIDDEN, in combat, from a click or not, build). The Lab's `CallLog.lua` adds positive evidence (each own call of a curated name: in a click handler, in combat, a blocked event in the same frame; no arguments, no names). Calls through a thin wrapper (`callm`, `T.Call`, `pcall` ...: the `WRAPPERS` list in the guard) are judged at the next WarlockExpress frame up.
+`lua5.1 tools/rec/probe-import.lua --wtf <WTF folder> --blocked-out tests/fixtures/probe/measured-blocked.lua` (rows: function, BLOCKED or FORBIDDEN, in combat, from a click or not, build). The Lab's `CallLog.lua` adds positive evidence (each own call of a curated name: in a click handler, in combat, a blocked event in the same frame; no arguments, no names). Calls through a thin wrapper (`callm`, `T.Call`, `pcall` ...: the `WRAPPERS` list in the guard) are judged at the next Wuber2.0 frame up.
 The row in the fixture today is SYNTHETIC (`tests/fixtures/probe/SYNTHETIC-blocked-run.lua`): replace it by a real run.
 
-Only code of the WarlockExpress addons is judged, never tests or the harness. A hit is a world violation (the test's `clean(w)` fails) and a line in the file named by `WUBER_SURFACE_LOG`.
+Only code of the Wuber2.0 addons is judged, never tests or the harness. A hit is a world violation (the test's `clean(w)` fails) and a line in the file named by `WUBER_SURFACE_LOG`.
 
 ## Run it
 - One filter: `WUBER_SURFACE=1 lua5.1 tests/run.lua "<text>"`.
-- Tests touching changed files: `bash tools/quick-check.sh` has a **surface** group (on when a WarlockExpress Lua file changed; `--no-surface` / `QC_SURFACE=0` turn it off).
+- Tests touching changed files: `bash tools/quick-check.sh` has a **surface** group (on when a Wuber2.0 Lua file changed; `--no-surface` / `QC_SURFACE=0` turn it off).
 - The whole suite: `WUBER_SURFACE=1 lua5.1 tests/run.lua --shard K/8`, at most 2 shards at a time (each is heavy), results to disk.
 - Env: `WUBER_SURFACE_HW=on` tries the hardware-click rule; `WUBER_SURFACE_STRICT=1` = docs + interface definitions only; `WUBER_SURFACE_CSA=all` every secret accessor (noisy).
 
@@ -35,4 +35,4 @@ Only code of the WarlockExpress addons is judged, never tests or the harness. A 
 - `surface_catches_test.lua`: what the guard refuses (skipped without the guard).
 - `surface_oldcode_test.lua`: the old code shapes the real game refused (an unchecked `IsEventRegistered` answer, `ReloadUI` from a timer or by `rawget` + `pcall`) must be caught.
 - `static_surface_test.lua`: the static pass (`tools/surface/static-surface.lua`, no test runs the code): the fixture and the REAL old files (`../fixtures/surface/real`: AutoKeys.lua before the B4 fix, Sheets.lua and GameFacts2.lua before the ReloadUI fixes) are flagged, the fixed AutoKeys and the current addon are clean.
-- `../fixtures/surface/WExpressFxOld`: those old shapes as a fixture addon (not WarlockExpress code).
+- `../fixtures/surface/Wuber2FxOld`: those old shapes as a fixture addon (not Wuber2.0 code).

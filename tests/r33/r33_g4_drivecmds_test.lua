@@ -2,7 +2,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA = T.ANITA or "Anita Lift"
 
-test("r33 g4 AUD-3: /wx drive add in raid mode with raid summons running does not claim a sale queue entry", function()
+test("r33 g4 AUD-3: /w2 drive add in raid mode with raid summons running does not claim a sale queue entry", function()
 	local w = T.newWorld()
 	local a = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", allowMissing = true })
 	local names = { ANITA }
@@ -15,13 +15,13 @@ test("r33 g4 AUD-3: /wx drive add in raid mode with raid summons running does no
 	w:setAssist(ANITA, true)
 	w:advance(3)
 	local DR = a.W.Drive
-	a:slash("/wx drive raid")
-	a:slash("/wx drive on")
+	a:slash("/w2 drive raid")
+	a:slash("/w2 drive on")
 	w:advance(1)
 	ok(DR.RaidOn(), "control: raid summons are running")
 	local before = 0
 	for _ in pairs(DR.customers) do before = before + 1 end
-	a:slash("/wx drive add Raider Ra")
+	a:slash("/w2 drive add Raider Ra")
 	local after = 0
 	for _ in pairs(DR.customers) do after = after + 1 end
 	ok(after == before, "no paying-customer entry is added (" .. before .. " -> " .. after .. ")")
@@ -45,20 +45,20 @@ local function scene(assist)
 	return w, a, a.W.Drive
 end
 
-test("r33 g4 AUD-5: /wx drive status in raid mode does not say Driving open (selling)", function()
+test("r33 g4 AUD-5: /w2 drive status in raid mode does not say Driving open (selling)", function()
 	local w, a, DR = scene(true)
-	a:slash("/wx drive raid")
-	a:slash("/wx drive on")
+	a:slash("/w2 drive raid")
+	a:slash("/w2 drive on")
 	w:advance(1)
 	ok(DR.RaidOn() and not DR.Selling(), "control: raid summons run and selling is closed")
-	a:slash("/wx drive status")
+	a:slash("/w2 drive status")
 	ok(a:said("Raid summons running"), "control: status says raid summons are running")
 	ok(not a:said("Driving open"), "status also says 'Driving open: <price> to <place>.' though nothing is on sale, only free raid summons")
 	T.clean(w)
 end)
 
 
-test("r33 g4 AUD-7: /wx drive bell test says something when it cannot send a test", function()
+test("r33 g4 AUD-7: /w2 drive bell test says something when it cannot send a test", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	w:advance(15)
@@ -66,9 +66,9 @@ test("r33 g4 AUD-7: /wx drive bell test says something when it cannot send a tes
 	local okk, why = DR.BellTest()
 	ok(okk == false and why, "control: with no alert character the engine refuses: " .. tostring(why))
 	local n0 = #d.chatLines
-	d:slash("/wx drive bell test")
+	d:slash("/w2 drive bell test")
 	local new = {}
 	for i = n0 + 1, #d.chatLines do new[#new + 1] = d.chatLines[i] end
-	ok(#new > 0, "'/wx drive bell test' with no alert character prints nothing at all (engine said: " .. tostring(why) .. ")")
+	ok(#new > 0, "'/w2 drive bell test' with no alert character prints nothing at all (engine said: " .. tostring(why) .. ")")
 	T.clean(w)
 end)

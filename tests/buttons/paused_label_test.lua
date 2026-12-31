@@ -16,7 +16,7 @@ local function setup()
 	w:advance(2)
 	W.UI.Toggle(true) w:advance(1)
 	W.UI.SelectTab("Drive") w:advance(1.2)
-	return w, d, W, d.env.WExpressDriveButton
+	return w, d, W, d.env.Wuber2DriveButton
 end
 
 local function text(fs) return fs and fs.GetText and fs:GetText() or "" end
@@ -80,7 +80,7 @@ test("paused label: floating button shrinks auto-pause title to 17 px, restores 
 	W.Char().wizard = true
 	W.Driver.SetOnline(true)
 	w:advance(2)
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	ok(b ~= nil, "big button exists")
 	eq(W.Drive.Button.Docked(), false, "floating when window is closed")
 

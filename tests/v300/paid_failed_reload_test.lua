@@ -1,4 +1,4 @@
--- A ride that was paid in full and then failed is not forgotten over a /reload: the gold was given. For half an hour the rider's own WarlockExpress
+-- A ride that was paid in full and then failed is not forgotten over a /reload: the gold was given. For half an hour the rider's own Wuber2.0
 -- still has the ride, with when it was paid and when it ended (saved by every version since 2.3.0).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

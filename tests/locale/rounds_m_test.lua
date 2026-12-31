@@ -7,18 +7,18 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and WarlockExpress are in loc (the real language pack, the saved test switch on), or English (nil)
+-- a client whose game and Wuber2.0 are in loc (the real language pack, the saved test switch on), or English (nil)
 local function client(w, name, class, loc)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { WarlockExpress = { languageTest = true } }
+		opts.saved = { Wuber2 = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language WarlockExpress shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber2.0 shows")
 	return c
 end
 

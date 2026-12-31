@@ -10,8 +10,8 @@ local TOWN, HOME = "Undercity", "Orgrimmar"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function first(name) return (name:match("^%S+")) end
 
--- Ana leads (class: what she is), Bea and Cal are Warlocks; all three have WarlockExpress. opts: list = who is ticked, in this order; caster ("-":
--- whoever clicks first); choose = "Choose who summons" is on, turns = "Take turns"; old[name] = that window runs 2.9.12; plain[name] = no WarlockExpress.
+-- Ana leads (class: what she is), Bea and Cal are Warlocks; all three have Wuber2.0. opts: list = who is ticked, in this order; caster ("-":
+-- whoever clicks first); choose = "Choose who summons" is on, turns = "Take turns"; old[name] = that window runs 2.9.12; plain[name] = no Wuber2.0.
 local function crew(opts)
 	local w = H.NewWorld({})
 	local c, names = {}, { ANA, BEA, CAL }
@@ -29,7 +29,7 @@ local function crew(opts)
 				char.summoners, char.caster = opts.list, opts.caster
 			end
 			c[me] = w:addClient(me, { spot = TOWN, class = i == 1 and opts.class or "WARLOCK", shards = 10,
-				addonDirs = old[me] and { WarlockExpress = old[me] } or nil, saved = { WarlockExpress = {
+				addonDirs = old[me] and { Wuber2 = old[me] } or nil, saved = { Wuber2 = {
 					drive = i == 1 and { opts = { chooseCaster = opts.choose == true, takeTurns = opts.turns == true } } or nil, chars = { [key(me)] = char } } } })
 		end
 	end
@@ -40,7 +40,7 @@ local function crew(opts)
 	return w, c
 end
 local function row(c, who) return c.W.Drive.customers[key(who or DAN)] end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WExpressDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.Wuber2DriveButton) end
 local function untilTrue(w, secs, what, fn)
 	for _ = 1, secs * 4 do if fn() then return end w:advance(0.25) end
 	ok(fn(), what)
@@ -52,9 +52,9 @@ local function join(w, c, who)
 	untilTrue(w, 30, "in the group", function() return row(c[ANA], who) and row(c[ANA], who).state == "joined" end)
 	w:advance(2)
 end
--- Dan has WarlockExpress and books Ana there
+-- Dan has Wuber2.0 and books Ana there
 local function book(w, c, dir)
-	local r = T.rider(w, DAN, { spot = HOME, class = "ROGUE", money = 500000, addonDirs = dir and { WarlockExpress = dir } or nil })
+	local r = T.rider(w, DAN, { spot = HOME, class = "ROGUE", money = 500000, addonDirs = dir and { Wuber2 = dir } or nil })
 	r.W.UI.Show("home")
 	untilTrue(w, 120, "the rider hears Ana", function() local d = r.W.drivers[key(ANA)] return d and d.state == "open" end)
 	T.requestVia(r, key(ANA))
@@ -303,7 +303,7 @@ test("payee name: whispers by the chat box: the line that waits after Bea's clic
 	T.clean(w)
 end)
 
-test("payee name: Ana may cast and asks a Warlock without WarlockExpress to summon: the greeting names that Warlock", function()
+test("payee name: Ana may cast and asks a Warlock without Wuber2.0 to summon: the greeting names that Warlock", function()
 	local w, c = crew({ list = { BEA, ANA, CAL }, choose = true, plain = { [BEA] = true } })
 	join(w, c)
 	local p = c[ANA].W.Drive.Plan()

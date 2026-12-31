@@ -5,7 +5,7 @@
 A flat picture of the fake game's draw order: colour fills, the real skin art (tint, alpha, ADD, BLEND or MOD,
 texture window, turn) and the texts, back to front. Not the game's renderer: no rounded art.
 
-Texts are drawn as the game lays them out: in the addon's own font file (WarlockExpress/Media/fonts) at the label's size
+Texts are drawn as the game lays them out: in the addon's own font file (Wuber2/Media/fonts) at the label's size
 times its scale, wrapped to the label's own box (rect) when it wraps, each line placed by the label's justify.
 A scene item may instead carry its lines already placed ("lines": [{text, box}], e.g. a layout-check scene with
 real font metrics); each line is then drawn at the width the layout measured. The gallery's scenes (tests/gallery/scene.lua)
@@ -40,13 +40,13 @@ _fonts = {}
 
 def art(path):
     p = path.replace("\\", "/")
-    marker = "AddOns/WarlockExpress/"
+    marker = "AddOns/Wuber2/"
     i = p.find(marker)
     if i < 0:
         return None
     rel = p[i + len(marker):]
     for cand in (rel, rel + ".tga", rel + ".png"):
-        full = os.path.join(ROOT, "WarlockExpress", cand)
+        full = os.path.join(ROOT, "Wuber2", cand)
         if os.path.isfile(full):
             if full not in _cache:
                 _cache[full] = Image.open(full).convert("RGBA")
@@ -58,9 +58,9 @@ def font_file(path, text):
     """the font a label draws in: the addon's own file, else a system font that has the script's letters"""
     p = (path or "").replace("\\", "/")
     wide = any(ord(ch) > 0x2FFF for ch in text)
-    i = p.find("AddOns/WarlockExpress/")
+    i = p.find("AddOns/Wuber2/")
     if i >= 0:  # (letters it lacks are drawn as its empty boxes, as in the game)
-        full = os.path.join(ROOT, "WarlockExpress", p[i + len("AddOns/WarlockExpress/"):])
+        full = os.path.join(ROOT, "Wuber2", p[i + len("AddOns/Wuber2/"):])
         if os.path.isfile(full):
             return full
     own = os.path.join(os.environ.get("WUBER_GAME_FONTS") or "", os.path.basename(p))

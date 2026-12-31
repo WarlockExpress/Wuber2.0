@@ -1,5 +1,5 @@
 -- 3.0.0: the ride against the game's own words. A request that got lost is said again once the driver's invite was quicker; a summon taken in
--- the game's own box counts as one taken with WarlockExpress's button; a crew's invite never takes a
+-- the game's own box counts as one taken with Wuber2.0's button; a crew's invite never takes a
 -- member out of the ride they wait for; a name the game cannot read for a moment costs no raider their place; the lead goes to somebody
 -- who is there. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -29,7 +29,7 @@ local function lostRequest()
 	local w, d, r, DR = start()
 	w.drop = { R = 1 }
 	P.request(w, r, P.DRIVER)
-	if not DR.customers[key(P.RIDER)] then w:botWhisper(P.RIDER, d, "WTB summon to " .. P.SPOT .. " (WarlockExpress)") end
+	if not DR.customers[key(P.RIDER)] then w:botWhisper(P.RIDER, d, "WTB summon to " .. P.SPOT .. " (Wuber2.0)") end
 	P.reach(w, r, "ingroup")
 	eq(P.rowState(d, P.RIDER), "joined", "control: on the driver's list, by the whisper")
 	eq(P.row(d, P.RIDER).wuberRide, nil, "control: the request itself never came")
@@ -76,7 +76,7 @@ local function toBox()
 	return w, d, r, DR
 end
 
-test("v3 google ride: Accept in the game's own summon box: the driver hears it, as from WarlockExpress's button, once", function()
+test("v3 google ride: Accept in the game's own summon box: the driver hears it, as from Wuber2.0's button, once", function()
 	local w, d, r = toBox()
 	r.env.C_SummonInfo.ConfirmSummon()
 	w:advance(0.5)
@@ -89,7 +89,7 @@ test("v3 google ride: Accept in the game's own summon box: the driver hears it, 
 	w, d, r = toBox()
 	eq(r.W.AcceptSummon(), true)
 	w:advance(1)
-	eq(sent(w, "Y", P.RIDER), 1, "WarlockExpress's button: once too")
+	eq(sent(w, "Y", P.RIDER), 1, "Wuber2.0's button: once too")
 	T.clean(w)
 end)
 

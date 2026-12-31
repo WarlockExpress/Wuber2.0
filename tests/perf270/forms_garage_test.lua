@@ -1,4 +1,4 @@
--- Proof tests for the 2.7.0 savings in WarlockExpress/Theme/Forms.lua taken from the garage's search: the scroll fades write
+-- Proof tests for the 2.7.0 savings in Wuber2/Theme/Forms.lua taken from the garage's search: the scroll fades write
 -- their height and shown state only when they change; a list re-anchors its content only when the offset changes, and
 -- a refit updates the fades once. Loaded by tests/run.lua with its helper table T.
 local T = ...

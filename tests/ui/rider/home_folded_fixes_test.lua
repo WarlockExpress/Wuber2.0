@@ -18,7 +18,7 @@ local function setupFoldedHome(opts)
 		spot = "Orgrimmar",
 		screenW = 1920,
 		screenH = 1080,
-		saved = { WarlockExpress = { coach = true, advanced = opts.simple ~= true, suggestions = true, groupFinder = false } },
+		saved = { Wuber2 = { coach = true, advanced = opts.simple ~= true, suggestions = true, groupFinder = false } },
 	})
 	T.settle(w)
 	local W, UI = r.W, r.W.UI

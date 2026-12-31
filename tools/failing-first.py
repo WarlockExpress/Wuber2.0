@@ -5,8 +5,8 @@
                                 [--scratch <dir>] [--timeout <secs>] [--keep]
 
 Added tests = test names (test("..", T.test("..", testOutside(, pending("..) found in the target's tests/ folder
-that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose WarlockExpress/ is
-replaced by 'git archive <base> WarlockExpress', so the target's tests and helpers run on the old addon.
+that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose Wuber2/ is
+replaced by 'git archive <base> Wuber2.0', so the target's tests and helpers run on the old addon.
   - passes on base       -> the gate FAILS, unless the test is a guard: a line "name<TAB>reason" in
                             tests/fixtures/guards.txt (reason required), or a comment line "-- guard: <reason>"
                             directly above its test( line.
@@ -185,14 +185,14 @@ def make_scratch(target, repo, base, scratch, base_tools=False):
         rel = os.path.relpath(d, target).replace("\\", "/")
         skip = {".git", "node_modules"}
         if rel == ".":
-            skip |= {"WarlockExpress", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
+            skip |= {"Wuber2", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
         if rel == "tests":
             skip |= {"out"}
         return [n for n in names if n in skip]
     shutil.copytree(target, scratch, ignore=ign)
-    r = subprocess.run(["git", "-C", repo, "archive", base, "WarlockExpress"], capture_output=True)
+    r = subprocess.run(["git", "-C", repo, "archive", base, "Wuber2"], capture_output=True)
     if r.returncode != 0:
-        raise RuntimeError("git archive %s WarlockExpress failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
+        raise RuntimeError("git archive %s Wuber2.0 failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
         tf.extractall(scratch)
     if base_tools:  # tools/ and tests/lib/ from the base; tests/run.lua and the test files stay the target's
@@ -245,7 +245,7 @@ def main(argv=None):
     ap.add_argument("--scratch")
     ap.add_argument("--timeout", type=int, default=1500)
     ap.add_argument("--base-tools", action="store_true", help="also run '-- guard: infra' tests on the base's tools/ and tests/lib/")
-    ap.add_argument("--rec-dir", help="own copy of WExpressRec (WUBER_REC_DIR)")
+    ap.add_argument("--rec-dir", help="own copy of Wuber2Rec (WUBER_REC_DIR)")
     ap.add_argument("--base-fake", choices=("auto", "yes", "no"), default="auto",
                     help="run the new tests on the base's fake game too (tests/harness.lua, tests/lib/); auto = when the target changed it")
     a = ap.parse_args(argv)
@@ -274,7 +274,7 @@ def main(argv=None):
             if fake:
                 print("failing-first: the fake game changed since the base: new tests run on the base's addon AND fake game")
             make_scratch(target, repo, a.base, scratch, ("tests/lib", "tests/harness.lua") if fake else False)
-            env = {"WUBER_LAB_DIR": os.environ.get("WUBER_LAB_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "WExpressLab")}
+            env = {"WUBER_LAB_DIR": os.environ.get("WUBER_LAB_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "Wuber2Lab")}
             if os.environ.get("WUBER_RR141"):
                 env["WUBER_RR141"] = os.environ["WUBER_RR141"]
             if a.rec_dir or os.environ.get("WUBER_REC_DIR"):

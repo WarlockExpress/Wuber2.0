@@ -5,7 +5,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local MEDIA = T.dir .. "/../WarlockExpress/Media/fx/"
+local MEDIA = T.dir .. "/../Wuber2/Media/fx/"
 
 -- sheet -> w, h, cell (with the gutter), cols, blend: as the generators pack them
 local GRIDS = {

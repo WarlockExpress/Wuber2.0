@@ -37,6 +37,6 @@ return {
 		g.W.Driver.SyncMini()
 		g.wait(2)
 	end,
-	frame = function(g) return g.env.WExpressDriveMini end,
+	frame = function(g) return g.env.Wuber2DriveMini end,
 	states = states,
 }

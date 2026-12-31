@@ -1,5 +1,5 @@
--- WarlockExpress 2.4 fix round, group I: the "WarlockExpress" page in the game's Options > AddOns list (one line, one button that opens
--- WarlockExpress's own settings). Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4 fix round, group I: the "Wuber2" page in the game's Options > AddOns list (one line, one button that opens
+-- Wuber2.0's own settings). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -10,23 +10,23 @@ local function login(api)
 	return w, c
 end
 
-test("v24 f3i: the new Settings API gets one WarlockExpress category with a line and an Open button", function()
+test("v24 f3i: the new Settings API gets one Wuber2.0 category with a line and an Open button", function()
 	local w, c = login("new")
 	local cat = c.settingsCats and c.settingsCats[1]
 	ok(cat, "a category is registered in the game's Options > AddOns")
 	eq(#c.settingsCats, 1, "registered once")
-	eq(cat.name, "WarlockExpress")
+	eq(cat.name, "Wuber2")
 	local f = cat.frame
-	ok(f and f.wuberOptionsPage, "its frame is WarlockExpress's own page")
+	ok(f and f.wuberOptionsPage, "its frame is Wuber2.0's own page")
 	ok(not f:IsShown(), "the page is hidden until the game's list shows it")
 	local btn = f.openBtn
 	ok(btn and btn.wuberTip, "the button has a tooltip")
-	eq(btn.label:GetText(), "Open WarlockExpress settings")
-	eq(f.line:GetText(), "WarlockExpress's settings are in WarlockExpress's own window.")
+	eq(btn.label:GetText(), "Open Wuber2.0 settings")
+	eq(f.line:GetText(), "Wuber2.0's settings are in Wuber2.0's own window.")
 	f:Show()
 	btn:Click()
 	w:advance(1)
-	ok(c.W.UI.SettingsShown(), "the click opens WarlockExpress's own settings")
+	ok(c.W.UI.SettingsShown(), "the click opens Wuber2.0's own settings")
 	eq(c.gameOptionsClosed or 0, 0, "the game's own window is never closed")
 end)
 
@@ -43,7 +43,7 @@ end)
 test("v24 f3i: the older InterfaceOptions API is used when that is all there is", function()
 	local w, c = login("old")
 	eq(#(c.optionPanels or {}), 1, "one panel added")
-	eq(c.optionPanels[1].name, "WarlockExpress")
+	eq(c.optionPanels[1].name, "Wuber2")
 end)
 
 test("v24 f3i: no options API at all does nothing and does not fail", function()

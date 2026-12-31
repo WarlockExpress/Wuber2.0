@@ -19,7 +19,7 @@ local function validUtf8(s)
 end
 
 local function initialOf(a, name)
-	local mini = a.env.WExpressDriveMini
+	local mini = a.env.Wuber2DriveMini
 	if not mini or not mini:IsShown() then return nil, "mini not shown" end
 	for _, r in ipairs(mini.rows) do
 		if r:IsShown() and r.c and r.c.name and r.c.name:find(name, 1, true) then return r.initial:GetText() end
@@ -92,10 +92,10 @@ local ANA, BEA, DAN = "Ana Smith", "Bea Jones", "Dan Miller"
 local function scenario(openConsole)
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK",
-		saved = { WarlockExpress = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
+		saved = { Wuber2 = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
 			summoners = { ANA, BEA }, crew = { { name = BEA, role = "lock", app = true } } } } } } })
 	w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { WarlockExpress = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
+		saved = { Wuber2 = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
 	w:group({ ANA, BEA })
 	w:advance(10)
 	local DR = ana.W.Drive
@@ -120,7 +120,7 @@ local function scenario(openConsole)
 end
 
 local function miniChip(ana)
-	local mini = ana.env.WExpressDriveMini
+	local mini = ana.env.Wuber2DriveMini
 	if not mini or not mini:IsShown() then return nil, "mini not shown" end
 	for _, r in ipairs(mini.rows) do
 		if r:IsShown() and r.c and r.c.name and r.c.name:find("Dan") then return r.station:IsShown() end

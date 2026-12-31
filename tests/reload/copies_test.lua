@@ -1,5 +1,5 @@
 -- Changed copies of this tree (tests/lib/oldwuber.lua, Old.copy) made by two test files that share one process: each in a folder of its own.
--- When they shared one, a test played the other one's broken WarlockExpress: red or green by which files a shard happened to hold.
+-- When they shared one, a test played the other one's broken Wuber2.0: red or green by which files a shard happened to hold.
 local T = ...
 local test, ok = T.test, T.ok
 

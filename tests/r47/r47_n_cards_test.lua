@@ -6,21 +6,21 @@ local function mkcard(r, extra)
 	return row, it.view, host
 end
 
-test("r47 n: AUD-164 the card menu stays on screen after WarlockExpress is closed with Escape", function()
+test("r47 n: AUD-164 the card menu stays on screen after Wuber2.0 is closed with Escape", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:advance(15)
 	r.W.UI.Toggle(true) w:advance(3)
-	ok(H.visible(r.W.UI.win or r.env.WExpressWindow or r.env.UIParent), "control: the phone is open")
+	ok(H.visible(r.W.UI.win or r.env.Wuber2Window or r.env.UIParent), "control: the phone is open")
 	local c = mkcard(r)
 	c:GetScript("OnClick")(c, "RightButton")
 	w:advance(0.6)
 	local fs = r:findText("Block driver")[1]
 	ok(fs and H.visible(fs), "control: the card menu is open")
 	r:pressEscape() w:advance(1)
-	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed WarlockExpress")
+	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed Wuber2.0")
 	r:fire("PLAYER_STARTED_MOVING")
-	ok(not H.visible(fs), "WarlockExpress is closed but the Favourite / Block driver menu still floats on screen")
+	ok(not H.visible(fs), "Wuber2.0 is closed but the Favourite / Block driver menu still floats on screen")
 	T.clean(w)
 end)
 

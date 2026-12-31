@@ -1,4 +1,4 @@
--- tests/v3_guild_rides/lib.lua: the scenes for the tests of this folder: Ana (a Warlock who drives), her guild member Dan (with WarlockExpress or
+-- tests/v3_guild_rides/lib.lua: the scenes for the tests of this folder: Ana (a Warlock who drives), her guild member Dan (with Wuber2.0 or
 -- without), and Bea (the crew's second Warlock). The fare is an odd one, so that wherever it is named to Dan it is this ride's.
 return function(T)
 	local H, ok, eq = T.H, T.ok, T.eq
@@ -26,10 +26,10 @@ return function(T)
 		end
 	end
 
-	-- o.wuber: Dan runs WarlockExpress (o.dirs: another WarlockExpress's folder); o.guild: Dan's guild (default Ana's, false: none); o.set: the setting;
-	-- o.roster "late"; o.opts: more settings; o.driver: Ana's WarlockExpress's folder; o.locale: Ana's language; o.version: what Ana's WarlockExpress says
+	-- o.wuber: Dan runs Wuber2.0 (o.dirs: another Wuber2.0's folder); o.guild: Dan's guild (default Ana's, false: none); o.set: the setting;
+	-- o.roster "late"; o.opts: more settings; o.driver: Ana's Wuber2.0's folder; o.locale: Ana's language; o.version: what Ana's Wuber2.0 says
 	-- it is (default 3.0.0, from which on riders are promised a ride on the house; a released folder says its own); o.testBuild: Ana's
-	-- WarlockExpress is a test install of that version
+	-- Wuber2.0 is a test install of that version
 	function G.scene(o)
 		o = o or {}
 		local w = H.NewWorld({})
@@ -59,7 +59,7 @@ return function(T)
 
 	function G.row(s, name) return s.DR.customers[key(name or G.DAN)] end
 
-	-- into Ana's group by a whisper, or by the request in WarlockExpress
+	-- into Ana's group by a whisper, or by the request in Wuber2.0
 	function G.join(s, text)
 		if s.r then
 			ok(s.r.W.RequestRide(key(G.LOCK)), "requested")

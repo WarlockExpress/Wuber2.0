@@ -70,7 +70,7 @@ test("ui.settings.find: folded home - search box and a card per section with its
 	eq(st.view, "home", "the home")
 	ok(H.visible(st.find.box) and H.visible(st.find.home), "the search box and the list")
 	ok(not H.visible(st.clip), "no long scroll of every row")
-	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how WarlockExpress finds drivers" }) do
+	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how Wuber2.0 finds drivers" }) do
 		ok(has(c, label), "card " .. label .. ": " .. texts(c))
 	end
 	-- each card: an icon and a line of what it is set to, and a tooltip
@@ -146,7 +146,7 @@ test("ui.settings.find: search finds by label, tooltip and hidden word; matches 
 	ok(found(st, "Sounds"), "volume finds Sounds: " .. T.list(shown(st), ", "))
 	c:type(box.edit, "price", false)
 	w:advance(0.5)
-	ok(found(st, "EXPRESS HOUR"), "price finds EXPRESS HOUR: " .. T.list(shown(st), ", "))
+	ok(found(st, "WUBER2.0 HOUR"), "price finds WUBER2.0 HOUR: " .. T.list(shown(st), ", "))
 	ok(not found(st, "My time is worth"), "(3.0.0) no price for the player's own time")
 	ok(not found(st, "Your message templates"), "the templates row left Settings: " .. T.list(shown(st), ", "))
 	-- by the tooltip only ("shift-drag" is only in Lock the big button's tooltip)
@@ -230,7 +230,7 @@ end)
 
 test("ui.settings.find: a Mage's search never finds Driving rows; the Warlock's does", function()
 	local w, c, st, Find = open()
-	-- (decisions N) the Riding row "What WarlockExpress sends" names the alert character too: what must not be found is a Driving row
+	-- (decisions N) the Riding row "What Wuber2.0 sends" names the alert character too: what must not be found is a Driving row
 	for _, m in ipairs(Find.match("alert character")) do ok(m.section ~= "Driving", "no Driving rows for a Mage: " .. tostring(m.label)) end
 	ok(#Find.match("sound") > 0, "the rest is found")
 	T.clean(w)
@@ -245,8 +245,8 @@ test("ui.settings.find: unfolded - the box above a narrow list, matches in the r
 	ok(UI.Fold.IsUnfolded(), "unfolded")
 	local box = st.find.box
 	ok(H.visible(box) and H.visible(st.nav), "the box and the list")
-	local win = R(c.env.WExpressFrame)
-	local unit = win.w / c.env.WExpressFrame:GetWidth()
+	local win = R(c.env.Wuber2Frame)
+	local unit = win.w / c.env.Wuber2Frame:GetWidth()
 	-- the box sits above the first section in the list, inside the list's column
 	local first = st.nav.rows[1]
 	ok(R(box).b >= R(first).b + R(first).h - 0.5, "the box above the list")
@@ -293,7 +293,7 @@ test("ui.settings.find: I30 - a match says why it matched (grey 'matches: price'
 		local box = st.find.box
 		c:type(box.edit, "price", false)
 		w:advance(0.5)
-		local b = found(st, "EXPRESS HOUR")
+		local b = found(st, "WUBER2.0 HOUR")
 		ok(b, "found: " .. T.list(shown(st), ", "))
 		ok(H.visible(b.why), "the why line shows")
 		eq(b.why:GetText(), "matches: price", "the word it matched")

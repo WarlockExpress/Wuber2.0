@@ -1,4 +1,4 @@
--- (job 2893, Fable item 4; B10, #238/#245) the probe's labels part: WarlockExpress's own strings measured in their boxes, replayed by the fake game.
+-- (job 2893, Fable item 4; B10, #238/#245) the probe's labels part: Wuber2.0's own strings measured in their boxes, replayed by the fake game.
 -- Past bug: the fake game had ONE rule for "was this string cut": the metric (the shipped fonts' advances times a ratio). #245's flat +6% over-flagged 43 cuts
 -- the real game never showed (the Lab Auto check visited those screens and flagged none), and a flat factor also cannot know the two cuts the game DID show
 -- ("Tell me when one opens" on the ride search page, "Raid summons" on the mode bar, r54 E). With a probe fixture the answer for a string the probe measured is
@@ -43,7 +43,7 @@ end
 -- guard: infra (a test of tests/lib/probe_learn.lua, tools and the fake game; proved with failing-first --base-tools)
 test("labels: a string the probe measured in this box answers cut yes/no at the probed scale nearest its own; any other string answers nil", function()
 	local cut = assert(L.cutFn(fixture()), "no cut function for a fixture with labels")
-	local P = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Medium.ttf"
+	local P = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Medium.ttf"
 	eq(cut(P, 11, "Replay", 40, 0, false, 1), false, "scale 1: fits")
 	eq(cut(P, 11, "Replay", 40, 0, false, 1.1), false, "1.1 is nearest 1.15: fits")
 	eq(cut(P, 11, "Replay", 40, 0, false, 1.5), true, "scale 1.5: cut")
@@ -61,7 +61,7 @@ end)
 test("labels: the run reports 'N of M current strings unmeasured (words changed since the probe)' and never a verdict for them", function()
 	local seen = {}
 	local cut = L.cutFn(fixture(), seen)
-	local P = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Medium.ttf"
+	local P = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Medium.ttf"
 	cut(P, 11, "Replay", 40, 0, false, 1)
 	cut(P, 11, "Raid summons", 70, 0, false, 1)
 	cut(P, 11, "A new sentence", 90, 0, true, 1)
@@ -75,7 +75,7 @@ test("labels: the run reports 'N of M current strings unmeasured (words changed 
 end)
 
 -- guard: infra (a test of tests/lib/probe_learn.lua, tools and the fake game; proved with failing-first --base-tools)
-test("labels: the hash of WarlockExpress's words ignores order and changes with one word", function()
+test("labels: the hash of Wuber2.0's words ignores order and changes with one word", function()
 	local a = L.hash({ "Replay", "Reset place", "Raid summons" })
 	eq(a, L.hash({ "Raid summons", "Replay", "Reset place" }), "same words, other order")
 	ok(a ~= L.hash({ "Replay", "Reset place", "Raid summon" }), "one letter changed")
@@ -99,7 +99,7 @@ local function strings(w, text, box, noWrap)
 	local f = c.env.CreateFrame("Frame")
 	f:SetSize(box, 20)
 	local fs = f:CreateFontString()
-	fs:SetFont("Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Medium.ttf", 11, "")
+	fs:SetFont("Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Medium.ttf", 11, "")
 	fs:SetWidth(box)
 	if noWrap then fs:SetWordWrap(false) end
 	fs:SetText(text)
@@ -150,7 +150,7 @@ test("labels: probe-import keeps the labels part (rows with their per-scale answ
 	eq(fx.labels.hash, "abc") eq(#fx.labels.rows, 1, "the row without a box is dropped")
 	eq(fx.labels.rows[1].font, "inter-medium.ttf", "the font is its lower-case file name")
 	eq(fx.labels.rows[1].trunc[2], true)
-	eq(L.cutFn(fx)("Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Medium.ttf", 11, "Replay", 40, 0, false, 1.15), true, "the imported fixture replays")
+	eq(L.cutFn(fx)("Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Medium.ttf", 11, "Replay", 40, 0, false, 1.15), true, "the imported fixture replays")
 end)
 
 -----------------------------------------------------------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ test("B10 proof: the derived fixture is labelled derived, so the evidence ledger
 	for _, n in ipairs(E.learned) do ok(not (n.fx == fx and n.source == "game"), "never noted as a game fixture") end
 end)
 
--- the two cuts the game DID show: WarlockExpress's real text in the box of the old layout (the box was the text's own table width), as the Lab Auto check saw them
+-- the two cuts the game DID show: Wuber2.0's real text in the box of the old layout (the box was the text's own table width), as the Lab Auto check saw them
 local function oldBoxCases(fn)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {})

@@ -1,4 +1,4 @@
--- Tests for 2.6.2 Polestar check in lab/WExpressLab/GameFacts6.lua:
+-- Tests for 2.6.2 Polestar check in lab/Wuber2Lab/GameFacts6.lua:
 --   1. Panel row ("Polestar check") before "Show the answers", POLESTAR in G.IDS, nothing made at load
 --   2. Polestar absent -> "Polestar not loaded", no calls on _G.Polestar
 --   3. API.version == 2 or missing Compat.IsQuestReadyForTurnIn -> no quest/Codex calls
@@ -11,8 +11,8 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup(opts)
 	opts = opts or {}
@@ -23,14 +23,14 @@ local function setup(opts)
 		level = 60,
 		money = 100000,
 		faction = opts.faction or "Horde",
-		addons = { "WarlockExpress", "WExpressLab" },
+		addons = { "Wuber2", "Wuber2Lab" },
 	})
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -49,8 +49,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WExpressLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WExpressLabFactsPanel, label)
+	c.ns.Wuber2Lab.GameFacts.Open()
+	local b = findButtonIn(c.env.Wuber2LabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -81,7 +81,7 @@ end
 
 test("lab 262 polestar: panel row before Show the answers, POLESTAR in G.IDS, nothing made at load", function()
 	local _, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.PolestarTest) == "table" and G.PolestarTest.wired == false, "nothing wired at load")
 
 	local names = {}
@@ -322,7 +322,7 @@ test("lab 262 polestar: pcall error and ADDON_ACTION_BLOCKED counted", function(
 		Compat = {
 			IsOnQuest = function() return true end,
 			IsQuestReadyForTurnIn = function()
-				c:fire("ADDON_ACTION_BLOCKED", "WExpressLab", "PolestarTest")
+				c:fire("ADDON_ACTION_BLOCKED", "Wuber2Lab", "PolestarTest")
 				error("boom")
 			end,
 		},

@@ -8,7 +8,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
 
 local function press(c)
-	local b = c.env.WExpressDriveButton
+	local b = c.env.Wuber2DriveButton
 	ok(b and H.visible(b), "the big button is drawn")
 	return c:click(b)
 end
@@ -19,7 +19,7 @@ local function reloadWith(w, client, edit)
 	client:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "WarlockExpress" and "WExpressDB" or (addon .. "DB")
+		local sv = addon == "Wuber2" and "Wuber2DB" or (addon .. "DB")
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end
 		saved[addon] = v
@@ -56,7 +56,7 @@ local function autoStory()
 	return w, a, DR, dan
 end
 
-test("fr l1 HUNT-120: a rider WarlockExpress invited by itself can still be oopsed after a /reload, and his words are still learnt", function()
+test("fr l1 HUNT-120: a rider Wuber2.0 invited by itself can still be oopsed after a /reload, and his words are still learnt", function()
 	local w, a, _, dan = autoStory()
 	local words = dan.autoMsg
 	a = w:reload(a)
@@ -99,7 +99,7 @@ test("fr l1 HUNT-120: a saved queue from before (no auto, autoMsg or oops fields
 	local w, a = autoStory()
 	local had
 	a = reloadWith(w, a, function(saved)
-		for _, ch in pairs(saved.WarlockExpress.chars or {}) do
+		for _, ch in pairs(saved.Wuber2.chars or {}) do
 			if type(ch) == "table" and type(ch.queue) == "table" then
 				for _, s in ipairs(ch.queue.list or {}) do
 					had = true
@@ -187,7 +187,7 @@ test("fr l1 HUNT-126: a rider who was still waiting and is out of the group afte
 	lock:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(lock.allAddons or lock.addons) do
-		local sv = addon == "WarlockExpress" and "WExpressDB" or (addon .. "DB")
+		local sv = addon == "Wuber2" and "Wuber2DB" or (addon .. "DB")
 		local v = rawget(lock.env, sv)
 		if v == nil then v = lock.saved[addon] end
 		saved[addon] = v

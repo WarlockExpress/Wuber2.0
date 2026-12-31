@@ -120,7 +120,7 @@ test("wuberhour question: with the window shut nothing opens the whole hour, ope
 			setRealmClock(d, 16 + math.floor(m / 60), m % 60, SRV + (m - 15) * 60, SRV + (m - 15) * 60)
 			seen.advance(w, 12)
 			eq(DR.EffectivePrice(10000), 10000, "the driver's own price at 16:" .. m)
-			eq(DR.WExpressHourActive(), false, "not in the hour")
+			eq(DR.Wuber2HourActive(), false, "not in the hour")
 		end
 		eq(seen.new(), "", "nothing came up by itself")
 		eq(W.UI.IsShown(), false, "the window stays shut")
@@ -133,9 +133,9 @@ end)
 
 test("wuberhour question: Join today, Not today and Every day are on the Drive page and each act once; it stays until one is pressed, also after a reload", function()
 	local ANSWERS = {
-		{ btn = "joinBtn", label = "Join today", act = "WExpressHourJoinToday", joined = true },
-		{ btn = "skipBtn", label = "Not today", act = "WExpressHourSkipToday", joined = false },
-		{ btn = "everyBtn", label = "Every day", act = "WExpressHourSetAuto", joined = true },
+		{ btn = "joinBtn", label = "Join today", act = "Wuber2HourJoinToday", joined = true },
+		{ btn = "skipBtn", label = "Not today", act = "Wuber2HourSkipToday", joined = false },
+		{ btn = "everyBtn", label = "Every day", act = "Wuber2HourSetAuto", joined = true },
 	}
 	for _, a in ipairs(ANSWERS) do
 		local w = T.newWorld()
@@ -166,7 +166,7 @@ test("wuberhour question: Join today, Not today and Every day are on the Drive p
 		eq(calls, 1, a.label .. " runs once")
 		eq(b:IsVisible(), false, "and takes no second click: it is gone")
 		eq(r:IsShown(), false, "the row goes")
-		eq(DR.WExpressHourActive(), a.joined, "in the hour, or not")
+		eq(DR.Wuber2HourActive(), a.joined, "in the hour, or not")
 		eq(DR.EffectivePrice(10000), a.joined and 6700 or 10000, "and the price is what the answer says")
 		eq(DR.Selling(), false, "it opens no shift")
 		eq(d.W.Char().wuberHourAuto == true, a.btn == "everyBtn", "every day only by its own button")

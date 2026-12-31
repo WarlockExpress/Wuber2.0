@@ -8,7 +8,7 @@
 --     could offer instead is Hunt.onWorld(fn(ctx)): not needed, this works without it); (b) watches every world:
 --     each addon message, whisper, chat line and macro that a client sends is logged in w.huntU.sends with whether a
 --     hardware event of that client was under way (w.hardware), and the time of each client's last hardware event.
---   * the small readers the promises share: visible WarlockExpress widgets, button labels, money strings, the screen's name.
+--   * the small readers the promises share: visible Wuber2.0 widgets, button labels, money strings, the screen's name.
 -- Nothing here changes addon behaviour; the only writes are to the harness objects (instance fields on w and the clients).
 --
 -- The watch is on from the moment somebody asks for this file (H.huntWatch), and tests/run.lua turns it off before every test: it
@@ -38,14 +38,14 @@ U.ALLOW = dofile("tests/layout/allow.lua")
 U.HUNT_ALLOW = {
 	-- variant of allow.lua's "windows ^Moments.lua:%d+ .* over ": the same moment card (a card over the phone on purpose) when
 	-- the phone was opened after it, so the phone is the window listed first
-	{ kind = "windows", key = "^WExpressFrame over Moments%.lua:%d+", reason = "a moment card is a card over the phone on purpose (the other order of an allowed pair)" },
+	{ kind = "windows", key = "^Wuber2Frame over Moments%.lua:%d+", reason = "a moment card is a card over the phone on purpose (the other order of an allowed pair)" },
 	-- variants of allow.lua's "empty Earnings: the note is drawn on the empty heatmap": the same note over a picked cell, and the
 	-- note straddling it, in either order
 	{ kind = "boxes", key = "^Earnings%.lua:%d+ empty over Earnings%.lua:%d+ picked", reason = "empty Earnings: the 'Open for a few hours' note is drawn on the empty heatmap (its picked cell) on purpose" },
 	{ kind = "straddle", key = "^Earnings%.lua:%d+.- straddles Earnings%.lua:%d+.-picked", reason = "empty Earnings: the note is drawn on the empty heatmap (its picked cell) on purpose" },
 	-- the big Drive BUTTON (not its console list) lifted above the opened-out phone when no clear place is left beside it:
 	-- the documented fallback (Drive/Button.lua 340-344, 434-440). The console list over the phone stays reported (HUNT-92).
-	{ kind = "windows", key = "^WExpressDriveButton over WExpressFrame$", reason = "no clear place beside the opened-out phone: the big button goes above it (Drive/Button.lua, BRIEF18)" },
+	{ kind = "windows", key = "^Wuber2DriveButton over Wuber2Frame$", reason = "no clear place beside the opened-out phone: the big button goes above it (Drive/Button.lua, BRIEF18)" },
 	-- Finding your driver: the route pill sits over the radar's top left corner on purpose (Rider/Ride.lua buildFinding, "the route header")
 	{ kind = "boxes", screen = "^confirm", key = "^Booking%.lua:%d+.- over Ride%.lua:%d+ Frame", reason = "Finding your driver: the route pill lies over the radar's corner on purpose (Ride.lua buildFinding)" },
 	-- a route pill's words sit under its opaque pill, which hides the map pin they seem to straddle (the pill over the pin is allowed in allow.lua)
@@ -56,10 +56,10 @@ U.HUNT_ALLOW = {
 	-- over the portal pin is by design. NOT the portal pin hidden under the sheet (Confirm.lua:192, HUNT-116): that is a different frame
 	{ kind = "boxes", key = "^HomeMap%.lua:%d+ Button over Confirm%.lua:168 Frame", reason = "the driver stands at the route end, over the portal pin, on purpose (Confirm.lua:166-168)" },
 	-- the alert banner and its counter are deliberate full-screen alerts (Drive/Bell.lua header)
-	{ kind = "windows", key = "^WExpressBell", reason = "the alert banner and its counter are deliberate full-screen alerts (Bell.lua)" },
-	-- /wx bug is a window of its own (DIALOG): the other order of the pair allow.lua lets sit over the phone
+	{ kind = "windows", key = "^Wuber2Bell", reason = "the alert banner and its counter are deliberate full-screen alerts (Bell.lua)" },
+	-- /w2 bug is a window of its own (DIALOG): the other order of the pair allow.lua lets sit over the phone
 	-- (2.4 judge rulings, universal.layout) each entry below is one frame, one kind of hit, one state
-	{ kind = "windows", key = "^WExpressFrame over WExpressFlightPins$", reason = "WExpressFlightPins is a holder of price tags lying on the game's own flight map (FlightPins.lua:141): the phone over the game's map covers tags, the world under a window" },
+	{ kind = "windows", key = "^Wuber2Frame over Wuber2FlightPins$", reason = "Wuber2FlightPins is a holder of price tags lying on the game's own flight map (FlightPins.lua:141): the phone over the game's map covers tags, the world under a window" },
 	-- (2.4.2 merge) hunt's "Report a bug over the Ride page's button" allowance (job 097) is left out: it masks E3b-01, a real
 	-- regression the guard tests/v24/e3b11c_layout_allow_test.lua keeps failing
 	{ kind = "boxes", key = "^Confirm%.lua:648", detail = "half over Confirm%.lua:697", reason = "Finding your driver: the level chip lies at the corner of the radar's empty square holder (Confirm.lua:697); the rings are round and do not reach it" },
@@ -74,7 +74,7 @@ U.HUNT_ALLOW = {
 	{ kind = "straddle", key = "^Trips%.lua:342.- straddles Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Trips%.lua:286", reason = "Trips: the 'Scroll for your trips' cue floats over the tray at the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
-	{ kind = "windows", key = " over WExpressBug$", reason = "the /wx bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
+	{ kind = "windows", key = " over Wuber2Bug$", reason = "the /w2 bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
 	-- F033: the splash screen (Phone.lua:51-69) covers the whole window on purpose while it plays
 	{ kind = "chrome", key = "^Phone%.lua:%d+ Frame", what = "Summons, on demand", reason = "the splash screen covers the whole window on purpose while it plays (Phone.lua:51-69)" },
 	-- F037-F042, F049: Finding your driver (Ride.lua buildFinding: the radar) shares Fold.Page() == "confirm", so allow.lua's ^finding rules do not match in the hunt
@@ -105,12 +105,12 @@ function E.scan(c)
 	return sc
 end
 
--- the files of the pages (WarlockExpress/UI/Rider, WarlockExpress/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
+-- the files of the pages (Wuber2/UI/Rider, Wuber2/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
 local pageFiles
 function U.pageOwned(name)
 	if not pageFiles then
 		pageFiles = {}
-		local f = io.open(tostring(H.ADDONS.WarlockExpress) .. "/WarlockExpress.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Wuber2) .. "/Wuber2.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^UI[\\/]Rider[\\/]([%w_]+%.lua)") or line:match("^UI[\\/]Driver[\\/]([%w_]+%.lua)")
@@ -151,7 +151,7 @@ end
 
 -- the card in UI/InFlight.lua that stands over the game for a while, by its frame: the Helper's address to copy.
 -- obj: a piece of a card, never the card's own frame
-local SELF_CARDS = { WExpressHelperCopyBox = true }
+local SELF_CARDS = { Wuber2HelperCopyBox = true }
 function U.onSelfCard(obj)
 	local p = S[obj].parent
 	while p do
@@ -161,13 +161,13 @@ function U.onSelfCard(obj)
 	return false
 end
 
--- the files of WarlockExpress/FX (read from the TOC once): effects that play over the window for a moment
+-- the files of Wuber2/FX (read from the TOC once): effects that play over the window for a moment
 -- c: the client whose piece has this name (E.nameOf)
 local fxFiles
 function U.fxOwned(name, c)
 	if not fxFiles then
 		fxFiles = {}
-		local f = io.open(tostring(H.ADDONS.WarlockExpress) .. "/WarlockExpress.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Wuber2) .. "/Wuber2.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^FX[\\/]([%w_]+%.lua)")
@@ -191,14 +191,14 @@ end
 
 -- the first-open coach card and the tip card with their ring (UI/Coach.lua, UI/Tips.lua): meant to lie over what they explain
 function U.coachOwned(name)
-	return name:find("^Coach%.lua:") ~= nil or name:find("^Tips%.lua:") ~= nil or name:find("^WExpressTipCard") ~= nil
+	return name:find("^Coach%.lua:") ~= nil or name:find("^Tips%.lua:") ~= nil or name:find("^Wuber2TipCard") ~= nil
 end
 
 ---------------------------------------------------------------------------
 -- Watching a world
 ---------------------------------------------------------------------------
 
--- the human-reaching kinds of the WarlockExpress addon message (see tests/promises/universal.lua, promise no_unclicked_send)
+-- the human-reaching kinds of the Wuber2.0 addon message (see tests/promises/universal.lua, promise no_unclicked_send)
 local function watchClient(w, c)
 	if c.huntWatched then return c end
 	c.huntWatched = true
@@ -214,7 +214,7 @@ local function watchClient(w, c)
 					if type(text) == "string" and #text >= 2 then w.huntU.typed[#w.huntU.typed + 1] = text end
 				end
 				-- a click that no player could make (the frame is covered, clipped out, or nothing takes the mouse) is the check's
-				-- own problem, not WarlockExpress's: close what a player closes first (tip card, What's new, bug sheet) and click again;
+				-- own problem, not Wuber2.0's: close what a player closes first (tip card, What's new, bug sheet) and click again;
 				-- when the target is still out of reach, the check does not apply in this situation (n/a with the reason),
 				-- not a "broken check"
 				local args = { ... }
@@ -305,7 +305,7 @@ local function watchWorld(w)
 		local r = whisper(self, client, target, text, how)
 		local e = { via = "whisper", from = client.player.name, to = target, text = text, how = how, at = self.time, hw = hwOf(client.player.name), ok = #self.whispers > n }
 		if how == "auto" then
-			-- one of WarlockExpress's three self-sent lines (Drive/AutoLines.lua: the greeting, the pay reminder, "You're next"): judged at SEND time.
+			-- one of Wuber2.0's three self-sent lines (Drive/AutoLines.lua: the greeting, the pay reminder, "You're next"): judged at SEND time.
 			-- Allowed only when that line's own switch is on and the receiver is a rider on this driver's list who asked (the app or a whisper)
 			local okc, why = pcall(function()
 				local DR, row = client.W.Drive, nil
@@ -386,18 +386,18 @@ end
 
 local tagOff
 function U.install()
-	local want = H.ADDONS.WarlockExpress
+	local want = H.ADDONS.Wuber2
 	if U.tagged ~= want then
 		if tagOff then tagOff() end
-		tagOff = E.tag({ WarlockExpress = want, WExpressLab = H.ADDONS.WExpressLab })
+		tagOff = E.tag({ Wuber2 = want, Wuber2Lab = H.ADDONS.Wuber2Lab })
 		U.tagged = want
-		-- when the WarlockExpress window (WExpressFrame) last moved, was shown, hidden or resized: huntMovedAt on its state (world clock). The big
+		-- when the Wuber2.0 window (Wuber2Frame) last moved, was shown, hidden or resized: huntMovedAt on its state (world clock). The big
 		-- button and its console re-place within about 0.5 s of it (Drive/Button.lua watch), so the layout check does not judge them
 		-- over the window in that moment. (E.tag's own restore puts the real newWidget back, so a re-install wraps again.)
 		local tagged = H.newWidget
 		H.newWidget = function(client, otype, name, parent, kind)
 			local obj = tagged(client, otype, name, parent, kind)
-			if name == "WExpressFrame" then
+			if name == "Wuber2Frame" then
 				for _, m in ipairs({ "SetPoint", "SetAllPoints", "ClearAllPoints", "SetScale", "SetSize", "SetWidth", "SetHeight", "Show", "Hide" }) do
 					local orig = obj[m]
 					if type(orig) == "function" then
@@ -448,10 +448,10 @@ function U.plain(t)
 	return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""):gsub("|H.-|h(.-)|h", "%1"))
 end
 
--- is this widget one of WarlockExpress's (the tagger saw WarlockExpress code make it)
-function U.isWuber(obj) return E.tagOf(obj) == "WarlockExpress" end
+-- is this widget one of Wuber2.0's (the tagger saw Wuber2.0 code make it)
+function U.isWuber(obj) return E.tagOf(obj) == "Wuber2" end
 
--- the visible WarlockExpress widgets of a client with this Lua type ("Button", "CheckButton", "EditBox", "FontString", "Slider")
+-- the visible Wuber2.0 widgets of a client with this Lua type ("Button", "CheckButton", "EditBox", "FontString", "Slider")
 function U.shown(c, otypes)
 	local out = {}
 	local set = {}
@@ -550,7 +550,7 @@ function U.moneyIn(text)
 				if seen[k] or order[k] < prev then canon = false end
 				seen[k], prev = true, order[k]
 				if k == "g" then g = n elseif k == "s" then s_ = n if n > 99 then canon = false end else c_ = n if n > 99 then canon = false end end
-				if u[1]:match("^0%d") or (n == 0 and not (#units == 1 and k == "g")) then canon = false end -- "0g" alone is how WarlockExpress writes nothing
+				if u[1]:match("^0%d") or (n == 0 and not (#units == 1 and k == "g")) then canon = false end -- "0g" alone is how Wuber2.0 writes nothing
 			end
 			local nextc = t:sub(cur + 1, cur + 1)
 			if nextc:match("[%w]") then pos = cur + 1 -- "5gold", "10sec": not money

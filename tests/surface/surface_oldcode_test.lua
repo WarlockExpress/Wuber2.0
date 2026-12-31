@@ -3,10 +3,10 @@
 -- Without the guard the same code passes silently (the fake game as it was), so the tests are skipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-H.ADDONS.WExpressFxOld = H.root .. "/tests/fixtures/surface/WExpressFxOld"
+H.ADDONS.Wuber2FxOld = H.root .. "/tests/fixtures/surface/Wuber2FxOld"
 local function mk()
 	local w = T.newWorld()
-	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "WExpressFxOld" }, allowMissing = true })
+	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber2FxOld" }, allowMissing = true })
 	T.settle(w)
 	return w, c
 end
@@ -21,17 +21,17 @@ local function caught(w, text)
 end
 need("surface old B4: AutoKeys.lua:108 comparing IsEventRegistered of a Blizzard frame is caught", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.B4old(c.env.UIParent)
+	c.env.Wuber2FxOld.B4old(c.env.UIParent)
 	caught(w, "IsEventRegistered")
 end)
-need("surface old B5: ReloadUI from a C_Timer callback (WExpressLabBar shape) is caught", function()
+need("surface old B5: ReloadUI from a C_Timer callback (Wuber2LabBar shape) is caught", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.B5timer()
+	c.env.Wuber2FxOld.B5timer()
 	w:advance(1)
 	caught(w, "ReloadUI")
 end)
 need("surface old B5: ReloadUI by rawget + pcall (GameFacts2 shape) is caught", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.B5gamefacts()
+	c.env.Wuber2FxOld.B5gamefacts()
 	caught(w, "ReloadUI")
 end)

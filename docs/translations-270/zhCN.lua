@@ -1,8 +1,8 @@
--- WarlockExpress 2.7.0 translations ahead: zhCN
+-- Wuber2.0 2.7.0 translations ahead: zhCN
 -- Terms: 司机, 乘客, 召唤, 传送门, 车队, 班次, 车费, 小费,
 --        飞行地图, 飞行路线, 飞行管理员, 悬赏, 设置, 战斗, 偷渡客, 乘客名单.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wx tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /w2 tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -15,7 +15,7 @@ return {
   ["All %d flight paths. Nice one!"] = "全部 %d 条飞行路线已开。干得好！",
   ["Flight map %d of %d · %d Stowaways out today"] = "飞行地图 %d/%d · 今日 %d 只偷渡客",
   ["Flight map %d of %d · 1 Stowaway out today"] = "飞行地图 %d/%d · 今日 1 只偷渡客",
-  ["Open any flight map and WarlockExpress starts counting"] = "打开任意飞行地图，WarlockExpress 就会开始统计",
+  ["Open any flight map and Wuber2.0 starts counting"] = "打开任意飞行地图，Wuber2.0 就会开始统计",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "探索",
@@ -29,7 +29,7 @@ return {
   ["Nobody summons there right now"] = "目前没有人召唤到那里",
   ["Get me there"] = "带我去",
   ["Pin a bounty"] = "发布悬赏",
-  ["WarlockExpress counts your flight paths when you open a flight map. Nothing is sent."] = "打开飞行地图时，WarlockExpress 会统计你的飞行路线。不会发送任何数据。",
+  ["Wuber2.0 counts your flight paths when you open a flight map. Nothing is sent."] = "打开飞行地图时，Wuber2.0 会统计你的飞行路线。不会发送任何数据。",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "已经开过其中某处？在那里打开飞行地图就会自动勾选。",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s：一条飞行路线和 %s，%s。一趟行程，双重收获。",
 
@@ -55,7 +55,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "我的时间价值",
-  ["What an hour of your time is worth, in gold. WarlockExpress uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "你一小时时间值多少金币。WarlockExpress 会在你预订前据此判断车费是否划算。数字随你定。",
+  ["What an hour of your time is worth, in gold. Wuber2.0 uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "你一小时时间值多少金币。Wuber2.0 会在你预订前据此判断车费是否划算。数字随你定。",
   ["Flight map card"] = "飞行地图卡片",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "显示你缺少的飞行路线以及谁能召唤你过去。不会发送任何数据。",
   ["Stowaways"] = "偷渡客",
@@ -123,10 +123,10 @@ return {
   ["\"Five more minutes.\""] = "“再睡五分钟。”",
   ["\"What day is it?\""] = "“今天星期几来着？”",
 
-  -- H & I. /wx <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wx tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wx tanaris or /ride booty bay."] = "知道要去哪儿？输入 /wx tanaris 或 /ride booty bay。",
-  ["What's new in WarlockExpress 2.7"] = "WarlockExpress 2.7 新内容",
+  -- H & I. /w2 <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/w2 tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /w2 tanaris or /ride booty bay."] = "知道要去哪儿？输入 /w2 tanaris 或 /ride booty bay。",
+  ["What's new in Wuber2.0 2.7"] = "Wuber2.0 2.7 新内容",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "探索：查看缺少的飞行路线、谁能召唤你过去，以及车费是否值你的时间。",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "偷渡客：每天都有小传送门生物在世界各地出现。找到它、赢下小游戏，加入你的乘客名单。",
   ["Exit the game completely and start it again once: this update adds new files."] = "请完全退出游戏并重新启动一次：此次更新新增了文件。",

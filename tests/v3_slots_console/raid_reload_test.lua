@@ -7,7 +7,7 @@ local P, R = X.P, X.R
 local LEAD, CAP, SECOND = "Lea Dorn", T.CAL, T.BEA
 local SPOT = "Blackrock Mountain"
 
-local function title(c) return P.plain(c.env.WExpressDriveButton.title:GetText() or "") end
+local function title(c) return P.plain(c.env.Wuber2DriveButton.title:GetText() or "") end
 local function queue(c)
 	local out = {}
 	for _, x in ipairs(c.W.Drive.RaidQueue()) do out[#out + 1] = x.name end

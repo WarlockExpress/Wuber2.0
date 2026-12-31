@@ -16,7 +16,7 @@ local function proof(id, name, fn)
 end
 local SPOT = "Undercity"
 local CAL, BEA = T.CAL, T.BEA
--- Anita (captain, Warlock), Cal and Bea (Warlocks with WarlockExpress) in one party; both join Anita's crew.
+-- Anita (captain, Warlock), Cal and Bea (Warlocks with Wuber2.0) in one party; both join Anita's crew.
 -- before(cal): runs on Cal's window before he joins (his own settings).
 local function crewWorld(before)
 	local w = T.newWorld()

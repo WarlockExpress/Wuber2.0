@@ -1,4 +1,4 @@
--- Do the tests of this folder see a broken WarlockExpress? One line of main's WarlockExpress is changed on its way into the windows, and
+-- Do the tests of this folder see a broken Wuber2.0? One line of main's Wuber2.0 is changed on its way into the windows, and
 -- X.differ (tests/lib/twin.lua) must part the run from the untouched one, at the message the change is about. A test that
 -- passes on broken code is worse than none, so a line that is not there any more (it changed on main) is a failure too:
 -- put the new one here. Loaded by tests/run.lua with its table T.
@@ -53,11 +53,11 @@ end
 
 for _, b in ipairs(BROKEN) do
 	local what, file, was, now, where = unpack(b)
-	test("same messages, a broken WarlockExpress is seen: " .. what, function()
+	test("same messages, a broken Wuber2.0 is seen: " .. what, function()
 		X.withOld(function()
 			local found = 0
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "WarlockExpress" or name:gsub("\\", "/") ~= file then return text end
+				if addon ~= "Wuber2" or name:gsub("\\", "/") ~= file then return text end
 				local a, z = text:find(was, 1, true)
 				if not a then return text end
 				if text:find(was, z + 1, true) then error(file .. " has this text twice: " .. was, 0) end

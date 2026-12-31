@@ -1,4 +1,4 @@
--- 2.9.9: a crew's messages (Drive/Team.lua). The "Join this crew?" card is written in WarlockExpress's own words, whatever the offer
+-- 2.9.9: a crew's messages (Drive/Team.lua). The "Join this crew?" card is written in Wuber2.0's own words, whatever the offer
 -- carries; one offer takes one answer, and the same one again changes nothing; and the version a crew member's window names is only
 -- repeated in chat when it is a version. An offer that is said no to and made again, a slow yes and a full crew work as before.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2961 crew"
@@ -24,7 +24,7 @@ local function apart()
 	return w, ana, bea
 end
 
-test("2961 crew: the card for a crew offer shows WarlockExpress's own words, whatever the offer carries", function()
+test("2961 crew: the card for a crew offer shows Wuber2.0's own words, whatever the offer carries", function()
 	for _, text in ipairs({ "some other words", "|cffff0000words in red|r", "Raid", "raid now", "" }) do
 		local w, _, bea = apart()
 		local seen = {}
@@ -39,7 +39,7 @@ test("2961 crew: the card for a crew offer shows WarlockExpress's own words, wha
 			for _, line in ipairs(bea:visibleTexts()) do all[#all + 1] = tostring(type(line) == "table" and line.text or line) end
 			local screen = table.concat(all, "\n")
 			ok(screen:find("Join Ana", 1, true), "control: the card is on the screen")
-			ok(screen:find("You'll get a call to click the portal", 1, true), "with WarlockExpress's own sentence")
+			ok(screen:find("You'll get a call to click the portal", 1, true), "with Wuber2.0's own sentence")
 			if text ~= "" then eq(screen:find("some other words", 1, true), nil) eq(screen:find("words in red", 1, true), nil) end
 		end
 		T.clean(w)
@@ -105,7 +105,7 @@ test("2961 crew: no, a new offer, then yes; and a yes that comes late still coun
 	eq(ana.W.Drive.offers[key(BEA)].state, "no")
 	w:advance(60)
 	ok(ana.W.Drive.OfferCrew(BEA))
-	-- her window is slow: the captain already reads "no WarlockExpress heard"
+	-- her window is slow: the captain already reads "no Wuber2.0 heard"
 	w:advance(45)
 	ok(ana.W.Drive.offers[key(BEA)].state ~= "yes" and ana.W.Drive.offers[key(BEA)].state ~= "no", "still open")
 	bea.W.Drive.AnswerOffer(ANA, true)
@@ -142,7 +142,7 @@ local function hello(version)
 	w:advance(1)
 	local said = {}
 	for i = mark + 1, #ana.chatLines do
-		if tostring(ana.chatLines[i]):find("runs WarlockExpress", 1, true) then said[#said + 1] = tostring(ana.chatLines[i]) end
+		if tostring(ana.chatLines[i]):find("runs Wuber2.0", 1, true) then said[#said + 1] = tostring(ana.chatLines[i]) end
 	end
 	local peer = DR.peers[key(BEA)]
 	eq(ana.W.lastError, nil)
@@ -165,7 +165,7 @@ test("2961 crew: a member with another version is still named with it", function
 	for text, number in pairs({ ["2.9.5"] = "2.9.5", ["2.9.5-dev"] = "2.9.5", ["2.10.0-rc1"] = "2.10.0", ["3.0"] = "3.0" }) do
 		local said, peer = hello(text)
 		eq(#said, 1, "said once: " .. text)
-		ok(said[1]:find("runs WarlockExpress " .. number .. ",", 1, true), said[1])
+		ok(said[1]:find("runs Wuber2.0 " .. number .. ",", 1, true), said[1])
 		eq(peer.version, text)
 	end
 end)

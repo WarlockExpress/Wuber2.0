@@ -1,5 +1,5 @@
 -- tests/perf/places_scan_test.lua (job 2879, perf audit 26 Nov 2026): reading a public chat line for place names stays cheap.
--- Every public chat line a Warlock driver hears (and every other player too: WarlockExpress reads Trade for ride asks) goes through
+-- Every public chat line a Warlock driver hears (and every other player too: Wuber2.0 reads Trade for ride asks) goes through
 -- DR.Mentions, which held each line's words against every place name with a typo-tolerant edit distance. The cost is the
 -- Lua VM instructions run (a deterministic count, not a clock): the budget below is per chat line, over twelve everyday
 -- Trade lines. The edit distance gives the same answer as before: the first test holds it to the plain version.

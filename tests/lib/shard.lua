@@ -13,7 +13,7 @@
 --   * a filtered run, or no times file: round robin, the test with index i to shard (i - 1) % N + 1
 -- Every shard reads the same file and makes the same plan. A skipped test still counts for
 -- "name #2" in the transcript and drops the worlds made for it, as the serial run does.
--- One test (drive.book's "Get WarlockExpress", about 2 minutes) is the floor of a split run's time.
+-- One test (drive.book's "Get Wuber2.0", about 2 minutes) is the floor of a split run's time.
 --
 -- A shard writes only its own files (no two processes write the same one):
 --   tests/out/transcript.K-of-N.txt  its tests' transcript records (with a transcript flag)
@@ -316,7 +316,7 @@ function SH.join(self, dir, H, transcript, say)
 
 	-- the times the next full run balances by: this run's, then (a filtered run only) the older file's for
 	-- tests not run. A full run ran every test there is, so an older entry it did not run is a test that was
-	-- removed or renamed: kept, it would still get a shard to itself (the split "Get WarlockExpress", 146 s, left
+	-- removed or renamed: kept, it would still get a shard to itself (the split "Get Wuber2.0", 146 s, left
 	-- shard 1 empty in the speed round)
 	local old = readTimes(oldTimesPath(dir)) or {}
 	local have, lines = {}, {}

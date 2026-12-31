@@ -2,7 +2,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 
 local function newClient(opts)
 	local w = T.newWorld()
@@ -18,7 +18,7 @@ test("sound master: fresh saved data defaults soundMaster=false and leadSound=tr
 	eq(W.DEFAULTS.leadSound, true, "W.DEFAULTS.leadSound is true")
 	eq(W.db.soundMaster, false, "fresh W.db.soundMaster is false")
 	eq(W.db.leadSound, true, "fresh W.db.leadSound is true")
-	ok(W.SOUND.lead:find("chat_lead.ogg", 1, true), "the ping is WarlockExpress's own sound (3.0.0)")
+	ok(W.SOUND.lead:find("chat_lead.ogg", 1, true), "the ping is Wuber2.0's own sound (3.0.0)")
 	eq(W.SOUND_ELSE.lead[1], 278769, "and the game's 278769 where the file will not play")
 	T.clean(w)
 end)
@@ -84,7 +84,7 @@ test("sound master: lead plays 278769 when playable and falls back to ping when 
 		local tag = master and "master=true" or "master=false"
 		W.db.soundMaster = master
 
-		-- WarlockExpress's own file plays: nothing else
+		-- Wuber2.0's own file plays: nothing else
 		c.noSound = {}
 		local own = #c.sounds
 		W.Sound("lead")
@@ -137,10 +137,10 @@ test("sound master: lead plays 278769 when playable and falls back to ping when 
 end)
 
 test("sound master: Lab Lead sound button calls PlaySound(278769, Master) and saves LEADSOUND fact", function()
-	local prevLab = H.ADDONS.WExpressLab
-	H.ADDONS.WExpressLab = LAB_DIR
-	local w, c = newClient({ spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "WarlockExpress", "WExpressLab" } })
-	local G = c.ns.WExpressLab.GameFacts
+	local prevLab = H.ADDONS.Wuber2Lab
+	H.ADDONS.Wuber2Lab = LAB_DIR
+	local w, c = newClient({ spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Wuber2", "Wuber2Lab" } })
+	local G = c.ns.Wuber2Lab.GameFacts
 
 	local names = {}
 	for i, row in ipairs(G.PANEL) do names[row[1]] = i end
@@ -159,7 +159,7 @@ test("sound master: Lab Lead sound button calls PlaySound(278769, Master) and sa
 	eq(#c.sounds, n0 + 1, "LeadSoundPress calls PlaySound once")
 	eq(c.sounds[n0 + 1], 278769, "LeadSoundPress plays 278769")
 	eq(c.soundChannels and c.soundChannels[n0 + 1], "Master", "LeadSoundPress uses Master channel")
-	local list = c.env.WExpressLabDB.facts.LEADSOUND
+	local list = c.env.Wuber2LabDB.facts.LEADSOUND
 	ok(list and #list == 1, "LEADSOUND fact saved")
 	eq(list[1].line, "id=278769 will=yes handle=1", "LEADSOUND line for playable sound")
 
@@ -177,5 +177,5 @@ test("sound master: Lab Lead sound button calls PlaySound(278769, Master) and sa
 	eq(list[3].line, "id=278769 will=error handle=none", "LEADSOUND line for erroring sound")
 
 	T.clean(w)
-	H.ADDONS.WExpressLab = prevLab
+	H.ADDONS.Wuber2Lab = prevLab
 end)

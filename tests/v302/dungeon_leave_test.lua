@@ -1,4 +1,4 @@
--- (3.0.2) In a dungeon the game answers a leave of a chat channel with "blocked": WarlockExpress keeps the name until the player is out, then leaves it.
+-- (3.0.2) In a dungeon the game answers a leave of a chat channel with "blocked": Wuber2.0 keeps the name until the player is out, then leaves it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

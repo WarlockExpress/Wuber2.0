@@ -1,13 +1,13 @@
--- WarlockExpress Lab (developer only, never ship): GameFacts2.lua - six more checks for "Game facts" (job 134b, 22 Nov 2026).
+-- Wuber2.0 Lab (developer only, never ship): GameFacts2.lua - six more checks for "Game facts" (job 134b, 22 Nov 2026).
 --
 -- LAB-CHECKS-WANTED L13, L16, L17, L18, L19 and the Mailbox check, with no typing. This file only adds to GameFacts.lua
 -- (L.GameFacts): rows in its list of ids and in its panel, and a little more work in its press. Like GameFacts.lua it
--- makes no frame, registers no event and starts no timer at load (WarlockExpress's own tests load the Lab on every branch):
--- its events are wired when the passive checks start (the saved WExpressLabDB.factsOn, or the first press of Game facts).
+-- makes no frame, registers no event and starts no timer at load (Wuber2.0's own tests load the Lab on every branch):
+-- its events are wired when the passive checks start (the saved Wuber2LabDB.factsOn, or the first press of Game facts).
 --   INSTANT   every press of "Game facts" and the end of an Auto check (once Game facts is on):
 --             (L16.char and L18 also run by themselves 6 s after the passive checks start, so at every login)
 --             L16.char  realm facts of THIS character (realm, region, Hardcore, War Mode, the realm part of UnitFullName,
---                       the ruleset WarlockExpress worked out and the one it remembered); also 6 s after every login and when the
+--                       the ruleset Wuber2.0 worked out and the one it remembered); also 6 s after every login and when the
 --                       player's flags change, saved only when the line differs, so one login per ruleset is enough
 --             L13.style the input (gamepad) style again, saved only when it changed (blocked actions: GameFacts.lua)
 --             L18       the taint log's state, and whether a "run after" hook (hooksecurefunc) on PlaySound ran
@@ -68,7 +68,7 @@ for _, row in ipairs({
 }) do G.IDS[#G.IDS + 1] = row end
 
 ---------------------------------------------------------------------------
--- L16.char: realm facts of this character, and what WarlockExpress made of them
+-- L16.char: realm facts of this character, and what Wuber2.0 made of them
 ---------------------------------------------------------------------------
 
 local function realmChar(why)
@@ -90,9 +90,9 @@ local function realmChar(why)
 	else
 		a.fullNameRealm = e
 	end
-	-- WarlockExpress: the ruleset it works out now, and the one it remembered for this character
+	-- Wuber2.0: the ruleset it works out now, and the one it remembered for this character
 	local W = L.W and L.W() or nil
-	a.wuberRuleset, a.wuberRemembered = "no WarlockExpress", "no WarlockExpress"
+	a.wuberRuleset, a.wuberRemembered = "no Wuber2.0", "no Wuber2.0"
 	if type(W) == "table" then
 		a.wuberRuleset = type(W.Ruleset) == "function" and val(W.Ruleset) or NOCALL
 		local ok, m = pcall(function()
@@ -104,7 +104,7 @@ local function realmChar(why)
 	local line = "realm " .. tostring(a.GetRealmName) .. " (" .. tostring(a.GetNormalizedRealmName) .. ", id " .. tostring(a.GetRealmID) ..
 		"), region " .. tostring(a.GetCurrentRegion) .. ", hardcore " .. tostring(a.IsHardcoreActive) .. ", war mode " ..
 		tostring(a.IsWarModeActive) .. " (wanted " .. tostring(a.IsWarModeDesired) .. "), realm in the full name " .. tostring(a.fullNameRealm) ..
-		"; WarlockExpress says " .. tostring(a.wuberRuleset) .. ", remembered " .. tostring(a.wuberRemembered)
+		"; Wuber2.0 says " .. tostring(a.wuberRuleset) .. ", remembered " .. tostring(a.wuberRemembered)
 	return putIfNew("L16.char", line, a)
 end
 G.RealmChar = realmChar
@@ -450,7 +450,7 @@ end
 ---------------------------------------------------------------------------
 
 local WHISPER_SECS, REMEMBER_EVERY, REMEMBER_MAX = 3, 30, 1800
--- plain words for a status (WarlockExpress's own idea of them: 0 can, 1 can (guild), 2 offline, 3 wrong faction)
+-- plain words for a status (Wuber2.0's own idea of them: 0 can, 1 can (guild), 2 offline, 3 wrong faction)
 local STATUS_WORDS = { [0] = "can be whispered", [1] = "can be whispered (guild)", [2] = "offline", [3] = "wrong faction" }
 S.pend, S.seen = {}, {}
 

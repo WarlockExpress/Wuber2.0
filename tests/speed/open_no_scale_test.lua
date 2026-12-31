@@ -1,4 +1,4 @@
--- Opening and closing WarlockExpress's window runs no Scale animation: it has text in it, so a zoom would be 1 -> 1 and change
+-- Opening and closing Wuber2.0's window runs no Scale animation: it has text in it, so a zoom would be 1 -> 1 and change
 -- nothing, but in the game it cost over 4 s once every page had been drawn (Auto check, 2.6.5 and 2.7.5).
 -- A frame with no text keeps its zoom; one that gets text later loses it at the next open.
 local T = ...
@@ -19,7 +19,7 @@ test("speed: opening and closing the window runs no zoom animation, and still fa
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w, 5)
-	local win = r.env.WExpressFrame
+	local win = r.env.Wuber2Frame
 	for _ = 1, 2 do
 		r.W.UI.Toggle(false)
 		w:advance(1)

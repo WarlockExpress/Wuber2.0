@@ -1,4 +1,4 @@
--- 3.0.0: a rider booked a ride with the crew's captain in WarlockExpress. What they whisper to the crew's other Warlock changes nothing about the
+-- 3.0.0: a rider booked a ride with the crew's captain in Wuber2.0. What they whisper to the crew's other Warlock changes nothing about the
 -- place: that window still offers their summon.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

@@ -102,7 +102,7 @@ test("r25 d: M1 - each art source: the crop holds its land, Project lands on the
 	checkExact(W, Mod, wm, "legacy tiles")
 	-- the fallback
 	local legacy = Mod.WM.LEGACY
-	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\WarlockExpress\\Media\\nope", [0] = "Interface\\AddOns\\WarlockExpress\\Media\\nope" }
+	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Wuber2\\Media\\nope", [0] = "Interface\\AddOns\\Wuber2\\Media\\nope" }
 	Mod.Reset()
 	Mod.Refresh()
 	eq(Mod.Probe(), "fallback")

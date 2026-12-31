@@ -1,5 +1,5 @@
 -- tests/scenes/scenes_test.lua: scene counts with budgets (A4 of the testing review).
--- Each scene plays one situation in the fake game and counts what WarlockExpress does in it: chat lines, sounds, alerts,
+-- Each scene plays one situation in the fake game and counts what Wuber2.0 does in it: chat lines, sounds, alerts,
 -- raid-warning lines, automatic actions (tests/lib/scenecount.lua). The counts are held to tests/fixtures/scene-budgets.lua.
 -- Time is measured and only warns (WUBER_TIME_BUDGETS=warn|fail; never fails on CI). A scene that does not run fails.
 -- WUBER_SCENES_PRINT=1 prints the measured figures as a fixture table.
@@ -18,7 +18,7 @@ local function loadFixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.WExpressDB
+	return env.Wuber2DB
 end
 
 local ALL_OFF = {
@@ -44,7 +44,7 @@ local function login(extra, file, class)
 	return function(ctx)
 		local w = T.newWorld()
 		local o = extra or {}
-		if file then o = { saved = { WarlockExpress = loadFixture(file) }, class = class } end
+		if file then o = { saved = { Wuber2 = loadFixture(file) }, class = class } end
 		ctx.fromStart, ctx.measureKB = true, true
 		-- a first login loads and caches the addon's files; the figure is the second, so it does not depend on test order
 		do local w0 = T.newWorld() client(w0, T.TESTCHAR, o) w0:advance(20) end
@@ -54,7 +54,7 @@ local function login(extra, file, class)
 	end
 end
 scene("login", login())
-scene("login_everything_off", login({ saved = { WarlockExpress = ALL_OFF } }))
+scene("login_everything_off", login({ saved = { Wuber2 = ALL_OFF } }))
 scene("upgrade_rider_22", login(nil, "wuber_22_rider.lua", "MAGE"))
 scene("upgrade_driver_231", login(nil, "wuber_231_driver.lua", "WARLOCK"))
 
@@ -78,7 +78,7 @@ scene("busy_capital_driver", function()
 	local w = T.newWorld()
 	local speakers = {}
 	for i = 1, 8 do speakers[i] = "Trader" .. string.char(96 + i) .. " Test" w:addBot(speakers[i], { spot = "Orgrimmar" }) end
-	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { WarlockExpress = loadFixture("wuber_231_driver.lua") } })
+	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { Wuber2 = loadFixture("wuber_231_driver.lua") } })
 	w:advance(20)
 	return w, c, function()
 		local say = { "LFG summon to Undercity please", "anyone have a summon to Orgrimmar", "WTS [Linen Cloth] x20 cheap", "need a warlock summon, paying 5g", "WTB Mageweave" }

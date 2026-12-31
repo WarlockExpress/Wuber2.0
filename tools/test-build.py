@@ -1,36 +1,36 @@
 #!/usr/bin/env python3
-"""Mark or unmark a test install of WarlockExpress, and install one into the game.
+"""Mark or unmark a test install of Wuber2.0, and install one into the game.
 
 A test build (the one the maintainer looks at in the game before it is published) keeps its plain version
-number, because Leylines and every version gate read it. It is marked by ONE line in the installed WarlockExpress.toc:
+number, because Leylines and every version gate read it. It is marked by ONE line in the installed Wuber2.toc:
 
-    ## X-WExpress-Test-Build: 1
+    ## X-Wuber2-Test-Build: 1
 
 The addon reads that field at run time (W.IsTestBuild). While it is there, the build says "a.b.c-dev" on the wire
-(W.WireVersion), so players on an older WarlockExpress do not think a newer one is out, and it does not take the founder's
+(W.WireVersion), so players on an older Wuber2.0 do not think a newer one is out, and it does not take the founder's
 word alone. The published zip never has the line: tools/make_release_zip.py refuses a zip whose toc has it.
 
-  python tools/test-build.py mark   <WarlockExpress folder>     add the line (nothing else changes; running it twice is fine)
-  python tools/test-build.py unmark <WarlockExpress folder>     take the line out
-  python tools/test-build.py check  <WarlockExpress folder|zip>   exit 0 when there is NO marker, 1 when there is one
+  python tools/test-build.py mark   <Wuber2.0 folder>     add the line (nothing else changes; running it twice is fine)
+  python tools/test-build.py unmark <Wuber2.0 folder>     take the line out
+  python tools/test-build.py check  <Wuber2.0 folder|zip>   exit 0 when there is NO marker, 1 when there is one
   python tools/test-build.py install --worktree <checkout> [--addons <AddOns folder>] [--check]
-        copies <checkout>/WarlockExpress to the game's AddOns folder WITH the marker. Refuses while Wow.exe runs. The old
+        copies <checkout>/Wuber2 to the game's AddOns folder WITH the marker. Refuses while Wow.exe runs. The old
         folder is moved (never deleted) to _to_delete/backup-<stamp>-test-build next to the Interface folder and
         logged with the script named in the WUBER_TODEL environment variable, when it is set. Prints "identical" when the installed files
         match the copy byte for byte (apart from the one marker line). --check only compares, changes nothing.
 """
 import argparse, datetime, hashlib, os, re, shutil, subprocess, sys, zipfile
 
-KEY = "X-WExpress-Test-Build"
+KEY = "X-Wuber2-Test-Build"
 LINE = "## %s: 1" % KEY
 DEFAULT_ADDONS = r"C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns"
 LINE_RE = re.compile(r"^## *%s:.*\r?\n?" % re.escape(KEY), re.M)
 
 
 def toc_path(folder):
-    p = os.path.join(folder, "WarlockExpress.toc")
+    p = os.path.join(folder, "Wuber2.toc")
     if not os.path.isfile(p):
-        sys.exit("no WarlockExpress.toc in %s" % folder)
+        sys.exit("no Wuber2.toc in %s" % folder)
     return p
 
 
@@ -54,7 +54,7 @@ def add_marker(text):
     nl = "\r\n" if "\r\n" in text else "\n"
     m = re.search(r"^## Version:[^\r\n]*(\r?\n)", text, re.M)
     if not m:
-        sys.exit("WarlockExpress.toc has no ## Version line")
+        sys.exit("Wuber2.toc has no ## Version line")
     return text[:m.end()] + LINE + nl + text[m.end():]
 
 
@@ -73,7 +73,7 @@ def unmark(folder):
 
 
 def has_marker(target):
-    """True when the folder's WarlockExpress.toc, or the zip's WarlockExpress/WarlockExpress.toc, carries the marker."""
+    """True when the folder's Wuber2.toc, or the zip's Wuber2/Wuber2.toc, carries the marker."""
     if os.path.isdir(target):
         return marked(read(toc_path(target)))
     with zipfile.ZipFile(target) as z:
@@ -95,18 +95,18 @@ def hmap(root, skip_toc_marker=False):
 
 
 def install(worktree, addons, check_only):
-    src = os.path.join(worktree, "WarlockExpress")
+    src = os.path.join(worktree, "Wuber2")
     if not os.path.isdir(src):
-        sys.exit("no WarlockExpress folder in %s" % worktree)
+        sys.exit("no Wuber2.0 folder in %s" % worktree)
     running = subprocess.run(["tasklist", "/FI", "IMAGENAME eq Wow.exe"], capture_output=True, text=True).stdout
     if "Wow.exe" in running:
         sys.exit("STOPPED: Wow.exe is running")
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     build = os.path.join(os.environ.get("TEMP", "."), "test-build-" + stamp)
-    # (a feature's tests live in its own folder, WarlockExpress/Features/<Name>/tests: never installed, as tools/make_release_zip.py keeps them out of the zip)
-    shutil.copytree(src, os.path.join(build, "WarlockExpress"), ignore=shutil.ignore_patterns("tests"))
-    mark(os.path.join(build, "WarlockExpress"))
-    dest = os.path.join(addons, "WarlockExpress")
+    # (a feature's tests live in its own folder, Wuber2/Features/<Name>/tests: never installed, as tools/make_release_zip.py keeps them out of the zip)
+    shutil.copytree(src, os.path.join(build, "Wuber2"), ignore=shutil.ignore_patterns("tests"))
+    mark(os.path.join(build, "Wuber2"))
+    dest = os.path.join(addons, "Wuber2")
     if not check_only:
         if os.path.isdir(dest):
             backup = os.path.join(os.path.dirname(addons), "_to_delete", "backup-%s-test-build" % stamp)
@@ -114,12 +114,12 @@ def install(worktree, addons, check_only):
             todel = os.environ.get("WUBER_TODEL")
             if todel and os.path.isfile(todel):
                 subprocess.run([sys.executable, todel, os.path.dirname(backup)])
-            shutil.move(dest, os.path.join(backup, "WarlockExpress"))
-        shutil.copytree(os.path.join(build, "WarlockExpress"), dest)
-    want = hmap(os.path.join(build, "WarlockExpress"))
+            shutil.move(dest, os.path.join(backup, "Wuber2"))
+        shutil.copytree(os.path.join(build, "Wuber2"), dest)
+    want = hmap(os.path.join(build, "Wuber2"))
     have = hmap(dest) if os.path.isdir(dest) else {}
     diff = [k for k in want if have.get(k) != want[k]] + [k for k in have if k not in want]
-    print("WarlockExpress: %d files, %s, marker %s" % (len(want), "identical" if not diff else "%d differ" % len(diff),
+    print("Wuber2.0: %d files, %s, marker %s" % (len(want), "identical" if not diff else "%d differ" % len(diff),
                                                 "present" if os.path.isdir(dest) and has_marker(dest) else "absent"))
     for k in diff[:20]:
         print("  differs:", k)

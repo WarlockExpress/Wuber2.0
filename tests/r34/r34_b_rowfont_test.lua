@@ -13,7 +13,7 @@ test("r34 b: a row that showed no right-hand text then 'owes ...' draws the amou
 	T.settle(w)
 	local W, D = d.W, d.W.Driver
 	local Tm = W.Mod and W.Mod("Theme.Tokens") or nil
-	local parent = d.env.CreateFrame("Frame", "WExpressAuditHolder", d.env.UIParent)
+	local parent = d.env.CreateFrame("Frame", "Wuber2AuditHolder", d.env.UIParent)
 	parent:SetSize(300, 100)
 	local fresh = D.Row(parent, 284)
 	local used = D.Row(parent, 284)

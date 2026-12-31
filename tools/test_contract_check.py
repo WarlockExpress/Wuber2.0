@@ -5,7 +5,7 @@ Proves that the checker
 1. exits 0 on this tree (the realm and flight-map fixes have fallbacks it knows) and lists both as
    COVERED_BY_FALLBACK, not hidden;
 2. still exits 1 with both CRITICAL findings for source that relies on TAXIMAP_OPENED and GetRealmName()
-   with no fallback (the old code, in a scratch WarlockExpress folder) against recordings that show the real client
+   with no fallback (the old code, in a scratch Wuber2.0 folder) against recordings that show the real client
    never fires TAXIMAP_OPENED and gives an empty realm;
 3. exits 0 for recordings that satisfy every contract.
 It reads recordings read-only; the synthetic ones live in a temp folder.
@@ -24,11 +24,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TOOL = REPO_ROOT / "tools" / "contract-check.py"
 
 BAD_REC = """
-WExpressRecDB = { sessions = { { seen = { ["TAXIMAP_CLOSED"] = 3, ["PLAYER_LOGIN"] = 1 },
+Wuber2RecDB = { sessions = { { seen = { ["TAXIMAP_CLOSED"] = 3, ["PLAYER_LOGIN"] = 1 },
   once = { client = { realmGot = { ["GetRealmName"] = "string:0" } } } } } }
 """
 GOOD_REC = """
-WExpressRecDB = { sessions = { { seen = { ["TAXIMAP_OPENED"] = 2, ["TAXIMAP_CLOSED"] = 2 },
+Wuber2RecDB = { sessions = { { seen = { ["TAXIMAP_OPENED"] = 2, ["TAXIMAP_CLOSED"] = 2 },
   once = { client = { realmGot = { ["GetRealmName"] = "string:23" } } } } } }
 """
 # The old code: relies on the event and on the realm name with no fallback.
@@ -132,18 +132,18 @@ class ContractCheckTests(unittest.TestCase):
 
     def test_gate_no_recordings_is_exit_2(self) -> None:
         empty = self.tmp / "empty.lua"
-        empty.write_text("WExpressRecDB = {}\n", encoding="utf-8")
+        empty.write_text("Wuber2RecDB = {}\n", encoding="utf-8")
         proc = run("--gate", "--wtf", str(self.tmp / "wtf"), "--fixtures", str(self.tmp / "fixtures"),
                    "--rec", str(empty), "--wuber", str(self.tmp / "oldaddon"))
         self.assertEqual(proc.returncode, 2, proc.stdout)
         self.assertIn("result=error", proc.stdout.strip().splitlines()[-1])
 
     def test_gate_target_fixtures_default_to_its_own_tests_folder(self) -> None:
-        (self.tmp / "target" / "WarlockExpress" / "Core").mkdir(parents=True)
+        (self.tmp / "target" / "Wuber2" / "Core").mkdir(parents=True)
         (self.tmp / "target" / "tests" / "fixtures" / "rec").mkdir(parents=True)
-        (self.tmp / "target" / "WarlockExpress" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
+        (self.tmp / "target" / "Wuber2" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
         proc = run("--gate", "--wtf", str(self.tmp / "wtf"), "--rec", str(self.tmp / "good.lua"),
-                   "--wuber", str(self.tmp / "target" / "WarlockExpress"), "--known", str(self.tmp / "none.txt"), "--json")
+                   "--wuber", str(self.tmp / "target" / "Wuber2"), "--known", str(self.tmp / "none.txt"), "--json")
         # json mode prints the report then the GAUNTLET line; sources must not include this repo's fixtures
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertNotIn(str(REPO_ROOT / "tests" / "fixtures" / "rec"), proc.stdout.replace("\\\\", "\\"))

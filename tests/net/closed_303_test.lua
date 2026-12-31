@@ -182,9 +182,9 @@ test("closed 303: only that driver's answer to that request counts", function()
 end)
 
 ---------------------------------------------------------------------------
--- A driver and a rider, both with WarlockExpress
+-- A driver and a rider, both with Wuber2.0
 ---------------------------------------------------------------------------
-local function dir(version) return version and { WarlockExpress = assert(release("v" .. version)) } or nil end
+local function dir(version) return version and { Wuber2 = assert(release("v" .. version)) } or nil end
 local function pair(oldRider, oldDriver)
 	local w = T.newWorld({ seed = 7 })
 	local d = T.driver(w, T.ANITA, { spot = SPOT, addonDirs = dir(oldDriver), version = oldDriver and oldDriver:gsub("^v", "") or nil })

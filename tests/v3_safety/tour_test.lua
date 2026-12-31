@@ -39,15 +39,15 @@ test("tour: every file of shots in tests/layout is named by one part, once", fun
 end)
 
 test("tour: on a real client every entry runs, and no shot comes twice", function()
-	local lab = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-	if not H.exists(lab .. "/WExpressLab.toc") then return end
-	H.ADDONS.WExpressLab = lab
+	local lab = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+	if not H.exists(lab .. "/Wuber2Lab.toc") then return end
+	H.ADDONS.Wuber2Lab = lab
 	local w = T.newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	T.settle(w)
-	local X, L = tour(), c.ns.WExpressLab
+	local X, L = tour(), c.ns.Wuber2Lab
 	local added = X.install(L, c.W)
 	eq(table.concat(X.errors, " | "), "", "entries that could not run")
 	ok(#added >= 300, "shots added: " .. #added)

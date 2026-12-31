@@ -1,4 +1,4 @@
--- Express Eats: two Mages of one name on servers of two realm types. The one I can reach stays on my list whatever the other one says.
+-- Wuber2.0 Eats: two Mages of one name on servers of two realm types. The one I can reach stays on my list whatever the other one says.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

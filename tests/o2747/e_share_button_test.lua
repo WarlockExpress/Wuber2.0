@@ -1,6 +1,6 @@
--- o2747 group E (#16): WExpressShareButton must lie fully inside WarlockExpress's window and on the screen.
+-- o2747 group E (#16): Wuber2ShareButton must lie fully inside Wuber2.0's window and on the screen.
 -- The secure share overlay docks over the shift card's "Post to party" pill (UI.Secure, UI.Driver.Sheets).
--- Promise: whenever WExpressShareButton is shown, its rect is inside the window's rect and inside the screen,
+-- Promise: whenever Wuber2ShareButton is shown, its rect is inside the window's rect and inside the screen,
 -- for every row count of the split, phone and wide sizes, with and without advanced numbers.
 -- It has no job (and so is not shown) when the pill is not visible: no group, or no cut to share.
 local T = ...
@@ -37,7 +37,7 @@ local function shiftCard(wide, nrows, adv)
 end
 
 -- guard: the settled card (every row count, phone and wide) already keeps the overlay inside the window on the base; this is the sweep the moving card below is judged against
-test("o2747 #16: WExpressShareButton lies inside the window and on the screen (1..8 split rows, phone and wide, plain and advanced)", function()
+test("o2747 #16: Wuber2ShareButton lies inside the window and on the screen (1..8 split rows, phone and wide, plain and advanced)", function()
 	local seen = 0
 	for _, wide in ipairs({ false, true }) do
 		for _, adv in ipairs({ false, true }) do
@@ -47,11 +47,11 @@ test("o2747 #16: WExpressShareButton lies inside the window and on the screen (1
 				W.Driver.ShowSheet("shift")
 				for _ = 1, 8 do w:advance(0.1) end
 				W.UI.SyncSecure()
-				local b = env.WExpressShareButton
+				local b = env.Wuber2ShareButton
 				local where = ("%s, %s, %d rows"):format(wide and "wide" or "phone", adv and "advanced" or "plain", n)
 				if b:IsShown() then
 					seen = seen + 1
-					local br, wr = rectOf(env, b), rectOf(env, env.WExpressFrame)
+					local br, wr = rectOf(env, b), rectOf(env, env.Wuber2Frame)
 					local sw, sh = env.UIParent:GetWidth(), env.UIParent:GetHeight()
 					ok(br.b >= -0.5 and br.l >= -0.5 and br.r <= sw + 0.5 and br.t <= sh + 0.5,
 						("%s: overlay %.0f,%.0f-%.0f,%.0f is off the screen %.0fx%.0f"):format(where, br.l, br.b, br.r, br.t, sw, sh))
@@ -65,7 +65,7 @@ test("o2747 #16: WExpressShareButton lies inside the window and on the screen (1
 end)
 
 -- promise test, not a guard (fails on the base: the overlay rode the rising and dropping sheet below the window; the sheet drops 0.24 s on close, rises 0.32 s on open: the pill rides with it, under the window's edge)
-test("o2747 #16: WExpressShareButton stays inside the window while the shift card rises and drops (steps 0.02 s, 0.1 s, 1 s and 5 s, phone and wide)", function()
+test("o2747 #16: Wuber2ShareButton stays inside the window while the shift card rises and drops (steps 0.02 s, 0.1 s, 1 s and 5 s, phone and wide)", function()
 	local seen = 0
 	for _, wide in ipairs({ false, true }) do
 		for _, step in ipairs({ 0.02, 0.1, 1, 5 }) do
@@ -74,17 +74,17 @@ test("o2747 #16: WExpressShareButton stays inside the window while the shift car
 			local where = ("%s, step %.2f"):format(wide and "wide" or "phone", step)
 			local function look(phase)
 				W.UI.SyncSecure()
-				local b = env.WExpressShareButton
+				local b = env.Wuber2ShareButton
 				if not b:IsShown() then return end
 				seen = seen + 1
-				local br, wr = rectOf(env, b), rectOf(env, env.WExpressFrame)
+				local br, wr = rectOf(env, b), rectOf(env, env.Wuber2Frame)
 				ok(br.l >= wr.l - 0.5 and br.r <= wr.r + 0.5 and br.b >= wr.b - 0.5 and br.t <= wr.t + 0.5 and br.b >= -0.5,
 					("%s, %s: overlay %.0f,%.0f-%.0f,%.0f is outside the window %.0f,%.0f-%.0f,%.0f"):format(where, phase, br.l, br.b, br.r, br.t, wr.l, wr.b, wr.r, wr.t))
 			end
 			W.Driver.ShowSheet("shift")
 			for _ = 1, math.max(1, math.ceil(0.7 / step)) do w:advance(step) look("rising") end
 			local sh = W.UI.drive.screens.shift
-			ok(env.WExpressShareButton:IsShown(), "control: the overlay is up over the settled card (" .. where .. ")")
+			ok(env.Wuber2ShareButton:IsShown(), "control: the overlay is up over the settled card (" .. where .. ")")
 			sh.frame:Close()
 			look("closing at once")
 			for _ = 1, math.max(1, math.ceil(0.5 / step)) do w:advance(step) look("dropping") end
@@ -100,7 +100,7 @@ test("o2747 #16: the overlay docks over the pill within 0.1 s of the rise ending
 		local env = a.env
 		W.Driver.ShowSheet("shift")
 		local s = W.UI.drive.screens.shift
-		local b = env.WExpressShareButton
+		local b = env.Wuber2ShareButton
 		local t = 0
 		while t < 0.32 + 0.1 - 1e-6 do w:advance(step) t = t + step end
 		local where = "step " .. step

@@ -3,8 +3,8 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards WarlockExpress/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns true only when WorldMapFrame is shown)
-test("mutation b11 mini: WExpressDriveMini shows when WorldMapFrame is hidden and hides when shown", function()
+-- guards Wuber2/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns true only when WorldMapFrame is shown)
+test("mutation b11 mini: Wuber2DriveMini shows when WorldMapFrame is hidden and hides when shown", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -19,19 +19,19 @@ test("mutation b11 mini: WExpressDriveMini shows when WorldMapFrame is hidden an
 	w:advance(2)
 
 	local wm = d.env.WorldMapFrame
-	local mini = d.env.WExpressDriveMini
+	local mini = d.env.Wuber2DriveMini
 	ok(wm and not wm:IsShown(), "WorldMapFrame starts hidden")
-	ok(mini and mini:IsShown(), "WExpressDriveMini is shown while WorldMapFrame is hidden")
+	ok(mini and mini:IsShown(), "Wuber2DriveMini is shown while WorldMapFrame is hidden")
 
 	d.W.Map.Open(1414)
 	w:advance(0.3)
 	ok(wm:IsShown(), "WorldMapFrame is shown")
-	ok(not mini:IsShown(), "WExpressDriveMini hides while WorldMapFrame is shown")
+	ok(not mini:IsShown(), "Wuber2DriveMini hides while WorldMapFrame is shown")
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Mini.lua:628 (cmp ==->~=: DR.button OnHide/OnShow hooks keep WExpressDriveMini in sync)
-test("mutation b11 mini: hiding and showing WExpressDriveButton syncs WExpressDriveMini", function()
+-- guards Wuber2/UI/Driver/Mini.lua:628 (cmp ==->~=: DR.button OnHide/OnShow hooks keep Wuber2DriveMini in sync)
+test("mutation b11 mini: hiding and showing Wuber2DriveButton syncs Wuber2DriveMini", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -45,28 +45,28 @@ test("mutation b11 mini: hiding and showing WExpressDriveButton syncs WExpressDr
 	d.W.UI.Toggle(false)
 	w:advance(2)
 
-	local btn = d.env.WExpressDriveButton
-	local mini = d.env.WExpressDriveMini
-	ok(btn and btn:IsShown(), "WExpressDriveButton is shown")
-	ok(mini and mini:IsShown(), "WExpressDriveMini is shown")
+	local btn = d.env.Wuber2DriveButton
+	local mini = d.env.Wuber2DriveMini
+	ok(btn and btn:IsShown(), "Wuber2DriveButton is shown")
+	ok(mini and mini:IsShown(), "Wuber2DriveMini is shown")
 
 	btn:Hide()
-	ok(not mini:IsShown(), "WExpressDriveMini hides immediately when WExpressDriveButton hides")
+	ok(not mini:IsShown(), "Wuber2DriveMini hides immediately when Wuber2DriveButton hides")
 	btn:Show()
-	ok(mini:IsShown(), "WExpressDriveMini returns immediately when WExpressDriveButton shows")
+	ok(mini:IsShown(), "Wuber2DriveMini returns immediately when Wuber2DriveButton shows")
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Mini.lua:518 (cmp ==->~=: MAYOPEN_CLOSED does not re-schedule a hidden crew offer)
+-- guards Wuber2/UI/Driver/Mini.lua:518 (cmp ==->~=: MAYOPEN_CLOSED does not re-schedule a hidden crew offer)
 test("mutation b11 mini: MAYOPEN_CLOSED does not reopen a crew offer that was already hidden", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, {
-		saved = { WarlockExpress = { coach = true, newsSeen = "99.0.0" } },
+		saved = { Wuber2 = { coach = true, newsSeen = "99.0.0" } },
 	})
 	w:advance(15)
 	c.W.Fire("DRIVE_OFFER", "CaptainOne", "Orgrimmar")
 	w:advance(1)
-	local offer = rawget(c.env, "WExpressCrewOffer")
+	local offer = rawget(c.env, "Wuber2CrewOffer")
 	ok(offer and offer:IsShown(), "crew offer is shown")
 
 	-- Player or code hides the offer without clearing offer.from, then combat starts and ends
@@ -79,16 +79,16 @@ test("mutation b11 mini: MAYOPEN_CLOSED does not reopen a crew offer that was al
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Driver/Mini.lua:187 (IsVisible check: on-screen seconds accumulate to 60 total across resume)
+-- guards Wuber2/UI/Driver/Mini.lua:187 (IsVisible check: on-screen seconds accumulate to 60 total across resume)
 test("mutation b11 mini: crew offer preserves elapsed on-screen seconds across cinematic resume and expires at 60s", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, {
-		saved = { WarlockExpress = { coach = true, newsSeen = "99.0.0" } },
+		saved = { Wuber2 = { coach = true, newsSeen = "99.0.0" } },
 	})
 	w:advance(15)
 	c.W.Fire("DRIVE_OFFER", "CaptainOne", "Orgrimmar")
 	w:advance(1)
-	local offer = rawget(c.env, "WExpressCrewOffer")
+	local offer = rawget(c.env, "Wuber2CrewOffer")
 	ok(offer and offer:IsShown(), "crew offer is shown")
 
 	-- 20 seconds on screen

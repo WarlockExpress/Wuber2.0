@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local LOCK, AXE, OAK = "New Lock", "Annika Axe", "Borisa Oak"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
--- a driver, and two of the crew: Annika with WarlockExpress (a Warrior, or class), Borisa without
+-- a driver, and two of the crew: Annika with Wuber2.0 (a Warrior, or class), Borisa without
 local function crew(o)
 	local w = T.newWorld()
 	local function saved(me)
@@ -13,7 +13,7 @@ local function crew(o)
 		for _, c in ipairs({ { LOCK, "lock" }, { AXE, o.class == "WARLOCK" and "lock" or "helper" }, { OAK, "helper" } }) do
 			if c[1] ~= me then list[#list + 1] = { name = c[1], role = c[2], app = c[1] ~= OAK } end
 		end
-		return { WarlockExpress = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
+		return { Wuber2 = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
 	end
 	local d = w:addClient(LOCK, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = true, saved = saved(LOCK) })
 	local a = w:addClient(AXE, { spot = "Ratchet", class = o.class or "WARRIOR", simple = o.simple ~= false, saved = saved(AXE) })
@@ -27,7 +27,7 @@ local function crew(o)
 	return w, d, a, a.W.Drive
 end
 local function words(a)
-	local b, m = a.env.WExpressDriveButton, a.env.WExpressDriveMini
+	local b, m = a.env.Wuber2DriveButton, a.env.Wuber2DriveMini
 	ok(b and b:IsVisible(), "control: the big button shows")
 	ok(m and m:IsVisible(), "control: with its small window")
 	return b.title.wuberText, b.sub.wuberText, m
@@ -54,7 +54,7 @@ test("v300 clicker: the window of somebody who said Yes says wait here, with Sto
 	title = words(a)
 	eq(title, "New Lock summons Dan", "who is summoned")
 	eq(m.rows[1]:IsVisible(), false, "no rider's row to mind in Simple")
-	d:clickOn(d.env.WExpressDriveButton)
+	d:clickOn(d.env.Wuber2DriveButton)
 	w:advance(1)
 	eq(words(a), "CLICK THE PORTAL", "the one thing to do")
 	eq(#w.violations, 0, T.list(w.violations))

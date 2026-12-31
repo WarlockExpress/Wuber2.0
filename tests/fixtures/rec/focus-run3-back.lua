@@ -1,14 +1,14 @@
 -- The real client's mouse focus over the back arrow, Settings over Ride, in-game Lab run 3 (job 2748b, 24 Nov 2026, issue #36).
--- Written by hand from two real GetMouseFoci rows of the Lab's run 3 (WExpressLab.lua samples). Rects are screen units, as the
+-- Written by hand from two real GetMouseFoci rows of the Lab's run 3 (Wuber2Lab.lua samples). Rects are screen units, as the
 -- Lab printed them (l = left, b = bottom). Nothing here is invented: a field with no source says so.
---   strip  = the header drag strip: Frame, level 2, strata HIGH, child of WExpressFrame, clips nothing
---   arrow  = the back arrow: Button, level 42, strata HIGH, inside body, a child of WExpressFrame (level 2) that clips its children
---   body   = the clipping child of WExpressFrame (the tab body), level 2, rect l310.5 b194.5 w414 h690
+--   strip  = the header drag strip: Frame, level 2, strata HIGH, child of Wuber2Frame, clips nothing
+--   arrow  = the back arrow: Button, level 42, strata HIGH, inside body, a child of Wuber2Frame (level 2) that clips its children
+--   body   = the clipping child of Wuber2Frame (the tab body), level 2, rect l310.5 b194.5 w414 h690
 -- The mouse stood at the two points below; the game's focus was the strip both times (so the arrow got no click).
--- Not recorded (chosen here): the strata of WExpressFrame and body (HIGH, as the two rows' strata), WExpressFrame's own rect (taken as
+-- Not recorded (chosen here): the strata of Wuber2Frame and body (HIGH, as the two rows' strata), Wuber2Frame's own rect (taken as
 -- the body's and the strip's union), and that body takes no mouse (the Lab's rows list only the strip and the arrow as candidates).
 return {
-	root = { name = "WExpressFrame", strata = "HIGH", level = 1, l = 310.5, b = 194.5, w = 414, h = 690 },
+	root = { name = "Wuber2Frame", strata = "HIGH", level = 1, l = 310.5, b = 194.5, w = 414, h = 690 },
 	body = { name = "body", level = 2, l = 310.5, b = 194.5, w = 414, h = 690, clips = true },
 	strip = { name = "strip", level = 2, l = 310.5, b = 820.1, w = 414, h = 64.4, clips = false },
 	arrow = { name = "arrow", level = 42, l = 328.9, b = 833.9, w = 36.8, h = 36.8 },

@@ -9,7 +9,7 @@ local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- A solo driver in Undercity and a WarlockExpress rider with money. The driver's price is set before it opens.
+-- A solo driver in Undercity and a Wuber2.0 rider with money. The driver's price is set before it opens.
 local function scene(price)
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10 })

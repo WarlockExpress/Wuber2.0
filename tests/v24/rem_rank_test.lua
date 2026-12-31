@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, driver ranks part 1: verified summon count, titles, kind L arrival report and beacon field 22. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, driver ranks part 1: verified summon count, titles, kind L arrival report and beacon field 22. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -156,15 +156,15 @@ test("v24 ranks: crew member ride adds nothing", function()
 	w:advance(1)
 	local c = d.W.Drive.customers["wuber testcharacter"]
 	ok(c and c.wuberRide and (c.tries or 0) >= 1 and not c.walked, "an app row with a summon started: only the crew rule is left to stop the count")
-	-- WarlockExpress is put in the driver's crew (saved the way the drive tests save a crew) before the rider's WarlockExpress reports
+	-- Wuber2.0 is put in the driver's crew (saved the way the drive tests save a crew) before the rider's Wuber2.0 reports
 	local crew = d.W.Drive.char().crew
 	crew[#crew + 1] = { name = T.TESTCHAR, role = "helper", app = true }
-	ok(d.W.Drive.IsCrewKey("wuber testcharacter"), "WarlockExpress is in Anita's crew")
+	ok(d.W.Drive.IsCrewKey("wuber testcharacter"), "Wuber2.0 is in Anita's crew")
 	w:summon(d, T.TESTCHAR)
 	w:advance(1)
 	w:move(T.TESTCHAR, "Ratchet")
 	w:advance(4)
-	eq(#w:messages("L"), 1, "the rider's WarlockExpress did report the arrival")
+	eq(#w:messages("L"), 1, "the rider's Wuber2.0 did report the arrival")
 	eq(d.W.Drive.RankCount(), 0, "crew member adds nothing")
 	T.clean(w)
 end)
@@ -248,7 +248,7 @@ test("v24 ranks: W.RankOf titles and thresholds", function()
 	rung, title, nxt = W.RankOf(20000)
 	eq(rung, 11) eq(title, "High Mileage") eq(nxt, 30000)
 	rung, title, nxt = W.RankOf(30000)
-	eq(rung, 12) eq(title, "Epic WarlockExpress Driver") eq(nxt, 40000)
+	eq(rung, 12) eq(title, "Epic Wuber2.0 Driver") eq(nxt, 40000)
 	rung, title, nxt = W.RankOf(40000)
 	eq(rung, 13) eq(title, "The Dispatcher") eq(nxt, 50000)
 	rung, title, nxt = W.RankOf(50000)

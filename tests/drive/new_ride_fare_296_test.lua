@@ -1,4 +1,4 @@
--- 2.9.6: a new ride's fare is worked out fresh: the EXPRESS HOUR fare of the last ride does not stay on the row. Loaded by tests/run.lua.
+-- 2.9.6: a new ride's fare is worked out fresh: the WUBER2.0 HOUR fare of the last ride does not stay on the row. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -16,12 +16,12 @@ local function done(hour)
 	w:addBot(DAN, { spot = "Undercity" })
 	w:advance(2)
 	local on = hour
-	A.WExpressHourActive = function() return on end
+	A.Wuber2HourActive = function() return on end
 	A.Request(DAN, "manual", "summon pls")
 	w:advance(1)
 	local c = A.customers[DAN:lower()]
 	eq(c and c.price, hour and a.W.WUBER_HOUR_PRICE or OWN, "setup: the first ride's fare")
-	eq(c.wuberHour == true, hour, "setup: a EXPRESS HOUR ride or not")
+	eq(c.wuberHour == true, hour, "setup: a WUBER2.0 HOUR ride or not")
 	w:group({ ANA, DAN })
 	w:advance(1)
 	c.paid = c.price
@@ -30,23 +30,23 @@ local function done(hour)
 	return w, a, A, c, function(v) on = v end
 end
 
-test("new ride fare 296: a rider who asks again after EXPRESS HOUR pays the driver's own price", function()
+test("new ride fare 296: a rider who asks again after WUBER2.0 HOUR pays the driver's own price", function()
 	local w, a, A, c, hour = done(true)
 	hour(false)
 	A.Request(DAN, "manual", "summon pls")
 	w:advance(1)
 	eq(A.customers[c.key], c, "setup: the same row")
 	eq(c.price, OWN, "the driver's own price")
-	eq(c.wuberHour, nil, "no EXPRESS HOUR ride")
+	eq(c.wuberHour, nil, "no WUBER2.0 HOUR ride")
 	T.clean(w)
 end)
 
-test("new ride fare 296: during EXPRESS HOUR the next ride has its fare too", function()
+test("new ride fare 296: during WUBER2.0 HOUR the next ride has its fare too", function()
 	local w, a, A, c, hour = done(false)
 	hour(true)
 	A.Request(DAN, "manual", "summon pls")
 	w:advance(1)
 	eq(c.price, a.W.WUBER_HOUR_PRICE, "the hour's fare")
-	ok(c.wuberHour, "a EXPRESS HOUR ride")
+	ok(c.wuberHour, "a WUBER2.0 HOUR ride")
 	T.clean(w)
 end)

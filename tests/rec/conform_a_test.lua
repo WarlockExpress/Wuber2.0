@@ -52,11 +52,11 @@ test("rec: conform a: the player's own name: UnitName and UnitFullName are the s
 	local r = T.rider(w, T.TESTCHAR)
 	local e = r.env
 	local n1, n2 = e.UnitName("player")
-	eq(n1, "WarlockExpress", "UnitName's first return is the first name only (measured: len 5)")
+	eq(n1, "Wuber2", "UnitName's first return is the first name only (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(n2, "TestCharacter", "UnitName's second return")
 	local f1, f2 = e.UnitFullName("player")
-	eq(f1, "WarlockExpress", "UnitFullName's first return (measured: len 5)")
+	eq(f1, "Wuber2", "UnitFullName's first return (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(f2, "TestCharacter", "UnitFullName's second return")
 	eq(e.GetUnitName("player", true), "Wuber TestCharacter", "GetUnitName(,true): the long form, with a space")
@@ -71,7 +71,7 @@ test("rec: conform a: a whisper's sender is the long name with a space, its GUID
 	local ana = T.driver(w, T.ANITA)
 	w:advance(5)
 	local list = capture(r, "CHAT_MSG_WHISPER")
-	local fn = assert(loadstring("SendChatMessage('hi', 'WHISPER', nil, ...)", "@" .. H.root .. "/lab/WExpressLab/Fake.lua"))
+	local fn = assert(loadstring("SendChatMessage('hi', 'WHISPER', nil, ...)", "@" .. H.root .. "/lab/Wuber2Lab/Fake.lua"))
 	setfenv(fn, ana.env)
 	w.hardware = ana
 	fn(T.TESTCHAR)
@@ -132,7 +132,7 @@ test("rec: conform a: the chat lockdown is false at login (PF-044, L3.read)", fu
 	T.clean(w)
 end)
 
--- guard: PF-045 (L5): WarlockExpress's channel is at slot 7 of 9 / 6 of 7, and there is no GetChannelRosterInfo ("no such call")
+-- guard: PF-045 (L5): Wuber2.0's channel is at slot 7 of 9 / 6 of 7, and there is no GetChannelRosterInfo ("no such call")
 test("rec: conform a: no GetChannelRosterInfo in the game; WuberNet is joined after the game's own channels (PF-045, L5)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -261,7 +261,7 @@ test("rec: conform a: a whisper sent from another addon's button click goes out 
 	b:SetSize(100, 30)
 	b:SetPoint("CENTER")
 	local chunk = "local to = ...; return function() SendChatMessage('summon pls', 'WHISPER', nil, to) end"
-	local fn = assert(loadstring(chunk, "@" .. H.root .. "/lab/WExpressLab/Fake.lua"))
+	local fn = assert(loadstring(chunk, "@" .. H.root .. "/lab/Wuber2Lab/Fake.lua"))
 	setfenv(fn, r.env)
 	b:SetScript("OnClick", fn(T.ANITA))
 	r:clickOn(b)
@@ -289,7 +289,7 @@ test("rec: conform a: a whisper from a click handler written in a test file is s
 	T.clean(w)
 end)
 
--- PF-050 (L13.blocked): the evidence is a CLICK: "BLOCKED WExpressLabBar Reload()" from the Lab bar's Reload button
+-- PF-050 (L13.blocked): the evidence is a CLICK: "BLOCKED Wuber2LabBar Reload()" from the Lab bar's Reload button
 test("rec: conform a: ReloadUI inside a button's click handler is blocked too (PF-050, L13.blocked)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -373,7 +373,7 @@ test("rec: conform a: SetFont with a missing file returns false and GetFont stay
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local fs = r.env.UIParent:CreateFontString(nil, "OVERLAY")
-	eq(fs:SetFont("Interface\\AddOns\\WarlockExpress\\Media\\Nothing.ttf", 12, ""), false, "missing file")
+	eq(fs:SetFont("Interface\\AddOns\\Wuber2\\Media\\Nothing.ttf", 12, ""), false, "missing file")
 	eq(fs:GetFont(), nil, "no font")
 	w.missingFiles = {} -- (the missing file is the point of the test, not a fault of the addon)
 	T.clean(w)

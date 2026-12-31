@@ -4,12 +4,12 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 -- from tests/winners/drive_chat_test.lua: line 8; line 295; line 312
-test("breakit Drive.Chat: a summoner without WarlockExpress is marked in the summoner list (3 cases)", function()
+test("breakit Drive.Chat: a summoner without Wuber2.0 is marked in the summoner list (3 cases)", function()
 	local failed = {}
 	local cases = {
-		{ "breakit Drive.Chat: a summoner without WarlockExpress is marked in the summoner list", "the summoner is marked as having no WarlockExpress" },
-		{ "breakit Drive.Chat: a crew member without WarlockExpress is marked in the summoner list", "the crew summoner is marked as having no WarlockExpress" },
-		{ "breakit Drive.Chat: a summoner missing WarlockExpress is marked in the summoner list", "the summoner is marked as having no WarlockExpress" },
+		{ "breakit Drive.Chat: a summoner without Wuber2.0 is marked in the summoner list", "the summoner is marked as having no Wuber2.0" },
+		{ "breakit Drive.Chat: a crew member without Wuber2.0 is marked in the summoner list", "the crew summoner is marked as having no Wuber2.0" },
+		{ "breakit Drive.Chat: a summoner missing Wuber2.0 is marked in the summoner list", "the summoner is marked as having no Wuber2.0" },
 	}
 	for _, case in ipairs(cases) do
 		local C = { select(2, unpack(case)) }
@@ -24,9 +24,9 @@ test("breakit Drive.Chat: a summoner without WarlockExpress is marked in the sum
 		d.W.Drive.SetSummoners = function() end
 		d.W.Drive.Summoners = function() return { "Bob" } end
 		d.W.Drive.SetOpt("chooseCaster", true) -- (3.0.0: the picks are listed only with the choice on)
-		d:slash("/wx drive summoners Bob")
+		d:slash("/w2 drive summoners Bob")
 		local line = d.chatLines[#d.chatLines] or ""
-		ok(line:find("no WarlockExpress", 1, true), C[1])
+		ok(line:find("no Wuber2.0", 1, true), C[1])
 		T.clean(w)
 		end)
 		if not good then failed[#failed + 1] = case[1] .. ": " .. tostring(err) end
@@ -35,11 +35,11 @@ test("breakit Drive.Chat: a summoner without WarlockExpress is marked in the sum
 end)
 
 -- from tests/winners/drive_chat_test.lua: line 25; line 329
-test("breakit Drive.Chat: a raid summoner without WarlockExpress is marked in the summoner list (2 cases)", function()
+test("breakit Drive.Chat: a raid summoner without Wuber2.0 is marked in the summoner list (2 cases)", function()
 	local failed = {}
 	local cases = {
-		{ "breakit Drive.Chat: a raid summoner without WarlockExpress is marked in the summoner list" },
-		{ "breakit Drive.Chat: a raid warlock without WarlockExpress is marked in the summoner list" },
+		{ "breakit Drive.Chat: a raid summoner without Wuber2.0 is marked in the summoner list" },
+		{ "breakit Drive.Chat: a raid warlock without Wuber2.0 is marked in the summoner list" },
 	}
 	for _, case in ipairs(cases) do
 		local C = { select(2, unpack(case)) }
@@ -54,9 +54,9 @@ test("breakit Drive.Chat: a raid summoner without WarlockExpress is marked in th
 		d.W.Drive.SetSummoners = function() end
 		d.W.Drive.Summoners = function() return { "Bob" } end
 		d.W.Drive.SetOpt("chooseCaster", true) -- (3.0.0: the picks are listed only with the choice on)
-		d:slash("/wx drive summoners Bob")
+		d:slash("/w2 drive summoners Bob")
 		local line = d.chatLines[#d.chatLines] or ""
-		ok(line:find("no WarlockExpress", 1, true), "the raid summoner is marked as having no WarlockExpress")
+		ok(line:find("no Wuber2.0", 1, true), "the raid summoner is marked as having no Wuber2.0")
 		T.clean(w)
 		end)
 		if not good then failed[#failed + 1] = case[1] .. ": " .. tostring(err) end
@@ -80,7 +80,7 @@ test("breakit Drive.Chat: the summoner list shows the known player's name (3 cas
 		T.settle(w)
 		d.W.Drive.WhoIs = function(key) return "Zed Quill" end
 		d.W.Drive.SetOpt("chooseCaster", true) -- (3.0.0: the picks are listed only with the choice on)
-		d:slash("/wx drive summoners " .. d.player.name)
+		d:slash("/w2 drive summoners " .. d.player.name)
 		local line = d.chatLines[#d.chatLines]
 		ok(type(line) == "string" and line:find("Zed Quill", 1, true) ~= nil, "the summoner list shows the known player's full name")
 		T.clean(w)

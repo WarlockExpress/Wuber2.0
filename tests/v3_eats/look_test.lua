@@ -1,4 +1,4 @@
--- Version 3, the part "eats": an order on its way (its map, its words), and the gold of the name "Express Eats". Loaded by tests/run.lua.
+-- Version 3, the part "eats": an order on its way (its map, its words), and the gold of the name "Wuber2.0 Eats". Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
@@ -111,7 +111,7 @@ test("v3 eats name: no gold \"Eats\" of its own is drawn on the Eats tab or on R
 	local function none(c, frame, what)
 		local list = Drawn.wordsOn(c, frame)
 		ok(#list > 0, "control: " .. what .. " has words")
-		for _, t in ipairs(list) do ok(not t[1]:find("WarlockExpress |cff%x+Eats"), what .. ": " .. t[1]) end
+		for _, t in ipairs(list) do ok(not t[1]:find("Wuber2.0 |cff%x+Eats"), what .. ": " .. t[1]) end
 	end
 	b.W.UI.Show("home")
 	w:advance(3)

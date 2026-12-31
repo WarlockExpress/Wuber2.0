@@ -7,19 +7,19 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and WarlockExpress are in the given language (nil: English)
+-- a client whose game and Wuber2.0 are in the given language (nil: English)
 local function client(w, name, class, loc, extra)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	for k, v in pairs(extra or {}) do opts[k] = v end
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { WarlockExpress = { languageTest = true } }
+		opts.saved = { Wuber2 = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language WarlockExpress shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber2.0 shows")
 	return c
 end
 
@@ -283,7 +283,7 @@ end
 
 test("rounds l 7: the folded Help title takes the lines it needs and the cards start under it", function()
 	local en = helpProbe(nil)
-	eq(en.text, "How WarlockExpress finds drivers", "English: the title")
+	eq(en.text, "How Wuber2.0 finds drivers", "English: the title")
 	eq(en.max, 2, "English: two lines at most, as before")
 	eq(en.clipTop, 52, "English: the cards start at 52, 4 under a title of two lines") -- (48 before 3.0.0: they touched)
 	for _, loc in ipairs({ "esES", "frFR" }) do

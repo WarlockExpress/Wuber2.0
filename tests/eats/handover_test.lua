@@ -1,6 +1,6 @@
--- Express Eats E4, the hand-over by hand and the delivery proof (WarlockExpress/Eats/Handover.lua, WarlockExpress/UI/Eats/Handover.lua), two
+-- Wuber2.0 Eats E4, the hand-over by hand and the delivery proof (Wuber2/Eats/Handover.lua, Wuber2/UI/Eats/Handover.lua), two
 -- windows with the trade events in the "real" order: the by-hand lines on both sides (the Mage: "Right-click %s's
--- portrait, then Trade."; the buyer: "Type %s" with the fee; WarlockExpress never touches the money box), the ticks for the rows
+-- portrait, then Trade."; the buyer: "Type %s" with the fee; Wuber2.0 never touches the money box), the ticks for the rows
 -- the trade window can read, the delivery proof (the trade with the order's other party completed by the game's own
 -- line with goods in it, or closed with the bag count changed), the buyer's "I got it" when nothing can be read, MarkDelivered once per order id, and the refused trade
 -- (design U8: "The game refused the trade" with Try again / Cancel, the Mage's only).
@@ -268,7 +268,7 @@ test("eats handover: ranked ticks need the ordered item; wrong item or too-high 
 	w:advance(1)
 	ok(Em.AcceptOrder(id), "accepted")
 	w:advance(1)
-	m:probeFail("C_Container.PickupContainerItem", "missing") -- (all by hand here: WarlockExpress cannot take anything out of the bags)
+	m:probeFail("C_Container.PickupContainerItem", "missing") -- (all by hand here: Wuber2.0 cannot take anything out of the bags)
 	w:openTrade(m, b)
 	w:advance(0.2)
 	-- Mage puts in Conjured Crystal Water (level 55+, wrong item for level 37 buyer who ordered Mineral Water)

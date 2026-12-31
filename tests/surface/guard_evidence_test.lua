@@ -2,12 +2,12 @@
 --   1. tools/rec/probe-import.lua turns the passive blocked log into tests/fixtures/probe/measured-blocked.lua (rows: fn, kind, combat, click, build)
 --   2. every curated entry has evidence = "measured:<build>" | "docs" | "brief"; only measured and docs hits fail a test, "brief" ones are leads (kind L)
 --   3. the H rule (hardware click) is ON by default
---   4. PROOF: the row "ReloadUI, blocked, not from a click" makes the old WExpressLabBar timer shape (B5) fail as measured
---   5. a call through a thin wrapper (callm, T.Call, pcall) is judged at the next WarlockExpress frame up
+--   4. PROOF: the row "ReloadUI, blocked, not from a click" makes the old Wuber2LabBar timer shape (B5) fail as measured
+--   5. a call through a thin wrapper (callm, T.Call, pcall) is judged at the next Wuber2.0 frame up
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local DIR = H.root .. "/tests/fixtures/surface/WExpressFxOld"
-H.ADDONS.WExpressFxOld = DIR
+local DIR = H.root .. "/tests/fixtures/surface/Wuber2FxOld"
+H.ADDONS.Wuber2FxOld = DIR
 local GUARD = H.surface ~= nil
 local function need(name, fn) test(name .. (GUARD and "" or " (guard off: skipped)"), function() if GUARD then fn() end end) end
 
@@ -59,7 +59,7 @@ end)
 -- the lead / violation split and H on by default ------------------------------------------------------------------------
 local function mk()
 	local w = T.newWorld()
-	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "WExpressFxOld" }, allowMissing = true,
+	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber2FxOld" }, allowMissing = true,
 		prepare = function(env) env.CastSpellByName = function() end env.InviteUnit = function() end --[[ gone from the client (H.GONE); the fixture keeps the old shape, as in surface_catches_test.lua ]] end })
 	T.settle(w)
 	return w, c
@@ -82,19 +82,19 @@ end
 need("surface evidence: the H rule is on by default", function() ok(H.surface.hw == true, "hardware-click rule on") end)
 need("surface evidence: a brief entry (InviteUnit, no click) is a LEAD, not a violation", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.Invite()
+	c.env.Wuber2FxOld.Invite()
 	eq(#took(w), 0, "no violation from a brief entry")
 	ok(leads("L", "InviteUnit") >= 1, "logged as a lead (kind L)")
 end)
 need("surface evidence: a brief entry stays quiet in the world's clean(w)", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.Macro() -- CastSpellByName: curated "never", brief
+	c.env.Wuber2FxOld.Macro() -- CastSpellByName: curated "never", brief
 	local good = pcall(T.clean, w)
 	ok(good, "clean(w) passes: a brief entry never fails a test")
 end)
 need("surface evidence: ReloadUI from a timer (B5) fails AS MEASURED (fixture row: ReloadUI, blocked, not from a click)", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.B5timer()
+	c.env.Wuber2FxOld.B5timer()
 	w:advance(1)
 	local got = took(w)
 	local text = table.concat(got, " | ")
@@ -109,7 +109,7 @@ end)
 -- 5. thin wrappers -------------------------------------------------------------------------------------------------------
 need("surface wrapper: ReloadUI through callm is reported at the call site one frame up, not at the wrapper line", function()
 	local w, c = mk()
-	c.env.WExpressFxOld.B5wrapped()
+	c.env.Wuber2FxOld.B5wrapped()
 	local got = took(w)
 	local line
 	local n = 0

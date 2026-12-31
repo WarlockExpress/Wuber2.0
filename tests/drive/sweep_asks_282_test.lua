@@ -1,7 +1,7 @@
 -- 2.8.2 sweep (a second look at the portal and supply reading, and the mail whisper): Drive.AutoReply's DR.PortalAsk
 -- and DR.PortalSeller read a dash between two place names ("OG-UC") as "to", exactly as Drive.Places does; a NOT_SUPPLY
 -- phrase said twice in a row is no Mage's water; "also carry" in a buyer's line (lf/wtb) is no seller's advert; and
--- under "WarlockExpress users only" a rider who booked through WarlockExpress still gets the pay-by-mail whisper.
+-- under "Wuber2.0 users only" a rider who booked through Wuber2.0 still gets the pay-by-mail whisper.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -65,7 +65,7 @@ test("sweep282: 'also carry' in a buyer's line is no seller's advert; in a Mage'
 	T.clean(w)
 end)
 
-test("sweep282: WarlockExpress users only: a rider who booked through WarlockExpress and left owing is still owed the mail whisper", function()
+test("sweep282: Wuber2.0 users only: a rider who booked through Wuber2.0 and left owing is still owed the mail whisper", function()
 	local w, _, DR = setup("Undercity")
 	DR.SetOpt("mailWhisper", "wuber")
 	DR.MailOwes({ name = DAN, key = "dan miller", source = "wuber", wuberVer = "2.8.2", rideId = "r1" }, 5000)
@@ -73,10 +73,10 @@ test("sweep282: WarlockExpress users only: a rider who booked through WarlockExp
 	DR.MailOwed(out)
 	eq(#out, 1, "the mail whisper is owed")
 	eq(out[1] and out[1].kind, "mailpay", "its kind")
-	-- a rider WarlockExpress knows nothing about still is not
+	-- a rider Wuber2.0 knows nothing about still is not
 	DR.MailOwes({ name = "Cal Brown", key = "cal brown" }, 5000)
 	out = {}
 	DR.MailOwed(out)
-	eq(#out, 1, "only the WarlockExpress rider")
+	eq(#out, 1, "only the Wuber2.0 rider")
 	T.clean(w)
 end)

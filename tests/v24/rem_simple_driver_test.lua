@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, simple driver: Simple mode on the driver's screens (console, rows and menu, price sheet, Earnings, shift card, first page, Crew). Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, simple driver: Simple mode on the driver's screens (console, rows and menu, price sheet, Earnings, shift card, first page, Crew). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
@@ -209,7 +209,7 @@ end)
 -- Rider rows and their menu
 ---------------------------------------------------------------------------
 
-test("v24 simple driver: 6 the row chip '2 rides with you' is not drawn in Simple, 'Invite to WarlockExpress' in neither", function()
+test("v24 simple driver: 6 the row chip '2 rides with you' is not drawn in Simple, 'Invite to Wuber2.0' in neither", function()
 	local dan = rider(DAN)
 	local w, a, W = console({ queue = { dan } })
 	local D = W.Driver
@@ -218,15 +218,15 @@ test("v24 simple driver: 6 the row chip '2 rides with you' is not drawn in Simpl
 	local r = rowOf(D, dan)
 	ok(r ~= nil, "Dan's row")
 	ok(not vis(r.again), "Simple: no 'ride with you' chip")
-	ok(not (r.getapp and vis(r.getapp)), "Simple: no Invite to WarlockExpress chip")
+	ok(not (r.getapp and vis(r.getapp)), "Simple: no Invite to Wuber2.0 chip")
 	eq(count(a, "ride with you"), 0, "Simple: not on the page")
-	eq(count(a, "Invite to WarlockExpress"), 0, "Simple: not on the page (Invite)")
+	eq(count(a, "Invite to Wuber2.0"), 0, "Simple: not on the page (Invite)")
 	switch(w, a, true)
 	again(w, W)
 	r = rowOf(D, dan)
 	ok(vis(r.again), "Advanced: the 'ride with you' chip shows")
 	ok(count(a, "2 rides with you") > 0, "Advanced: a lead reads '2 rides with you' (the rides so far) on the page")
-	ok(not (r.getapp and vis(r.getapp)), "(3.0.0) no Invite to WarlockExpress chip in Advanced either: Options has it")
+	ok(not (r.getapp and vis(r.getapp)), "(3.0.0) no Invite to Wuber2.0 chip in Advanced either: Options has it")
 	switch(w, a, false)
 	r = rowOf(D, dan)
 	ok(not vis(r.again) and not (r.getapp and vis(r.getapp)), "Simple again: both gone")
@@ -272,7 +272,7 @@ test("v24 simple driver: 7 the row menu lists at most five items in Simple, with
 		ok(not has(list, bad), "Simple: no '" .. bad .. "' in " .. joined)
 	end
 	for _, t in ipairs(list) do
-		ok(not t:find("Get WarlockExpress", 1, true), "Simple: no Get WarlockExpress item: " .. t)
+		ok(not t:find("Get Wuber2.0", 1, true), "Simple: no Get Wuber2.0 item: " .. t)
 	end
 	ok(has(list, "Take off the list"), "Simple: Take off the list is listed: " .. joined)
 	ok(has(list, "Block..."), "Simple: Block... is listed: " .. joined)
@@ -298,7 +298,7 @@ test("v24 simple driver: 7 the row menu lists at most five items in Simple, with
 	ok(has(listA, "Not a rider (a clicker)"), "Advanced: Not a rider (a clicker) is listed: " .. joinedA)
 	ok(has(listA, "Note..."), "Advanced: Note... is listed: " .. joinedA)
 	ok(has(listA, "Gift ride"), "Advanced: Gift ride is listed (their ride can be a gift): " .. joinedA)
-	ok(has(listA, "Send \"Get WarlockExpress\""), "Advanced: Get WarlockExpress is listed: " .. joinedA)
+	ok(has(listA, "Send \"Get Wuber2\""), "Advanced: Get Wuber2.0 is listed: " .. joinedA)
 	ok(menu.frame.sheetH > hSimple, "Advanced: the sheet is taller (" .. tostring(hSimple) .. " / " .. tostring(menu.frame.sheetH) .. ")")
 	ok(plain(menu.items.drop.sub:GetText()):find("right-click", 1, true), "Advanced: the shortcut words are back")
 	switch(w, a, false)

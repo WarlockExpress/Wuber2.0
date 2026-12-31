@@ -47,9 +47,9 @@ local function setupCrew()
 	local charsA = { [key(ANA)] = { captain = "", wizard = true, crew = crewA } }
 	local charsB = { [key(BEA)] = { captain = ANA, wizard = true, crew = {} } }
 	local charsC = { [key(CAL)] = { captain = ANA, wizard = true, crew = {} } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = { chars = charsA } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { WarlockExpress = { chars = charsB } } })
-	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { WarlockExpress = { chars = charsC } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = { chars = charsA } } })
+	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { Wuber2 = { chars = charsB } } })
+	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wuber2 = { chars = charsC } } })
 	local r1 = w:addBot(R1, { spot = "Orgrimmar", class = "WARRIOR" })
 	local r2 = w:addBot(R2, { spot = "Orgrimmar", class = "ROGUE" })
 	T.settle(w)
@@ -140,12 +140,12 @@ test("05b stay: driver At once, When full, Off, and LastRide settings", function
 	hasKick2 = false
 	for _, m in ipairs(DRa.Plan().marks or {}) do if m.kind == "kick" and m.c and m.c.key == key(BEA) then hasKick2 = true end end
 	ok(hasKick2, "At once: Bea is queued for /uninvite once her stay is over and her seat is needed")
-	local btn = a.env.WExpressDriveButton
-	ok(btn ~= nil, "WExpressDriveButton exists")
+	local btn = a.env.Wuber2DriveButton
+	ok(btn ~= nil, "Wuber2DriveButton exists")
 	DRa.Button.Refresh() -- (its words first: a click does only what they say)
 	a:clickOn(btn)
 	w:advance(1)
-	ok(not DRa.IsCrewKey(key(BEA)), "At once: clicking WExpressDriveButton removes Bea from crew")
+	ok(not DRa.IsCrewKey(key(BEA)), "At once: clicking Wuber2DriveButton removes Bea from crew")
 	T.clean(w)
 
 	-- 2. When full (kickAfter = true, kickNow = false)
@@ -166,9 +166,9 @@ test("05b stay: driver At once, When full, Off, and LastRide settings", function
 	local kickFull2 = false
 	for _, m in ipairs(pFull2.marks or {}) do if m.kind == "kick" and m.c and m.c.key == key(BEA) then kickFull2 = true end end
 	ok(kickFull2, "When full: Bea is queued for /uninvite once stay expires and group is full")
-	a2:clickOn(a2.env.WExpressDriveButton)
+	a2:clickOn(a2.env.Wuber2DriveButton)
 	w2:advance(1)
-	ok(not DRa2.IsCrewKey(key(BEA)), "When full: clicking WExpressDriveButton removes Bea from crew")
+	ok(not DRa2.IsCrewKey(key(BEA)), "When full: clicking Wuber2DriveButton removes Bea from crew")
 	T.clean(w2)
 
 	-- 3. Off (kickAfter = false)
@@ -300,7 +300,7 @@ end)
 test("05b stay: 120s Stay timer is cancelled when leaving for a new crew", function()
 	local ZED = "Zed Driver"
 	local w, a, b = setupCrew()
-	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
+	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
 	T.settle(w)
 	local DRb = b.W.Drive
 	b.W.Fire("DRIVE_RITUAL", R1, "h", { key = key(R1), rider = R1, caster = key(ANA), helper = key(BEA), tapped = 1 })

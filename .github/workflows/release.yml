@@ -1,7 +1,7 @@
-# Builds the WarlockExpress addon zip and publishes a GitHub release.
+# Builds the Wuber2.0 addon zip and publishes a GitHub release.
 #   * Push a tag v<version> (for example v0.0.1), or
 #   * run it by hand from the Actions tab (Run workflow) with a version: the tag v<version> is made on the chosen commit.
-# The version must match "## Version" in WarlockExpress/WarlockExpress.toc and W.APP_VERSION in WarlockExpress/Core/Base.lua.
+# The version must match "## Version" in Wuber2/Wuber2.toc and W.APP_VERSION in Wuber2/Core/Base.lua.
 # The release notes are the "## <version>" section of CHANGELOG.md.
 name: release
 on:
@@ -23,7 +23,7 @@ concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 env:
-  ADDON: WarlockExpress
+  ADDON: Wuber2
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -99,8 +99,8 @@ jobs:
             $0 ~ "^## " { if (on) exit; if ($2 == v) { on = 1; next } }
             on { print }
           ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then echo "WarlockExpress $V" > "$RUNNER_TEMP/notes.md"; fi
-          printf '\n---\nInstall: unzip so that the `%s` folder sits in `Interface\\AddOns`, then type `/wx` in game.\n' "$ADDON" >> "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then echo "Wuber2.0 $V" > "$RUNNER_TEMP/notes.md"; fi
+          printf '\n---\nInstall: unzip so that the `%s` folder sits in `Interface\\AddOns`, then type `/w2` in game.\n' "$ADDON" >> "$RUNNER_TEMP/notes.md"
           cat "$RUNNER_TEMP/notes.md"
 
       - name: Publish the release
@@ -115,5 +115,5 @@ jobs:
             echo "The release $TAG exists: its files are replaced."
             gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber
           else
-            gh release create "$TAG" "$ZIP" "$ZIP.sha256" --title "$ADDON $V" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA" $PRE
+            gh release create "$TAG" "$ZIP" "$ZIP.sha256" --title "Wuber2.0 $V" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA" $PRE
           fi

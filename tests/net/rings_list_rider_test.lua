@@ -661,7 +661,7 @@ local function bookScene(told)
 	local mine = {}
 	for i = before + 1, #log do mine[#mine + 1] = log[i] end
 	T.clean(w)
-	return mine, states, #(r.env.WExpressDB.rides or {})
+	return mine, states, #(r.env.Wuber2DB.rides or {})
 end
 
 test("rings list rider: she books a driver she only knows as a told row, with full clients, and the ride sends exactly today's ride messages", function()

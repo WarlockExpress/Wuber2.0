@@ -35,10 +35,10 @@ local function client(w, opts)
 		o.locale = "deDE"
 		o.languageOn = opts.german or nil
 		o.languageOff = (not opts.german) and "deDE" or nil
-		o.saved = opts.saved and { WarlockExpress = { languageTest = true } } or nil
+		o.saved = opts.saved and { Wuber2 = { languageTest = true } } or nil
 		o.prepare = function(env) env.GetLocale = function() return "deDE" end end
 		o.rewrite = function(addon, file, text)
-			if addon == "WarlockExpress" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wuber2" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end

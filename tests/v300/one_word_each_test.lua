@@ -1,6 +1,6 @@
 -- What one ride says on the two screens (3.0.0): each piece of news once. The driver's chat has no "paid" line for a fare that a toast tells;
--- "Joining Anita's group" is for a rider whose WarlockExpress is shut; "You've arrived" gives way to "Trade Anita 1g"; after a tip that lifts the
--- driver a tier one toast says all of it. And what asks somebody to do something always comes: with WarlockExpress shut, in a fight, on a stream.
+-- "Joining Anita's group" is for a rider whose Wuber2.0 is shut; "You've arrived" gives way to "Trade Anita 1g"; after a tip that lifts the
+-- driver a tier one toast says all of it. And what asks somebody to do something always comes: with Wuber2.0 shut, in a fight, on a stream.
 -- lua5.1 tests/run.lua --files=v300/one_word_each_test
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,7 +26,7 @@ local function listen(c)
 	return said
 end
 
--- a driver and a rider with WarlockExpress; the rider asks and is in the group. shut: the rider closes the window with the click on "Summon me"
+-- a driver and a rider with Wuber2.0; the rider asks and is in the group. shut: the rider closes the window with the click on "Summon me"
 local function booked(o)
 	o = o or {}
 	local w = T.newWorld({ tradeOrder = "real" })
@@ -43,7 +43,7 @@ local function booked(o)
 	if o.shut then
 		r.W.UI.Show("confirm", P.key(P.DRIVER))
 		w:advance(3)
-		P.clickWords(r, P.REQUEST, "WExpressRequestButton")
+		P.clickWords(r, P.REQUEST, "Wuber2RequestButton")
 		r.W.UI.Toggle(false)
 	else P.request(w, r, P.DRIVER) end
 	P.reach(w, r, "ingroup")
@@ -60,7 +60,7 @@ local function over(s)
 	T.clean(s.w)
 end
 
-test("v300 one word each: a rider with WarlockExpress open: accept the summon, trade the fare, nothing else", function()
+test("v300 one word each: a rider with Wuber2.0 open: accept the summon, trade the fare, nothing else", function()
 	local s = booked()
 	land(s)
 	P.pay(s.w, s.d, s.r, FARE)
@@ -71,10 +71,10 @@ test("v300 one word each: a rider with WarlockExpress open: accept the summon, t
 	over(s)
 end)
 
-test("v300 one word each: with WarlockExpress shut the rider also hears whose group it is, and the window opens on the pay page", function()
+test("v300 one word each: with Wuber2.0 shut the rider also hears whose group it is, and the window opens on the pay page", function()
 	local s = booked({ shut = true })
 	s.w:advance(1)
-	eq(s.r.W.UI.IsShown(), false, "control: WarlockExpress is shut")
+	eq(s.r.W.UI.IsShown(), false, "control: Wuber2.0 is shut")
 	land(s)
 	ok(s.r.W.UI.IsShown(), "landed with the fare due: the window opened by itself")
 	eq(#s.r.W.UI.ToastFrames(), 0, "and 'Accept the summon' is gone")
@@ -83,7 +83,7 @@ test("v300 one word each: with WarlockExpress shut the rider also hears whose gr
 	over(s)
 end)
 
-test("v300 one word each: landed in a fight with WarlockExpress shut: the trade still says the sum, and the window comes after the fight", function()
+test("v300 one word each: landed in a fight with Wuber2.0 shut: the trade still says the sum, and the window comes after the fight", function()
 	local s = booked({ shut = true })
 	P.cast(s.w, s.d, P.RIDER)
 	P.portal(s.w, P.CLICK1, P.CLICK2)

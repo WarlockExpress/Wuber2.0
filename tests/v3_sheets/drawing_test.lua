@@ -217,11 +217,11 @@ end
 
 test("v3 sheets draw: the button that posts the split lies over its pill each time the card opens, not only the first time", function()
 	local g = shiftCard(2)
-	local b = g.a.env.WExpressShareButton
+	local b = g.a.env.Wuber2ShareButton
 	for i = 1, 3 do
 		g.D.ShowSheet("shift")
 		g.w:advance(0.05)
-		ok(not b:IsShown() or H.rect(b).b >= H.rect(g.a.env.WExpressFrame).b - 0.5, i .. ": never under the window while the card rises")
+		ok(not b:IsShown() or H.rect(b).b >= H.rect(g.a.env.Wuber2Frame).b - 0.5, i .. ": never under the window while the card rises")
 		for _ = 1, 8 do g.w:advance(0.05) end
 		local s = g.W.UI.drive.screens.shift
 		ok(b:IsShown(), i .. ": it is there within 0.1 s of the rise")

@@ -18,7 +18,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local M = dofile(T.dir .. "/lib/runmeter.lua")(H)
 local Scenes = dofile(T.dir .. "/speed/scenes.lua")
 
--- what the same two runs cost on the 2.6.5 addon (lua5.1 tools/script-runs.lua --addon <the v2.6.5 WarlockExpress folder>)
+-- what the same two runs cost on the 2.6.5 addon (lua5.1 tools/script-runs.lua --addon <the v2.6.5 Wuber2.0 folder>)
 local OLD_WHISPER, OLD_CHAT = 279400, 258800
 
 local function name2(prefix, i) return prefix .. string.char(96 + (i % 26) + 1) .. string.char(96 + math.floor(i / 26) + 1) end

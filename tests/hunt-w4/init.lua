@@ -1,4 +1,4 @@
--- Bug hunt wave 4 (issue 211): promises for three WarlockExpress screens that had none in the hunt: the driver's row menu
+-- Bug hunt wave 4 (issue 211): promises for three Wuber2.0 screens that had none in the hunt: the driver's row menu
 -- (w4menu.*), the end-of-shift card (w4shift.*) and the rider's live portal tracker (w4track.*). PROMISES-W4.md lists
 -- them and the judged failures. Loads tests/hunt/lib.lua and adds this folder's promise files to its loadAll, so the
 -- shared sweep (tools/hunt/sweep.lua, through run_sweep.lua) runs them too. Not a *_test.lua file.

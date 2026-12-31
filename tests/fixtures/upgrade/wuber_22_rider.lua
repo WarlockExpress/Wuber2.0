@@ -1,7 +1,7 @@
--- Saved variables of an older WarlockExpress (2.2 era: before Simple mode, before the scale and Enhanced Flight Map
+-- Saved variables of an older Wuber2.0 (2.2 era: before Simple mode, before the scale and Enhanced Flight Map
 -- migrations), a rider with settings of his own. Built by hand from that version's shapes and scrubbed:
 -- neutral names only. Loaded by tests/upgrade/upgrade_saved_vars.lua.
-WExpressDB = {
+Wuber2DB = {
 	["ruleset"] = "EU-PvE",
 	["minimapAngle"] = 90,
 	["minimapHidden"] = true,

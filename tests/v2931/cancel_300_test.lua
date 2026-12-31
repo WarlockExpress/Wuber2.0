@@ -1,4 +1,4 @@
--- (3.0.0) A cancelled ride beside version 3's own rules: what may never be broken off, whose group is left alone, and each WarlockExpress that can
+-- (3.0.0) A cancelled ride beside version 3's own rules: what may never be broken off, whose group is left alone, and each Wuber2.0 that can
 -- be on the other side. The rides themselves: cancel_test.lua. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -25,13 +25,13 @@ local function sent(w, from, kind, word)
 	end
 	return n
 end
--- o.dirs = { [name] = "2.9.31" }: that window runs a released WarlockExpress; o.crew: Bob is a second Warlock; o.auto = false: invites wait for a click
+-- o.dirs = { [name] = "2.9.31" }: that window runs a released Wuber2.0; o.crew: Bob is a second Warlock; o.auto = false: invites wait for a click
 local function scene(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	local function own(name, opts)
 		local ver = o.dirs and o.dirs[name]
-		opts.addonDirs = ver and { WarlockExpress = assert(release("v" .. ver)) } or nil
+		opts.addonDirs = ver and { Wuber2 = assert(release("v" .. ver)) } or nil
 		opts.allowMissing = ver and true or nil
 		opts.version = not ver and "3.0.0" or nil
 		local c = w:addClient(name, opts)
@@ -238,12 +238,12 @@ test("cancel 300: out of the group once, and never again after they come back by
 		local calls, real = 0, r.env.C_PartyInfo.LeaveParty
 		r.env.C_PartyInfo.LeaveParty = function(...) calls = calls + 1 return real(...) end
 		w:advance(90)
-		eq(calls, 0, how .. ": WarlockExpress does not leave a second time")
+		eq(calls, 0, how .. ": Wuber2.0 does not leave a second time")
 		T.clean(w)
 	end
 end)
 
-test("cancel 300: out by hand and back again at once, faster than WarlockExpress would leave: they stay", function()
+test("cancel 300: out by hand and back again at once, faster than Wuber2.0 would leave: they stay", function()
 	local w, d, r = joined()
 	r.W.db.autoAccept = false
 	cancel(r)

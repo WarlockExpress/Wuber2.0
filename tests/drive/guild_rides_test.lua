@@ -1,7 +1,7 @@
--- "Guild rides on the house" (Settings, Driving): "Guildies who book you with WarlockExpress ride free. Everyone else pays your
--- normal price." (3.0.0) Only a ride booked through WarlockExpress is on the house. A guild member who whispers, answers in chat, is
+-- "Guild rides on the house" (Settings, Driving): "Guildies who book you with Wuber2.0 ride free. Everyone else pays your
+-- normal price." (3.0.0) Only a ride booked through Wuber2.0 is on the house. A guild member who whispers, answers in chat, is
 -- added by hand or is simply in the group is a customer like any other: the fare, the trade, the reminder. Their row says
--- that they would ride free with a booking, a booking while they are on the list makes it so at once, and WarlockExpress never
+-- that they would ride free with a booking, a booking while they are on the list makes it so at once, and Wuber2.0 never
 -- blocks them by itself for leaving unpaid: the driver has the row with the button.
 -- Here: every way in, every way out, for a guild member and for a stranger (as ever).
 -- Loaded by tests/run.lua with its helper table T.
@@ -16,7 +16,7 @@ local FARE = 10000
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- o.guild: the rider's guild (false: none; default: the driver's); o.set: the setting (default on); o.roster: "empty" (the
--- game has not loaded it) or "stale" (it still lists the rider as offline); o.wuber: the rider runs WarlockExpress
+-- game has not loaded it) or "stale" (it still lists the rider as offline); o.wuber: the rider runs Wuber2.0
 local function scene(o)
 	local w = H.NewWorld({})
 	local d = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, version = "3.0.0" }) -- (riders are promised it from 3.0.0 on)
@@ -64,7 +64,7 @@ local WAYS = {
 	end },
 	{ "added by hand", function(s) s.DR.Request(DAN, "manual") end },
 	{ "in the group, never asked", function(s) s.w:group({ LOCK, DAN }) end },
-	{ "a WarlockExpress booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wuber = true },
+	{ "a Wuber2.0 booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wuber = true },
 }
 
 local function join(s, how)
@@ -127,7 +127,7 @@ local function onTheHouse(s, what)
 	eq(#s.DR.LeftEarlyList(), 0, what .. ": no \"left before the summon\" row")
 end
 
--- a member of my guild who did not book left owing: the driver's to decide, nobody is blocked by WarlockExpress
+-- a member of my guild who did not book left owing: the driver's to decide, nobody is blocked by Wuber2.0
 local function mineToDecide(s, what)
 	eq(blocked(s), nil, what .. ": not blocked by itself")
 	local list = s.DR.LeftUnpaidList()
@@ -137,7 +137,7 @@ local function mineToDecide(s, what)
 	ok(blocked(s), what .. ": blocks them, by the driver's click")
 end
 
-local HINT = "Guildie: free with WarlockExpress"
+local HINT = "Guildie: free with Wuber2.0"
 
 local function wasBlocked(s, what)
 	local b = blocked(s)
@@ -294,7 +294,7 @@ for _, roster in ipairs({ "empty", "stale" }) do
 			eq(s.DR.Due(c), 0, "nothing due")
 			onTheHouse(s, "landed")
 			if s.r then
-				eq(s.r.W.ride.guildRide, true, "the rider's WarlockExpress is told it is a guild ride")
+				eq(s.r.W.ride.guildRide, true, "the rider's Wuber2.0 is told it is a guild ride")
 				eq(s.r.W.ride.price, 0, "with nothing to pay")
 			end
 			leave(s)
@@ -334,14 +334,14 @@ local function roster(s, c, load)
 end
 
 for _, state in ipairs({ "empty", "stale" }) do
-	test("guild rides: the guild roster is " .. state .. ": WarlockExpress asks the game for it, and the fare is gone before the summon", function()
+	test("guild rides: the guild roster is " .. state .. ": Wuber2.0 asks the game for it, and the fare is gone before the summon", function()
 		local s = scene({ roster = state, wuber = true })
 		roster(s, s.d, function() s.rosterLoads(true) end)
 		local c = join(s, WAYS[6])
 		eq(s.asked, 1, "asked for once")
 		eq(s.DR.Due(c), 0, "nothing due")
 		eq(c.guildHouse, true, "a guild ride")
-		eq(s.r.W.ride.guildRide, true, "the rider's WarlockExpress is told")
+		eq(s.r.W.ride.guildRide, true, "the rider's Wuber2.0 is told")
 		cast(s)
 		land(s)
 		s.w:advance(30)
@@ -525,7 +525,7 @@ end)
 local function crew(whoTicks, danGuild, whisper)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { WarlockExpress = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
+		return { Wuber2 = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
 			captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA) })

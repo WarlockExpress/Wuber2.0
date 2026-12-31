@@ -1,4 +1,4 @@
--- Guard tests for WarlockExpress/Theme/Tokens.lua, WarlockExpress/FX/Moments.lua, and WarlockExpress/UI/Moments.lua.
+-- Guard tests for Wuber2/Theme/Tokens.lua, Wuber2/FX/Moments.lua, and Wuber2/UI/Moments.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -6,12 +6,12 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function has(text, part) return type(text) == "string" and text:find(part, 1, true) ~= nil end
 
 ---------------------------------------------------------------------------
--- WarlockExpress/Theme/Tokens.lua guards
+-- Wuber2/Theme/Tokens.lua guards
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/Theme/Tokens.lua:1120 (swap and->or: ThemeId reads W.db.theme when id is nil)
--- guards WarlockExpress/Theme/Tokens.lua:1122 (cmp ==->~=: ThemeId accepts known theme id string)
--- guards WarlockExpress/Theme/Tokens.lua:1123 (return -> nil: ThemeId falls back to DEFAULT_THEME on unknown id)
+-- guards Wuber2/Theme/Tokens.lua:1120 (swap and->or: ThemeId reads W.db.theme when id is nil)
+-- guards Wuber2/Theme/Tokens.lua:1122 (cmp ==->~=: ThemeId accepts known theme id string)
+-- guards Wuber2/Theme/Tokens.lua:1123 (return -> nil: ThemeId falls back to DEFAULT_THEME on unknown id)
 test("mutation b13 theme ThemeId resolves saved, known, and unknown theme ids", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -26,7 +26,7 @@ test("mutation b13 theme ThemeId resolves saved, known, and unknown theme ids", 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Theme/Tokens.lua:1132 (cmp ==->~=: ApplyTheme skips repaint when already active unless forced)
+-- guards Wuber2/Theme/Tokens.lua:1132 (cmp ==->~=: ApplyTheme skips repaint when already active unless forced)
 test("mutation b13 theme ApplyTheme skips unforced repeat, repaints on force, and updates glow aliases", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -52,9 +52,9 @@ test("mutation b13 theme ApplyTheme skips unforced repeat, repaints on force, an
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Theme/Tokens.lua:1062 (cmp ==->~=: classic flag is true only for DEFAULT_THEME)
--- guards WarlockExpress/Theme/Tokens.lua:1064 (drop statement: paintBackdrop calls showArt with classic flag)
--- guards WarlockExpress/Theme/Tokens.lua:1113 (cmp ~=->==: RegisterBackdrop paints immediately when non-default theme is active)
+-- guards Wuber2/Theme/Tokens.lua:1062 (cmp ==->~=: classic flag is true only for DEFAULT_THEME)
+-- guards Wuber2/Theme/Tokens.lua:1064 (drop statement: paintBackdrop calls showArt with classic flag)
+-- guards Wuber2/Theme/Tokens.lua:1113 (cmp ~=->==: RegisterBackdrop paints immediately when non-default theme is active)
 test("mutation b13 theme RegisterBackdrop paints non-default themes and toggles classic showArt", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -76,8 +76,8 @@ test("mutation b13 theme RegisterBackdrop paints non-default themes and toggles 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Moments.lua:71 (swap and->or: paying toast uses UI.PayTotal when available)
--- guards WarlockExpress/UI/Moments.lua:80 (swap and->or: FlashMinimap only flashes when portalUp and window hidden)
+-- guards Wuber2/UI/Moments.lua:71 (swap and->or: paying toast uses UI.PayTotal when available)
+-- guards Wuber2/UI/Moments.lua:80 (swap and->or: FlashMinimap only flashes when portalUp and window hidden)
 test("mutation b13 moments onRide flashes minimap only when portalUp and hidden, and paying toast uses PayTotal", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

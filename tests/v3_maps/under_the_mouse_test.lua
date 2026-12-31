@@ -336,31 +336,31 @@ test("v3 maps mouse: a driver's card stands clear of the ring round the pin, and
 	open(w, r)
 	local pin = pinOf(r, "bob stone")
 	r:hoverOn(pin) w:advance(1)
-	local a, c = H.rect(pin.auraRing.frame), H.rect(r.env.WExpressTip)
+	local a, c = H.rect(pin.auraRing.frame), H.rect(r.env.Wuber2Tip)
 	ok(c.l >= a.l + a.w + 4 or c.l + c.w <= a.l - 4, ("ring %.1f to %.1f, card %.1f to %.1f"):format(a.l, a.l + a.w, c.l, c.l + c.w))
 	local b = H.rect(pin.body)
 	eq(r:frameAt(b.l + b.w / 2, b.b + b.h / 2), pin, "its middle takes the mouse")
 	ok(r:frameAt(a.l + 3, a.b + a.h / 2) ~= pin, "its ring does not")
 	local busy = pinOf(r, "ann lee")
 	r:hoverOn(busy) w:advance(1)
-	b, c = H.rect(busy.body), H.rect(r.env.WExpressTip)
+	b, c = H.rect(busy.body), H.rect(r.env.Wuber2Tip)
 	ok(c.l - (b.l + b.w) < 12, "no ring: the card is close by")
 	T.clean(w)
 end)
 
--- where "WarlockExpress only" stands, and whether anything lies over it
+-- where "Wuber2.0 only" stands, and whether anything lies over it
 local function pillAt(r)
 	local p, q = H.rect(r.W.Map.OnlyPill()), H.rect(r.env.WorldMapFrame.ScrollContainer)
 	return (p.b < q.b + q.h / 2 and "lower " or "upper ") .. (p.l < q.l + q.w / 2 and "left" or "right"), p
 end
 local function meet(a, b) return a.l < b.l + b.w and b.l < a.l + a.w and a.b < b.b + b.h and b.b < a.b + a.h end
 
-test("v3 maps mouse: WarlockExpress only takes the first free corner of the map, and Ride here goes with it", function()
+test("v3 maps mouse: Wuber2.0 only takes the first free corner of the map, and Ride here goes with it", function()
 	local w, r = world()
 	driver(r, "bob stone", { x = 0.2, y = 0.2 })
 	open(w, r)
 	local sc = r.env.WorldMapFrame.ScrollContainer
-	local win = r.env.WExpressFrame
+	local win = r.env.Wuber2Frame
 	r.W.UI.Toggle(true) w:advance(2)
 	local function cover(point, relative, wide, high)
 		win:SetScale(1) win:ClearAllPoints() win:SetSize(wide, high)
@@ -388,14 +388,14 @@ test("v3 maps mouse: WarlockExpress only takes the first free corner of the map,
 	T.clean(w)
 end)
 
-test("v3 maps mouse: with WarlockExpress's window at its largest size a click still reaches WarlockExpress only", function()
+test("v3 maps mouse: with Wuber2.0's window at its largest size a click still reaches Wuber2.0 only", function()
 	local w, r = world({ spot = "Orgrimmar", screenW = 1920, screenH = 1080 })
 	driver(r, "bob stone", { x = 0.2, y = 0.2 })
 	r.W.db.scale, r.W.db.scaleV = 2.2, 2
 	r.W.UI.Toggle(true) w:advance(3)
 	open(w, r)
 	local where, p = pillAt(r)
-	ok(not meet(p, H.rect(r.env.WExpressFrame)), "clear of the window: " .. where)
+	ok(not meet(p, H.rect(r.env.Wuber2Frame)), "clear of the window: " .. where)
 	r:clickOn(r.W.Map.OnlyPill()) w:advance(0.3)
 	eq(r.W.db.mapOnly, true, "the click turns it on")
 	T.clean(w)
@@ -430,7 +430,7 @@ test("v3 maps mouse: the open card of a pin takes a new theme's colours at once"
 	driver(r, "bob stone")
 	open(w, r)
 	r:hoverOn(pinOf(r, "bob stone")) w:advance(0.5)
-	local Th, title = r.W.Theme, r.env.WExpressTip.title
+	local Th, title = r.W.Theme, r.env.Wuber2Tip.title
 	local function colour() return ("%.2f %.2f %.2f"):format(title:GetTextColor()) end
 	local function want() return ("%.2f %.2f %.2f"):format(Th.RGB("white")) end
 	local before = colour()
@@ -541,7 +541,7 @@ test("v3 maps mouse: the flight map gives the prices new places only when someth
 	placed("another price", true, function() d.price = 125000 end)
 	placed("a driver closes", true, function() r.W.drivers["ann lee"] = nil end)
 	placed("another theme", true, function() r.W.Theme.ApplyTheme("frost", true) end)
-	placed("WarlockExpress's window opens", true, function() r.W.UI.Toggle(true) end)
+	placed("Wuber2.0's window opens", true, function() r.W.UI.Toggle(true) end)
 	r.W.UI.Toggle(false) w:advance(1)
 	w:closeTaxiMap(r) w:advance(1)
 	ok(not H.visible(tag), "control: the map is shut")

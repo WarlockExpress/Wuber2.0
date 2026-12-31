@@ -1,4 +1,4 @@
--- r27 group F: rider ride state (WarlockExpress/Net/Rides.lua).
+-- r27 group F: rider ride state (Wuber2/Net/Rides.lua).
 -- AUD-08: the driver's S "invited" whisper beats the game's invite box: auto-accept still runs.
 -- AUD-11: a rider already in the driver's group who is dropped sees the declined screen.
 local T = ...
@@ -84,7 +84,7 @@ test("r27 AUD-11: control: dropped while only invited: the rider is told at once
 	T.clean(w)
 end)
 
-test("r27 AUD-11: rider already in the group is dropped by the driver: WarlockExpress keeps saying 'Waiting for the portal'", function()
+test("r27 AUD-11: rider already in the group is dropped by the driver: Wuber2.0 keeps saying 'Waiting for the portal'", function()
 	local w, r, d = joined()
 	eq(r.W.ride.state, "ingroup", "setup: rider joined the group")
 	d.W.Drive.Do("DROP", "Wuber TestCharacter")

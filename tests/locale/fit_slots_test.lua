@@ -1,5 +1,5 @@
 -- The text fit gate's slot test and coverage ratchet (no screen needed; seconds).
--- SLOTS: every kit call in WarlockExpress/ with a literal key gets its box from the call: T.Pill(parent, W.L["..."], style, w, h),
+-- SLOTS: every kit call in Wuber2/ with a literal key gets its box from the call: T.Pill(parent, W.L["..."], style, w, h),
 -- T.MainButton(parent, W.L["..."]) (the window's width less the main button's sides) and T.Segmented's choices
 -- ({ label = W.L["..."] } with the width and height of the call; opts.byLabel: the words share the width). The width and
 -- height are read from the call: a number, or a name the file sets (local NAME = ..., XMod.INNER, T.MAIN.h). A call whose
@@ -40,9 +40,9 @@ local function readAll(path)
 	return s
 end
 
--- the WarlockExpress files of the TOC (paths under WarlockExpress/, "/" separators)
+-- the Wuber2.0 files of the TOC (paths under Wuber2/, "/" separators)
 local function wuberFiles()
-	local toc = assert(readAll(root .. "/WarlockExpress/WarlockExpress.toc"), "WarlockExpress.toc")
+	local toc = assert(readAll(root .. "/Wuber2/Wuber2.toc"), "Wuber2.toc")
 	local out = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local p = line:match("^%s*([^#%s][^\r\n]-%.lua)%s*$")
@@ -331,7 +331,7 @@ local function scan(W)
 	local slots, unsized = {}, {}
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/WarlockExpress/" .. rel)
+			local src = readAll(root .. "/Wuber2/" .. rel)
 			if src then scanSource(rel, src, W, slots, unsized) end
 		end
 	end
@@ -439,7 +439,7 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	local calls = 0
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/WarlockExpress/" .. rel) or ""
+			local src = readAll(root .. "/Wuber2/" .. rel) or ""
 			for _, call in ipairs({ "T%.Pill%(", "T%.MainButton%(" }) do
 				for _ in src:gmatch(call .. "[^,\n]*,%s*W%.LC?[%[%(]%s*\"") do calls = calls + 1 end
 			end
@@ -453,7 +453,7 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	local typed, missed = 0, {}
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			for key, wide, high in readAll(root .. "/WarlockExpress/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
+			for key, wide, high in readAll(root .. "/Wuber2/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
 				if tonumber(wide) - tonumber(high) >= 8 then
 					typed = typed + 1
 					if not by[rel .. " | " .. key] then missed[#missed + 1] = rel .. " | " .. key end
@@ -568,7 +568,7 @@ end)
 
 -- every key of the language files (translated or not yet: "-- L[...]"), without the retired ones under "No longer in the code"
 local function allKeys()
-	local src = assert(readAll(root .. "/WarlockExpress/Locales/deDE.lua"), "WarlockExpress/Locales/deDE.lua")
+	local src = assert(readAll(root .. "/Wuber2/Locales/deDE.lua"), "Wuber2/Locales/deDE.lua")
 	src = src:sub(1, (src:find("-- No longer in the code", 1, true) or 0) - 1)
 	local keys, n = {}, 0
 	for q in src:gmatch('\n%s*%-?%-?%s*L%[("[^\n]-")%]%s*=') do
@@ -703,16 +703,16 @@ local function skipDataHalves(files, version)
 	return out, skipped, faults
 end
 
--- every WarlockExpress file but the languages, and the TOC's version
+-- every Wuber2.0 file but the languages, and the TOC's version
 local function sources()
 	local files = {}
 	for _, rel in ipairs(wuberFiles()) do
-		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/WarlockExpress/" .. rel) or "" } end
+		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/Wuber2/" .. rel) or "" } end
 	end
-	return files, (readAll(root .. "/WarlockExpress/WarlockExpress.toc") or ""):match("## Version:%s*(%S+)")
+	return files, (readAll(root .. "/Wuber2/Wuber2.toc") or ""):match("## Version:%s*(%S+)")
 end
 
--- self-sizing: every use of the key in WarlockExpress/ is a tooltip, a chat line, a paragraph or a row
+-- self-sizing: every use of the key in Wuber2/ is a tooltip, a chat line, a paragraph or a row
 local SELF = { "Tip", "Tooltip", "AddLine", "AddDoubleLine", "Print", "print", "Chat", "Whisper", "Say", "Para", "Lines%(", "Row", "row", "Toast", "toast", "say%(", "Lf%(", "button[123]%s*=" }
 -- (3.0.0) Version 3 says a page's tooltips as data: tip = W.L["..."], x.tipTitle, x.tip = W.L["..."], W.L["..."], tip = { W.L["..."] };
 -- the page hands them to T.Tip later, so no line names both the words and the tooltip. tipWords(line) -> { [the W of each W.L, W.Lf,

@@ -1,19 +1,19 @@
--- tests/lab/auto_net_test.lua: the Auto check's network rows (lab/WExpressLab/AutoNet.lua) in the fake game.
--- On the current WarlockExpress every step passes (NET-1 joined, NET-2 a refused channel left alone, NET-3 counters, NET-4 bounce back-off,
+-- tests/lab/auto_net_test.lua: the Auto check's network rows (lab/Wuber2Lab/AutoNet.lua) in the fake game.
+-- On the current Wuber2.0 every step passes (NET-1 joined, NET-2 a refused channel left alone, NET-3 counters, NET-4 bounce back-off,
 -- NET-5 priorities under a burst), what one player cannot do is "skipped: alone" (NET-6), the only messages that leave are
--- the burst's whispers to the player's own name, and WExpressDB, the stubbed names and the channel are as before.
--- On a WarlockExpress copy with one 2.6.5 fix undone (the client's opts.rewrite changes the source it loads) the step says look.
--- Skipped with one passing note when the Lab isn't there. WarlockExpress Lab is never shipped.
+-- the burst's whispers to the player's own name, and Wuber2DB, the stubbed names and the channel are as before.
+-- On a Wuber2.0 copy with one 2.6.5 fix undone (the client's opts.rewrite changes the source it loads) the step says look.
+-- Skipped with one passing note when the Lab isn't there. Wuber2.0 Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoNet.lua") then
 	test("lab auto net: AutoNet.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local ME = "Anita Lift"
 local MADE_UP = "wuberlab nobodyzq"
@@ -44,15 +44,15 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 
--- a WarlockExpress with one fix undone: the exact text must be in the file (a changed file fails the test loudly, not silently)
+-- a Wuber2.0 with one fix undone: the exact text must be in the file (a changed file fails the test loudly, not silently)
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WarlockExpress" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Wuber2" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n") -- a CRLF checkout must still find the text
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -63,7 +63,7 @@ local function undo(file, find, repl)
 end
 
 local function client(w, rewrite, before)
-	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	if before then before(c) end
 	settle(w)
@@ -77,7 +77,7 @@ local function autoRun(words, rewrite, before)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, rewrite, before)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	W.UI.Toggle(true)
 	w:advance(2)
 	local was = { db = dbText(c), addon = #w.addonLog, whisper = #(w.whispers or {}), chat = #(w.chatPosts or {}), invite = #(w.invites or {}),
@@ -111,7 +111,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab auto net: on the current WarlockExpress every network step passes, only whispers to the player's own name leave, everything is put back", function()
+test("lab auto net: on the current Wuber2.0 every network step passes, only whispers to the player's own name leave, everything is put back", function()
 	local last, c, w, was = autoRun({ "a_net" })
 	local W = c.W
 	eq(last.reason, nil, "the Auto check ended by itself")
@@ -165,8 +165,8 @@ test("lab auto net: on the current WarlockExpress every network step passes, onl
 		for _, e in ipairs(w[k] or {}) do if e.from == ME then n = n + 1 end end
 		eq(n, 0, k .. " by the player")
 	end
-	eq(dbText(c), was.db, "WExpressDB after the Auto check")
-	ok(W.CheckChannel == was.check and W.FlushQueue == was.flush and W.SendTo == was.sendTo, "W.CheckChannel, W.FlushQueue and W.SendTo are WarlockExpress's own again")
+	eq(dbText(c), was.db, "Wuber2DB after the Auto check")
+	ok(W.CheckChannel == was.check and W.FlushQueue == was.flush and W.SendTo == was.sendTo, "W.CheckChannel, W.FlushQueue and W.SendTo are Wuber2.0's own again")
 	eq(#w.errors, 0, "Lua errors: " .. table.concat(w.errors, "; "))
 	clean(w)
 end)
@@ -195,7 +195,7 @@ test("lab auto net: on a refused character NET-2 passes (given up, not listed)",
 end)
 
 test("lab auto net: a given-up channel that stays listed: NET-2 says look", function()
-	local rewrite, hit = undo("Net/Base.lua", 'Mod.leaveOurs(W.CHANNEL, "the-game-takes-nothing-there")\n\t\tif why ==', "if why ==") -- (2.7.3: WarlockExpress's one guarded leave)
+	local rewrite, hit = undo("Net/Base.lua", 'Mod.leaveOurs(W.CHANNEL, "the-game-takes-nothing-there")\n\t\tif why ==', "if why ==") -- (2.7.3: Wuber2.0's one guarded leave)
 	local last, c, w = autoRun({ "a_net_channel" }, rewrite, refusedOnce)
 	ok(hit(), "the broken copy was made")
 	eq((last.steps or {})["NET-2"], "look", "NET-2 says look: " .. rows(last, "NET-2"))
@@ -215,10 +215,10 @@ lookTest("flight prices at a ride message's priority: NET-5 says look", { "a_net
 lookTest("a give-up not counted by kind: NET-3 says look", { "a_net_burst", "a_net_counters" },
 	"Net/Transport.lua", "by[kind] = (by[kind] or 0) + 1", "by[kind] = (by[kind] or 0) + 0", "NET-3", "they do not add up")
 
-test("lab auto net: the network watch counts WarlockExpress's own bounces, and those of a name that had bounced in the 5 minutes before", function()
+test("lab auto net: the network watch counts Wuber2.0's own bounces, and those of a name that had bounced in the 5 minutes before", function()
 	local w = newWorld()
 	local c = client(w)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	eq(L.NetWatchFacts().wired, false, "control: the watch is off until Game facts starts it")
 	L.GameFacts.StartPassive(true)
 	local send = c.env.C_ChatInfo.SendAddonMessage
@@ -235,7 +235,7 @@ test("lab auto net: the network watch counts WarlockExpress's own bounces, and t
 	bounce(W.PREFIX, "Nobody Two") -- and one after more than 5 minutes: not a repeat
 	local f = L.NetWatchFacts()
 	eq(f.wired, true, "the watch runs")
-	eq(f.wuber, 4, "four bounces after WarlockExpress's own whispers (another addon's is not counted)")
+	eq(f.wuber, 4, "four bounces after Wuber2.0's own whispers (another addon's is not counted)")
 	eq(f.again, 1, "one of them a name that had bounced in the 5 minutes before")
 	clean(w)
 end)
@@ -243,7 +243,7 @@ end)
 test("lab auto net: the burst is never the first thing this login sends: with nothing sent yet the row is skipped and says why", function()
 	local w = newWorld()
 	local c = client(w)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	W.UI.Toggle(true)
 	w:advance(2)
 	W.net.sent = 0
@@ -266,7 +266,7 @@ test("lab auto net: the burst is never the first thing this login sends: with no
 	clean(w)
 end)
 
--- messages of WarlockExpress's own waiting in the outbox when the run starts (held there by the tour), all to another player
+-- messages of Wuber2.0's own waiting in the outbox when the run starts (held there by the tour), all to another player
 local function hold(c, kind, n)
 	local tr = c.W.Mod("Net.Transport")
 	for i = 1, n do tr.enqueue("WHISPER", "Mia Runner", kind, "TEST~held~" .. kind .. i) end
@@ -298,7 +298,7 @@ local function burstWorld()
 	local c = client(w)
 	c.W.UI.Toggle(true)
 	w:advance(10)
-	return w, c, c.ns.WExpressLab, c.W
+	return w, c, c.ns.Wuber2Lab, c.W
 end
 
 test("lab auto net: messages already waiting, a flight price among them, leave first and the burst then starts on an empty outbox", function()
@@ -356,7 +356,7 @@ test("lab auto net: stopped in the middle of the burst: the burst is over and th
 	eq(L.netOwn.sent - sent0, (sentSince(w, before)), "the Lab's sends at the stop")
 	eq(L.netOwn.dropped - dropped0, 2, "the two refused flight prices")
 	w:advance(30)
-	eq(W.QueueLength(), 0, "the rest left by WarlockExpress's own flush")
+	eq(W.QueueLength(), 0, "the rest left by Wuber2.0's own flush")
 	eq((sentSince(w, before)), 9, "all nine left")
 	eq(L.netOwn.sent - sent0, 9, "and all nine are counted as the Lab's own")
 	eq(L.netOwn.dropped - dropped0, 2, "give-ups unchanged")

@@ -1,8 +1,8 @@
-"""The CurseForge zip: only the committed addon folder WarlockExpress\\ (as Interface\\AddOns expects), from a git ref.
+"""The CurseForge zip: only the committed addon folder Wuber2\\ (as Interface\\AddOns expects), from a git ref.
 
     python tools/make_release_zip.py --version 2.3.2 [git ref, default HEAD] <out.zip>
         THE release build (BRIEF21 S1): from master, which says "2.3.2-dev", stamps 2.3.2 into the ZIP's copy
-        only (## Version in WarlockExpress/WarlockExpress.toc, W.VERSION in WarlockExpress/Core/Base.lua: see STAMPS). The checkout, the
+        only (## Version in Wuber2/Wuber2.toc, W.VERSION in Wuber2/Core/Base.lua: see STAMPS). The checkout, the
         index and the branch are untouched (the stamped files go in as git objects through a temporary index).
         Refuses a number the ref doesn't say (master "2.3.3-dev" can't become 2.3.2). Every other entry is the
         bytes git archive makes from that commit, with its date, and the zip comment is its commit id.
@@ -12,9 +12,9 @@
     names one. Runs from anywhere in the repo: every git call runs at its root.
 
 Builds the zip with `git archive` (so only committed files, never a stray local file), then checks it:
-every entry is under WarlockExpress/, nothing from lab, tests, tools or docs, WarlockExpress/WarlockExpress.toc says the expected
+every entry is under Wuber2/, nothing from lab, tests, tools or docs, Wuber2/Wuber2.toc says the expected
 ## Version (and Core/Base.lua's W.VERSION says the same) and keeps ## X-Curse-Project-ID, and every
-file the TOC lists is in the zip. It also requires WarlockExpress/LICENSE (the GNU GPL v3 text) in the zip and
+file the TOC lists is in the zip. It also requires Wuber2/LICENSE (the GNU GPL v3 text) in the zip and
 `## X-License: GPL-3.0-only` in the TOC, and prints the licence line when it has built the zip.
 
 It REFUSES to build (exit 1, file:line:word on stderr) if any shipped file, the changelog
@@ -42,9 +42,9 @@ import sys
 import tempfile
 import zipfile
 
-# What goes into the zip: the addon without its features' own tests (WarlockExpress/Features/<Name>/tests, docs/FEATURES.md). Left out
+# What goes into the zip: the addon without its features' own tests (Wuber2/Features/<Name>/tests, docs/FEATURES.md). Left out
 # here and not with export-ignore in .gitattributes: that would hide them from the scrub checks too, which read a git archive.
-SHIPPED = ("WarlockExpress", ":(exclude,glob)WarlockExpress/Features/*/tests/**")
+SHIPPED = ("Wuber2", ":(exclude,glob)Wuber2/Features/*/tests/**")
 
 # Personal words are NOT kept in this file: they come from the optional file named by the environment variable
 # WUBER_PERSONAL_WORDS (one word per line; blank lines and # lines are ignored). Without that file only the
@@ -74,8 +74,8 @@ CF_FILES = ["wuber-curseforge-flat.html", "wuber-curseforge-now.html"]
 # What a release build changes in the zip's copy (all that differed between master and release-2.3.2):
 # (path in the repo, pattern whose group 2 is the version). Each must match exactly once.
 STAMPS = [
-    ("WarlockExpress/WarlockExpress.toc", re.compile(r"^(## Version: *)(\S+)", re.M)),
-    ("WarlockExpress/Core/Base.lua", re.compile(r'^(W\.VERSION = ")([^"\r\n]*)(")', re.M)),
+    ("Wuber2/Wuber2.toc", re.compile(r"^(## Version: *)(\S+)", re.M)),
+    ("Wuber2/Core/Base.lua", re.compile(r'^(W\.VERSION = ")([^"\r\n]*)(")', re.M)),
 ]
 _VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -116,7 +116,7 @@ def source_version(path, text):
 
 
 def stamped_archive(ref, version):
-    """git archive bytes of ref's WarlockExpress/ with the version stamped into STAMPS' files."""
+    """git archive bytes of ref's Wuber2/ with the version stamped into STAMPS' files."""
     commit = git("rev-parse", "--verify", ref + "^{commit}").decode().strip()
     ctime = git("log", "-1", "--format=%ct", commit).decode().strip()
     with tempfile.TemporaryDirectory() as d:
@@ -314,43 +314,43 @@ def main():
         print("%s: clean (no personal words, emails or local paths)" % ref)
         return
     names = [n for n in z.namelist() if not n.endswith("/")]
-    bad = [n for n in names if not n.startswith("WarlockExpress/") or re.search(r"(^|/)(tests?|tools|lab|docs)/|\.md$", n, re.I)]
+    bad = [n for n in names if not n.startswith("Wuber2/") or re.search(r"(^|/)(tests?|tools|lab|docs)/|\.md$", n, re.I)]
     if bad:
         fail("not addon files: %s" % bad[:10])
     if any("ritual" in n.lower() for n in names):
         fail("a file name says ritual")
-    toc = z.read("WarlockExpress/WarlockExpress.toc").decode("utf-8")
+    toc = z.read("Wuber2/Wuber2.toc").decode("utf-8")
     m = re.search(r"^## Version: *(\S+)", toc, re.M)
     if not m:
-        fail("WarlockExpress/WarlockExpress.toc has no ## Version")
+        fail("Wuber2/Wuber2.toc has no ## Version")
     ver = m.group(1)
     if want and ver != want:
         fail("TOC says %s, wanted %s" % (ver, want))
-    base = source_version("WarlockExpress/Core/Base.lua", z.read("WarlockExpress/Core/Base.lua").decode("utf-8")) \
-        if "WarlockExpress/Core/Base.lua" in names else None
+    base = source_version("Wuber2/Core/Base.lua", z.read("Wuber2/Core/Base.lua").decode("utf-8")) \
+        if "Wuber2/Core/Base.lua" in names else None
     if base != ver:
-        fail("WarlockExpress/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
+        fail("Wuber2/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
     if not re.search(r"^## X-Curse-Project-ID: *1813140\s*$", toc, re.M):
         fail("X-Curse-Project-ID missing")
     # the one-line marker of a test install (tools/test-build.py) must never be published
-    if re.search(r"^## *X-WExpress-Test-Build:", toc, re.M):
-        fail("WarlockExpress/WarlockExpress.toc carries the test-build marker (X-WExpress-Test-Build): a published zip never has it")
-    # the licence (GPL-3.0-only): the zip carries its text as WarlockExpress/LICENSE and the TOC names it
-    if "WarlockExpress/LICENSE" not in names:
-        fail("WarlockExpress/LICENSE is missing from the zip (the GPL-3.0 text must ship)")
-    lic = z.read("WarlockExpress/LICENSE").decode("utf-8", "replace")
+    if re.search(r"^## *X-Wuber2-Test-Build:", toc, re.M):
+        fail("Wuber2/Wuber2.toc carries the test-build marker (X-Wuber2-Test-Build): a published zip never has it")
+    # the licence (GPL-3.0-only): the zip carries its text as Wuber2/LICENSE and the TOC names it
+    if "Wuber2/LICENSE" not in names:
+        fail("Wuber2/LICENSE is missing from the zip (the GPL-3.0 text must ship)")
+    lic = z.read("Wuber2/LICENSE").decode("utf-8", "replace")
     if "GNU GENERAL PUBLIC LICENSE" not in lic or "Version 3, 29 June 2007" not in lic:
-        fail("WarlockExpress/LICENSE is not the GNU GPL version 3 text")
+        fail("Wuber2/LICENSE is not the GNU GPL version 3 text")
     if not re.search(r"^## X-License: *GPL-3\.0-only\s*$", toc, re.M):
-        fail("WarlockExpress/WarlockExpress.toc has no '## X-License: GPL-3.0-only'")
+        fail("Wuber2/Wuber2.toc has no '## X-License: GPL-3.0-only'")
     listed = [l.strip() for l in toc.splitlines() if l.strip() and not l.startswith("#")]
-    missing = [l for l in listed if "WarlockExpress/" + l.replace("\\", "/") not in names]
+    missing = [l for l in listed if "Wuber2/" + l.replace("\\", "/") not in names]
     if missing:
         fail("TOC files missing from the zip: %s" % missing)
-    # WarlockExpress/Bindings.xml (the game's Key Bindings list) is loaded by the game itself: it must ship, and the TOC must not
+    # Wuber2/Bindings.xml (the game's Key Bindings list) is loaded by the game itself: it must ship, and the TOC must not
     # list it (a listed copy registers twice)
-    if "WarlockExpress/Bindings.xml" not in names:
-        fail("WarlockExpress/Bindings.xml is missing from the zip")
+    if "Wuber2/Bindings.xml" not in names:
+        fail("Wuber2/Bindings.xml is missing from the zip")
     if any(l.replace("\\", "/").lower().endswith("bindings.xml") for l in listed):
         fail("the TOC lists Bindings.xml: the game loads it by itself")
     with open(out, "wb") as f:
@@ -360,10 +360,10 @@ def main():
         if problems:
             fail("SMOKE FAILED on %s (unpacked in %s):\n  %s" % (out, folder, "\n  ".join(problems)))
         print("smoke: the unpacked zip (%s) loads in the fake game and every TOC says %s" % (folder, ver))
-    print("%s: %d files, %.1f KB, WarlockExpress/WarlockExpress.toc ## Version: %s%s, %d TOC files all present; changelog scanned: %s"
+    print("%s: %d files, %.1f KB, Wuber2/Wuber2.toc ## Version: %s%s, %d TOC files all present; changelog scanned: %s"
           % (out, len(names), len(data) / 1024, ver, " (stamped into the zip only)" if version else "", len(listed),
              getattr(scan_extras, "changelog", None) or "none found"))
-    print("licence: GPL-3.0-only (WarlockExpress/LICENSE in the zip, ## X-License in the TOC)")
+    print("licence: GPL-3.0-only (Wuber2/LICENSE in the zip, ## X-License in the TOC)")
 
 if __name__ == "__main__":
     main()

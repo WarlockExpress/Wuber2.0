@@ -4,7 +4,7 @@
 -- A static entry is checked both ways by tests/surface/static_surface_test.lua: a finding with no entry fails, an entry that matches nothing fails.
 return {
 	-- GetScript is a ConstSecretAccessor method (docs) but it was never measured to answer a secret; the runtime guard's default list is only IsEventRegistered and GetAttribute.
-	{ "static:B4:GetScript@WarlockExpress/UI/Secure.lua", "pill is WarlockExpress's own secure pill (b.pill): never a game frame, so GetScript is not secret there" },
-	{ "static:B4:GetScript@lab/WExpressLab/AutoSteps2.lua", "Lab only (never shipped): type(h) is checked first and GetScript on a game frame was never measured secret; revisit when the probe measures it" },
-	{ "static:B4:GetScript@lab/WExpressLab/AutoSteps7.lua", "Lab only (never shipped): type(h) is checked first and GetScript on a game frame was never measured secret; revisit when the probe measures it" },
+	{ "static:B4:GetScript@Wuber2/UI/Secure.lua", "pill is Wuber2.0's own secure pill (b.pill): never a game frame, so GetScript is not secret there" },
+	{ "static:B4:GetScript@lab/Wuber2Lab/AutoSteps2.lua", "Lab only (never shipped): type(h) is checked first and GetScript on a game frame was never measured secret; revisit when the probe measures it" },
+	{ "static:B4:GetScript@lab/Wuber2Lab/AutoSteps7.lua", "Lab only (never shipped): type(h) is checked first and GetScript on a game frame was never measured secret; revisit when the probe measures it" },
 }

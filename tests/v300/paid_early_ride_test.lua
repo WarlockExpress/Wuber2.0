@@ -1,5 +1,5 @@
--- 3.0.0: the captain stands in the riders' town. A rider who booked with WarlockExpress pays there, before the summon, and then leaves, or calls
--- the ride off. That gold counts for their next ride within half an hour, once, as it does for a rider without WarlockExpress; their own window
+-- 3.0.0: the captain stands in the riders' town. A rider who booked with Wuber2.0 pays there, before the summon, and then leaves, or calls
+-- the ride off. That gold counts for their next ride within half an hour, once, as it does for a rider without Wuber2.0; their own window
 -- asks for no more than the rest. What the crew has handed back since is not owed any more.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -17,7 +17,7 @@ local function scene(o, world)
 	local s = { w = w, crew = {} }
 	for i, me in ipairs({ ANA, BEA }) do
 		local mate = i == 1 and BEA or ANA
-		s.crew[i] = w:addClient(me, { spot = i == 1 and TOWN or STONE, class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { WarlockExpress = { chars = {
+		s.crew[i] = w:addClient(me, { spot = i == 1 and TOWN or STONE, class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { Wuber2 = { chars = {
 			[key(me)] = { captain = i == 1 and "" or ANA, summoners = i == 1 and { key(BEA) } or nil, wizard = true, price = o.price or 10000,
 				crew = { { name = mate, role = i == 1 and "lock" or "helper", app = true }, { name = CAM, role = "helper", app = false },
 					{ name = DEE, role = "helper", app = false } } } } } } })
@@ -104,7 +104,7 @@ local function paidRide(s, what)
 end
 
 for _, how in ipairs({ "asks again", "is invited by hand", "called it off and asks again" }) do
-	test("v300 paid early with WarlockExpress, gone, " .. how .. ": one fare and one ride, and nobody asks for more", function()
+	test("v300 paid early with Wuber2.0, gone, " .. how .. ": one fare and one ride, and nobody asks for more", function()
 		local s = scene()
 		local w, r = s.w, s.rae
 		ask(s)
@@ -126,7 +126,7 @@ for _, how in ipairs({ "asks again", "is invited by hand", "called it off and as
 end
 
 for _, noWuber in ipairs({ false, true }) do
-	local who = noWuber and "without WarlockExpress" or "with WarlockExpress"
+	local who = noWuber and "without Wuber2.0" or "with Wuber2.0"
 	test("v300 paid early " .. who .. ", gone, and the gold is handed back: the next ride costs its fare, in every window", function()
 		local s = scene({ noWuber = noWuber })
 		ask(s)
@@ -279,7 +279,7 @@ test("v300 paid early, gone with the summon on their screen, and they take it: t
 	s.w:leave(RAE)
 	s.w:advance(1)
 	for _, c in ipairs(s.crew) do eq(note(c), 10000, c.player.name .. ": control: remembered") end
-	ok(s.rae.W.AcceptSummon(), "taken with WarlockExpress's own button")
+	ok(s.rae.W.AcceptSummon(), "taken with Wuber2.0's own button")
 	s.w:advance(6)
 	for _, c in ipairs(s.crew) do eq(note(c), nil, c.player.name .. ": that gold is spent") end
 	T.clean(s.w)
@@ -305,7 +305,7 @@ test("v300 paid early, called off with the summon on their screen, and refused: 
 	T.clean(s.w)
 end)
 
-test("v300 paid early, and their WarlockExpress books once more with nothing said about the first ride: the gold goes along", function()
+test("v300 paid early, and their Wuber2.0 books once more with nothing said about the first ride: the gold goes along", function()
 	local s = scene()
 	local w, r = s.w, s.rae
 	ask(s)
@@ -323,9 +323,9 @@ test("v300 paid early, and their WarlockExpress books once more with nothing sai
 	T.clean(w)
 end)
 
-for _, how in ipairs({ "calls off", "leaves", "leaves, and has no WarlockExpress" }) do
+for _, how in ipairs({ "calls off", "leaves", "leaves, and has no Wuber2.0" }) do
 	test("v300 paid early, the gold handed back while they are on the list, and then the rider " .. how .. ": the next ride costs its fare", function()
-		local s = scene({ noWuber = how:find("no WarlockExpress") ~= nil })
+		local s = scene({ noWuber = how:find("no Wuber2.0") ~= nil })
 		ask(s)
 		pays(s, 10000)
 		owes(s, 0, "control: paid")
@@ -487,7 +487,7 @@ test("v300 paid early, gone, and the next ride is a free guild ride: nothing is 
 	T.clean(w)
 end)
 
-test("v300 paid early by a rider on the WarlockExpress from before, gone and back: their window asks for nothing either", function()
+test("v300 paid early by a rider on the Wuber2.0 from before, gone and back: their window asks for nothing either", function()
 	X.withOld(function()
 		local s = scene(nil, X.world({ all = "new", [RAE] = "old" }, { version = { new = "3.0.0", old = "own" } }))
 		ask(s)

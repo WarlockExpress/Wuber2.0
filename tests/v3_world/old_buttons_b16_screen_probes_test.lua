@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 4. WarlockExpress/UI/Rider/WorldMap.lua
+-- 4. Wuber2/UI/Rider/WorldMap.lua
 ---------------------------------------------------------------------------
 
 local function openUnfoldedHome(ctx)

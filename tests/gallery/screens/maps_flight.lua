@@ -1,4 +1,4 @@
--- WarlockExpress on a flight master's map: a ring round each flight point an open driver summons to, and the price beside it.
+-- Wuber2.0 on a flight master's map: a ring round each flight point an open driver summons to, and the price beside it.
 local ROWS = {
 	{ name = "Orgrimmar, Durotar", type = "CURRENT", x = 0.63, y = 0.56 },
 	{ name = "Crossroads, The Barrens", type = "REACHABLE", cost = 60, x = 0.55, y = 0.46 },
@@ -40,7 +40,7 @@ return {
 		w:openTaxiMap(g.c, g.data.points or ROWS)
 		g.wait(1.5)
 	end,
-	frame = function(g) return g.env.WExpressFlightPins end,
+	frame = function(g) return g.env.Wuber2FlightPins end,
 	states = {
 		{ id = "one", title = "one driver", data = function(g) driver(g, "Lou Carter", "Ratchet", 15000) return {} end, shows = { "1g 50s" } },
 		{ id = "prices", title = "a price at many flight points", data = function(g)
@@ -63,7 +63,7 @@ return {
 				driver(g, "Ann Lee", "Grom'gol", 125000) driver(g, "Kit Marsh", "Booty Bay", 30000)
 				return { points = EDGES }
 			end, shows = { "1g 50s", "2g 25s", "%s · no flight" } },
-		{ id = "window", title = "beside WarlockExpress's window", data = function(g)
+		{ id = "window", title = "beside Wuber2.0's window", data = function(g)
 				driver(g, "Lou Carter", "Ratchet", 15000) driver(g, "Mia Runner", "Crossroads", 5000)
 				return { window = true }
 			end, shows = { "1g 50s", "50s" } },

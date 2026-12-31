@@ -21,7 +21,7 @@ local function makeLeftUnpaid(w, d, name)
 	w:addBot(name, { spot = "Orgrimmar", acceptsSummon = false })
 	w:botWhisper(name, d, "summon pls")
 	w:advance(3)
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	ok(b and H.visible(b), "big button shown")
 	d:clickOn(b)
 	w:advance(2)
@@ -35,9 +35,9 @@ local function makeLeftUnpaid(w, d, name)
 	return d.W.Key(name)
 end
 
--- guards WarlockExpress/UI/Driver/Draw.lua:418 (swap or->and: drawOwing crashes or shows empty card)
--- guards WarlockExpress/UI/Driver/Draw.lua:428 (drop statement: card title not set)
--- guards WarlockExpress/UI/Driver/Draw.lua:474 (drop statement: owing card not shown again after hiding)
+-- guards Wuber2/UI/Driver/Draw.lua:418 (swap or->and: drawOwing crashes or shows empty card)
+-- guards Wuber2/UI/Driver/Draw.lua:428 (drop statement: card title not set)
+-- guards Wuber2/UI/Driver/Draw.lua:474 (drop statement: owing card not shown again after hiding)
 test("mutation b9 owing: drawOwing renders card title and Block/Dismiss buttons work via clickOn", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d, _, DR = setupDriver(w)

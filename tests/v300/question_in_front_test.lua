@@ -1,5 +1,5 @@
--- The two questions WarlockExpress asks in the game's own pop-up (invite public chat buyers; close with riders on the list) stand in front of
--- WarlockExpress's window, also when the open world map has lifted the window. The pop-up is shared: it goes back as it was.
+-- The two questions Wuber2.0 asks in the game's own pop-up (invite public chat buyers; close with riders on the list) stand in front of
+-- Wuber2.0's window, also when the open world map has lifted the window. The pop-up is shared: it goes back as it was.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local X = dofile(T.dir .. "/v3_slots_console/setup.lua")(T)
@@ -62,14 +62,14 @@ local function driver(map)
 	if map then
 		s.env.WorldMapFrame:Show()
 		s.w:advance(1)
-		eq(s.env.WExpressFrame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the open map lifted the window")
+		eq(s.env.Wuber2Frame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the open map lifted the window")
 	end
 	return s
 end
 
 local ASKS = {
-	{ name = "raid summons with riders", which = "WEXPRESS_CLOSE_RIDERS", ask = function(s) return s.D.SetMode("raid") end },
-	{ name = "public chat buyers", which = "WEXPRESS_AUTO_PUBLIC", notes = "wuberBack wuberPublicOrig", left = "wuberBack",
+	{ name = "raid summons with riders", which = "WUBER2_CLOSE_RIDERS", ask = function(s) return s.D.SetMode("raid") end },
+	{ name = "public chat buyers", which = "WUBER2_AUTO_PUBLIC", notes = "wuberBack wuberPublicOrig", left = "wuberBack",
 		ask = function(s) return s.DR.SetAutoPublic(true) end },
 }
 
@@ -77,7 +77,7 @@ for _, a in ipairs(ASKS) do
 	for _, map in ipairs({ false, true }) do
 		test("v300 question in front: " .. a.name .. (map and ", the map open" or ", no map"), function()
 			local s = driver(map)
-			local pop, win = s.pop, s.env.WExpressFrame
+			local pop, win = s.pop, s.env.Wuber2Frame
 			pop:SetFrameStrata("DIALOG")
 			local had = copy(pop)
 			a.ask(s)

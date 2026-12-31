@@ -1,9 +1,9 @@
 -- 2.6.5, the one-slot swap (14 Dec 2026; the rider-bridge grid: 7 of the 10 cells still worse than 2.6.4 were riders with
--- one free channel slot and old or mixed drivers). A rider with room for one WarlockExpress name only, who lists no open driver
+-- one free channel slot and old or mixed drivers). A rider with room for one Wuber2.0 name only, who lists no open driver
 -- 15 s after her faction name was joined while a 2.6.4 client was heard on her world in the last 7 days (or she never
 -- looked), swaps that one slot to WuberNet. Back to her faction name when no 2.6.4 client was heard for 30 minutes and
 -- the 2-minute tail, or she listed nobody on WuberNet for 60 s; then 10 minutes on her faction name before she tries
--- WuberNet again. Never two WarlockExpress names in one slot's room.
+-- WuberNet again. Never two Wuber2.0 names in one slot's room.
 -- 2.9.20, a new rule (the maintainer, 25 Dec 2026): 2.6.4 and older are not looked after any more, so no rider joins
 -- WuberNet, for no reason. Until 2.9.19 these tests asked for the opposite. Same scenes: she stays in her faction names, finds
 -- every driver from 2.6.5 on, and a driver on 2.6.4 only by a whisper to a name she knows.
@@ -61,7 +61,7 @@ local function oldDriver(w, name)
 	return c
 end
 
--- Watches one rider: the most WarlockExpress names at once, whether WuberNet was ever her LIVE or her place flag.
+-- Watches one rider: the most Wuber2.0 names at once, whether WuberNet was ever her LIVE or her place flag.
 local function watch(r)
 	local o = { most = 0, mostNames = "", oldLive = false, oldPlace = false }
 	function o.look()
@@ -104,7 +104,7 @@ test("one-slot swap: every driver on 2.6.4: a one-slot rider keeps her slot for 
 	d.W.SetDriving(true)
 	w:advance(10)
 	ok(lists(r, ANITA), "a driver who opens is listed within 10 s" .. diag(r))
-	ok(o.most <= 1, "never two WarlockExpress names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 1, "never two Wuber2.0 names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldPlace, "WuberNet never a place")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)
@@ -154,7 +154,7 @@ test("one-slot swap: a one-slot rider who lists nobody and heard 2.6.4 lately: n
 	end
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
 	ok(out <= 15, "in her faction name all the time but for the moment of a walk (" .. out .. " s out)" .. diag(r))
-	ok(o.most <= 1, "never two WarlockExpress names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 1, "never two Wuber2.0 names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)

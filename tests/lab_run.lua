@@ -1,4 +1,4 @@
--- WarlockExpress Lab tests: the test run (WExpressLab/Run.lua, Checks.lua, Prompt.lua), the pretend rider
+-- Wuber2.0 Lab tests: the test run (Wuber2Lab/Run.lua, Checks.lua, Prompt.lua), the pretend rider
 -- (Pretend.lua) and the login checks. Loaded by tests/lab.lua with its helpers. Developer only.
 
 local A = ...
@@ -10,7 +10,7 @@ local LAB_DIR, labOf, find, lines = A.LAB_DIR, A.labOf, A.find, A.lines
 local simWorld, simSaved, bigClick, lkey, DRof, cust = A.simWorld, A.simSaved, A.bigClick, A.lkey, A.DRof, A.cust
 local ANITA, FARRA, HAYLEY, ROCKS, SIM_SPOT = A.ANITA, A.FARRA, A.HAYLEY, A.ROCKS, A.SIM_SPOT
 
-local function db(c) return c.env.WExpressLabDB end
+local function db(c) return c.env.Wuber2LabDB end
 local function runOf(c) return db(c).run end
 local function result(c, id)
 	local run = runOf(c)
@@ -47,7 +47,7 @@ local function fakeLeaks(w, since)
 	return out
 end
 
--- WExpressDB as text, keys sorted (the same text: the same saved file)
+-- Wuber2DB as text, keys sorted (the same text: the same saved file)
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then out[#out + 1] = string.format("%q", v)
@@ -74,7 +74,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 
@@ -84,7 +84,7 @@ end
 
 test("lab run: every check is well formed; the order keeps scenes whole, swaps windows little, raid after the ride, the photo tour last", function()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(c)
 	local roles = { driver = true, rider = true, crew1 = true, crew2 = true }
 	local logins, normal = {}, {}
@@ -166,7 +166,7 @@ end)
 
 test("lab run: one window: checks mark themselves (pass, fail, timeout, replay), Skip, a look's Snap, Looked wrong, the saved summary", function()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(c)
 	local shots = camera(c)
 	settle(w)
@@ -293,7 +293,7 @@ end
 
 test("lab run: two windows: the step's window says what to click, the other waits; a /reload resumes; only the tester's four, paced", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w)
 	settle(w)
 	w:advance(15)
@@ -352,7 +352,7 @@ end)
 
 test("lab run: login checks run by themselves on every window and land in the log (and versions are compared)", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w)
 	w:advance(75)
 	local function rows(c)
@@ -371,7 +371,7 @@ test("lab run: login checks run by themselves on every window and land in the lo
 		eq(a[id].r, "pass", "Anita " .. id .. ": " .. tostring(a[id].why))
 	end
 	ok(a.login_versions and a.login_versions.r == "pass", "versions: " .. tostring(a.login_versions and a.login_versions.why))
-	ok(a.login_versions.why:find("same versions as WarlockExpress", 1, true), a.login_versions.why)
+	ok(a.login_versions.why:find("same versions as Wuber2.0", 1, true), a.login_versions.why)
 	ok(b.login_sound, "the rider's own check")
 	ok(not a.login_sound, "not on Anita")
 	ok(a.login_selftest, "self-test judged")
@@ -398,22 +398,22 @@ end
 
 
 -- another addon's Lua error (DaylightUI's unit frames) is not a fail of the login check
--- for Lua errors; its name is said. WarlockExpress's own error still fails it.
-test("lab: login errors: another addon's Lua error is named, not failed; WarlockExpress's own fails", function()
+-- for Lua errors; its name is said. Wuber2.0's own error still fails it.
+test("lab: login errors: another addon's Lua error is named, not failed; Wuber2.0's own fails", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(an)
 	w:advance(2)
-	L.Log("err", "[handler] ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3422: bad argument #1 to 'fn' (Usage: local isLeader = UnitIsGroupLeader(unit [, partyCategory])) @ [Interface/AddOns/WExpressLab/Log.lua]:377: in function <Interface/...")
+	L.Log("err", "[handler] ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3422: bad argument #1 to 'fn' (Usage: local isLeader = UnitIsGroupLeader(unit [, partyCategory])) @ [Interface/AddOns/Wuber2Lab/Log.lua]:377: in function <Interface/...")
 	w:advance(75)
 	local a = loginRows(an)
 	eq(a.login_errors and a.login_errors.r, "pass", "another addon's error: " .. tostring(a.login_errors and a.login_errors.why))
 	ok(a.login_errors.why:find("DaylightUI_UnitFrames", 1, true), a.login_errors.why)
-	L.Log("err", "[handler] Interface/AddOns/WarlockExpress/Drive/Queue.lua:10: attempt to index a nil value @ [Interface/AddOns/WExpressLab/Log.lua]:377: in function <Interface/...")
+	L.Log("err", "[handler] Interface/AddOns/Wuber2/Drive/Queue.lua:10: attempt to index a nil value @ [Interface/AddOns/Wuber2Lab/Log.lua]:377: in function <Interface/...")
 	L.RunLoginChecks()
 	w:advance(35)
 	a = loginRows(an)
-	eq(a.login_errors and a.login_errors.r, "fail", "WarlockExpress's error: " .. tostring(a.login_errors and a.login_errors.why))
+	eq(a.login_errors and a.login_errors.r, "fail", "Wuber2.0's error: " .. tostring(a.login_errors and a.login_errors.why))
 	ok(a.login_errors.why:find("Queue.lua", 1, true), a.login_errors.why)
 	clean(w)
 end)
@@ -423,15 +423,15 @@ local function restartKeeping(w, c, keep)
 	local p = c.player
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
-	for _, addon in ipairs(keep) do saved[addon] = rawget(c.env, addon == "WarlockExpress" and "WExpressDB" or (addon .. "DB")) end
+	for _, addon in ipairs(keep) do saved[addon] = rawget(c.env, addon == "Wuber2" and "Wuber2DB" or (addon .. "DB")) end
 	w:closeClient(c, false)
 	p.online = true
 	return w:addClient(p.name, { saved = saved, addons = c.allAddons or c.addons, class = p.class, spot = "Undercity", allowMissing = true })
 end
 
-test("lab run: login check 'saved settings survived a restart': a marker at logout, checked at the next login; a lost WExpressDB or WExpressLabDB fails", function()
+test("lab run: login check 'saved settings survived a restart': a marker at logout, checked at the next login; a lost Wuber2DB or Wuber2LabDB fails", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w)
 	w:advance(35)
 	local first = loginRows(an).login_saved
@@ -447,20 +447,20 @@ test("lab run: login check 'saved settings survived a restart': a marker at logo
 	eq(m.wuber.rides, 1)
 	local back = loginRows(an2).login_saved
 	eq(back and back.r, "pass", "came back: " .. tostring(back and back.why))
-	ok(back.why:find("came back, and WarlockExpress's settings (1 trips", 1, true), back.why)
-	-- WarlockExpress's saved variables are not loaded back
-	local an3 = restartKeeping(w, an2, { "WExpressLab" })
+	ok(back.why:find("came back, and Wuber2.0's settings (1 trips", 1, true), back.why)
+	-- Wuber2.0's saved variables are not loaded back
+	local an3 = restartKeeping(w, an2, { "Wuber2Lab" })
 	w:advance(20)
 	local lost = loginRows(an3).login_saved
-	eq(lost and lost.r, "fail", "WarlockExpress's lost: " .. tostring(lost and lost.why))
-	ok(lost.why:find("^the game didn't load WarlockExpress's saved settings back: trips 1 %-> 0"), lost.why)
+	eq(lost and lost.r, "fail", "Wuber2.0's lost: " .. tostring(lost and lost.why))
+	ok(lost.why:find("^the game didn't load Wuber2.0's saved settings back: trips 1 %-> 0"), lost.why)
 	-- the lab's own are not loaded back: Wuber Rocks' lab remembers this window's, so it is a fail
-	local an4 = restartKeeping(w, an3, { "WarlockExpress" })
+	local an4 = restartKeeping(w, an3, { "Wuber2" })
 	w:advance(35)
 	local labLost = loginRows(an4).login_saved
 	ok(labLost, "judged")
 	eq(labLost.r, "fail", labLost.why)
-	ok(labLost.why:find("^WExpressLabDB came back empty, yet the lab on Wuber Rocks saw this one at"), labLost.why)
+	ok(labLost.why:find("^Wuber2LabDB came back empty, yet the lab on Wuber Rocks saw this one at"), labLost.why)
 	for _, c in ipairs({ an4, r }) do ok(#find(c, "laberr") == 0, c.player.name .. " lab faults: " .. list(find(c, "laberr"), "\n")) end
 	clean(w)
 end)
@@ -470,7 +470,7 @@ end)
 ---------------------------------------------------------------------------
 
 local function pretendDriver(w)
-	local an = w:addClient(ANITA, { spot = SIM_SPOT, class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI,
+	local an = w:addClient(ANITA, { spot = SIM_SPOT, class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI,
 		saved = simSaved(ANITA, { ANITA }, ANITA) })
 	settle(w)
 	an.W.db.rides[#an.W.db.rides + 1] = { dest = "Ratchet", driver = "Real Driver", price = 5000, at = 1700000000, stars = 4 }
@@ -482,10 +482,10 @@ test("lab pretend: one window steps through the driver's screens; nothing is sen
 	local listener = w:addClient("Dan Plain", { spot = "Orgrimmar", class = "MAGE", money = 100000, allowMissing = not HAVE_UI })
 	local an = pretendDriver(w)
 	local L = labOf(an)
-	-- WExpressDB just before the pretend ride begins and just after it ends (its log: row by row, without how often the same row came:
+	-- Wuber2DB just before the pretend ride begins and just after it ends (its log: row by row, without how often the same row came:
 	-- the big button says "waiting for riders" once more)
 	local dbText = function(c)
-		local db, rows = c.env.WExpressDB, {}
+		local db, rows = c.env.Wuber2DB, {}
 		local mine = db.log.chars[c.W.myKey]
 		for i = 0, mine.n - 1 do rows[#rows + 1] = table.concat({ tostring(mine.live[i * 7 + 1]), tostring(mine.live[i * 7 + 2]), tostring(mine.live[i * 7 + 3]), tostring(mine.live[i * 7 + 4]), tostring(mine.live[i * 7 + 5]) }, " ") end
 		local log = db.log
@@ -547,7 +547,7 @@ test("lab pretend: one window steps through the driver's screens; nothing is sen
 	eq(listener.W.drivers[lkey(ANITA)] ~= nil, true, "the listener still sees Anita (her normal beacon)")
 	-- everything back as it was
 	ok(before and after, "both taken")
-	eq(after, before, "WExpressDB byte-identical")
+	eq(after, before, "Wuber2DB byte-identical")
 	eq(next(DRof(an).customers), nil, "no customers left")
 	eq(#an.W.incoming, 0, "no requests left")
 	eq(#L.PretendLeftovers(), 0, "no leftovers")
@@ -645,7 +645,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	local names = { ANITA, FARRA, HAYLEY }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "WarlockExpress", "WExpressLab" },
+		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "Wuber2", "Wuber2Lab" },
 			allowMissing = not HAVE_UI, saved = simSaved(n, names, ANITA) })
 	end
 	local an, fa, ha = cs[1], cs[2], cs[3]
@@ -672,7 +672,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	eq(runOf(an).steps[1], "ride_open", "the ride first")
 	-- the ride
 	play(w, runCs, "ride_open", function()
-		eq(prompt(an).big:GetText(), "Anita: open WarlockExpress (/wx), Drive tab, choose Sell summons and press Open")
+		eq(prompt(an).big:GetText(), "Anita: open Wuber2.0 (/w2), Drive tab, choose Sell summons and press Open")
 		eq(prompt(r).big:GetText(), "Waiting for Anita...")
 		ok(prompt(an).sub:GetText():find("^First: Wuber Rocks in a zone next to Anita's"), "the scene's intro at its first step: " .. prompt(an).sub:GetText())
 		ok(DRof(an).SetOpen(true))
@@ -683,18 +683,18 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	play(w, runCs, "ride_confirm", function() r.W.UI.Show("confirm", lkey(ANITA)) end)
 	play(w, runCs, "ride_request", function()
 		w:advance(2.5)
-		if #r:findText("^Summon me") > 0 then r:clickText("^Summon me", { pattern = true }) else r:clickOn(r.env.WExpressRequestButton) end
+		if #r:findText("^Summon me") > 0 then r:clickText("^Summon me", { pattern = true }) else r:clickOn(r.env.Wuber2RequestButton) end
 	end)
 	play(w, runCs, "ride_taken")
 	play(w, runCs, "ride_invited")
 	play(w, runCs, "ride_button")
 	play(w, runCs, "ride_cast", function()
-		ok(prompt(an).big:GetText():find("^Anita: click the big button %(it says Summon WarlockExpress"), prompt(an).big:GetText())
+		ok(prompt(an).big:GetText():find("^Anita: click the big button %(it says Summon Wuber2.0"), prompt(an).big:GetText())
 		bigClick(an)
 	end)
 	play(w, runCs, "ride_arrive", function()
 		w:advance(4)
-		local card = r.env.WExpressLabSimCard
+		local card = r.env.Wuber2LabSimCard
 		ok(card and card:IsShown(), "the pretend summon card")
 		r:clickOn(card.accept)
 	end)
@@ -718,7 +718,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	play(w, runCs, "ride_left")
 	play(w, runCs, "ride_rate", function() ok(r.W.Rate(5)) end)
 	play(w, runCs, "ride_thanks", function()
-		local b = an.env.WExpressDriveButton
+		local b = an.env.Wuber2DriveButton
 		if b and H.visible(b) then bigClick(an) end
 	end)
 	play(w, runCs, "ride_earnings", function() an:clickOn(prompt(an).action) end, { want = "look" })
@@ -750,7 +750,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 	play(w, runCs, "raid_cast", function() bigClick(an) end)
 	play(w, runCs, "raid_arrive", function()
 		w:advance(4)
-		local card = r.env.WExpressLabSimCard
+		local card = r.env.Wuber2LabSimCard
 		ok(card and card:IsShown(), "the raider's pretend card")
 		r:clickOn(card.accept)
 	end)
@@ -804,7 +804,7 @@ test("lab run: a whole test run on four windows in test mode marks itself: the r
 end)
 
 ---------------------------------------------------------------------------
--- WarlockExpress 2.3's in-game probes (WExpressLab/Probes.lua): Yes/No steps, self-marking probes
+-- Wuber2.0 2.3's in-game probes (Wuber2Lab/Probes.lua): Yes/No steps, self-marking probes
 ---------------------------------------------------------------------------
 
 -- copies of catalogue checks in a one-window scene of their own (a run of just these)
@@ -824,16 +824,16 @@ end
 -- The tester's test of 2.2.3 (18 Nov): portal clicks, the full fare, the late network channel
 ---------------------------------------------------------------------------
 
-test("lab run: a portal click passes on any spell event of the helper's own, the game's channel, or WarlockExpress's click count (here or told by Anita); never on its own ritual", function()
+test("lab run: a portal click passes on any spell event of the helper's own, the game's channel, or Wuber2.0's click count (here or told by Anita); never on its own ritual", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
-	local fa = w:addClient(FARRA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
+	local fa = w:addClient(FARRA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w, { spot = "Orgrimmar" })
 	settle(w)
 	w:advance(15)
 	local La, Lf = labOf(an), labOf(fa)
 	ok(La.RunOnline("crew1"), "Anita knows Farra is online (the plan's hello)")
-	-- Anita's window: WarlockExpress counted Farra's click (HELP) and tells Farra's judge
+	-- Anita's window: Wuber2.0 counted Farra's click (HELP) and tells Farra's judge
 	ok(DRof(an).SetOpen(true))
 	w:advance(3)
 	ok(requestVia(r, lkey(ANITA)), "Wuber Rocks books Anita")
@@ -850,11 +850,11 @@ test("lab run: a portal click passes on any spell event of the helper's own, the
 	w:advance(2)
 	eq(step(fa), "zpb_ride_portal1", "Farra has the step")
 	eq(result(an, "zpb_ride_portal1"), nil)
-	DRof(an).Apply("HELP", lkey(FARRA), ROCKS) -- (Farra's WarlockExpress said she clicked)
+	DRof(an).Apply("HELP", lkey(FARRA), ROCKS) -- (Farra's Wuber2.0 said she clicked)
 	w:advance(3)
 	local rec = result(an, "zpb_ride_portal1")
 	eq(rec and rec.r, "pass", "told by Anita's window")
-	eq(rec.why, "Anita's WarlockExpress counted Farra's click for Wuber Rocks")
+	eq(rec.why, "Anita's Wuber2.0 counted Farra's click for Wuber Rocks")
 	eq(result(fa, "zpb_ride_portal1").judge, FARRA, "Farra's window judged it")
 	local id = "zpa_ride_portal1"
 	onlyChecks(Lf, "zpa", { "ride_portal1" })
@@ -872,7 +872,7 @@ test("lab run: a portal click passes on any spell event of the helper's own, the
 		ok(result(fa, id).why:find("^clicked the portal %("), result(fa, id).why)
 	end
 	ok(#find(fa, "run", "portal step " .. id .. ": UNIT_SPELLCAST_SUCCEEDED, spell 7720") == 1, "the spell events are logged: " .. list(find(fa, "run", "portal step"), "\n"))
-	-- Farra's own ritual (WarlockExpress's DR.cast) is not a click
+	-- Farra's own ritual (Wuber2.0's DR.cast) is not a click
 	w:advance(21)
 	ok(Lf.RunStart({ scene = "zpa" }))
 	DRof(fa).cast = { name = ROCKS, at = 0 }
@@ -892,14 +892,14 @@ test("lab run: a portal click passes on any spell event of the helper's own, the
 	ok(Lf.RunStart({ scene = "zpa" }))
 	w:advance(46)
 	eq(result(fa, id).r, "fail")
-	eq(result(fa, id).why, "no spell, channel or WarlockExpress click seen on this window")
+	eq(result(fa, id).why, "no spell, channel or Wuber2.0 click seen on this window")
 	for _, c in ipairs({ an, fa }) do ok(#find(c, "laberr") == 0, c.player.name .. " lab faults: " .. list(find(c, "laberr"), "\n")) end
 	clean(w)
 end)
 
 test("lab run: 'Anita takes the fare' passes only on the full fare; less is part paid (a fail), more payments add up", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	settle(w)
 	w:advance(10)
 	local L = labOf(an)
@@ -932,18 +932,18 @@ test("lab run: login self-test: a failed 'Network channel joined' runs the self-
 	local w = newWorld()
 	local joined = false
 	local function net(c) c.W.OnNetwork = function() return joined end end
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	net(an)
 	w:advance(30)
 	eq(loginRows(an).login_selftest, nil, "still waiting 30 s after login")
 	ok(#find(an, "self", "[login] ") == 1, "the login self-test ran: " .. list(find(an, "self"), "\n"))
-	ok(find(an, "self", "[login] ")[1]:find("WarlockExpress channel (optional)", 1, true), "and the channel wasn't joined yet")
+	ok(find(an, "self", "[login] ")[1]:find("Wuber2.0 channel (optional)", 1, true), "and the channel wasn't joined yet")
 	joined = true
 	w:advance(40)
 	local row = loginRows(an).login_selftest
 	ok(row, "judged")
 	ok(#find(an, "self", "[login +60 s]") == 1, "run again 60 s after login: " .. list(find(an, "self"), "\n"))
-	ok(not row.why:find("WarlockExpress channel (optional)", 1, true), "the channel joined meanwhile: " .. row.why)
+	ok(not row.why:find("Wuber2.0 channel (optional)", 1, true), "the channel joined meanwhile: " .. row.why)
 	ok(row.why:find("(again 60 s after login)", 1, true), row.why)
 	-- never joined: a fail that says it was run again
 	joined = false
@@ -952,7 +952,7 @@ test("lab run: login self-test: a failed 'Network channel joined' runs the self-
 	w:advance(2)
 	row = loginRows(an).login_selftest
 	eq(row and row.r, "fail")
-	ok(row.why:find("WarlockExpress channel (optional)", 1, true) and row.why:find("(again 60 s after login)", 1, true), row.why)
+	ok(row.why:find("Wuber2.0 channel (optional)", 1, true) and row.why:find("(again 60 s after login)", 1, true), row.why)
 	clean(w)
 end)
 
@@ -960,12 +960,12 @@ local PROBE_IDS = { "pb_fold", "pb_worldmap", "pb_flight", "pb_flycal", "pb_taxi
 	"pb_violet", "pb_share_party", "pb_share_raid", "pb_share_combat" }
 
 if not H.exists(LAB_DIR .. "/Probes.lua") then
-	test("lab probes: this WarlockExpress Lab has no Probes.lua (2.3 probes) - skipped", function() end)
+	test("lab probes: this Wuber2.0 Lab has no Probes.lua (2.3 probes) - skipped", function() end)
 else
 
 test("lab probes (2.3): every probe is in Start test run, after the ride; they fill the next run", function()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(c)
 	for _, id in ipairs(PROBE_IDS) do ok(L.RUN_BY_ID[id], "probe " .. id) end
 	eq(L.RUN_BY_ID.pb_pvp, nil, "no PvP probe (round 17, D1: the zone's PvP type is not read)")
@@ -1005,7 +1005,7 @@ end)
 
 test("lab probes: a Yes/No step: the question waits for the lab's own evidence; Yes passes, No fails with a screenshot", function()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(c)
 	local shots = camera(c)
 	settle(w)
@@ -1179,7 +1179,7 @@ test("lab: never touches what this client forbids addons (the combat log, commun
 	local FORBIDDEN = {}
 	for _, f in ipairs(H.FORBIDDEN) do FORBIDDEN[#FORBIDDEN + 1] = f.name end
 	ok(#FORBIDDEN >= 4, "the list is loaded")
-	local toc = assert(io.open(LAB_DIR .. "/WExpressLab.toc", "r"))
+	local toc = assert(io.open(LAB_DIR .. "/Wuber2Lab.toc", "r"))
 	local files = {}
 	for line in toc:lines() do
 		line = line:gsub("%s+$", "")
@@ -1201,7 +1201,7 @@ end)
 
 test("lab probes: the share macro (/p in a party, /ra in a raid, nothing in combat); the summon box seen in the ride", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w, { spot = "Orgrimmar" })
 	settle(w)
 	local L, W = labOf(r), r.W
@@ -1213,7 +1213,7 @@ test("lab probes: the share macro (/p in a party, /ra in a raid, nothing in comb
 	local pill = W.Theme.Pill(tab, "Share", "dark", 140, 40)
 	pill:SetPoint("BOTTOM", tab, "BOTTOM", 0, 20)
 	pill:SetFrameLevel(tab:GetFrameLevel() + 50)
-	W.UI.Share.Register(pill, function() return "Summoned to Orgrimmar by Anita with WarlockExpress" end, { label = "Share" })
+	W.UI.Share.Register(pill, function() return "Summoned to Orgrimmar by Anita with Wuber2.0" end, { label = "Share" })
 	-- (3.0.0: Ride home with nobody online has a button of its own that posts a line, so the mouse goes to this one first)
 	local function press()
 		local at = H.rect(pill)
@@ -1233,7 +1233,7 @@ test("lab probes: the share macro (/p in a party, /ra in a raid, nothing in comb
 	w:advance(1)
 	local rec = result(r, "zs_pb_share_party")
 	eq(rec and rec.r, "pass", rec and rec.why)
-	eq(rec.why, "/p posted to party chat: 'Summoned to Orgrimmar by Anita with WarlockExpress'")
+	eq(rec.why, "/p posted to party chat: 'Summoned to Orgrimmar by Anita with Wuber2.0'")
 	-- a raid: /ra
 	local grp = w:player(ANITA).group
 	grp.raid = true
@@ -1245,7 +1245,7 @@ test("lab probes: the share macro (/p in a party, /ra in a raid, nothing in comb
 	w:advance(1)
 	rec = result(r, "zs_pb_share_raid")
 	eq(rec and rec.r, "pass", rec and rec.why)
-	eq(rec.why, "/ra posted to raid chat: 'Summoned to Orgrimmar by Anita with WarlockExpress'")
+	eq(rec.why, "/ra posted to raid chat: 'Summoned to Orgrimmar by Anita with Wuber2.0'")
 	-- a fight: the overlay stays off, nothing is posted
 	w:enterCombat(r)
 	w:advance(6)
@@ -1271,7 +1271,7 @@ end)
 
 test("lab probes: the Fold on Anita's window: a width tween both ways, never a scale; the tester's Yes passes it; a scale change fails", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI, wide = true })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI, wide = true })
 	settle(w)
 	local L, W = labOf(an), an.W
 	W.db.coach = true -- (no first-open tips)
@@ -1284,7 +1284,7 @@ test("lab probes: the Fold on Anita's window: a width tween both ways, never a s
 	onlyChecks(L, "zfo", { "pb_fold" })
 	ok(L.RunStart({ scene = "zfo" }))
 	local P = prompt(an)
-	eq(P.big:GetText(), "Anita: open WarlockExpress's Settings (it unfolds), press the fold button twice (fold, unfold), then answer")
+	eq(P.big:GetText(), "Anita: open Wuber2.0's Settings (it unfolds), press the fold button twice (fold, unfold), then answer")
 	w:advance(1)
 	ok(not P.no:IsShown(), "no Yes/No before the lab saw it fold and unfold")
 	W.UI.Fold.Toggle()
@@ -1299,7 +1299,7 @@ test("lab probes: the Fold on Anita's window: a width tween both ways, never a s
 	-- the window's scale changing while it runs fails at once
 	ok(L.RunStart({ scene = "zfo" }))
 	w:advance(0.5)
-	an.env.WExpressFrame:SetScale(1.37)
+	an.env.Wuber2Frame:SetScale(1.37)
 	w:advance(1)
 	eq(result(an, "zfo_pb_fold") and result(an, "zfo_pb_fold").r, "fail")
 	ok(result(an, "zfo_pb_fold").why:find("^the window's scale changed"), result(an, "zfo_pb_fold").why)
@@ -1310,7 +1310,7 @@ end)
 end -- (Probes.lua)
 
 ---------------------------------------------------------------------------
--- WarlockExpress 2.3.0's fix round (WExpressLab/Checks9.lua, REPORT9 "The tester, in game"): self-marking checks and
+-- Wuber2.0 2.3.0's fix round (Wuber2Lab/Checks9.lua, REPORT9 "The tester, in game"): self-marking checks and
 -- Yes/No looks, first in a run, in the order setup/rider, driver, settings; the photo tour last
 ---------------------------------------------------------------------------
 
@@ -1320,7 +1320,7 @@ local FIX9_IDS = { "f9_home_empty", "f9_own_driver", "f9_own_crew1", "f9_open", 
 	"f9_pass_default", "f9_pass_on", "f9_pass_rider", "f9_pass_off" }
 
 if not H.exists(LAB_DIR .. "/Checks9.lua") then
-	test("lab fix9: this WarlockExpress Lab has no Checks9.lua (2.3.0 fix round) - skipped", function() end)
+	test("lab fix9: this Wuber2.0 Lab has no Checks9.lua (2.3.0 fix round) - skipped", function() end)
 else
 
 -- the current step's Yes or No (the prompt's buttons on that window)
@@ -1334,7 +1334,7 @@ local function verdict(c, id) local r = result(c, id) return r and r.r end
 
 test("lab fix9: every fix-round check is in Start test run, first by priority, in order (home, book, driver, settings, passphrase); the photo tour last", function()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local L = labOf(c)
 	local seen = {}
 	for _, id in ipairs(FIX9_IDS) do
@@ -1390,9 +1390,9 @@ test("lab fix9: every fix-round check is in Start test run, first by priority, i
 	clean(w)
 end)
 
-test("lab fix9: Get WarlockExpress queued, then out on the next big-button click only; a note, Gifted, the row's marks and tooltip, off the list (and the fails)", function()
+test("lab fix9: Get Wuber2.0 queued, then out on the next big-button click only; a note, Gifted, the row's marks and tooltip, off the list (and the fails)", function()
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", shards = 10, addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", shards = 10, addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	w:addBot(ROCKS, { spot = "Orgrimmar", acceptsInvites = false })
 	settle(w)
 	w:advance(15)
@@ -1404,7 +1404,7 @@ test("lab fix9: Get WarlockExpress queued, then out on the next big-button click
 	w:advance(3)
 	local c = cust(an, ROCKS)
 	ok(c, "Wuber Rocks asked by whisper")
-	-- fails: a rider through the app; "Get WarlockExpress" going out with no click
+	-- fails: a rider through the app; "Get Wuber2.0" going out with no click
 	c.wuberRide = "abcdef"
 	onlyChecks(L, "zf", { "f9_whisper", "f9_getapp_pick" }, "driver")
 	ok(L.RunStart({ scene = "zf" }))
@@ -1417,7 +1417,7 @@ test("lab fix9: Get WarlockExpress queued, then out on the next big-button click
 	an:chatEvent("CHAT_MSG_WHISPER_INFORM", DR.Template("getapp"), ROCKS)
 	w:advance(1)
 	eq(verdict(an, "zf_f9_getapp_pick"), "fail")
-	eq(rec9(an, "zf_f9_getapp_pick").why, "\"Get WarlockExpress\" went out with no big-button click")
+	eq(rec9(an, "zf_f9_getapp_pick").why, "\"Get Wuber2\" went out with no big-button click")
 	w:advance(2)
 	-- the pass path, in the scene's order
 	onlyChecks(L, "zb", { "f9_own_driver", "f9_whisper", "f9_getapp_pick", "f9_getapp_click", "f9_note", "f9_gift", "f9_marks", "f9_clear" }, "driver")
@@ -1477,8 +1477,8 @@ test("lab fix9: a note reaches the other own-account window (or says why not)", 
 	for i, n in ipairs(names) do
 		local saved = simSaved(n, names, ANITA)
 		-- Anita marks Farra; Farra hasn't marked Anita yet
-		if n == ANITA then saved.WarlockExpress.chars[lkey(n)].bookOwn = { [lkey(FARRA)] = true } end
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI, saved = saved })
+		if n == ANITA then saved.Wuber2.chars[lkey(n)].bookOwn = { [lkey(FARRA)] = true } end
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI, saved = saved })
 	end
 	w:group(names)
 	w:advance(15)
@@ -1516,7 +1516,7 @@ end)
 test("lab fix9: Settings search (volume, price, passphrase), a match opens highlighted, Esc clears without closing; a Mage has no passphrase; Esc that closes fails", function()
 	if not HAVE_UI then return end
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w, { spot = "Orgrimmar" })
 	settle(w)
 	local L = labOf(an)
@@ -1546,8 +1546,8 @@ test("lab fix9: Settings search (volume, price, passphrase), a match opens highl
 	local cost = rec9(an, "zs_f9_find_price")
 	eq(cost and cost.r, "pass", cost and cost.why)
 	local worth
-	for _, m in ipairs(st.find.list) do worth = worth or m.label == "EXPRESS HOUR" end
-	ok(worth, "EXPRESS HOUR is among the matches: " .. cost.why)
+	for _, m in ipairs(st.find.list) do worth = worth or m.label == "WUBER2.0 HOUR" end
+	ok(worth, "WUBER2.0 HOUR is among the matches: " .. cost.why)
 	an:type(st.find.box.edit, "passphrase", false)
 	w:advance(1)
 	local pr = rec9(an, "zs_f9_find_pass")
@@ -1574,10 +1574,10 @@ test("lab fix9: Settings search (volume, price, passphrase), a match opens highl
 	an:type(st.find.box.edit, "map", false)
 	w:advance(1)
 	H.state[st.find.box.edit].scripts.OnEscapePressed(st.find.box.edit)
-	an.env.WExpressFrame:Hide()
+	an.env.Wuber2Frame:Hide()
 	w:advance(1.5)
 	eq(verdict(an, "ze_f9_find_esc"), "fail")
-	eq(rec9(an, "ze_f9_find_esc").why, "Esc in the search box closed WarlockExpress's window")
+	eq(rec9(an, "ze_f9_find_esc").why, "Esc in the search box closed Wuber2.0's window")
 	-- a Mage's Settings have no Driving: "passphrase" finds no "Show ride passphrase"
 	local Lr = labOf(r)
 	onlyChecks(Lr, "zm", { "f9_find_pass" }, "rider")
@@ -1593,10 +1593,10 @@ test("lab fix9: Settings search (volume, price, passphrase), a match opens highl
 	clean(w)
 end)
 
-test("lab fix9: the passphrase off by default, on, heard by the rider's WarlockExpress, off again; raid summons outside a raid; the Yes/No looks (Yes passes, No fails)", function()
+test("lab fix9: the passphrase off by default, on, heard by the rider's Wuber2.0, off again; raid summons outside a raid; the Yes/No looks (Yes passes, No fails)", function()
 	if not HAVE_UI then return end
 	local w = newWorld()
-	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", shards = 10, addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local an = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", shards = 10, addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = A.labRider(w, { spot = "Orgrimmar" })
 	settle(w)
 	w:advance(10)
@@ -1702,7 +1702,7 @@ test("lab run: the lab's files stay under 170 locals per function and file (tool
 	local here = (debug.getinfo(1, "S").source or ""):match("^@(.*)/[^/]*$") or "tests"
 	local CHECK = assert(loadfile(here .. "/../tools/check.lua"))("--lib")
 	local files = {}
-	for l in io.lines(LAB_DIR .. "/WExpressLab.toc") do if l:match("%.lua$") then files[#files + 1] = l end end
+	for l in io.lines(LAB_DIR .. "/Wuber2Lab.toc") do if l:match("%.lua$") then files[#files + 1] = l end end
 	ok(#files >= 13, "the lab's files: " .. #files)
 	local function read(p)
 		local f = io.open(LAB_DIR .. "/" .. p, "rb")

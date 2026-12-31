@@ -1,4 +1,4 @@
-# WarlockExpress.toc's file lines, in order (round2's TOC order test). Change with the TOC, same commit.
+# Wuber2.toc's file lines, in order (round2's TOC order test). Change with the TOC, same commit.
 Core\Registry.lua
 Locales\deDE.lua
 Locales\esES.lua

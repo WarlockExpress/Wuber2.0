@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 5. WarlockExpress/UI/Share.lua
+-- 5. Wuber2/UI/Share.lua
 ---------------------------------------------------------------------------
 
 test("buttons b16 Share: clicking registered share pill via secure overlay fires onShared and toasts", function()

@@ -200,7 +200,7 @@ test("slots-console: Stop with a rider on the list closes at once; the second ha
 	s.w:advance(0.5)
 	eq(s.DR.IsOpen(), false, "closed")
 	eq(s.DR.LastRide() and true or false, false, "no last ride")
-	local box = s.env.StaticPopup_FindVisible and s.env.StaticPopup_FindVisible("WEXPRESS_CLOSE_RIDERS")
+	local box = s.env.StaticPopup_FindVisible and s.env.StaticPopup_FindVisible("WUBER2_CLOSE_RIDERS")
 	ok(not box and not P.sees(s.d, "1 rider is still with you. Stop anyway?"), "no question")
 	ok(s:row("Dan Miller"), "the rider is still on the list")
 	s:done()

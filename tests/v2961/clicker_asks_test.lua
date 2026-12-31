@@ -11,7 +11,7 @@ local ASK, PORT = "WTB summon to Undercity", "WTB portal to Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives and leads; Cal, a Mage, and Kim (o.kim: her class) are her crew and run WarlockExpress; Lee runs WarlockExpress too, stands in the
+-- Ana drives and leads; Cal, a Mage, and Kim (o.kim: her class) are her crew and run Wuber2.0; Lee runs Wuber2.0 too, stands in the
 -- group and is nobody's crew. o.own: Ana marked Cal and Kim as her own windows. o.auto: "invite people from public chat" is on.
 local function crew(o)
 	o = o or {}
@@ -22,7 +22,7 @@ local function crew(o)
 		for _, n in ipairs({ ANA, CAL, KIM }) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { WarlockExpress = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wuber2 = { chars = { [key(me)] = {
 			crew = list, captain = me == ANA and "" or ANA, wizard = true, price = PRICE,
 			bookOwn = o.own and me == ANA and { [key(CAL)] = true, [key(KIM)] = true } or nil } } } } })
 	end

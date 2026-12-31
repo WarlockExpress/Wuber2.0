@@ -40,10 +40,10 @@ return {
 	open = open,
 	frame = function(g) return g.W.Driver.ui.provider end,
 	states = {
-		{ id = "empty", title = "nobody asked yet", data = {}, shows = { "Driving with %s", "No WarlockExpress requests yet" } },
+		{ id = "empty", title = "nobody asked yet", data = {}, shows = { "Driving with %s", "No Wuber2.0 requests yet" } },
 		{ id = "one", title = "one request", data = { requests = 1 }, shows = { "Driving with %s", "to %s" } },
-		{ id = "many", title = "more requests than fit, one from the guild", data = { requests = 7, guild = true }, shows = { "WarlockExpress requests", "Guildie: on the house" } },
+		{ id = "many", title = "more requests than fit, one from the guild", data = { requests = 7, guild = true }, shows = { "Wuber2.0 requests", "Guildie: on the house" } },
 		{ id = "old", title = "the old addon still drives", data = { requests = 2, old = true }, shows = { "Your old addon is driving" } },
-		{ id = "old_card", title = "the old addon's card, nobody asked yet", data = { old = true, card = true }, shows = { "Your old addon is driving", "Switch it off and reload", "No WarlockExpress requests yet" } },
+		{ id = "old_card", title = "the old addon's card, nobody asked yet", data = { old = true, card = true }, shows = { "Your old addon is driving", "Switch it off and reload", "No Wuber2.0 requests yet" } },
 	},
 }

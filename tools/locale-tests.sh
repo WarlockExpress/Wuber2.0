@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run WarlockExpress's localised-client tests (tests/localisation/localised_clients_test.lua) for one locale or all.
+# Run Wuber2.0's localised-client tests (tests/localisation/localised_clients_test.lua) for one locale or all.
 # The fake game plays the client in that language (tests/lib/locales.lua); known failures are listed in
 # tests/localisation/known_failures.lua and tests/localisation/KNOWN-FAILURES.md.
 #
@@ -25,7 +25,7 @@ for loc in "$@"; do
 done
 NICE=""
 if command -v nice >/dev/null 2>&1; then NICE="nice -n 10"; fi
-TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/wx-locale-$$")"
+TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/w2-locale-$$")"
 mkdir -p "$TMP"
 running=0
 for loc in "$@"; do

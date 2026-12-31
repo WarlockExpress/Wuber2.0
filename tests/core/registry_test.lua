@@ -62,9 +62,9 @@ end)
 
 test("registry: W.CheckModules runs at PLAYER_LOGIN (a module with a missing dependency is reported)", function()
 	local w = T.newWorld()
-	local probe = T.dir .. "/fixtures/addons/WExpressProbe"
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress", "WExpressProbe" },
-		addonDirs = { WExpressProbe = probe } })
+	local probe = T.dir .. "/fixtures/addons/Wuber2Probe"
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2", "Wuber2Probe" },
+		addonDirs = { Wuber2Probe = probe } })
 	eq(#w.errors, 0, "no load errors: " .. list(w.errors, "\n"))
 	ok(c.W.modules["Probe.Main"], "the probe's module is registered")
 	ok(c.W.lastError and c.W.lastError:find("^modules: "), "reported at login (W.lastError): " .. tostring(c.W.lastError))
@@ -72,10 +72,10 @@ test("registry: W.CheckModules runs at PLAYER_LOGIN (a module with a missing dep
 	ok(said:find("Probe.Main needs Probe.Missing, which is not loaded", 1, true), "the missing dependency, in chat: " .. said)
 	ok(said:find("no module named Probe.Ghost", 1, true), "the unknown W.Mod target, in chat: " .. said)
 	ok(c.W.loggedIn, "the rest of login still ran")
-	-- and WarlockExpress alone (today: no module files yet) logs in with nothing to report
+	-- and Wuber2.0 alone (today: no module files yet) logs in with nothing to report
 	local r = T.rider(w, "Ana Smith")
-	eq(r.W.lastError, nil, "WarlockExpress alone: no registry problems")
-	eq(#r.W.CheckModules(), 0, "WarlockExpress alone: CheckModules is clean")
+	eq(r.W.lastError, nil, "Wuber2.0 alone: no registry problems")
+	eq(#r.W.CheckModules(), 0, "Wuber2.0 alone: CheckModules is clean")
 	c.W.lastError = nil
 	T.clean(w)
 end)

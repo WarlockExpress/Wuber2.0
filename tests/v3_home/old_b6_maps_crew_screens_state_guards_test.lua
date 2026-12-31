@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Rider/HomeMap.lua
+-- Wuber2/UI/Rider/HomeMap.lua
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/UI/Rider/HomeMap.lua:627 (drop statement: Mod.buildMapPanel not exported)
+-- guards Wuber2/UI/Rider/HomeMap.lua:627 (drop statement: Mod.buildMapPanel not exported)
 test("mutation b6 maps: HomeMap builds panel cleanly even when frame height is zero", function()
 	local w, c = setupClient()
 	local HM = c.W.Mod("UI.Rider.HomeMap")
@@ -24,8 +24,8 @@ test("mutation b6 maps: HomeMap builds panel cleanly even when frame height is z
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Rider/HomeMap.lua:577 (drop statement: Dock does not reparent panel to holder)
--- guards WarlockExpress/UI/Rider/HomeMap.lua:604 (drop statement: Undock does not restore original parent)
+-- guards Wuber2/UI/Rider/HomeMap.lua:577 (drop statement: Dock does not reparent panel to holder)
+-- guards Wuber2/UI/Rider/HomeMap.lua:604 (drop statement: Undock does not restore original parent)
 test("mutation b6 maps: HomeMap.Dock and Undock reparent panel idempotently", function()
 	local w, c = setupClient()
 	local HM = c.W.Mod("UI.Rider.HomeMap")

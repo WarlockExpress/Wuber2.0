@@ -1,5 +1,5 @@
 -- Lesson: every screen the layout check (tools/layout-check.lua) knows must have a row in the Lab's Auto check
--- (WExpressLab: L.AutoScreens() = L.PHOTO_SCREENS + L.AUTO_SCREENS), or be named in L.AUTO_MANUAL with the reason it stays a
+-- (Wuber2Lab: L.AutoScreens() = L.PHOTO_SCREENS + L.AUTO_SCREENS), or be named in L.AUTO_MANUAL with the reason it stays a
 -- hand step. The layout check knows (1) the Lab photo tour's screens, (2) the extra screens tests/layout/extra_screens.lua
 -- adds at tour time (X.install: f3_e, dec_q, d4_h, d4_c, sheet_states, f3_j, dec_n, dec_r, rem, d4_d _screens.lua), and
 -- (3) the late-font scenes of tests/layout/run.lua (Run.SCENES). The two lists are kept in step by these tests; the table
@@ -8,12 +8,12 @@ local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab auto coverage: WarlockExpress Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab auto coverage: Wuber2.0 Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 -- the layout check skips these two on purpose (tests/layout/run.lua GONE_SHOTS: Settings rows the 2.4 diet removed)
 local GONE_SHOTS = { settings_summoner = true, settings_bug = true }
@@ -23,7 +23,7 @@ local function views(s)
 	return s.unfold and "folded+unfolded" or "folded"
 end
 
--- WExpressDB as text, keys sorted: the same text means the same saved file
+-- Wuber2DB as text, keys sorted: the same text means the same saved file
 local function serialize(v, out)
 	local ty = type(v)
 	if ty == "string" then
@@ -52,7 +52,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 -- everything this window sent into the world so far (addon messages, whispers, chat lines, invites)
@@ -63,7 +63,7 @@ local function sentMarks(w)
 	for _, k in ipairs(SENT_LOGS) do m[k] = #(w[k] or {}) end
 	return m
 end
--- WarlockExpress's own guild and group ping (Net.GroupRoute: a Q or K on GUILD, PARTY or RAID, every few minutes with a random
+-- Wuber2.0's own guild and group ping (Net.GroupRoute: a Q or K on GUILD, PARTY or RAID, every few minutes with a random
 -- jitter) sent in the tick the check ended in: the tour holds W.SendRoute while it runs, so such a ping went out after
 -- the senders were put back, not from the check (where it lands depends on the C library's rand: Linux CI vs Windows)
 local function routePingAfter(k, e, endAt)
@@ -100,7 +100,7 @@ local function sentList(w, name, marks, endAt)
 end
 
 local function client(w, name)
-	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -123,7 +123,7 @@ local function layoutKnown()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	local X = assert(loadfile(root .. "/tests/layout/extra_screens.lua"))()
 	local okI, added = pcall(X.install, L, W)
 	local extras = {}
@@ -148,7 +148,7 @@ end
 local function autoRows()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	local rows, order = {}, {}
 	for _, s in ipairs(L.AutoScreens()) do
 		rows[s.id] = s
@@ -226,7 +226,7 @@ for part = 1, AUTO_PARTS do
 		local w = newWorld()
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = client(w)
-		local L, W = c.ns.WExpressLab, c.W
+		local L, W = c.ns.Wuber2Lab, c.W
 		local rows = {}
 		for _, s in ipairs(L.AutoScreens()) do rows[s.id] = s end
 		local ids = {}
@@ -317,7 +317,7 @@ for part = 1, AUTO_PARTS do
 		-- nothing sent, nothing saved, every stub put back
 		eq(sentDuring(w, "Anita Lift", sentAt, endAt), 0, "messages, whispers, chat lines or invites sent during the Auto check: " .. sentList(w, "Anita Lift", sentAt, endAt))
 		noClock()
-		eq(dbText(c), before, "WExpressDB after the Auto check")
+		eq(dbText(c), before, "Wuber2DB after the Auto check")
 		ok(W.drivers == drivers and W.ride == ride and W.db == db, "W.drivers, W.ride and W.db are the same tables as before")
 		ok(W.SendTo == sendTo and W.Invite == invite and W.UI.Toast == toast and W.Drive.Plan == drivePlan, "the stubbed functions are back")
 		clean(w)

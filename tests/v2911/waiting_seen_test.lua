@@ -23,7 +23,7 @@ end
 
 -- Ana drives at SPOT with two clickers; Dee drives there too, a little dearer, and nobody rides with her. o.row(b, a): what Ana's
 -- D says instead of what she counts. o.auto: Ana invites by herself (else riders wait in her queue). o.next false: she has a
--- WarlockExpress older than 3.0.0 that takes one rider after the other.
+-- Wuber2.0 older than 3.0.0 that takes one rider after the other.
 local function scene(o)
 	o = o or {}
 	local w = T.newWorld({ seed = o.seed or 1 })
@@ -347,7 +347,7 @@ local COURSES = {
 		s.w:advance(40)
 		s.a.player.online = true
 		-- (what the game had in memory was never saved)
-		saved.WarlockExpress.chars[key(ANA)].queue = nil
+		saved.Wuber2.chars[key(ANA)].queue = nil
 		s.a = s.w:addClient(ANA, { saved = saved, class = "WARLOCK", spot = SPOT, shards = 20 })
 		s.w:rosterChanged(s.r[1].player.group)
 		s.w:advance(120)
@@ -495,7 +495,7 @@ end)
 -- Side by side
 ---------------------------------------------------------------------------
 
--- Honest drivers at their own prices, and riders who ask WarlockExpress for the best driver again and again: every request, every ride and
+-- Honest drivers at their own prices, and riders who ask Wuber2.0 for the best driver again and again: every request, every ride and
 -- every message is the same with the look at the rows switched off. (2.9.11 held this against 2.9.10 too; version 3 has a lowest fare of
 -- 1g and other lists, so its messages are not that one's: tests/oldnew/ compares the two.)
 -- WUBER_WAIT_LONG=1: 40 minutes, with one more driver and rider.

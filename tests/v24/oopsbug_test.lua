@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, oops bug report and tool: proves UI.Bug lists wrong invites anonymised and pull-oops collects and escapes them. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, oops bug report and tool: proves UI.Bug lists wrong invites anonymised and pull-oops collects and escapes them. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

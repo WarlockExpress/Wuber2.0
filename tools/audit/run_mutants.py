@@ -87,7 +87,7 @@ w = csv.writer(outf)
 
 def worker(k):
     d = os.path.join(a.work, 'mut-%d' % k)
-    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'WExpressLab'))
+    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'Wuber2Lab'))
     while True:
         with lock:
             if not queue or time.time() > deadline: return

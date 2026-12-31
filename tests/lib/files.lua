@@ -1,4 +1,4 @@
--- tests/lib/files.lua: where the code of an OLD (WarlockExpress 2.2.1) file lives now.
+-- tests/lib/files.lua: where the code of an OLD (Wuber2.0 2.2.1) file lives now.
 --
 -- The restructure (REFACTOR.md, REFACTOR-MAP.md section 1.1) cuts the 25 old top-level files
 -- into modules in folders. Tests that read addon source by file name use this instead of a
@@ -7,7 +7,7 @@
 --   F.read("Net")     -> the texts of those files, joined with "\n" (nil if none)
 --   F.has("Net")      -> the TOC lists that code and every one of its files exists
 --   F.expected("UI")  -> the TOC lists at least one file holding that code (present or not)
--- Paths are relative to the WarlockExpress folder, with "/" separators, in TOC order. Only files the
+-- Paths are relative to the Wuber2.0 folder, with "/" separators, in TOC order. Only files the
 -- TOC lists count: a stray old file left on disk is not "the code".
 
 local F = {}
@@ -48,7 +48,7 @@ F.NEW = {
 
 -- files the restructure (and later rounds) add that hold no old file's code
 F.ADDED = { "Core/Registry.lua",
-	-- 2.6.0: Express Eats (loads last; most files are empty until later changes fill them)
+	-- 2.6.0: Wuber2.0 Eats (loads last; most files are empty until later changes fill them)
 	"Eats/Core.lua", "Eats/Switch.lua", "Eats/Probe.lua", "Eats/Items.lua", "Eats/Net.lua", "Eats/Mage.lua", "Eats/Order.lua", "Eats/Handover.lua", "Eats/Track.lua", "Eats/Titles.lua", "Eats/Advert.lua", "UI/Eats/Card.lua", "UI/Eats/Console.lua", "UI/Eats/Shop.lua", "UI/Eats/Handover.lua", "UI/Eats/Tracker.lua", "UI/Eats/Offer.lua",
 	-- 2.7.0: Stowaways (loads after Eats)
 	"Stow/Core.lua", "Stow/Data.lua", "Stow/Timetable.lua", "Stow/Here.lua", "Stow/List.lua", "Stow/Games.lua", "UI/Stow/Card.lua", "UI/Stow/Stage.lua", "UI/Stow/List.lua",
@@ -59,7 +59,7 @@ F.ADDED = { "Core/Registry.lua",
 	"UI/StreamMark.lua",
 	-- "Can riders see you?": the row under the Drive slot and its check sheet
 	"UI/Driver/Reach.lua",
-	-- round 8 (WarlockExpress 2.3.0): new modules, no old file's code
+	-- round 8 (Wuber2.0 2.3.0): new modules, no old file's code
 	"Core/FlightPaths.lua", "Core/FlightTimes.lua", "Core/Wrapped.lua", "Net/Portal.lua",
 	"Net/Bounty.lua", "Net/GroupRoute.lua", "Drive/Danger.lua", "Drive/Kitchen.lua", "Drive/Cut.lua", "UI/Fold.lua",
 	"UI/Share.lua", "UI/Rider/WorldMap.lua", "UI/Rider/Booking.lua", "UI/Rider/Wrapped.lua", "UI/Bird.lua",
@@ -122,7 +122,7 @@ F.ADDED = { "Core/Registry.lua",
 	"Net/HelperChannels.lua",
 	-- 2.6.5: free chat channel slots and the one-time tip
 	"Net/Slots.lua",
-	-- WarlockExpress 0.0.1: its own backup channels
+	-- Wuber2.0 0.0.1: its own backup channels
 	"Net/Express.lua",
 	-- 2.7.0: flight map filler (which flight paths a character has; the page follows)
 	"Core/FlightKnown.lua", "Net/Explore.lua", "UI/Rider/FlightMap.lua",
@@ -157,7 +157,7 @@ end
 
 local function norm(old) return (tostring(old):gsub("%.lua$", "")) end
 
-function F.dir() return H.ADDONS.WarlockExpress end
+function F.dir() return H.ADDONS.Wuber2 end
 
 -- old -> the TOC files holding its code, in TOC order (relative, "/" paths)
 function F.sources(old)
@@ -165,7 +165,7 @@ function F.sources(old)
 	local want = { [old .. ".lua"] = true }
 	for _, p in ipairs(F.NEW[old] or {}) do want[p] = true end
 	local out = {}
-	for _, file in ipairs(H.tocFiles("WarlockExpress") or {}) do
+	for _, file in ipairs(H.tocFiles("Wuber2") or {}) do
 		if want[file] then out[#out + 1] = file end
 	end
 	return out

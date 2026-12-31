@@ -1,4 +1,4 @@
--- Tests of tools/rec/import.lua (saved recorder data -> test fixtures), end to end on a WExpressRec.lua
+-- Tests of tools/rec/import.lua (saved recorder data -> test fixtures), end to end on a Wuber2Rec.lua
 -- written in WoW's SavedVariables format from a recording made here in the fake game. Loaded by
 -- tests/run.lua with its helper table T.
 local T = ...
@@ -46,13 +46,13 @@ end
 local recorded
 local function record()
 	if recorded then return recorded end
-	H.ADDONS.WExpressRec = REC_DIR
+	H.ADDONS.Wuber2Rec = REC_DIR
 	local w = T.newWorld()
 	local d = T.driver(w, OTHER, { spot = "Orgrimmar" })
-	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 100000, addons = { "WarlockExpress", "WExpressRec" },
+	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 100000, addons = { "Wuber2", "Wuber2Rec" },
 		allowMissing = not T.HAVE_UI })
 	w:advance(15)
-	c.ns.WExpressRec.C.EVENTS = 12
+	c.ns.Wuber2Rec.C.EVENTS = 12
 	c:slash("/rec on")
 	T.goOnline(d)
 	w:advance(20)
@@ -63,15 +63,15 @@ local function record()
 	w:advance(2)
 	c:slash("/rec off")
 	T.clean(w)
-	recorded = { db = c.env.WExpressRecDB }
+	recorded = { db = c.env.Wuber2RecDB }
 	return recorded
 end
 
 local function saveAs(account, db)
 	local dir = OUT .. "/WTF/Account/" .. account .. "/SavedVariables"
 	mkdir(dir)
-	local path = dir .. "/WExpressRec.lua"
-	writeFile(path, IMP.savedText("WExpressRecDB", db))
+	local path = dir .. "/Wuber2Rec.lua"
+	writeFile(path, IMP.savedText("Wuber2RecDB", db))
 	return path
 end
 
@@ -94,7 +94,7 @@ test("rec: import: the writer: sorted keys, rows on one line, numbers and string
 	ok(text:find('\ta = {', 1, true) and text:find('\tb = 2,', 1, true) and text:find('\ta = {', 1, true) < text:find('\tb = 2,', 1, true),
 		"sorted keys")
 	-- the game's own format reads back too, through the importer's loader
-	local db = IMP.loadSaved(IMP.savedText("WExpressRecDB", v))
+	local db = IMP.loadSaved(IMP.savedText("Wuber2RecDB", v))
 	ok(same(db, v), "SavedVariables format reads back equal")
 end)
 
@@ -102,26 +102,26 @@ test("rec: import: a hostile input file (code, not a table) is refused without r
 	local ran = false
 	rawset(_G, "REC_IMPORT_RAN", function() ran = true return {} end)
 	local bad = {
-		"WExpressRecDB = REC_IMPORT_RAN()",
+		"Wuber2RecDB = REC_IMPORT_RAN()",
 		"REC_IMPORT_RAN()",
-		"WExpressRecDB = REC_IMPORT_RAN { }",
-		'WExpressRecDB = REC_IMPORT_RAN "x"',
-		"WExpressRecDB = { a = REC_IMPORT_RAN { } }",
-		"WExpressRecDB = {} while true do end",
-		"WExpressRecDB = (function() REC_IMPORT_RAN() return {} end)()",
-		"local x = REC_IMPORT_RAN WExpressRecDB = {}",
-		'WExpressRecDB = { [ [[a]] ] = os.exit }',
-		"WExpressRecDB = 5",
-		"WExpressRecDB = 'text'",
+		"Wuber2RecDB = REC_IMPORT_RAN { }",
+		'Wuber2RecDB = REC_IMPORT_RAN "x"',
+		"Wuber2RecDB = { a = REC_IMPORT_RAN { } }",
+		"Wuber2RecDB = {} while true do end",
+		"Wuber2RecDB = (function() REC_IMPORT_RAN() return {} end)()",
+		"local x = REC_IMPORT_RAN Wuber2RecDB = {}",
+		'Wuber2RecDB = { [ [[a]] ] = os.exit }',
+		"Wuber2RecDB = 5",
+		"Wuber2RecDB = 'text'",
 		"Other = {}",
-		"WExpressRecDB = {",
+		"Wuber2RecDB = {",
 	}
 	mkdir(OUT .. "/bad")
 	for i, text in ipairs(bad) do
 		local db, why = IMP.loadSaved(text)
 		eq(db, nil, "accepted: " .. text)
 		ok(tostring(why):find("refused", 1, true), "why: " .. tostring(why))
-		local path = OUT .. "/bad/WExpressRec-" .. i .. ".lua"
+		local path = OUT .. "/bad/Wuber2Rec-" .. i .. ".lua"
 		writeFile(path, text)
 		local done, err = IMP.importFile(path, { out = OUT .. "/bad", source = "game" })
 		eq(done, nil, "importFile refused " .. text)
@@ -130,7 +130,7 @@ test("rec: import: a hostile input file (code, not a table) is refused without r
 	ok(not ran, "nothing in a file ran")
 	rawset(_G, "REC_IMPORT_RAN", nil)
 	-- data that builds itself forever is stopped too (plain data cannot loop: a very large file is the case)
-	local okBig = IMP.loadSaved("WExpressRecDB = { " .. string.rep("1, ", 2000) .. "}")
+	local okBig = IMP.loadSaved("Wuber2RecDB = { " .. string.rep("1, ", 2000) .. "}")
 	ok(type(okBig) == "table" and #okBig == 2000, "a big plain table is fine")
 end)
 
@@ -156,7 +156,7 @@ end)
 
 if not ADDON.have() then return end
 
-test("rec: import: a recorded WExpressRec.lua becomes fixtures; the input is unchanged; --wtf finds every account; --list writes nothing", function()
+test("rec: import: a recorded Wuber2Rec.lua becomes fixtures; the input is unchanged; --wtf finds every account; --list writes nothing", function()
 	local rec = record()
 	local path = saveAs("TEST", rec.db)
 	saveAs("SECOND", { v = 1, sessions = {} })
@@ -166,8 +166,8 @@ test("rec: import: a recorded WExpressRec.lua becomes fixtures; the input is unc
 	-- --list: says what is there, writes nothing
 	local say, lines = quiet()
 	eq(IMP.main({ "--wtf", OUT .. "/WTF", "--out", outDir .. "/none", "--source", "sim", "--list" }, say), 0, list(lines, "\n"))
-	ok(list(lines, "\n"):find("TEST/SavedVariables/WExpressRec.lua: 1 session(s)", 1, true), list(lines, "\n"))
-	ok(list(lines, "\n"):find("SECOND/SavedVariables/WExpressRec.lua: 0 session(s)", 1, true), "the second account")
+	ok(list(lines, "\n"):find("TEST/SavedVariables/Wuber2Rec.lua: 1 session(s)", 1, true), list(lines, "\n"))
+	ok(list(lines, "\n"):find("SECOND/SavedVariables/Wuber2Rec.lua: 0 session(s)", 1, true), "the second account")
 	ok(not H.exists(outDir .. "/none/") and not list(lines, "\n"):find("wrote", 1, true), "nothing written")
 	-- the import
 	local say2, lines2 = quiet()
@@ -276,12 +276,12 @@ test("rec: import: facts: every kind is derived from the sample sessions, table-
 	eq(list(ids["reload:pew"].v.a, ","), "false,true")
 	eq(ids["channels:reload"].v.n, 6, "the reload kept the game's five channels and WuberNet")
 	eq(ids["settings:known"].v, true, "a settings snapshot")
-	eq(ids["boot:file"].v.wdb, "table", "WarlockExpress's saved data was there when the recorder's file ran")
+	eq(ids["boot:file"].v.wdb, "table", "Wuber2.0's saved data was there when the recorder's file ran")
 	eq(ids["api:C_TaxiMap"].v, "t", "the fake has C_TaxiMap, as the real client")
 	eq(ids["build"].v[4], 16001)
 	-- a fresh login (no sample session has one): the channels at PLAYER_LOGIN and the seconds to the first list
 	local login = { why = "boot", boot = { db = "table", wdb = "nil", wuber = "table", li = false }, events = {
-		{ t = 0, e = "ADDON_LOADED", n = 1, a = { "WarlockExpress" } }, { t = 0.2, e = "PLAYER_LOGIN", n = 0, a = {} },
+		{ t = 0, e = "ADDON_LOADED", n = 1, a = { "Wuber2" } }, { t = 0.2, e = "PLAYER_LOGIN", n = 0, a = {} },
 		{ t = 0.2, e = "PLAYER_ENTERING_WORLD", n = 2, a = { true, false } }, { t = 3.2, e = "CHANNEL_UI_UPDATE", n = 0, a = {} } },
 		snaps = { { t = 0.2, id = "channels", why = "PLAYER_LOGIN", d = { n = 0, list = {} } },
 			{ t = 3.2, id = "channels", why = "CHANNEL_UI_UPDATE", d = { n = 5, list = {} } },
@@ -293,7 +293,7 @@ test("rec: import: facts: every kind is derived from the sample sessions, table-
 	eq(lf["channels:login"].first, 3, "the first list 3 s after PLAYER_LOGIN")
 	eq(lf["channels:reload"], nil, "not a reload")
 	eq(lf["settings:known"], false, "no settings snapshot")
-	eq(lf["boot:file"].wdb, "nil", "no saved data of WarlockExpress's yet (a first login)")
+	eq(lf["boot:file"].wdb, "nil", "no saved data of Wuber2.0's yet (a first login)")
 	eq(lf["screen:ui"].from, "screen", "an older recording (UIParent read as protected): the screen's size")
 	eq(lf["screen:ui"].w, 1365)
 	-- one row adds a kind

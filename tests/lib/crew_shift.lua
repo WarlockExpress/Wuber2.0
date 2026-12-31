@@ -3,7 +3,7 @@
 -- local Shift = dofile(dir .. "/lib/crew_shift.lua")(H)        (H = tests/harness.lua's table)
 -- local r = Shift.run({ seed = 1, game = "both" })             one shift; r.problems is a list of broken promises (empty: all kept)
 --
--- One or two Warlocks and the clickers are full WarlockExpress windows. The riders are players without WarlockExpress: they whisper, take the
+-- One or two Warlocks and the clickers are full Wuber2.0 windows. The riders are players without Wuber2.0: they whisper, take the
 -- invite, answer the summon box, pay in the trade window and leave. The Warlocks only ever press the big button (a real click on
 -- the topmost frame), and the clickers only click a portal when their own button says so.
 --
@@ -202,7 +202,7 @@ end
 -- The shift
 ---------------------------------------------------------------------------
 
--- o: seed, game ("both", "refused", "ends"), soon, locks (1 or 2), clickers (2 to 4), riders (6), next (false: the driver has an older WarlockExpress without the next rider), faults (late and
+-- o: seed, game ("both", "refused", "ends"), soon, locks (1 or 2), clickers (2 to 4), riders (6), next (false: the driver has an older Wuber2.0 without the next rider), faults (late and
 -- lost crew messages, people who leave...), heard (a click on a portal shows as a spell event; the recordings say it does not),
 -- caster ("-": whoever clicks; nil: the main caster is the captain), limit (seconds, 1500), steady (a fixed time: no early end),
 -- dry / reload / press: one named trouble at a fixed place in the shift, whatever the seed
@@ -239,7 +239,7 @@ function Shift.run(o)
 			for i, n in ipairs(names) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = i <= nLocks and "lock" or "helper", app = true } end
 			end
-			return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
+			return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
 				caster = me == LOCKS[1] and o.caster or nil } } } }
 		end
 		local humans = {}
@@ -253,7 +253,7 @@ function Shift.run(o)
 		w:advance(1)
 		local ana = humans[1]
 		ana.c.W.Drive.SetPrice(PRICE)
-		-- stub: a driver with a WarlockExpress older than 3.0.0 who has it off (a newer one always goes on)
+		-- stub: a driver with a Wuber2.0 older than 3.0.0 who has it off (a newer one always goes on)
 		if o.next ~= true then ana.c.W.Drive.TakesNext = function() return false end end
 		ana.c.W.Drive.SetOpt("maxGroup", 10)
 		ana.c.W.Drive.SetOpen(true)
@@ -353,7 +353,7 @@ function Shift.run(o)
 			local pl = plan(h)
 			if h.lock and h.p.trade and h.p.trade.accepted[h.name] ~= 1 and pl.acceptTrade or (pl.type and h.lock) then
 				h.c.W.Drive.Button.Refresh()
-				h.c:clickOn(h.c.env.WExpressDriveButton)
+				h.c:clickOn(h.c.env.Wuber2DriveButton)
 				h.pressed = (h.pressed or 0) + 1
 			elseif pl.title == "CLICK THE PORTAL" and not mine then
 				local who = portalNamed(pl.sub)
@@ -401,7 +401,7 @@ function Shift.run(o)
 				s.noted("a summon box runs out")
 			elseif p.zone == SPOT and r.st ~= "paid" and r.st ~= "done" then
 				if not r.here then r.here = t + 2 + rnd(5) s.served[#s.served + 1] = { who = r.name, at = t } end
-				if p.trade and not r.payAt then -- (the Warlock's WarlockExpress opened the trade)
+				if p.trade and not r.payAt then -- (the Warlock's Wuber2.0 opened the trade)
 					w:tradeMoney(p, PRICE)
 					w:tradeAccept(p)
 					r.payAt = t
@@ -464,7 +464,7 @@ function Shift.run(o)
 			for _, r in ipairs(riders) do
 				local p = r.p
 				if p.group and p.group == ana.p.group and p.online and p.zone ~= SPOT and not p.pendingSummon and not (r.boxSoon and r.boxSoon > w.time)
-					and r.st == "asked" and not r.said then -- (who let a box go by waits until WarlockExpress believes it is gone: as ever)
+					and r.st == "asked" and not r.said then -- (who let a box go by waits until Wuber2.0 believes it is gone: as ever)
 					local taken = false
 					for _, x in pairs(w.rituals) do if x.target == p then taken = true end end
 					if not taken then ready = ready + 1 end
@@ -563,7 +563,7 @@ function Shift.run(o)
 			end
 			if not o.steady and gave > 0 and (log[key(r.name)] or 0) ~= 1 then s.problem("a ride is not in the log once", r.name .. ": " .. (log[key(r.name)] or 0)) end
 		end
-		-- once the game has shown that it takes one portal at a time, WarlockExpress keeps to that
+		-- once the game has shown that it takes one portal at a time, Wuber2.0 keeps to that
 		if s.refusedCasts > (o.mayTry or 4) + 2 * (s.ties or 0) then s.problem("kept casting though the game refuses a second portal", s.refusedCasts .. " refused casts") end
 		if s.endedPortals > (o.mayTry or 2) + 2 * (s.ties or 0) then s.problem("kept ending the other Warlock's portal", s.endedPortals .. " portals ended") end
 		for _, e in ipairs(w.errors) do s.problem("Lua error", tostring(e):sub(1, 300)) end

@@ -5,7 +5,7 @@
 --   E.note(fx, label)               -> remember a probe fixture the fake game learned from (tests/lib/probe_learn.lua L.load / L.note call it)
 --   E.rows(rules, E.learned, build) -> one row per rule with its EFFECTIVE evidence (see below)
 --   E.readHits(path) / E.leaning(rows, hits) / E.guessTests(rows, hits)   -> which tests lean on which rule
---   E.probeBuild(savedVariablesText) -> build, run id (the newest run in a WExpressProbe.lua)   E.staleness(fixtureBuild, installedBuild) -> "STALE ..." | "OK ..."
+--   E.probeBuild(savedVariablesText) -> build, run id (the newest run in a Wuber2Probe.lua)   E.staleness(fixtureBuild, installedBuild) -> "STALE ..." | "OK ..."
 -- Effective evidence of a rule:
 --   "measured"      a fixture with source = "game" (and a build) that has the rule's fed_by field non-empty was noted. The fixture's build is kept.
 --                   A fixture whose source is "sim", "synthetic", missing or anything else NEVER counts (false-confidence guard).
@@ -164,12 +164,12 @@ function E.testsOn(rows, hits, levels)
 	return list
 end
 
--- the newest run of a WExpressProbe.lua SavedVariables text: build, run id, run epoch (nil, why when there is none)
+-- the newest run of a Wuber2Probe.lua SavedVariables text: build, run id, run epoch (nil, why when there is none)
 function E.probeBuild(text)
 	local imp = loadfile(here .. "/../../tools/rec/import.lua")
 	local IMP = imp and imp("--lib")
 	if not IMP then return nil, "tools/rec/import.lua not found next to the tests" end
-	local db, why = IMP.loadSaved(text, "WExpressProbeDB")
+	local db, why = IMP.loadSaved(text, "Wuber2ProbeDB")
 	if not db then return nil, why end
 	local best
 	for _, run in ipairs(type(db.runs) == "table" and db.runs or {}) do

@@ -1,4 +1,4 @@
--- Tests for DR.PumpLines in WarlockExpress/Drive/AutoLines.lua.
+-- Tests for DR.PumpLines in Wuber2/Drive/AutoLines.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

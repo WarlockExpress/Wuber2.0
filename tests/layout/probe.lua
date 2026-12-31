@@ -12,13 +12,13 @@ return function(cfgText, screens, keyPattern, kind, extra)
 	local w, h, sc, ui = cfgText:match("^(%d+)x(%d+)@([%d.]+),ui([%d.]+)$")
 	assert(w, "config WxH@scale,uiN, e.g. 1920x1080@1.15,ui0.71")
 	local cfg = { w = tonumber(w), h = tonumber(h), scale = tonumber(sc), ui = tonumber(ui), id = cfgText }
-	local lab = H.root .. "/lab/WExpressLab"
-	local oldLab = H.ADDONS.WExpressLab
-	H.ADDONS.WExpressLab = lab
+	local lab = H.root .. "/lab/Wuber2Lab"
+	local oldLab = H.ADDONS.Wuber2Lab
+	H.ADDONS.Wuber2Lab = lab
 	local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
 	local Run = assert(loadfile(H.root .. "/tests/layout/run.lua"))(H, E, H.root)
 	local ok, res = pcall(Run.config, cfg, { screens = screens, scenes = true, textRule = extra.textRule, probe = extra.probe })
-	H.ADDONS.WExpressLab = oldLab
+	H.ADDONS.Wuber2Lab = oldLab
 	H.measuredCut = nil -- (job 2893) a run that threw leaves no learned rule behind
 	if not ok then error(res, 0) end
 	local out = {}

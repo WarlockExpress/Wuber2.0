@@ -1,43 +1,43 @@
--- WarlockExpress Lab Bar, "Auto test" (lab/WExpressLabBar/NetFull.lua): two clients press it once each and the whole run goes
+-- Wuber2.0 Lab Bar, "Auto test" (lab/Wuber2LabBar/NetFull.lua): two clients press it once each and the whole run goes
 -- through by itself, with the rider's two reloads done when the run says TYPE /reload NOW (there is no button to press).
 -- Every check passes on this build.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
 if not H.exists(BAR_DIR .. "/NetFull.lua") then
 	test("lab auto test: not found (skipped)", function() end)
 	return
 end
 
-H.ADDONS.WExpressLabBar = BAR_DIR
-local ADDONS = { "WarlockExpress", "WExpressLabBar" }
+H.ADDONS.Wuber2LabBar = BAR_DIR
+local ADDONS = { "Wuber2", "Wuber2LabBar" }
 
--- the Auto round is WarlockExpress Lab's own (tested there): here it starts, runs a minute and finds nothing
+-- the Auto round is Wuber2.0 Lab's own (tested there): here it starts, runs a minute and finds nothing
 local function stubLab(c)
 	local untilTime = 0
-	c.env.WExpressLab = { AutoRunning = function() return c.world.time < untilTime end }
-	c.env.SlashCmdList.WEXPRESSLAB = function(cmd)
+	c.env.Wuber2Lab = { AutoRunning = function() return c.world.time < untilTime end }
+	c.env.SlashCmdList.WUBER2LAB = function(cmd)
 		if cmd == "round" then
 			untilTime = c.world.time + 600 -- (long enough for the AFK nudge to come round)
-			c.env.WExpressLab.lastTour = { shots = 80 }
-			c.env.WExpressLabDB = { autoCheck = { counts = { pass = 3, look = 0 } }, chanTests = true }
+			c.env.Wuber2Lab.lastTour = { shots = 80 }
+			c.env.Wuber2LabDB = { autoCheck = { counts = { pass = 3, look = 0 } }, chanTests = true }
 		end
 	end
 	-- the fake game takes 10 channels, not 20, and says nothing about it: the game's own line is said here
 	c:fire("CHAT_MSG_SYSTEM", "You can only be in 10 channels at a time.")
 end
--- (17 Dec 2026) the Lab's channel guard (lab/WExpressLab/ChanGuard.lua), loaded as the Lab loads it, with the live game's
+-- (17 Dec 2026) the Lab's channel guard (lab/Wuber2Lab/ChanGuard.lua), loaded as the Lab loads it, with the live game's
 -- switch on (/lab chantests on): without it every channel call of the bar is refused
 local function guard(c)
-	local chunk = assert(loadfile(H.root .. "/lab/WExpressLab/ChanGuard.lua"))
+	local chunk = assert(loadfile(H.root .. "/lab/Wuber2Lab/ChanGuard.lua"))
 	setfenv(chunk, c.env)
-	chunk("WExpressLab", { W = function() return rawget(c.env, "WarlockExpress") end })
-	c.env.WExpressLabDB = c.env.WExpressLabDB or {}
-	c.env.WExpressLabDB.chanTests = true
+	chunk("Wuber2Lab", { W = function() return rawget(c.env, "Wuber2") end })
+	c.env.Wuber2LabDB = c.env.Wuber2LabDB or {}
+	c.env.Wuber2LabDB.chanTests = true
 end
 local function press(c)
-	for _, ch in ipairs({ c.env.WExpressLabBarFrame:GetChildren() }) do
+	for _, ch in ipairs({ c.env.Wuber2LabBarFrame:GetChildren() }) do
 		if ch.GetText and ch:GetText() == "Auto test" then return c:clickOn(ch) end
 	end
 	ok(false, "no Auto test button on the bar")
@@ -54,7 +54,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	T.settle(w)
 	-- the real game's crew rule (the fake keeps it off for older tests), on a test install: the run waives it for A
 	-- (only once this build has the waiver: it comes in on its own pull request)
-	local svc = assert(io.open(H.root .. "/WarlockExpress/Drive/Service.lua", "rb"))
+	local svc = assert(io.open(H.root .. "/Wuber2/Drive/Service.lua", "rb"))
 	local hasWaiver = svc:read("*a"):find("LabCrewWaiver", 1, true) ~= nil
 	svc:close()
 	if hasWaiver then a.crewRule, a.testBuild, b.testBuild = true, true, true end
@@ -62,8 +62,8 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	stubLab(b)
 	guard(a)
 	guard(b)
-	b.env.WExpressDB.favs = b.env.WExpressDB.favs or {}
-	b.env.WExpressDB.favs["old friend"] = true
+	b.env.Wuber2DB.favs = b.env.Wuber2DB.favs or {}
+	b.env.Wuber2DB.favs["old friend"] = true
 	local nudges, asked = {}, {}
 	local function listen(c, who)
 		local print0 = c.env.print
@@ -81,9 +81,9 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	local reloads = 0
 	for _ = 1, 4000 do
 		w:advance(1)
-		local button = b.env.WExpressLabAutoReload
+		local button = b.env.Wuber2LabAutoReload
 		ok(not (button and button:IsShown()), "no big reload button shows")
-		if asked.B and not b.env.WExpressLabBarDB.auto.done then
+		if asked.B and not b.env.Wuber2LabBarDB.auto.done then
 			reloads, asked.B = reloads + 1, nil
 			b = w:reload(b)
 			b.testBuild = a.testBuild
@@ -91,8 +91,8 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 			guard(b)
 			listen(b, "B")
 		end
-		local sa = a.env.WExpressLabBarDB.auto
-		if sa.done and b.env.WExpressLabBarDB.auto.done then break end
+		local sa = a.env.Wuber2LabBarDB.auto
+		if sa.done and b.env.Wuber2LabBarDB.auto.done then break end
 	end
 	io.write(("auto test: %d s, the Auto round stubbed at 600 s\n"):format(w.time - began))
 	ok((nudges.A or 0) >= 1, "A is nudged to tap a key")
@@ -103,11 +103,11 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	w:advance(1000)
 	ok(asked.A > askA and asked.B > askB, "they are told again until they reload")
 	eq((nudges.A or 0) + (nudges.B or 0), seen, "no nudge after the test ends")
-	eq(a.env.WExpressLabBarDB.auto.checks[1].afk, false, "AFK is logged with each check")
+	eq(a.env.Wuber2LabBarDB.auto.checks[1].afk, false, "AFK is logged with each check")
 	eq(reloads, 2, "the rider is asked to reload twice")
-	local sa, sb = a.env.WExpressLabBarDB.auto, b.env.WExpressLabBarDB.auto
+	local sa, sb = a.env.Wuber2LabBarDB.auto, b.env.Wuber2LabBarDB.auto
 	ok(sa.done, "A finished")
-	eq(a.env.WarlockExpress.LabCrewWaiver, nil, "the crew waiver is taken back")
+	eq(a.env.Wuber2.LabCrewWaiver, nil, "the crew waiver is taken back")
 	ok(sb.done, "B finished")
 	-- the rider with no names to whisper is answered when the driver's rider gap ends, so her case passes too
 	local noSeed
@@ -117,7 +117,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	ok(noSeed, "the no-names rider case ran")
 	io.write(("no-names rider: %s %s\n"):format(noSeed.result, noSeed.detail))
 	eq(noSeed.result, "PASS", "no-names rider: " .. noSeed.detail)
-	ok(#b.env.WarlockExpress.SeedList() > 0 and #b.env.WarlockExpress.SEED_FOUNDERS > 0, "the built-in names are back")
+	ok(#b.env.Wuber2.SeedList() > 0 and #b.env.Wuber2.SEED_FOUNDERS > 0, "the built-in names are back")
 	local fails, passes = {}, 0
 	for _, s in ipairs({ sa, sb }) do
 		for _, c in ipairs(s.checks) do
@@ -127,11 +127,11 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	end
 	eq(table.concat(fails, "; "), "", "no check fails")
 	ok(passes >= 30, "checks passed: " .. passes)
-	ok(b.env.WExpressDB.favs["old friend"], "what the rider had saved comes back")
-	local save = b.env.WExpressLabAutoReload
+	ok(b.env.Wuber2DB.favs["old friend"], "what the rider had saved comes back")
+	local save = b.env.Wuber2LabAutoReload
 	ok(not (save and save:IsShown()), "no save button at the end")
-	eq(b.env.WExpressLabBarReload:GetAttribute("useOnKeyDown"), false, "More > Reload acts on the mouse coming up too")
-	eq(a.env.WExpressLabNetLog.auto[1].done, true, "A's log is marked finished")
+	eq(b.env.Wuber2LabBarReload:GetAttribute("useOnKeyDown"), false, "More > Reload acts on the mouse coming up too")
+	eq(a.env.Wuber2LabNetLog.auto[1].done, true, "A's log is marked finished")
 	eq(#(a.errors or {}), 0, "no errors on A: " .. tostring((a.errors or {})[1]))
 	eq(#(b.errors or {}), 0, "no errors on B: " .. tostring((b.errors or {})[1]))
 end)

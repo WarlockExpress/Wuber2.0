@@ -1,5 +1,5 @@
 -- Real-click probes (via Client:clickOn) for Demand, Bird, Mini, FlightPins, Pins, and WorldMap.
--- Note: WarlockExpress/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
+-- Note: Wuber2/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
 -- switch) are probed with the console's in b17_screen_probes_test.lua and probes/driver.lua.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
@@ -33,7 +33,7 @@ local function openDriveConsole(ctx)
 end
 
 ---------------------------------------------------------------------------
--- 1. WarlockExpress/UI/Driver/Demand.lua
+-- 1. Wuber2/UI/Driver/Demand.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Demand: console demand banner opens demand sheet", function()
@@ -87,13 +87,13 @@ test("buttons b12 Demand: Serve it pill when elsewhere keeps demand sheet open a
 	eq(#ctx.w.errors, ctx.errors0, "no Lua errors")
 end)
 
-test("buttons b12 Mini: WExpressDriveMini Pause and Close pills toggle paused and online state", function()
+test("buttons b12 Mini: Wuber2DriveMini Pause and Close pills toggle paused and online state", function()
 	local ctx = Lib.newWorld()
 	local W = ctx.W
 	W.Drive.SetOpen(true)
 	ctx.w:advance(0.5)
-	local mini = ctx.c.env.WExpressDriveMini
-	ok(mini ~= nil and isShown(mini), "WExpressDriveMini is shown")
+	local mini = ctx.c.env.Wuber2DriveMini
+	ok(mini ~= nil and isShown(mini), "Wuber2DriveMini is shown")
 	ok(isVisible(mini.pause), "Pause pill is visible")
 	ok(isVisible(mini.close), "Close pill is visible")
 
@@ -112,7 +112,7 @@ test("buttons b12 Mini: WExpressDriveMini Pause and Close pills toggle paused an
 end)
 
 ---------------------------------------------------------------------------
--- 5. WarlockExpress/UI/Map/Pins.lua
+-- 5. Wuber2/UI/Map/Pins.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Pins: clicking WorldMapFrame driver pin opens confirm screen", function()

@@ -1,4 +1,4 @@
--- Express Eats, the buyer's page: a way on when "Order again" can't be clicked, and no sum to type under somebody else's trade.
+-- Wuber2.0 Eats, the buyer's page: a way on when "Order again" can't be clicked, and no sum to type under somebody else's trade.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local X = dofile(T.dir .. "/v3_slots_eats/setup.lua")(T)

@@ -4,8 +4,8 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local FILES = {
-	"WarlockExpress/UI/Driver/State.lua", "WarlockExpress/UI/Driver/Build.lua", "WarlockExpress/UI/Driver/Sheets.lua", "WarlockExpress/UI/Rider/Done.lua",
-	"WarlockExpress/UI/Rider/Home.lua", "WarlockExpress/UI/Rider/Ride.lua", "WarlockExpress/UI/Rider/Trips.lua",
+	"Wuber2/UI/Driver/State.lua", "Wuber2/UI/Driver/Build.lua", "Wuber2/UI/Driver/Sheets.lua", "Wuber2/UI/Rider/Done.lua",
+	"Wuber2/UI/Rider/Home.lua", "Wuber2/UI/Rider/Ride.lua", "Wuber2/UI/Rider/Trips.lua",
 }
 
 test("noglow: no UI file keeps its own copy of the noGlow helper (issue 6)", function()

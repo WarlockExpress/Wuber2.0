@@ -1,4 +1,4 @@
--- Express Eats E3, one order end to end on both sides (WarlockExpress/Eats/Order.lua), two windows: the buyer orders from a Mage it
+-- Wuber2.0 Eats E3, one order end to end on both sides (Wuber2/Eats/Order.lua), two windows: the buyer orders from a Mage it
 -- heard (the o message carries the zone only, never a position), the Mage accepts or declines, no answer in
 -- EATS.ANSWER_WAIT is "No answer from this Mage", either side cancels (x), Eats switched off on either side cancels
 -- politely ("Your Mage switched Eats off"), a /reload mid-order ends it cleanly (orders live in memory only, nothing is
@@ -151,18 +151,18 @@ test("eats order flow: Eats off on either side mid-order cancels with the polite
 	local id = order(w, m, b)
 	Em.AcceptOrder(id)
 	w:advance(1)
-	m:slash("/wx eats off")
+	m:slash("/w2 eats off")
 	w:advance(1)
 	eq((Eb.Order(id) or {}).state, "off", "the buyer's order ended")
 	eq(Eb.StatusText(Eb.Order(id)), b.W.L["Your Mage switched Eats off"], "the polite line")
-	m:slash("/wx eats on")
+	m:slash("/w2 eats on")
 	Em.SetDelivering(true)
 	w:advance(3)
 	local id2 = order(w, m, b)
 	ok(type(id2) == "string", "ordered again")
 	Em.AcceptOrder(id2)
 	w:advance(1)
-	b:slash("/wx eats off")
+	b:slash("/w2 eats off")
 	w:advance(1)
 	eq((Em.Order(id2) or {}).state, "bcancel", "the buyer switching off ends the Mage's order")
 	T.clean(w)
@@ -174,7 +174,7 @@ test("eats order flow: a /reload mid-order ends it cleanly; nothing about an ord
 	local id = order(w, m, b)
 	m.W.Eats.AcceptOrder(id)
 	w:advance(1)
-	for _, k in ipairs(E.keys(b.W.db)) do ok(not k:lower():find("order"), "no order in WExpressDB: " .. k) end
+	for _, k in ipairs(E.keys(b.W.db)) do ok(not k:lower():find("order"), "no order in Wuber2DB: " .. k) end
 	b = w:reload(b)
 	T.settle(w)
 	eq(b.W.Eats.Order(id), nil, "not restored after a reload")

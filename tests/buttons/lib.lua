@@ -1,8 +1,8 @@
 -- tests/buttons/lib.lua: the shared walker of the "every button works" suite (tests/buttons/*_test.lua).
 -- Not a test file (no _test suffix): each test file loads it with  local Lib = dofile(T.dir .. "/buttons/lib.lua")(T).
--- It reuses the layout checker's own screens: the WarlockExpress Lab's photo-tour screen list (L.PHOTO_SCREENS, each screen's run(W, view)
+-- It reuses the layout checker's own screens: the Wuber2.0 Lab's photo-tour screen list (L.PHOTO_SCREENS, each screen's run(W, view)
 -- sets the state up) plus tests/layout/extra_screens.lua, in the layout checker's own game (1920x1080 at scale 1), and its
--- E.tag (which widgets are WarlockExpress's, and where they were made). Nothing of those is copied here.
+-- E.tag (which widgets are Wuber2.0's, and where they were made). Nothing of those is copied here.
 -- Clicks go the real way: Client:clickOn(region) = the frame on top at the centre (frameAt, ranked as the game ranks it), then
 -- OnMouseDown/OnMouseUp/OnClick of whatever is on top.
 local T = ...
@@ -17,10 +17,10 @@ local function norm(s) local r = (tostring(s):gsub("|c%x%x%x%x%x%x%x%x", ""):gsu
 -- the screens (shots) the tour knows, by id
 function Lib.newWorld()
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
-	H.ADDONS.WExpressLab = H.ADDONS.WExpressLab or (root .. "/lab/WExpressLab")
+	H.ADDONS.Wuber2Lab = H.ADDONS.Wuber2Lab or (root .. "/lab/Wuber2Lab")
 	if not H._buttonsTagged then
 		H._buttonsTagged = true
-		E.tag({ WarlockExpress = H.ADDONS.WarlockExpress, WExpressLab = H.ADDONS.WExpressLab })
+		E.tag({ Wuber2 = H.ADDONS.Wuber2, Wuber2Lab = H.ADDONS.Wuber2Lab })
 	end
 	local TL = dofile(root .. "/tools/preview/textlayout.lua")
 	local unitH = 768 / CFG.ui
@@ -30,12 +30,12 @@ function Lib.newWorld()
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	local w = H.NewWorld({})
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		screenW = unitW, screenH = unitH, physW = CFG.w, physH = CFG.h })
 	local chat = c.env.DEFAULT_CHAT_FRAME
 	if chat then chat:ClearAllPoints() chat:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 32, 95) chat:SetSize(430, 120) end
 	w:advance(15)
-	local W, L = c.W, c.ns.WExpressLab
+	local W, L = c.W, c.ns.Wuber2Lab
 	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
 	W.Mod("UI.Window").buildWindow()
 	local _ = W.UI.state.screens.confirm, W.UI.state.screens.finding, W.UI.state.screens.found, W.UI.state.screens.done, W.UI.state.screens.sorry
@@ -181,7 +181,7 @@ end
 
 local function owns(f) local sc = S[f].scripts or {} return sc.OnClick or sc.OnMouseUp or sc.OnMouseDown end
 
--- the clickable things drawn now: WarlockExpress's Button / CheckButton / EditBox and frames with OnClick / OnMouseUp / OnMouseDown,
+-- the clickable things drawn now: Wuber2.0's Button / CheckButton / EditBox and frames with OnClick / OnMouseUp / OnMouseDown,
 -- shown, drawn (alpha), centre on the screen and not cut off by a clipping ancestor. { f, id, cx, cy, src }
 local controlsHere
 function Lib.controls(ctx)
@@ -231,7 +231,7 @@ function controlsHere(ctx)
 	local list, seen, perSite = {}, {}, {}
 	for i, f in ipairs(c.frames) do
 		local s = S[f]
-		if s.kind == "frame" and s.lcTag == "WarlockExpress" and s.mouse and f:IsVisible() then
+		if s.kind == "frame" and s.lcTag == "Wuber2" and s.mouse and f:IsVisible() then
 			local ot = s.otype
 			if ot == "Button" or ot == "CheckButton" or ot == "EditBox" or owns(f) then
 				local r = H.rect(f)

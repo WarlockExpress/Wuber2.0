@@ -33,7 +33,7 @@ test("AU24-08: a trade opened a moment before the arrival is noticed still gets 
 	r.W.ride.state = "arrived"
 	r.W.Fire("RIDE")
 	w:advance(3)
-	local strip = r:findText("WarlockExpress: ")
+	local strip = r:findText("Wuber2.0: ")
 	ok(#strip > 0, "the trade is open and the ride has arrived: the strip says what to type. Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
 	T.clean(w)
 end)

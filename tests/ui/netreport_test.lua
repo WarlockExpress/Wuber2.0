@@ -1,4 +1,4 @@
--- Tests of /wx netreport (2.6.5): this session's network figures; since 3.0.0 they stand in the one bug report, whose sheet the
+-- Tests of /w2 netreport (2.6.5): this session's network figures; since 3.0.0 they stand in the one bug report, whose sheet the
 -- command opens. Loaded by tests/run.lua with its helper table T.
 --   The command opens the sheet and nothing is sent; NO NAME from the session's tables ever shows; the figures a
 --   minute; nothing yet; the figures fit one Discord message; tools/netreport-read.lua reads them out of the whole report.
@@ -59,7 +59,7 @@ local function noNamesInAll(text, words)
 	end
 end
 
-test("ui.netreport: /wx netreport opens the one report, the figures in it; nothing is sent", function()
+test("ui.netreport: /w2 netreport opens the one report, the figures in it; nothing is sent", function()
 	local w, r = session()
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)

@@ -13,7 +13,7 @@ local function probe(case)
 end
 
 test("self cards: the hunt knows the card with the Helper's address, all of its pieces", function()
-	eq(probe("cards"), "fail|WExpressHelperCopyBox all", "whose pieces count as a card that goes again")
+	eq(probe("cards"), "fail|Wuber2HelperCopyBox all", "whose pieces count as a card that goes again")
 end)
 
 test("self cards: the address that was up before a /reload is no lost text", function()

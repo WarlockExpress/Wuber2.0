@@ -1,4 +1,4 @@
--- WarlockExpress opens on a page: every picture on it is as strong as WarlockExpress asked for, once the window has faded in. (The game takes no new strength for a
+-- Wuber2.0 opens on a page: every picture on it is as strong as Wuber2.0 asked for, once the window has faded in. (The game takes no new strength for a
 -- picture while its window fades: one painted then stays solid, over the words or under them.) Loaded by tests/run.lua.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok

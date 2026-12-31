@@ -208,8 +208,8 @@ return function(Hunt)
 
 	promise({
 		id = "fix234.driver_drops_joined_rider",
-		text = "If the driver removes you from their group after you joined it, WarlockExpress ends the ride as declined; you are not left waiting for a portal.",
-		source = "CHANGELOG 2.3.4: If a driver drops you after you have joined their group, WarlockExpress now tells you the ride was declined instead of waiting for a portal.",
+		text = "If the driver removes you from their group after you joined it, Wuber2.0 ends the ride as declined; you are not left waiting for a portal.",
+		source = "CHANGELOG 2.3.4: If a driver drops you after you have joined their group, Wuber2.0 now tells you the ride was declined instead of waiting for a portal.",
 		check = function(ctx)
 			local d = driverOf(ctx)
 			local t = book(ctx, ctx.me, d)
@@ -274,19 +274,19 @@ return function(Hunt)
 
 	promise({
 		id = "fix234.drive_log_zero_not_free",
-		text = "/wx drive log says 0c, never 'free', when you took no gold (also after a /reload).",
-		source = "CHANGELOG 2.3.4: /wx drive log shows 0c, not \"free\", when you took nothing.",
+		text = "/w2 drive log says 0c, never 'free', when you took no gold (also after a /reload).",
+		source = "CHANGELOG 2.3.4: /w2 drive log shows 0c, not \"free\", when you took nothing.",
 		check = function(ctx)
 			local DR = openDriver(ctx)
 			ctx:advance(900)
 			local function look(when)
 				local n = #ctx.me.chatLines
-				ctx.me:slash("/wx drive log")
+				ctx.me:slash("/w2 drive log")
 				ctx:advance(1)
 				local txt = table.concat(lines(ctx, n), "\n")
 				if txt == "" then ctx:na("the command printed nothing here") end
 				if txt:lower():find("free", 1, true) then
-					ctx:fail("You took no gold and /wx drive log " .. when .. " says free.", txt)
+					ctx:fail("You took no gold and /w2 drive log " .. when .. " says free.", txt)
 				end
 			end
 			look("")
@@ -298,16 +298,16 @@ return function(Hunt)
 
 	promise({
 		id = "fix234.why_command_after_reload",
-		text = "After a login tip has shown and you /reload, /wx why says the login tip does not come again after a /reload.",
-		source = "CHANGELOG 2.3.4: /wx why says \"Login tip: one shows when you log in, not again after a /reload. /wx tips shows one now.\" after a /reload.",
+		text = "After a login tip has shown and you /reload, /w2 why says the login tip does not come again after a /reload.",
+		source = "CHANGELOG 2.3.4: /w2 why says \"Login tip: one shows when you log in, not again after a /reload. /w2 tips shows one now.\" after a /reload.",
 		needs = { ride = "none", combat = "no" },
 		when = function(sit) return sit.tips ~= "off" and sit.session ~= "first" and sit.session ~= "reload" end,
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			ctx.me:slash("/wx why")
+			ctx.me:slash("/w2 why")
 			ctx:advance(1)
-			if #lines(ctx, n) == 0 then ctx:fail("You type /wx why and nothing is printed.") end
-			-- let the login's tip show: open WarlockExpress and wait
+			if #lines(ctx, n) == 0 then ctx:fail("You type /w2 why and nothing is printed.") end
+			-- let the login's tip show: open Wuber2.0 and wait
 			if not (ctx.W.UI and ctx.W.UI.Toggle) then ctx:cannot("no UI toggle") end
 			ctx.W.UI.Toggle(true)
 			ctx:advance(12)
@@ -316,22 +316,22 @@ return function(Hunt)
 			ctx:reload()
 			ctx:advance(5)
 			n = #ctx.me.chatLines
-			ctx.me:slash("/wx why")
+			ctx.me:slash("/w2 why")
 			ctx:advance(1)
 			local txt = table.concat(lines(ctx, n), "\n")
-			if txt == "" then ctx:fail("You type /wx why after a /reload and nothing is printed.") end
+			if txt == "" then ctx:fail("You type /w2 why after a /reload and nothing is printed.") end
 			local tipline = txt:match("Login tip:[^\n]*")
 			if tipline and not tipline:find("not again after a /reload", 1, true) and not tipline:find("seen every tip", 1, true)
 				and not tipline:find("off in Settings", 1, true) and not tipline:find("first%-open guide") then
-				ctx:fail("A login tip already showed, you pressed /reload, and /wx why says: " .. tipline)
+				ctx:fail("A login tip already showed, you pressed /reload, and /w2 why says: " .. tipline)
 			end
 		end,
 	}, false)
 
 	promise({
 		id = "fix234.drive_on_refused_in_plain_words",
-		text = "/wx drive on, when it is refused, says why in plain words, not a bare code such as 'lead.' or 'Can't open: lead.'.",
-		source = "CHANGELOG 2.3.4: /wx drive on and /wx drive off say why they were refused in the Start button's plain words (they printed a code such as \"Can't open: lead.\").",
+		text = "/w2 drive on, when it is refused, says why in plain words, not a bare code such as 'lead.' or 'Can't open: lead.'.",
+		source = "CHANGELOG 2.3.4: /w2 drive on and /w2 drive off say why they were refused in the Start button's plain words (they printed a code such as \"Can't open: lead.\").",
 		needs = { role = "rider", ride = "none", combat = "no" },
 		when = function(sit) return sit.role == nil or sit.role == "rider" end,
 		check = function(ctx)
@@ -339,13 +339,13 @@ return function(Hunt)
 			if not (DR and DR.SetOpen) then ctx:cannot("no Drive") end
 			if DR.IsOpen and DR.IsOpen() then ctx:na("already open") end
 			local c = #ctx.me.chatLines
-			ctx.me:slash("/wx drive on")
+			ctx.me:slash("/w2 drive on")
 			ctx:advance(1)
 			local out = lines(ctx, c)
 			if DR.IsOpen and DR.IsOpen() then ctx:na("the player could open here") end
-			if #out == 0 then ctx:fail("You type /wx drive on, it is refused, and nothing is said.") end
+			if #out == 0 then ctx:fail("You type /w2 drive on, it is refused, and nothing is said.") end
 			for _, l in ipairs(out) do
-				if l:find("Can't open: %l+%.?%s*$") or l:find("^%s*%a*:?%s*%l+%.?%s*$") then ctx:fail("/wx drive on is refused and prints a code instead of a reason.", l) end
+				if l:find("Can't open: %l+%.?%s*$") or l:find("^%s*%a*:?%s*%l+%.?%s*$") then ctx:fail("/w2 drive on is refused and prints a code instead of a reason.", l) end
 			end
 			ctx:note("it printed: " .. table.concat(out, " / "))
 		end,
@@ -359,7 +359,7 @@ return function(Hunt)
 			local DR = openDriver(ctx)
 			local n = bot(ctx)
 			-- the rider asks while the driver is closed, then a long time passes, then he opens
-			ctx.me:slash("/wx drive close")
+			ctx.me:slash("/w2 drive close")
 			ctx:advance(2)
 			ctx.w:botWhisper(n, ctx.me, "summon pls")
 			ctx:advance(3)
@@ -368,7 +368,7 @@ return function(Hunt)
 			ctx:advance(5)
 			DR = ctx.W.Drive
 			local before = invitesTo(ctx, n)
-			ctx.me:slash("/wx drive open")
+			ctx.me:slash("/w2 drive open")
 			ctx:advance(15)
 			if invitesTo(ctx, n) > before then
 				ctx:fail("A buyer asked for a summon twenty minutes ago, you were closed, and the moment you reopen he is invited.")

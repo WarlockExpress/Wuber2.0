@@ -1,4 +1,4 @@
--- WarlockExpress 2.4 fix round 3, group K (stage A of "wrap, then grow, then scroll, never ..."): the two hand cuts
+-- Wuber2.0 2.4 fix round 3, group K (stage A of "wrap, then grow, then scroll, never ..."): the two hand cuts
 -- ("Stranglethorn V..." on the route pill, a customer's note) wrap instead, and a label allowed two lines wraps
 -- at full size before it shrinks. Loaded by tests/run.lua with its helper table T.
 local T = ...

@@ -8,7 +8,7 @@ test("r33 b5: the alert banner and the alert box have tooltips that say what a c
 	w:advance(5)
 	wub.W.Drive.BellAlert("Anita: Summon Dan")
 	w:advance(1)
-	local b, c = wub.env.WExpressBell, wub.env.WExpressBellCount
+	local b, c = wub.env.Wuber2Bell, wub.env.Wuber2BellCount
 	ok(b and c, "control: both frames exist")
 	ok(b.wuberTip and b.wuberTip.title and b.wuberTip.text, "the banner has a tip")
 	ok(c.wuberTip and c.wuberTip.title and c.wuberTip.text, "the alert box has a tip")

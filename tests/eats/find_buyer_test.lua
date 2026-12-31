@@ -1,13 +1,13 @@
--- Express Eats 2.9.2, finding the buyer (WarlockExpress/Eats/Track.lua "Finding each other", WarlockExpress/UI/Eats/Tracker.lua,
--- WarlockExpress/UI/Eats/Handover.lua, WarlockExpress/UI/Eats/Console.lua, WarlockExpress/UI/Secure.lua WExpressEatsTargetButton):
--- the Mage's WarlockExpress invites the buyer once on Accept (solo or party leader with room; never raid, full party, non-leader,
--- already in group, instance/BG, combat, Decline, setting off, or blocked); the buyer's WarlockExpress auto-accepts only its own
+-- Wuber2.0 Eats 2.9.2, finding the buyer (Wuber2/Eats/Track.lua "Finding each other", Wuber2/UI/Eats/Tracker.lua,
+-- Wuber2/UI/Eats/Handover.lua, Wuber2/UI/Eats/Console.lua, Wuber2/UI/Secure.lua Wuber2EatsTargetButton):
+-- the Mage's Wuber2.0 invites the buyer once on Accept (solo or party leader with room; never raid, full party, non-leader,
+-- already in group, instance/BG, combat, Decline, setting off, or blocked); the buyer's Wuber2.0 auto-accepts only its own
 -- live order's Mage (waiting or accepted; never third party, ended order, already grouped, combat, instance, active ride,
 -- or autoAccept == false) and leaves ~3 s after delivery/cancel/timeout (deferred out of combat; stays if grouped before,
 -- pre-existing groupmates present, autoLeave == false, or new live order from same Mage; never calls UninviteUnit);
 -- Mage always sees where the buyer is (PinView line non-nil, zone + W.PlaceAt place + compass + yards, plus live party
 -- unit position when grouped with zero extra wire traffic); fallback Invite <buyer> and Target <buyer> (real secure
--- WExpressEatsTargetButton, combat-safe, injection-safe) plus /reload persistence.
+-- Wuber2EatsTargetButton, combat-safe, injection-safe) plus /reload persistence.
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats find buyer"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -438,7 +438,7 @@ test("eats find buyer: /reload persists Mage eatsInvite setting and drops buyer 
 	eq(m.W.Eats.Invited(id), false, "invited state not persisted across /reload")
 	eq(b.W.Eats.Joined(id), false, "joined state not persisted across /reload")
 	if T.HAVE_UI then
-		ok(m.env.WExpressEatsTargetButton ~= nil, "WExpressEatsTargetButton recreated after /reload")
+		ok(m.env.Wuber2EatsTargetButton ~= nil, "Wuber2EatsTargetButton recreated after /reload")
 	end
 	T.clean(w)
 end)
@@ -576,7 +576,7 @@ test("eats find buyer: Invite <buyer> pill & More toggle on Mage console; combat
 	T.clean(w)
 end)
 
-test("eats find buyer: Target <buyer> clicks real WExpressEatsTargetButton, refuses combat, blocks macro injection", function()
+test("eats find buyer: Target <buyer> clicks real Wuber2EatsTargetButton, refuses combat, blocks macro injection", function()
 	local w, m, b = two()
 	if not T.HAVE_UI then T.clean(w) return end
 	if not has(m, "TargetMacro") then ok(false, "Eats.TargetMacro is there") T.clean(w) return end
@@ -589,8 +589,8 @@ test("eats find buyer: Target <buyer> clicks real WExpressEatsTargetButton, refu
 	local h = con and con.handover and con.handover.wuberHandover
 	ok(h and H.visible(h.target), "Target <buyer> shows while target is not buyer")
 	eq(Em.TargetPill(), h and h.target, "TargetPill points to Target pill")
-	local btn = m.env.WExpressEatsTargetButton
-	ok(btn ~= nil, "WExpressEatsTargetButton exists")
+	local btn = m.env.Wuber2EatsTargetButton
+	ok(btn ~= nil, "Wuber2EatsTargetButton exists")
 	if not (btn and h) then T.clean(w) return end
 	local s = S[btn]
 	ok(s.clicks and s.clicks.LeftButtonUp and not s.clicks.LeftButtonDown, "LeftButtonUp only")
@@ -599,11 +599,11 @@ test("eats find buyer: Target <buyer> clicks real WExpressEatsTargetButton, refu
 	m.W.UI.SyncSecure()
 	w:advance(1)
 	m.W.UI.SyncSecure()
-	ok(H.visible(btn), "WExpressEatsTargetButton visible over pill")
+	ok(H.visible(btn), "Wuber2EatsTargetButton visible over pill")
 
 	-- In combat: secure overlay hides, TargetMacro/TargetPill are nil, clicking Target pill shows After combat with zero taint
 	w:enterCombat(m)
-	ok(not H.visible(btn), "WExpressEatsTargetButton hides in combat")
+	ok(not H.visible(btn), "Wuber2EatsTargetButton hides in combat")
 	eq(Em.TargetMacro(), nil, "no macro in combat")
 	eq(Em.TargetPill(), nil, "no overlay target in combat")
 	local combatHit = m:clickOn(h.target)
@@ -615,53 +615,53 @@ test("eats find buyer: Target <buyer> clicks real WExpressEatsTargetButton, refu
 	w:leaveCombat(m)
 	w:advance(1)
 	m.W.UI.SyncSecure()
-	ok(H.visible(btn), "WExpressEatsTargetButton returns after combat")
+	ok(H.visible(btn), "Wuber2EatsTargetButton returns after combat")
 
-	-- Out of combat click at h.target's center MUST hit real WExpressEatsTargetButton (not the pill under it)
+	-- Out of combat click at h.target's center MUST hit real Wuber2EatsTargetButton (not the pill under it)
 	local hit = m:clickOn(h.target)
 	w:advance(1)
-	eq(hit, btn, "click hit real WExpressEatsTargetButton, not the pill under it")
+	eq(hit, btn, "click hit real Wuber2EatsTargetButton, not the pill under it")
 	eq(m.player.target and m.player.target.name, BUYER, "buyer is now targeted")
 	eq(S[btn].attrs.macrotext, "", "macrotext emptied after click")
 	Em.RefreshConsole()
 	ok(not H.visible(h.target), "Target <buyer> hides once buyer is targeted")
 	eq(Em.TargetPill(), nil, "no overlay target once targeted")
 
-	-- Direct click on real WExpressEatsTargetButton after clearing target also targets buyer cleanly
+	-- Direct click on real Wuber2EatsTargetButton after clearing target also targets buyer cleanly
 	m.player.target = nil
 	m:fire("PLAYER_TARGET_CHANGED")
 	w:advance(1)
 	m.W.UI.SyncSecure()
-	ok(H.visible(btn), "WExpressEatsTargetButton reappears when target cleared")
+	ok(H.visible(btn), "Wuber2EatsTargetButton reappears when target cleared")
 	local directHit = m:clickOn(btn)
 	w:advance(1)
-	eq(directHit, btn, "direct click hit WExpressEatsTargetButton")
+	eq(directHit, btn, "direct click hit Wuber2EatsTargetButton")
 	eq(m.player.target and m.player.target.name, BUYER, "direct click targeted buyer")
 	eq(S[btn].attrs.macrotext, "", "macrotext emptied after direct click")
 
-	-- Combat lockdown while overlay is left visible: clicking REAL WExpressEatsTargetButton directly shows After combat
+	-- Combat lockdown while overlay is left visible: clicking REAL Wuber2EatsTargetButton directly shows After combat
 	m.player.target = nil
 	m:fire("PLAYER_TARGET_CHANGED")
 	w:advance(1)
 	m.W.UI.SyncSecure()
-	ok(H.visible(btn), "WExpressEatsTargetButton visible before lockdown check")
+	ok(H.visible(btn), "Wuber2EatsTargetButton visible before lockdown check")
 	m.player.combat = true -- (simulates combat lockdown starting while overlay is still shown)
 	eq(Em.TargetMacro(), nil, "no macro during lockdown")
 	local lockHit = m:clickOn(btn)
 	w:advance(1)
-	eq(lockHit, btn, "lockdown click hit real WExpressEatsTargetButton")
+	eq(lockHit, btn, "lockdown click hit real Wuber2EatsTargetButton")
 	eq(m.player.target, nil, "lockdown click did not target buyer")
-	ok(E.says(con, m.W.L["After combat"]), "lockdown click on WExpressEatsTargetButton shows After combat")
+	ok(E.says(con, m.W.L["After combat"]), "lockdown click on Wuber2EatsTargetButton shows After combat")
 	m.player.combat = false
 	m:fire("PLAYER_REGEN_ENABLED")
 	w:advance(1)
 
-	-- Macro injection guard rejects control chars and macro separators in BOTH TargetMacro and WExpressEatsTargetButton
+	-- Macro injection guard rejects control chars and macro separators in BOTH TargetMacro and Wuber2EatsTargetButton
 	m.player.target = nil
 	m:fire("PLAYER_TARGET_CHANGED")
 	Em.RefreshConsole()
 	m.W.UI.SyncSecure()
-	ok(H.visible(btn), "WExpressEatsTargetButton visible for injection tests")
+	ok(H.visible(btn), "Wuber2EatsTargetButton visible for injection tests")
 	local realActive = Em.ActiveOrder
 	local realMacro = Em.TargetMacro
 	local realClicked = Em.TargetClicked
@@ -673,9 +673,9 @@ test("eats find buyer: Target <buyer> clicks real WExpressEatsTargetButton, refu
 		Em.TargetMacro = function() return "/target " .. bad end
 		Em.TargetClicked = function(a) sawArmed = a end
 		m:clickOn(btn)
-		ok(sawArmed ~= true, "WExpressEatsTargetButton refused injected macro: " .. string.format("%q", bad))
+		ok(sawArmed ~= true, "Wuber2EatsTargetButton refused injected macro: " .. string.format("%q", bad))
 		eq(m.player.target, nil, "and nobody was targeted")
-		eq(S[btn].attrs.macrotext, "", "WExpressEatsTargetButton left macrotext empty: " .. string.format("%q", bad))
+		eq(S[btn].attrs.macrotext, "", "Wuber2EatsTargetButton left macrotext empty: " .. string.format("%q", bad))
 		Em.TargetMacro = realMacro
 		Em.TargetClicked = realClicked
 	end
@@ -695,8 +695,8 @@ test("eats find buyer: auto-invited delivery still earns Mage title credit; pre-
 	local id = order(w, m, b)
 	m.W.Eats.AcceptOrder(id)
 	w:advance(2)
-	ok(together(w), "grouped by WarlockExpress auto-invite")
-	ok(m.W.Eats.Invited(id), "order recorded as WarlockExpress-invited")
+	ok(together(w), "grouped by Wuber2.0 auto-invite")
+	ok(m.W.Eats.Invited(id), "order recorded as Wuber2-invited")
 	m.W.Eats.MarkDelivered(id, "trade")
 	b.W.Eats.MarkDelivered(id, "trade")
 	w:advance(1)

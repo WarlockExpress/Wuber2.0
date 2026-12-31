@@ -3,19 +3,19 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") or not H.exists(BAR_DIR .. "/Bar.lua") then
-	test("lab bar fixes: WExpressLab or WExpressLabBar not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") or not H.exists(BAR_DIR .. "/Bar.lua") then
+	test("lab bar fixes: Wuber2Lab or Wuber2LabBar not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
-H.ADDONS.WExpressLabBar = BAR_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
+H.ADDONS.Wuber2LabBar = BAR_DIR
 
 local function makeClient(withBar)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	if withBar then
 		c.env.Screenshot = function() end
@@ -30,10 +30,10 @@ local function makeClient(withBar)
 		end
 		local fn1 = assert(loadfile(BAR_DIR .. "/StepsData.lua"))
 		setfenv(fn1, c.env)
-		fn1("WExpressLabBar", {})
+		fn1("Wuber2LabBar", {})
 		local fn2 = assert(loadfile(BAR_DIR .. "/Bar.lua"))
 		setfenv(fn2, c.env)
-		fn2("WExpressLabBar", {})
+		fn2("Wuber2LabBar", {})
 		c:fire("PLAYER_LOGIN")
 	end
 	settle(w)
@@ -57,11 +57,11 @@ end
 
 test("lab bar: /labbar hide, screenshot, /labbar show sets alpha back to 1", function()
 	local w, c = makeClient(true)
-	local bar = c.env.WExpressLabBarFrame
-	ok(bar, "WExpressLabBarFrame exists")
+	local bar = c.env.Wuber2LabBarFrame
+	ok(bar, "Wuber2LabBarFrame exists")
 	ok(bar:IsShown(), "bar starts shown")
 
-	c.env.SlashCmdList.WEXPRESSLABBAR("")
+	c.env.SlashCmdList.WUBER2LABBAR("")
 	ok(not bar:IsShown(), "bar hidden by /labbar")
 
 	c.env.Screenshot()
@@ -69,7 +69,7 @@ test("lab bar: /labbar hide, screenshot, /labbar show sets alpha back to 1", fun
 	c:fire("SCREENSHOT_SUCCEEDED")
 	w:advance(2)
 
-	c.env.SlashCmdList.WEXPRESSLABBAR("")
+	c.env.SlashCmdList.WUBER2LABBAR("")
 	ok(bar:IsShown(), "bar shown again by /labbar")
 	eq(bar:GetAlpha(), 1, "bar alpha restored to 1 after hide, screenshot, show")
 end)
@@ -79,7 +79,7 @@ test("lab bar: watch OnUpdate only runs while a test or the steps note is active
 	local baseCount = onUpdateCount(cBase)
 
 	local w, c = makeClient(true)
-	local bar = c.env.WExpressLabBarFrame
+	local bar = c.env.Wuber2LabBarFrame
 	local stepsBtn = findButton(bar, "Steps")
 	ok(stepsBtn, "Steps button exists")
 
@@ -88,7 +88,7 @@ test("lab bar: watch OnUpdate only runs while a test or the steps note is active
 	c:clickOn(stepsBtn)
 	eq(onUpdateCount(c), baseCount + 1, "watch OnUpdate runs while steps note is shown")
 
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	L.photo = true
 	w:advance(0.5)
 	eq(onUpdateCount(c), baseCount + 1, "watch OnUpdate stays active while test is running")
@@ -100,10 +100,10 @@ test("lab bar: watch OnUpdate only runs while a test or the steps note is active
 end)
 
 test("lab bar: More menu is not shown or hidden in combat", function()
-	local _, c = makeClient({ "WarlockExpress", "WExpressLab", "WExpressLabBar" })
-	local bar = c.env.WExpressLabBarFrame
+	local _, c = makeClient({ "Wuber2", "Wuber2Lab", "Wuber2LabBar" })
+	local bar = c.env.Wuber2LabBarFrame
 	local moreBtn = findButton(bar, "More")
-	local reloadBtn = c.env.WExpressLabBarReload
+	local reloadBtn = c.env.Wuber2LabBarReload
 	ok(moreBtn and reloadBtn, "More and Reload buttons exist")
 	local menu = reloadBtn:GetParent()
 	ok(not menu:IsShown(), "More menu starts hidden")

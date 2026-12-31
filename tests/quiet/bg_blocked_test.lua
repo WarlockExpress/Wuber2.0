@@ -1,9 +1,9 @@
 -- A player in a battleground (Discord #help, 20 Dec 2026: "Still no Allerts inside BG") saw "Interface action failed
--- because of an AddOn" and "WarlockExpress: the game blocked one of WarlockExpress's actions." right after joining the battleground's
+-- because of an AddOn" and "Wuber2.0: the game blocked one of Wuber2.0's actions." right after joining the battleground's
 -- group. Inside a battleground or arena match the game keeps an addon restriction active (PvPMatch,
 -- Blizzard_APIDocumentationGenerated/RestrictedActionsConstantsDocumentation.lua) out of combat too, and refuses every
 -- call marked HasRestrictions: SetPropagateMouseClicks (SimpleScriptRegionAPIDocumentation.lua) and
--- SetPropagateKeyboardInput (SimpleFrameAPIDocumentation.lua). WarlockExpress met a cut label on the redraw the new raid roster
+-- SetPropagateKeyboardInput (SimpleFrameAPIDocumentation.lua). Wuber2.0 met a cut label on the redraw the new raid roster
 -- starts, and its whole-text hover (Theme.Forms) called SetPropagateMouseClicks, guarded for a fight only.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -88,7 +88,7 @@ test("bg blocked: W.Restricted says when the game restricts addons", function()
 end)
 
 test("bg blocked: the setting's words promise only what can reach a battleground", function()
-	local f = assert(io.open(T.dir .. "/../WarlockExpress/UI/Settings/Rows.lua", "rb"))
+	local f = assert(io.open(T.dir .. "/../Wuber2/UI/Settings/Rows.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local s = src:find("local function bgAlertsRow", 1, true)

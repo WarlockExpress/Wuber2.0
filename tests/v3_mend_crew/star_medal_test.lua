@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function world(milestones, locale)
 	local w = T.newWorld()
-	local opts = { saved = { WarlockExpress = { progressReady = true, milestones = milestones, driveMedalsFor = "2.6.4" } } }
+	local opts = { saved = { Wuber2 = { progressReady = true, milestones = milestones, driveMedalsFor = "2.6.4" } } }
 	if locale then opts.locale, opts.languageOn = locale, true end
 	local d = T.driver(w, T.TESTCHAR, opts)
 	T.settle(w)
@@ -49,7 +49,7 @@ test("mend crew: who has it keeps it, in every language; the others stand where 
 	T.clean(w)
 end)
 
-test("mend crew: five stars from a rider with an older WarlockExpress earn it, and it is listed from then on", function()
+test("mend crew: five stars from a rider with an older Wuber2.0 earn it, and it is listed from then on", function()
 	local w, d = world({})
 	local told
 	d.W.Listen("MILESTONE", function(_, ids) for _, id in ipairs(ids) do if id == "fivestars" then told = listed(d) ~= nil end end end)

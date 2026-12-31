@@ -1,7 +1,7 @@
--- Gate for docs/MODULE-GUIDE.md: every .lua file loaded by WarlockExpress/WarlockExpress.toc
+-- Gate for docs/MODULE-GUIDE.md: every .lua file loaded by Wuber2/Wuber2.toc
 -- must have an entry in docs/MODULE-GUIDE.md (a feature's files need none: its declaration is its
--- documentation, tools/features.lua), and every WarlockExpress/*.lua entry
--- named in docs/MODULE-GUIDE.md must exist in WarlockExpress/WarlockExpress.toc and on disk.
+-- documentation, tools/features.lua), and every Wuber2/*.lua entry
+-- named in docs/MODULE-GUIDE.md must exist in Wuber2/Wuber2.toc and on disk.
 local T = ...
 local test, ok = T.test, T.ok
 
@@ -13,10 +13,10 @@ local function readAll(path)
 	return s
 end
 
-test("docs/MODULE-GUIDE.md: matches WarlockExpress/WarlockExpress.toc", function()
+test("docs/MODULE-GUIDE.md: matches Wuber2/Wuber2.toc", function()
 	local root = T.dir .. "/.."
-	local toc = readAll(root .. "/WarlockExpress/WarlockExpress.toc")
-	ok(toc, "WarlockExpress/WarlockExpress.toc exists")
+	local toc = readAll(root .. "/Wuber2/Wuber2.toc")
+	ok(toc, "Wuber2/Wuber2.toc exists")
 	local guide = readAll(root .. "/docs/MODULE-GUIDE.md")
 	ok(guide, "docs/MODULE-GUIDE.md exists")
 	if not toc or not guide then return end
@@ -25,8 +25,8 @@ test("docs/MODULE-GUIDE.md: matches WarlockExpress/WarlockExpress.toc", function
 	for line in toc:gmatch("[^\r\n]+") do
 		local trimmed = line:match("^%s*(.-)%s*$")
 		if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
-			local rel = "WarlockExpress/" .. trimmed:gsub("\\", "/")
-			if rel:match("%.lua$") and not rel:match("^WarlockExpress/Features/") then
+			local rel = "Wuber2/" .. trimmed:gsub("\\", "/")
+			if rel:match("%.lua$") and not rel:match("^Wuber2/Features/") then
 				tocList[#tocList + 1] = rel
 				tocSet[rel] = true
 			end
@@ -34,7 +34,7 @@ test("docs/MODULE-GUIDE.md: matches WarlockExpress/WarlockExpress.toc", function
 	end
 
 	local guideSet = {}
-	for path in guide:gmatch("WarlockExpress/[%w_./-]+%.lua") do
+	for path in guide:gmatch("Wuber2/[%w_./-]+%.lua") do
 		guideSet[path] = true
 	end
 
@@ -48,14 +48,14 @@ test("docs/MODULE-GUIDE.md: matches WarlockExpress/WarlockExpress.toc", function
 	local stale = {}
 	for path in pairs(guideSet) do
 		if not tocSet[path] then
-			stale[#stale + 1] = path .. " (not in WarlockExpress.toc)"
+			stale[#stale + 1] = path .. " (not in Wuber2.toc)"
 		elseif not readAll(root .. "/" .. path) then
 			stale[#stale + 1] = path .. " (missing on disk)"
 		end
 	end
 	table.sort(stale)
 
-	ok(#tocList >= 100, "WarlockExpress.toc lists at least 100 Lua files (got " .. #tocList .. ")")
-	ok(#missing == 0, "every WarlockExpress.toc Lua file has an entry in docs/MODULE-GUIDE.md; missing: " .. table.concat(missing, ", "))
-	ok(#stale == 0, "every WarlockExpress/*.lua entry in docs/MODULE-GUIDE.md exists in WarlockExpress.toc and on disk; stale: " .. table.concat(stale, ", "))
+	ok(#tocList >= 100, "Wuber2.toc lists at least 100 Lua files (got " .. #tocList .. ")")
+	ok(#missing == 0, "every Wuber2.toc Lua file has an entry in docs/MODULE-GUIDE.md; missing: " .. table.concat(missing, ", "))
+	ok(#stale == 0, "every Wuber2/*.lua entry in docs/MODULE-GUIDE.md exists in Wuber2.toc and on disk; stale: " .. table.concat(stale, ", "))
 end)

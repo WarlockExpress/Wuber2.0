@@ -1,17 +1,17 @@
--- Lab job 242: the Auto check's new screens (lab/WExpressLab/AutoSteps7.lua) and the saved-data check (PR-76).
--- Each check is shown two ways in the fake game: on the current WarlockExpress every step passes; on a WarlockExpress copy with the fix undone
+-- Lab job 242: the Auto check's new screens (lab/Wuber2Lab/AutoSteps7.lua) and the saved-data check (PR-76).
+-- Each check is shown two ways in the fake game: on the current Wuber2.0 every step passes; on a Wuber2.0 copy with the fix undone
 -- (the client's opts.rewrite changes the source it loads, tests/harness_draw.lua does the same) the step says look.
--- Skipped with one passing note when the Lab isn't there. WarlockExpress Lab is never shipped.
+-- Skipped with one passing note when the Lab isn't there. Wuber2.0 Lab is never shipped.
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoSteps7.lua") then
 	test("lab auto7: AutoSteps7.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local SCREENS = { "a_settings_asks", "a_driver_hits", "a_pill_hit", "a_rider_checks" }
 local STEPS = { "PR-79", "PR-78", "PR-50", "PR-62", "PR-97", "PR-45", "PR-116", "PR-115", "PR-48" }
@@ -42,7 +42,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 local function sentBy(w, name)
@@ -54,11 +54,11 @@ local function sentBy(w, name)
 	return n
 end
 
--- a WarlockExpress with one fix undone: the exact text must be in the file (a changed file fails the test loudly, not silently)
+-- a Wuber2.0 with one fix undone: the exact text must be in the file (a changed file fails the test loudly, not silently)
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WarlockExpress" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Wuber2" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n") -- a CRLF checkout must still find the text
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -69,7 +69,7 @@ local function undo(file, find, repl)
 end
 
 local function client(w, rewrite)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	return c
@@ -80,10 +80,10 @@ local function autoRun(words, rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, rewrite)
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	c.env.IsInGuild = function() return true end
-	-- the game's list of addons (the fake game has none): WarlockExpress and the Lab are loaded, a third is switched off
-	local ADDONS = { "WarlockExpress", "WExpressLab", "SomeOtherAddon" }
+	-- the game's list of addons (the fake game has none): Wuber2.0 and the Lab are loaded, a third is switched off
+	local ADDONS = { "Wuber2", "Wuber2Lab", "SomeOtherAddon" }
 	c.env.C_AddOns = { GetNumAddOns = function() return #ADDONS end, GetAddOnInfo = function(i) return ADDONS[i] end,
 		IsAddOnLoaded = function(n) return n ~= "SomeOtherAddon" end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -118,7 +118,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab auto7: on the current WarlockExpress every step of the new screens passes, nothing is sent and WExpressDB is put back", function()
+test("lab auto7: on the current Wuber2.0 every step of the new screens passes, nothing is sent and Wuber2DB is put back", function()
 	local last, c, w, was = autoRun(SCREENS)
 	eq(last.reason, nil, "the Auto check ended by itself")
 	eq(problems(last), "", "no check broke")
@@ -130,7 +130,7 @@ test("lab auto7: on the current WarlockExpress every step of the new screens pas
 		eq((last.steps or {})[step], "pass", step .. " passes: " .. rows(last, step))
 	end
 	eq(sentBy(w, "Anita Lift") - was.sent, 0, "messages, whispers, chat lines or invites sent")
-	eq(dbText(c), was.before, "WExpressDB after the Auto check")
+	eq(dbText(c), was.before, "Wuber2DB after the Auto check")
 	eq(#w.errors, 0, "Lua errors: " .. table.concat(w.errors, "; "))
 	clean(w)
 end)
@@ -143,8 +143,8 @@ local BREAKS = {
 	{ "a_settings_asks", "PR-78", "UI/BugText.lua", 'return "Me: " .. character() end', 'return "Me: unknown" end', "class and level" },
 	{ "a_settings_asks", "PR-78", "UI/BugText.lua", 'return "Settings that differ: " .. (#out > 0 and table.concat(out, " ") or "none")', 'return "Settings that differ: none"', "the changed setting" },
 	{ "a_settings_asks", "PR-50", "FX/Emblem.lua", "E.Sweep()\n\t\tsyncSettings()\n\t\tsay(a == \"on\"", "E.Sweep()\n\t\tsay(a == \"on\"", "OFF" },
-	{ "a_settings_asks", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top WarlockExpress frame" },
-	{ "a_driver_hits", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top WarlockExpress frame" },
+	{ "a_settings_asks", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Wuber2.0 frame" },
+	{ "a_driver_hits", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Wuber2.0 frame" },
 	{ "a_rider_checks", "PR-115", "UI/Moments.lua", "\tUI.SelectTab(\"Trips\")\n\treturn true", "\treturn true", "tab" },
 	{ "a_rider_checks", "PR-116", "UI/Rider/Trips.lua", 'if type(t) == "table" and not t.unpaid then', 'if type(t) == "table" then', "trips" },
 	{ "a_rider_checks", "PR-116", "Core/Stats.lua", "if trip.unpaid then return end", "", "rides" },
@@ -153,7 +153,7 @@ local BREAKS = {
 }
 for i, b in ipairs(BREAKS) do
 	local screenId, step, file, find, repl, words = b[1], b[2], b[3], b[4], b[5], b[6]
-	test(("lab auto7: %s says look on a WarlockExpress with the fix undone (%s, %d)"):format(step, file, i), function()
+	test(("lab auto7: %s says look on a Wuber2.0 with the fix undone (%s, %d)"):format(step, file, i), function()
 		local rewrite, hit = undo(file, find, repl)
 		local last, c, w = autoRun({ screenId }, rewrite)
 		ok(hit(), "the broken copy was made (" .. file .. " was loaded)")
@@ -168,7 +168,7 @@ end
 -- PR-76: saved data survived a restart
 ---------------------------------------------------------------------------
 
-local function labOf(c) return c.ns.WExpressLab end
+local function labOf(c) return c.ns.Wuber2Lab end
 
 test("lab auto7: PR-76 the sum is kept at logout and a plain reload says pass", function()
 	local w = newWorld()
@@ -190,10 +190,10 @@ test("lab auto7: PR-76 a changed key between logout and the next login says look
 	local r = client(w)
 	w:advance(5)
 	local saved = w:logout(r)
-	ok(saved.WExpressLab and saved.WExpressLab.savedSum, "a sum was kept at PLAYER_LOGOUT")
-	saved.WarlockExpress.timeValue = (tonumber(saved.WarlockExpress.timeValue) or 100000) + 1234
-	saved.WarlockExpress.labChangedKey = { deep = 1 }
-	local r2 = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	ok(saved.Wuber2Lab and saved.Wuber2Lab.savedSum, "a sum was kept at PLAYER_LOGOUT")
+	saved.Wuber2.timeValue = (tonumber(saved.Wuber2.timeValue) or 100000) + 1234
+	saved.Wuber2.labChangedKey = { deep = 1 }
+	local r2 = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, saved = saved })
 	settle(w)
 	w:advance(5)
@@ -234,21 +234,21 @@ test("lab auto7: PR-76 the result is in the last Auto check's steps and results,
 	clean(w2)
 end)
 
-test("lab auto7: PR-76 no kept sum, or another WarlockExpress version, is not judged", function()
+test("lab auto7: PR-76 no kept sum, or another Wuber2.0 version, is not judged", function()
 	local w = newWorld()
 	local r = client(w)
 	w:advance(2)
 	local L = labOf(r)
-	local st, why = L.SavedCompare(nil, r.env.WExpressDB, "2.4.2")
+	local st, why = L.SavedCompare(nil, r.env.Wuber2DB, "2.4.2")
 	eq(st, nil, "no sum: no verdict")
 	ok(why:find("no checksum", 1, true), why)
-	local sum = L.SavedSum(r.env.WExpressDB)
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.1" }, r.env.WExpressDB, "2.4.2")
+	local sum = L.SavedSum(r.env.Wuber2DB)
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.1" }, r.env.Wuber2DB, "2.4.2")
 	eq(st, nil, "another version: no verdict")
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.WExpressDB, "2.4.2")
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.Wuber2DB, "2.4.2")
 	eq(st, "pass", "the same data and version")
-	r.env.WExpressDB.zzz = 1
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.WExpressDB, "2.4.2")
+	r.env.Wuber2DB.zzz = 1
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.Wuber2DB, "2.4.2")
 	eq(st, "look", "one new key")
 	clean(w)
 end)

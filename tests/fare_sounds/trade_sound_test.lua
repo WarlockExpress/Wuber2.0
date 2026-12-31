@@ -62,12 +62,12 @@ local function setupArrivedRide(priceCopper, acceptUnder)
 	return w, d, r, cust, gold
 end
 
-test("trade sound: WarlockExpress's own, distinct from other W.SOUND entries; where the file will not play 39516, and 891 if that is refused", function()
+test("trade sound: Wuber2.0's own, distinct from other W.SOUND entries; where the file will not play 39516, and 891 if that is refused", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	local W = d.W
 	local SOUND = W.SOUND
-	ok(SOUND.trade:find("payment_ready.ogg", 1, true), "WarlockExpress's own sound (3.0.0)")
+	ok(SOUND.trade:find("payment_ready.ogg", 1, true), "Wuber2.0's own sound (3.0.0)")
 	eq(W.SOUND_ELSE.trade[1], 39516, "and the game's 39516 where the file will not play")
 	for k, v in pairs(SOUND) do
 		if k ~= "trade" then
@@ -110,8 +110,8 @@ end)
 test("trade sound: waits for quoted price even with acceptUnder on, plays once per trade, and plays again on a new trade", function()
 	local w, d, r, cust = setupArrivedRide(10000, true)
 	local DR = d.W.Drive
-	local btn = d.env.WExpressDriveButton
-	ok(btn and H.visible(btn), "WExpressDriveButton is visible")
+	local btn = d.env.Wuber2DriveButton
+	ok(btn and H.visible(btn), "Wuber2DriveButton is visible")
 	eq(DR.Due(cust), 10000, "customer owes 1g quoted price")
 	eq(tradeSoundCount(d), 0, "no trade sound before trade opens")
 
@@ -136,17 +136,17 @@ test("trade sound: waits for quoted price even with acceptUnder on, plays once p
 	eq(btn.title:GetText(), "Accept 1g from " .. d.W.Short(T.TESTCHAR), "button shows Accept 1g")
 	eq(tradeSoundCount(d), 1, "plays once when offered gold reaches quoted 1g")
 
-	-- Same trade: rider adds a tip (1g 10s), accepts trade, button refreshes and driver clicks real WExpressDriveButton -> still 1
+	-- Same trade: rider adds a tip (1g 10s), accepts trade, button refreshes and driver clicks real Wuber2DriveButton -> still 1
 	w:typeTradeMoney(r.player, 1, 10, 0)
 	w:tradeAccept(r.player)
 	w:advance(0.2)
 	DR.Button.Refresh()
 	eq(tradeSoundCount(d), 1, "never plays more than once in the same trade")
 
-	-- Click the real named secure button WExpressDriveButton through the topmost-frame click helper
-	d:clickOn(d.env.WExpressDriveButton)
+	-- Click the real named secure button Wuber2DriveButton through the topmost-frame click helper
+	d:clickOn(d.env.Wuber2DriveButton)
 	w:advance(2)
-	eq(tradeSoundCount(d), 1, "clicking WExpressDriveButton does not re-trigger trade sound")
+	eq(tradeSoundCount(d), 1, "clicking Wuber2DriveButton does not re-trigger trade sound")
 	eq(cust.state, "paid", "first trade completed and paid")
 
 	-- A new trade opens later (customer tips more; owed is now 0, so small floor 10s applies)
@@ -283,9 +283,9 @@ end)
 test("trade sound: waits while big button is hidden or in combat, and plays once shown out of combat", function()
 	local w, d, r = setupArrivedRide(10000, false)
 	local DR = d.W.Drive
-	local btn = d.env.WExpressDriveButton
+	local btn = d.env.Wuber2DriveButton
 
-	-- 1. Big button hidden on screen (Only in WarlockExpress, window closed): silent until shown
+	-- 1. Big button hidden on screen (Only in Wuber2.0, window closed): silent until shown
 	DR.Button.SetShown(false)
 	w:advance(0.2)
 	eq(btn:IsShown(), false, "button hidden while SetShown(false) and undocked")

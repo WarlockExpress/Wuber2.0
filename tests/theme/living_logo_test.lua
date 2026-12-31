@@ -1,7 +1,7 @@
--- Living themes: the real WarlockExpress crest is never tinted or swapped by a skin, the colourblind palette or an effect.
+-- Living themes: the real Wuber2.0 crest is never tinted or swapped by a skin, the colourblind palette or an effect.
 -- Covers the Quick Setup card and the 20 s showcase (the two places the skins draw the crest), in every skin,
 -- colourblind off and on, sampled through the whole showcase. The Media files themselves are checked by git:
--- the branch adds files only under WarlockExpress/Media/skins/.
+-- the branch adds files only under Wuber2/Media/skins/.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -23,7 +23,7 @@ for _, cb in ipairs({ false, true }) do
 	test("living logo: the crest stays untinted in every look (colourblind " .. (cb and "on" or "off") .. ")", function()
 		local w = T.newWorld()
 		local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, allowMissing = true,
-			saved = { WarlockExpress = { quickSetupDone = true, colorblind = cb } }, simple = true })
+			saved = { Wuber2 = { quickSetupDone = true, colorblind = cb } }, simple = true })
 		T.settle(w)
 		local W = c.W
 		local crest = W.Theme.MEDIA .. "crest"
@@ -31,12 +31,12 @@ for _, cb in ipairs({ false, true }) do
 			W.Theme.SetTheme(id)
 			eq(W.Theme.activeTheme, id, "look " .. id .. " applied")
 			ok(W.UI.QuickSetup.Open(), "Quick Setup opens in " .. id)
-			local qs = c.env.WExpressQuickSetupFrame
+			local qs = c.env.Wuber2QuickSetupFrame
 			ok(qs and qs.logo, "Quick Setup has the crest")
 			white(qs.logo, id .. " Quick Setup crest")
 			W.UI.QuickSetup.Close(false)
 			W.UI.ThemePicker.RunTest()
-			local tf = c.env.WExpressThemeTestFrame
+			local tf = c.env.Wuber2ThemeTestFrame
 			ok(tf and tf.logo, "showcase has the crest")
 			for _ = 1, 42 do -- the whole 20 s showcase, every half second
 				w:advance(0.5)

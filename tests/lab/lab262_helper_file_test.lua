@@ -1,6 +1,6 @@
--- Tests for 2.6.2 step 13a ("Helper file test", RELOADDATA) in lab/WExpressLab/GameFacts6.lua:
+-- Tests for 2.6.2 step 13a ("Helper file test", RELOADDATA) in lab/Wuber2Lab/GameFacts6.lua:
 --   1. Panel row "Helper file test" before "Show the answers" and RELOADDATA in G.IDS as "moment"
---   2. Missing WuberHelperData handled safely and stored in WExpressLabDB.facts["RELOADDATA"]
+--   2. Missing WuberHelperData handled safely and stored in Wuber2LabDB.facts["RELOADDATA"]
 --   3. Present WuberHelperData records v, made, and counts per realm type and faction (counts only; never player names)
 --   4. Updated WuberHelperData after reload records the new made and counts
 --   5. Secret or malformed WuberHelperData handled safely without errors; nothing sent
@@ -8,18 +8,18 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "WarlockExpress", "WExpressLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber2", "Wuber2Lab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -45,7 +45,7 @@ end
 
 test("lab 262 helper file: panel row before Show the answers and RELOADDATA in G.IDS", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local idx = panelRow(G, "Helper file test")
 	local showIdx = panelRow(G, "Show the answers")
 	ok(idx, "Helper file test button in G.PANEL")
@@ -61,7 +61,7 @@ end)
 
 test("lab 262 helper file: missing WuberHelperData stores present=false and sends nothing", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.HelperFilePress) == "function", "G.HelperFilePress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -82,7 +82,7 @@ end)
 
 test("lab 262 helper file: reads v, made, and counts only; detects changed made after reload", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
 	c.env.WuberHelperData = {
@@ -144,7 +144,7 @@ end)
 
 test("lab 262 helper file: secret and malformed WuberHelperData handled safely", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 
 	c.env.WuberHelperData = "not a table"
 	local r1 = G.HelperFilePress()

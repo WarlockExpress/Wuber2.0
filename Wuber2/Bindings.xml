@@ -1,0 +1,14 @@
+<Bindings>
+	<!-- Wuber2.0's place in the game's own Key Bindings list (Options, Key Bindings, "Wuber2").
+	     The game loads this file from the addon folder by itself: the TOC must not list it (a listed copy registers twice).
+	     category is the section of the list ("Wuber2"); a header there would only draw an empty line.
+	     The heading and the names are the globals BINDING_HEADER_WUBER2, BINDING_NAME_WUBER2_TOGGLE and
+	     BINDING_NAME_CLICK Wuber2DriveButton:LeftButton (UI/Commands.lua). No search words on the entries: they taint the game's Options search.
+	     "Open Wuber2.0" runs the /w2 handler (opens or closes the window; nothing secure).
+	     The big button is a CLICK binding on the secure Wuber2DriveButton, so the key is a real key press on it, as the
+	     Set row in Settings, Driving does with SetOverrideBindingClick (Drive/Button.lua). -->
+	<Binding name="WUBER2_TOGGLE" category="BINDING_HEADER_WUBER2">
+		if SlashCmdList and SlashCmdList["WUBER2"] then SlashCmdList["WUBER2"]("") end
+	</Binding>
+	<Binding name="CLICK Wuber2DriveButton:LeftButton" category="BINDING_HEADER_WUBER2"/>
+</Bindings>

@@ -26,7 +26,7 @@ local function losing(w)
 end
 
 -- Ana drives, her Crew page is open. o.group: who stands with her; o.crew: who is on her list from an evening before; o.classes;
--- o.wuber: Bob has WarlockExpress, and his window is heard in the group
+-- o.wuber: Bob has Wuber2.0, and his window is heard in the group
 local function world(o)
 	local w = T.newWorld()
 	losing(w)
@@ -87,7 +87,7 @@ end
 
 for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
 	for _, wuber in ipairs({ false, true }) do
-		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wuber and " (their WarlockExpress is heard)" or ""), function()
+		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wuber and " (their Wuber2.0 is heard)" or ""), function()
 			local w, ana, D = world({ group = { BOB, CAM }, wuber = wuber })
 			local k = ana.W.Key(BOB)
 			if wuber then
@@ -107,7 +107,7 @@ for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
 			isIn(ana, BOB)
 			w:advance(90)
 			isIn(ana, BOB)
-			ok(not ana:said(GONE), "nor does an ask that WarlockExpress sends by itself")
+			ok(not ana:said(GONE), "nor does an ask that Wuber2.0 sends by itself")
 			T.clean(w)
 		end)
 	end

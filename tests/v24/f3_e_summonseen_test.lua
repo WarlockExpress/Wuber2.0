@@ -1,8 +1,8 @@
--- WarlockExpress 2.4 fix round 3, group E, part 1: the game's own word on a group member's summon (C_IncomingSummon), shown on
--- the driver's console row for a rider WITHOUT WarlockExpress: has the summon window, summon accepted, summon declined.
+-- Wuber2.0 2.4 fix round 3, group E, part 1: the game's own word on a group member's summon (C_IncomingSummon), shown on
+-- the driver's console row for a rider WITHOUT Wuber2.0: has the summon window, summon accepted, summon declined.
 -- Sources (ideas only): the addon-learning notes FAKE-GAME-HINTS 40, LEARN-REPORT lesson 2 (SteaSummonForever 1.0.3
 -- summon.lua:467-473, 1008-1016). Nothing of this is proven in game (Lab check L1), so the rules are tested too:
--- a rider with WarlockExpress keeps today's row, an answer older than the latest cast is ignored, a secret or missing
+-- a rider with Wuber2.0 keeps today's row, an answer older than the latest cast is ignored, a secret or missing
 -- answer changes nothing. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -10,7 +10,7 @@ local ANITA = T.ANITA or "Anita Lift"
 local SPOT = "Undercity"
 local DECLINED, ACCEPTED, WINDOW = "declined: summon again?", "summon accepted", "has the summon window"
 
--- a Warlock driver with two helpers, and Dan (no WarlockExpress, answers his summon box by hand) in the group, far away
+-- a Warlock driver with two helpers, and Dan (no Wuber2.0, answers his summon box by hand) in the group, far away
 local function setup(opts)
 	opts = opts or {}
 	local w = T.newWorld({ incomingSummon = opts.api ~= false })
@@ -32,7 +32,7 @@ end
 
 -- the big button casts on Dan; both helpers click the portal; Dan has the summon box
 local function summon(w, lock, DR)
-	local b = lock.env.WExpressDriveButton
+	local b = lock.env.Wuber2DriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	lock:click(b)
 	w:advance(3)
@@ -46,7 +46,7 @@ end
 
 local function says(lock, c) return (lock.W.Driver.Describe(c)) end
 
-test("v24 f3 e summon seen: a rider without WarlockExpress who declines reads 'declined: summon again?'", function()
+test("v24 f3 e summon seen: a rider without Wuber2.0 who declines reads 'declined: summon again?'", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
 	eq(says(lock, c), WINDOW, "the box is up: today's words, the same fact")
@@ -63,7 +63,7 @@ test("v24 f3 e summon seen: a rider without WarlockExpress who declines reads 'd
 	T.clean(w)
 end)
 
-test("v24 f3 e summon seen: a rider without WarlockExpress who accepts reads 'summon accepted' until he lands", function()
+test("v24 f3 e summon seen: a rider without Wuber2.0 who accepts reads 'summon accepted' until he lands", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
 	ok(w:answerSummon("Dan Moss", true), "Dan accepts")
@@ -88,7 +88,7 @@ test("v24 f3 e summon seen: an answer older than the driver's latest cast on tha
 	w:advance(1)
 	eq(c.state, "joined", "summon this one next")
 	eq(says(lock, c), DECLINED, "still the fresh answer while nothing new was cast")
-	lock:click(lock.env.WExpressDriveButton)
+	lock:click(lock.env.Wuber2DriveButton)
 	w:advance(1)
 	eq(c.state, "summoning", "the second cast is on its way")
 	w:cancelRitual()
@@ -131,13 +131,13 @@ test("v24 f3 e summon seen: without the game's call nothing changes", function()
 	T.clean(w)
 end)
 
-test("v24 f3 e summon seen: a rider WITH WarlockExpress keeps today's row (one answer per rider)", function()
+test("v24 f3 e summon seen: a rider WITH Wuber2.0 keeps today's row (one answer per rider)", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
-	c.source, c.wuberRide = "wuber", "abcdef" -- booked through the app: WarlockExpress's own path is the truth for this rider
+	c.source, c.wuberRide = "wuber", "abcdef" -- booked through the app: Wuber2.0's own path is the truth for this rider
 	w:answerSummon("Dan Moss", false)
 	w:advance(2)
-	eq(says(lock, c), WINDOW, "the game's answer is not shown for a rider with WarlockExpress")
+	eq(says(lock, c), WINDOW, "the game's answer is not shown for a rider with Wuber2.0")
 	T.clean(w)
 end)
 
@@ -147,9 +147,9 @@ test("v24 f3 e summon seen: a joined rider with a summon box from anyone reads '
 	w:addBot("Wes Other", { spot = "Thunder Bluff", class = "WARLOCK", shards = 5 })
 	w:group({ ANITA, "Bob Helper", "Bo Second", "Dan Moss", "Wes Other" })
 	w:advance(2)
-	w:summon(w:player("Wes Other"), "Dan Moss") -- another Warlock's summon, no WarlockExpress anywhere in it
+	w:summon(w:player("Wes Other"), "Dan Moss") -- another Warlock's summon, no Wuber2.0 anywhere in it
 	w:advance(2)
-	eq(c.state, "joined", "WarlockExpress cast nothing")
+	eq(c.state, "joined", "Wuber2.0 cast nothing")
 	eq(says(lock, c), WINDOW, "the row says he has a summon window")
 	-- he declines it: nothing of ours was declined, so the row is today's again
 	w:answerSummon("Dan Moss", false)

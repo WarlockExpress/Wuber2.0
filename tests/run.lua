@@ -1,4 +1,4 @@
--- WarlockExpress tests. Run from the repo root:  lua5.1 tests/run.lua [filter] [flags]
+-- Wuber2.0 tests. Run from the repo root:  lua5.1 tests/run.lua [filter] [flags]
 --
 -- Flags (REFACTOR-MAP 4.5, the behaviour transcript):
 --   --compare-transcript  record tests/out/transcript.txt and FAIL on any difference from
@@ -84,7 +84,7 @@ do
 		local part = tostring(path):gsub("\\", "/")
 		local rel = part:sub(1, #dir + 1) == dir .. "/" and part:sub(#dir + 2):gsub("%.lua$", "")
 		-- a feature's test lives in its own folder; its part is "features/<Name>/<x>_test" (docs/FEATURES.md)
-		if part:find("/WarlockExpress/Features/[%w_]+/tests/") then rel = part:gsub("^.*/WarlockExpress/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
+		if part:find("/Wuber2/Features/[%w_]+/tests/") then rel = part:gsub("^.*/Wuber2/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
 		-- only the parts run.lua itself loads are stubbed; whatever a part, the harness or the old peer
 		-- (tests/round1) loads through loadfile is real
 		local from = debug.getinfo(2, "S")
@@ -121,7 +121,7 @@ local pendings = {}
 local Safe = dofile(dir .. "/lib/safety.lua")(dir)
 local test
 
--- A test whose behaviour SPEC3 (WarlockExpress 2.0) dropped: listed, not run, with the round4 test
+-- A test whose behaviour SPEC3 (Wuber2.0 2.0) dropped: listed, not run, with the round4 test
 -- that replaces it. (fn is kept so the old scenario can still be read.)
 local function pending(name, pointer, fn)
 	if filter and not name:lower():find(filter:lower(), 1, true) then skipped = skipped + 1 return end
@@ -276,8 +276,8 @@ end
 local ANITA, TESTCHAR, BOB = "Anita Lift", "Wuber TestCharacter", "Bob Stone"
 local ANA, BEA, CAL = "Ana Smith", "Bea Jones", "Cal Brown"
 
--- The rider UI (old UI.lua; UI/*.lua after the restructure): its files are in WarlockExpress's TOC
--- and exist (tests/lib/files.lua). WarlockExpress always ships it, so the test "HAVE_UI is true"
+-- The rider UI (old UI.lua; UI/*.lua after the restructure): its files are in Wuber2.0's TOC
+-- and exist (tests/lib/files.lua). Wuber2.0 always ships it, so the test "HAVE_UI is true"
 -- below FAILS the suite when it is missing or does not load: the tests that check
 -- `if HAVE_UI` must never skip silently (REFACTOR-MAP fact 3).
 local F = H.F
@@ -288,7 +288,7 @@ local function newWorld(opts) return H.NewWorld(opts) end
 
 local netOnly -- (below)
 
--- A Warlock driving with WarlockExpress's own driver mode (Driver.lua), at Ratchet.
+-- A Warlock driving with Wuber2.0's own driver mode (Driver.lua), at Ratchet.
 local function driver(w, name, opts)
 	opts = opts or {}
 	local c = w:addClient(name or ANITA, { spot = opts.spot or "Ratchet", class = "WARLOCK", channels = opts.channels,
@@ -315,8 +315,8 @@ end
 -- the network comes up (channel joins wait for the game's own channels)
 local function settle(w, s) w:advance(s or 15) end
 
--- A driver run by Net alone (WarlockExpress 1.x's driver mode): requests wait in W.incoming for
--- W.AcceptRequest. WarlockExpress 2.0's engine takes riders by itself (SPEC3 decision 2), so the tests
+-- A driver run by Net alone (Wuber2.0 1.x's driver mode): requests wait in W.incoming for
+-- W.AcceptRequest. Wuber2.0 2.0's engine takes riders by itself (SPEC3 decision 2), so the tests
 -- of Net's own request / accept / whisper protocol lock the engine off (client option
 -- lockEngine) and give Net a plain beacon, as Driver.lua 1.x did.
 netOnly = function(c)
@@ -354,14 +354,14 @@ local function goOnline(c, opts)
 end
 
 -- Nothing the game forbids happened, no Lua error was raised or swallowed.
-local SAVED = { WExpressDB = true, RitualRidesDB = true, GigaLocksTeam = true }
+local SAVED = { Wuber2DB = true, RitualRidesDB = true, GigaLocksTeam = true }
 local function clean(w, opts)
 	opts = opts or {}
 	if H.taint then for _, c in ipairs(w.clients) do H.taint.scan(c) end end -- the taint guard (tests/fakegame/taint-allow.lua)
 	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error
 	local errs = {}
 	for _, e in ipairs(w.errors) do
-		if not tostring(e):find("errorhandler: WarlockExpress: the game blocked ", 1, true) then errs[#errs + 1] = e end
+		if not tostring(e):find("errorhandler: Wuber2.0: the game blocked ", 1, true) then errs[#errs + 1] = e end
 	end
 	eq(#errs, 0, "Lua errors (" .. list(errs, "\n") .. ")")
 	if not opts.violations then eq(#w.violations, 0, "violations (" .. list(w.violations, "\n") .. ")") end
@@ -378,7 +378,7 @@ local function clean(w, opts)
 	end
 end
 
--- every message of a kind (WarlockExpress's) from a player
+-- every message of a kind (Wuber2.0's) from a player
 local function msgs(w, kind, from, chat) return w:messages(kind, from, chat) end
 
 local function fields(e)
@@ -392,7 +392,7 @@ end
 ---------------------------------------------------------------------------
 
 local function needUI(c)
-	ok(HAVE_UI, "WarlockExpress's UI files (UI.lua or UI/*.lua) are not in the TOC")
+	ok(HAVE_UI, "Wuber2.0's UI files (UI.lua or UI/*.lua) are not in the TOC")
 	ok(c.W.UI and type(c.W.UI.Show) == "function", "W.UI.Show is missing")
 end
 
@@ -417,8 +417,8 @@ end
 local function clickRequest(r)
 	if #r:findText("^Summon me") > 0 then return r:clickText("^Summon me", { pattern = true }) end
 	r.requestLabelWrong = true
-	local b = r.env.WExpressRequestButton
-	ok(b and H.visible(b), "no Request pill and no WExpressRequestButton (" .. list(r:visibleTexts()) .. ")")
+	local b = r.env.Wuber2RequestButton
+	ok(b and H.visible(b), "no Request pill and no Wuber2RequestButton (" .. list(r:visibleTexts()) .. ")")
 	return r:clickOn(b)
 end
 
@@ -445,7 +445,7 @@ local function openDrive(d)
 end
 
 -- GO ONLINE is the console's Open / Close pill; a click where it is drawn (the
--- secure WExpressGoButton lies over it while going online also posts the advert)
+-- secure Wuber2GoButton lies over it while going online also posts the advert)
 local function clickGo(d)
 	local ui = d.W.Driver and d.W.Driver.ui
 	local pill = ui and ui.console and ui.console.open
@@ -459,7 +459,7 @@ local function driverAccept(d)
 	d.world:advance(1)
 end
 
--- The driver takes the first (or i-th) request. WarlockExpress 2.0's engine takes riders by itself
+-- The driver takes the first (or i-th) request. Wuber2.0 2.0's engine takes riders by itself
 -- (SPEC3 decision 2: no Accept card); before it is active, Driver.Accept (1.x) or Net's own
 -- W.AcceptRequest plus an invite do it.
 local function take(d, i)
@@ -501,7 +501,7 @@ end
 -- (REFACTOR-MAP fact 3) the UI is expected: a missing or unloadable UI fails here instead of
 -- quietly skipping every `if HAVE_UI` check and letting clients load with files missing
 test("HAVE_UI is true: the UI's files are in the TOC, exist, and the UI loads (W.UI)", function()
-	ok(F.expected("UI"), "WarlockExpress's TOC lists no UI file (UI.lua or UI/*.lua)")
+	ok(F.expected("UI"), "Wuber2.0's TOC lists no UI file (UI.lua or UI/*.lua)")
 	ok(HAVE_UI, "a UI file the TOC lists does not exist: " .. list(F.sources("UI")))
 	local w = newWorld()
 	local r = rider(w)
@@ -518,7 +518,7 @@ end)
 -- every file in the TOC holds the code of exactly one old file (or is one the restructure
 -- added), so F.sources / F.read / F.has see all of it: a module file missing from
 -- tests/lib/files.lua would make the structural tests read less than they should
-test("tests/lib/files.lua accounts for every WarlockExpress TOC file", function()
+test("tests/lib/files.lua accounts for every Wuber2.0 TOC file", function()
 	local owner, added = {}, {}
 	for _, f in ipairs(F.ADDED) do added[f] = true end
 	local olds = {}
@@ -533,7 +533,7 @@ test("tests/lib/files.lua accounts for every WarlockExpress TOC file", function(
 		end
 	end
 	local stray = {}
-	for _, f in ipairs(H.tocFiles("WarlockExpress")) do
+	for _, f in ipairs(H.tocFiles("Wuber2")) do
 		if not owner[f] and not added[f] and not f:find("^Features/") then stray[#stray + 1] = f end -- (tools/features.lua knows its own)
 	end
 	eq(#stray, 0, "TOC files tests/lib/files.lua does not know: " .. list(stray))
@@ -542,7 +542,7 @@ test("tests/lib/files.lua accounts for every WarlockExpress TOC file", function(
 end)
 
 test("every TOC file exists and parses (Lua 5.1)", function()
-	for _, addon in ipairs({ "WarlockExpress", "RitualRides" }) do
+	for _, addon in ipairs({ "Wuber2", "RitualRides" }) do
 		local files, d = H.tocFiles(addon)
 		ok(files, "no TOC for " .. addon)
 		for _, file in ipairs(files) do
@@ -555,7 +555,7 @@ test("every TOC file exists and parses (Lua 5.1)", function()
 end)
 
 -- SPEC5 rrmentions (the author: "no mentions of it anywhere"): no string a player can see names the
--- old summoning addon, in any of WarlockExpress's files, nor the TOC. Code identifiers and saved-variable
+-- old summoning addon, in any of Wuber2.0's files, nor the TOC. Code identifiers and saved-variable
 -- names ("RitualRides", "RitualRidesDB") may stay, and comments are not shown to anyone.
 -- (Files are listed from the TOC in pure Lua: review #30 - the old check scanned
 -- nothing when the path was relative.)
@@ -616,8 +616,8 @@ local MAP = assert(loadfile(dir .. "/../tools/map.lua"))("--lib")
 test("tools/map.lua lists every TOC module in TOC order, each with its name, size and purpose", function()
 	local root = dir .. "/.."
 	local mods = MAP.modules(root)
-	-- the expected modules are the Lua files of WarlockExpress/WarlockExpress.toc (every one is a module); no count is typed in
-	local tocFiles = H.tocFiles("WarlockExpress")
+	-- the expected modules are the Lua files of Wuber2/Wuber2.toc (every one is a module); no count is typed in
+	local tocFiles = H.tocFiles("Wuber2")
 	local want = {}
 	for i, f in ipairs(tocFiles) do want[i] = (f:gsub("/", "."):gsub("%.lua$", "")) end
 	ok(#want > 0, "the TOC lists files")
@@ -696,7 +696,7 @@ test("tools/check.lua catches each kind of problem (synthetic files)", function(
 	ok(not fails:find("Load.lua", 1, true), "allow-listed load-time calls: " .. fails)
 end)
 
-test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in WarlockExpress and the lab addon; comments are fine", function()
+test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in Wuber2.0 and the lab addon; comments are fine", function()
 	local list = CHECK.readForbidden(dir .. "/..")
 	ok(type(list) == "table" and #list >= 3, "tools/forbidden.lua lists them")
 	local names = {}
@@ -730,7 +730,7 @@ test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in
 	ok(all:find("FAIL Str.lua:4 names CombatLogGetCurrentEventInfo", 1, true), "after an escaped quote and --: " .. all)
 	ok(all:find("FAIL Str.lua:5 names SendCharacterInvitation", 1, true), "after a long string holding --: " .. all)
 	-- the lab addon: its TOC's Lua files; a missing folder is skipped quietly
-	local lab = { ["L/WExpressLab.toc"] = "## Title: x\nProbes.lua\nClean.lua\n",
+	local lab = { ["L/Wuber2Lab.toc"] = "## Title: x\nProbes.lua\nClean.lua\n",
 		["L/Probes.lua"] = "local x = 1\nL.On(\"COMBAT_LOG_EVENT_UNFILTERED\", f)\n", ["L/Clean.lua"] = "-- CombatLogGetCurrentEventInfo\n" }
 	local fails, n = CHECK.checkLab("L", list, function(p) return lab[p] end)
 	eq(n, 2, "lab files scanned")
@@ -756,12 +756,12 @@ test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in
 	ok(report:find("lab: 3 files scanned", 1, true), report)
 end)
 
-test("WarlockExpress never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
-	local files = H.tocFiles("WarlockExpress")
+test("Wuber2.0 never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
+	local files = H.tocFiles("Wuber2")
 	ok(files and #files > 20, "the TOC's files")
 	local hits, scanned = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.WarlockExpress .. "/" .. file)
+		local t = readFile(H.ADDONS.Wuber2 .. "/" .. file)
 		ok(t, "read " .. file)
 		scanned = scanned + 1
 		for _, s in ipairs(luaStrings(t)) do
@@ -771,8 +771,8 @@ test("WarlockExpress never names the old summoning addon where a player could se
 		end
 	end
 	ok(scanned == #files, "every file scanned")
-	local toc = readFile(H.ADDONS.WarlockExpress .. "/WarlockExpress.toc") or ""
-	if toc:lower():find("ritual") then hits[#hits + 1] = "WarlockExpress.toc" end
+	local toc = readFile(H.ADDONS.Wuber2 .. "/Wuber2.toc") or ""
+	if toc:lower():find("ritual") then hits[#hits + 1] = "Wuber2.toc" end
 	-- the scanner works (a check that can't scan proves nothing)
 	local probe = luaStrings('local a = "Ritual Rides" -- "not this"\nlocal b = [[x]]')
 	ok(probe[1] == "Ritual Rides" and probe[2] == "x" and #probe == 2, "the string scanner")
@@ -781,11 +781,11 @@ end)
 
 -- review of round 12: a header's hook slot must still be set by the module it names
 test("module headers: every hook slot a header says another module sets is set there", function()
-	local files = H.tocFiles("WarlockExpress")
+	local files = H.tocFiles("Wuber2")
 	ok(files and #files > 20, "the TOC's files")
 	local bad, seen = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.WarlockExpress .. "/" .. file) or ""
+		local t = readFile(H.ADDONS.Wuber2 .. "/" .. file) or ""
 		local head = {}
 		for line in (t .. "\n"):gmatch("([^\n]*)\n") do
 			if not line:match("^%-%-") then break end
@@ -794,7 +794,7 @@ test("module headers: every hook slot a header says another module sets is set t
 		local internals = table.concat(head, " "):match("Internals:(.-)Uses:") or ""
 		for name, setter in internals:gmatch("([%w_]+)%s*%(%s*s?e?t?%s*b?y?%s*([A-Z]%a+%.[A-Z][%w]+)%)") do
 			seen = seen + 1
-			local src = readFile(H.ADDONS.WarlockExpress .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
+			local src = readFile(H.ADDONS.Wuber2 .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
 			if not src:find("%." .. name .. "%s*=") then bad[#bad + 1] = file .. ": " .. name .. " (" .. setter .. ")" end
 		end
 	end
@@ -802,18 +802,18 @@ test("module headers: every hook slot a header says another module sets is set t
 	eq(#bad, 0, "hook slots nothing sets: " .. list(bad))
 end)
 
--- WarlockExpress never mentions the separate network test addon, not even in a comment: every string and every comment is
+-- Wuber2.0 never mentions the separate network test addon, not even in a comment: every string and every comment is
 -- read word by word; a name in the code (a local called lab) is no mention (tests/lib/srctext.lua pieces)
-test("WarlockExpress never mentions the lab, not even in comments", function()
+test("Wuber2.0 never mentions the lab, not even in comments", function()
 	local SRC = dofile(dir .. "/lib/srctext.lua")
 	local function names(text) return SRC.hasWord(text, "lab") or SRC.hasWord(text, "wuberlab") end
 	-- the scanner works (a check that can't scan proves nothing): the comment and the string, not the code name
 	local seen = {}
-	for _, p in ipairs(SRC.pieces('local lab = labs -- see the Lab\nx = "WExpressLab"')) do if names(p.text) then seen[#seen + 1] = p.kind end end
+	for _, p in ipairs(SRC.pieces('local lab = labs -- see the Lab\nx = "Wuber2Lab"')) do if names(p.text) then seen[#seen + 1] = p.kind end end
 	eq(table.concat(seen, ","), "comment,string", "the scanner reads comments and strings, not names")
 	local hits = {}
-	for _, file in ipairs((H.tocFiles("WarlockExpress"))) do
-		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.WarlockExpress .. "/" .. file) or "")) do
+	for _, file in ipairs((H.tocFiles("Wuber2"))) do
+		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.Wuber2 .. "/" .. file) or "")) do
 			if names(p.text) then hits[#hits + 1] = file .. ":" .. p.line end
 		end
 	end
@@ -821,22 +821,22 @@ test("WarlockExpress never mentions the lab, not even in comments", function()
 end)
 
 test("every Media texture the Lua names exists as Media/<name>.tga, and the TOC icon", function()
-	ok(H.exists(H.ADDONS.WarlockExpress .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
+	ok(H.exists(H.ADDONS.Wuber2 .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
 	local missing = {}
-	for _, file in ipairs((H.tocFiles("WarlockExpress"))) do
-		local t = readFile(H.ADDONS.WarlockExpress .. "/" .. file) or ""
+	for _, file in ipairs((H.tocFiles("Wuber2"))) do
+		local t = readFile(H.ADDONS.Wuber2 .. "/" .. file) or ""
 		for name in t:gmatch("Media\\\\([%w_]+)\"") do
-			if not H.exists(H.ADDONS.WarlockExpress .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Wuber2 .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 		for name in t:gmatch("MEDIA%s*%.%.%s*\"([%w_]+)\"") do
-			if not H.exists(H.ADDONS.WarlockExpress .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Wuber2 .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 	end
 	eq(#missing, 0, "missing media: " .. list(missing))
 end)
 
 test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga, and every T.ATLAS entry is valid", function()
-	local tokens = readFile(H.ADDONS.WarlockExpress .. "/Theme/Tokens.lua") or ""
+	local tokens = readFile(H.ADDONS.Wuber2 .. "/Theme/Tokens.lua") or ""
 	local atlasBlock = tokens:match("T%.ATLAS%s*=%s*(%b{})")
 	ok(atlasBlock, "T.ATLAS table found in Theme/Tokens.lua")
 	local atlas = assert(loadstring("return " .. atlasBlock))()
@@ -847,21 +847,21 @@ test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga
 		end
 	end
 	eq(#badAtlas, 0, "invalid T.ATLAS coords: " .. list(badAtlas))
-	ok(H.exists(H.ADDONS.WarlockExpress .. "/Media/icons.tga"), "Media/icons.tga exists")
-	for _, file in ipairs((H.tocFiles("WarlockExpress"))) do
-		local t = readFile(H.ADDONS.WarlockExpress .. "/" .. file) or ""
+	ok(H.exists(H.ADDONS.Wuber2 .. "/Media/icons.tga"), "Media/icons.tga exists")
+	for _, file in ipairs((H.tocFiles("Wuber2"))) do
+		local t = readFile(H.ADDONS.Wuber2 .. "/" .. file) or ""
 		for name in t:gmatch('T%.Icon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.WarlockExpress .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Wuber2 .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Icon " .. name
 			end
 		end
 		for name in t:gmatch('T%.Tex%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.WarlockExpress .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Wuber2 .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Tex " .. name
 			end
 		end
 		for name in t:gmatch('T%.SetIcon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.WarlockExpress .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Wuber2 .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.SetIcon " .. name
 			end
 		end
@@ -871,7 +871,7 @@ end)
 
 test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", function()
 	local bad, n = {}, 0
-	for _, path in ipairs(H.listFiles(H.ADDONS.WarlockExpress .. "/Media", "tga")) do -- (no ls)
+	for _, path in ipairs(H.listFiles(H.ADDONS.Wuber2 .. "/Media", "tga")) do -- (no ls)
 		n = n + 1
 		local t = readFile(path)
 		local imgType, w, h, bpp = t:byte(3), t:byte(13) + t:byte(14) * 256, t:byte(15) + t:byte(16) * 256, t:byte(17)
@@ -884,32 +884,32 @@ test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", funct
 	eq(#bad, 0, "bad TGA: " .. list(bad))
 end)
 
-test("no stray globals: only WarlockExpress, WExpressDB, WExpressAPI, SLASH_WEXPRESS*, frames named WarlockExpress*", function()
+test("no stray globals: only Wuber2.0, Wuber2DB, Wuber2API, SLASH_WUBER2*, frames named Wuber2.0*", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
 	goOnline(d)
 	if HAVE_UI then r.W.UI.Toggle() w:advance(2) r.W.UI.Toggle() end
-	r:slash("/wx")
+	r:slash("/w2")
 	w:advance(2)
 	for _, c in ipairs({ d, r }) do
 		for k in pairs(c.env) do
-			local allowed = k == "_G" or k == "WarlockExpress" or k == "WExpressDB" or k == "WExpressAPI"
-				or k == "BINDING_HEADER_WEXPRESS" or k == "BINDING_NAME_WEXPRESS_TOGGLE" or k == "BINDING_NAME_CLICK WExpressDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: WarlockExpress/Bindings.xml
-				or (type(k) == "string" and (k:match("^SLASH_WEXPRESS%d+$") or (k:match("^WarlockExpress") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
+			local allowed = k == "_G" or k == "Wuber2" or k == "Wuber2DB" or k == "Wuber2API"
+				or k == "BINDING_HEADER_WUBER2" or k == "BINDING_NAME_WUBER2_TOGGLE" or k == "BINDING_NAME_CLICK Wuber2DriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber2/Bindings.xml
+				or (type(k) == "string" and (k:match("^SLASH_WUBER2%d+$") or (k:match("^Wuber2") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 				or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 			ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 		end
 		for k, at in pairs(c.globalWrites) do
-			ok(k == "WarlockExpress" or k == "WExpressDB" or k == "WExpressAPI" or k == "_G" or tostring(k):match("^SLASH_WEXPRESS%d+$") or k == "BINDING_HEADER_WEXPRESS" or k == "BINDING_NAME_WEXPRESS_TOGGLE" or k == "BINDING_NAME_CLICK WExpressDriveButton:LeftButton" or at == "harness",
+			ok(k == "Wuber2" or k == "Wuber2DB" or k == "Wuber2API" or k == "_G" or tostring(k):match("^SLASH_WUBER2%d+$") or k == "BINDING_HEADER_WUBER2" or k == "BINDING_NAME_WUBER2_TOGGLE" or k == "BINDING_NAME_CLICK Wuber2DriveButton:LeftButton" or at == "harness",
 				"global write " .. tostring(k) .. " at " .. tostring(at))
 		end
-		-- slash commands: /wx and /ride only (never /w)
+		-- slash commands: /w2 and /ride only (never /w)
 		local i = 1
-		while rawget(c.env, "SLASH_WEXPRESS" .. i) do
-			local cmd = rawget(c.env, "SLASH_WEXPRESS" .. i):lower()
-			ok(cmd == "/wx" or cmd == "/wexpress", "slash command " .. cmd)
+		while rawget(c.env, "SLASH_WUBER2" .. i) do
+			local cmd = rawget(c.env, "SLASH_WUBER2" .. i):lower()
+			ok(cmd == "/w2" or cmd == "/wuber2", "slash command " .. cmd)
 			i = i + 1
 		end
 	end
@@ -945,9 +945,9 @@ test("a driver goes online (Driver.lua) and a rider sees the driver", function()
 	eq(f[12], "H", "faction field") eq(f[13], r.W.VERSION, "version field (this build's W.VERSION)")
 	ok(f[13]:match("^%d+%.%d+%.%d+$") or f[13]:match("^%d+%.%d+%.%d+%-dev$"), "a.b.c or, for an internal build, a.b.c-dev")
 	-- the list API
-	local list_ = r.env.WExpressAPI.Drivers()
-	eq(#list_, 1, "WExpressAPI.Drivers")
-	eq(r.env.WExpressAPI.IsOnNetwork(), true)
+	local list_ = r.env.Wuber2API.Drivers()
+	eq(#list_, 1, "Wuber2API.Drivers")
+	eq(r.env.Wuber2API.IsOnNetwork(), true)
 	clean(w)
 end)
 
@@ -1024,7 +1024,7 @@ test("beacons: once a minute or so, not on movement alone, at most one per 5 s",
 	local before = #msgs(w, "D", ANITA, "CHANNEL")
 	for i = 1, 5 do
 		d.W.Char().price = 10000 + i * 100
-		d.env.WExpressAPI.Beacon()
+		d.env.Wuber2API.Beacon()
 		w:advance(0.2)
 	end
 	w:advance(6)
@@ -1038,7 +1038,7 @@ end)
 -- 3. Ritual Rides as the provider
 ---------------------------------------------------------------------------
 
--- SPEC3 3.3: with Ritual Rides 1.4.1 loaded, WarlockExpress 2.0's engine stays locked off and RR drives
+-- SPEC3 3.3: with Ritual Rides 1.4.1 loaded, Wuber2.0 2.0's engine stays locked off and RR drives
 -- through the provider API as before: no engine, no big button, no crew messages.
 local function assertLocked(c)
 	local W = c.W
@@ -1047,8 +1047,8 @@ local function assertLocked(c)
 	if type(DR.Lock) == "function" then eq(DR.Lock(), "rr", c.player.name .. " DR.Lock()") end
 	if type(DR.Active) == "function" then eq(DR.Active() and true or false, false, c.player.name .. " DR.Active() while RR 1.4.1 is loaded") end
 	eq(W.engine, nil, c.player.name .. ": W.engine set while RR 1.4.1 drives")
-	local b = rawget(c.env, "WExpressDriveButton")
-	ok(not (b and H.visible(b)), c.player.name .. ": WExpressDriveButton shown while locked")
+	local b = rawget(c.env, "Wuber2DriveButton")
+	ok(not (b and H.visible(b)), c.player.name .. ": Wuber2DriveButton shown while locked")
 	for _, e in ipairs(c.world.addonLog) do
 		ok(not (e.prefix == "WUBERT" and e.from == c.player.name), c.player.name .. " sent a WUBERT message while locked: " .. e.text)
 	end
@@ -1069,7 +1069,7 @@ local function rrTeam(w, opts)
 	return cs
 end
 
-local function rrNeeded() ok(HAVE_RR, "Ritual Rides 1.4.0 (RitualRides/WarlockExpress.lua) not found") end
+local function rrNeeded() ok(HAVE_RR, "Ritual Rides 1.4.0 (RitualRides/Wuber2.lua) not found") end
 
 ---------------------------------------------------------------------------
 -- 4. Requesting
@@ -1086,8 +1086,8 @@ local function checkSecure(c)
 		for _, p in ipairs(s.points) do
 			local rel = p.rel
 			while rel do
-				ok(rel == c.env.UIParent or S[rel].parent == nil or S[rel].isUIParent or not (S[rel].name == "WExpressFrame"),
-					"a secure button anchored to the WarlockExpress window")
+				ok(rel == c.env.UIParent or S[rel].parent == nil or S[rel].isUIParent or not (S[rel].name == "Wuber2Frame"),
+					"a secure button anchored to the Wuber2.0 window")
 				rel = nil
 			end
 		end
@@ -1137,10 +1137,10 @@ for _, mode in ipairs({ { "modern, key-down on", "modern", true }, { "modern, ke
 end
 
 -- () deleted, superseded by the 2.0 engine: "full ride (Driver.lua): accept, invite, summon, arrive, pay, rate"
---   covered by round4 "drive: WarlockExpress: a request is invited and accepted once; each step goes to the rider once, from one window"
+--   covered by round4 "drive: Wuber2.0: a request is invited and accepted once; each step goes to the rider once, from one window"
 
 -- () deleted, superseded by the 2.0 engine: "decline: the rider is told and can try another driver"
---   covered by round4 "drive: WarlockExpress: blocked is declined 'blocked'; closed and paused are declined 'closed'"
+--   covered by round4 "drive: Wuber2.0: blocked is declined 'blocked'; closed and paused are declined 'closed'"
 
 -- () deleted, superseded by the 2.0 engine: "driver's own mode: no answer in 30 s -> N busy"
 --   covered by round4 "scenario 9: an old (1.0) rider rides with a 2.0 crew; the away guard pauses an idle driver" (no ACCEPT_WINDOW with the engine)
@@ -1676,8 +1676,8 @@ test("map pins: OpenMap stitched (Azeroth), its callbacks and menu toggle", func
 	local x, y = pinAt(r, p[1])
 	ok(math.abs(x - u) < 0.01 and math.abs(y - v) < 0.01, ("stitched pin at %.3f, %.3f, expected %.3f, %.3f"):format(x, y, u, v))
 	ok(S[p[1]].level == nil or p[1]:GetFrameLevel() > 500, "above OpenMap's art (level " .. p[1]:GetFrameLevel() .. ")")
-	ok(r.openMap.toggles["WarlockExpress.drivers"], "menu toggle registered")
-	local tog = r.openMap.toggles["WarlockExpress.drivers"]
+	ok(r.openMap.toggles["Wuber2.drivers"], "menu toggle registered")
+	local tog = r.openMap.toggles["Wuber2.drivers"]
 	tog.set(false)
 	w:advance(0.5)
 	eq(#pins(r), 0, "toggled off from OpenMap's menu")
@@ -1719,7 +1719,7 @@ test("map pins: OpenMap without RegisterCallback (no CallbackHandler)", function
 	clean(w2)
 end)
 
-test("a pin click opens the WarlockExpress window on Confirm for that driver", function()
+test("a pin click opens the Wuber2.0 window on Confirm for that driver", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
@@ -1747,12 +1747,12 @@ test("the window: toggles, Escape closes it, scales for a small window", functio
 	needUI(r)
 	r.W.UI.Toggle()
 	w:advance(1)
-	local f = r.env.WExpressFrame
-	ok(f, "the window is named WExpressFrame")
+	local f = r.env.Wuber2Frame
+	ok(f, "the window is named Wuber2Frame")
 	ok(f:IsVisible(), "shown")
 	local found = false
-	for _, n in ipairs(r.env.UISpecialFrames) do if n == "WExpressFrame" then found = true end end
-	ok(found, "WExpressFrame in UISpecialFrames")
+	for _, n in ipairs(r.env.UISpecialFrames) do if n == "Wuber2Frame" then found = true end end
+	ok(found, "Wuber2Frame in UISpecialFrames")
 	ok(r:pressEscape(), "Escape closes it")
 	w:advance(1)
 	ok(not f:IsVisible(), "closed")
@@ -1863,7 +1863,7 @@ test("harness self-check: a secure button registered for down and up whispers tw
 	eq(pre, 2, "modern: PreClick twice")
 end)
 
-test("W.Driver.Toggle (minimap right-click, /wx drive) shows the Drive screen", function()
+test("W.Driver.Toggle (minimap right-click, /w2 drive) shows the Drive screen", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
@@ -1880,14 +1880,14 @@ test("minimap button: left click opens the window, right click the Drive screen"
 	local d = driver(w)
 	settle(w)
 	d.W.Char().wizard = true
-	local b = d.env.WExpressMinimapButton
-	ok(b and H.visible(b), "WExpressMinimapButton shown")
+	local b = d.env.Wuber2MinimapButton
+	ok(b and H.visible(b), "Wuber2MinimapButton shown")
 	d:click(b, "LeftButton")
 	w:advance(2.5)
-	ok(d.env.WExpressFrame:IsVisible(), "window open")
+	ok(d.env.Wuber2Frame:IsVisible(), "window open")
 	d:click(b, "LeftButton")
 	w:advance(1)
-	ok(not d.env.WExpressFrame:IsVisible(), "window closed")
+	ok(not d.env.Wuber2Frame:IsVisible(), "window closed")
 	d:click(b, "RightButton")
 	w:advance(2.5)
 	local pill = d.W.Driver.ui and d.W.Driver.ui.console and d.W.Driver.ui.console.open
@@ -1896,16 +1896,16 @@ test("minimap button: left click opens the window, right click the Drive screen"
 	clean(w)
 end)
 
-test("slash commands: /wx, /ride, drive, price, ping, map, minimap, status, help", function()
+test("slash commands: /w2, /ride, drive, price, ping, map, minimap, status, help", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	for _, line in ipairs({ "/wx", "/wx", "/wexpress", "/wexpress", "/wx drive", "/wx price 2g 50s", "/wx ping",
-		"/wx map", "/wx map", "/wx minimap", "/wx minimap", "/wx status", "/wx help", "/wx drive off" }) do
+	for _, line in ipairs({ "/w2", "/w2", "/wuber2", "/wuber2", "/w2 drive", "/w2 price 2g 50s", "/w2 ping",
+		"/w2 map", "/w2 map", "/w2 minimap", "/w2 minimap", "/w2 status", "/w2 help", "/w2 drive off" }) do
 		d:slash(line)
 		w:advance(1)
 	end
-	eq(d.W.Char().price, 25000, "/wx price 2g 50s")
+	eq(d.W.Char().price, 25000, "/w2 price 2g 50s")
 	clean(w)
 end)
 
@@ -1967,7 +1967,7 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	w:advance(1)
 	eq(r.W.drivers["cheap lock"], nil, "a 1c driver is not listed")
 	eq(r.W.drivers["free lock"], nil, "a free driver is not listed")
-	-- (3.0.0) no WarlockExpress sends less, so a lower fare in a listed driver's name is not theirs: it is never shown. The driver stays with the
+	-- (3.0.0) no Wuber2.0 sends less, so a lower fare in a listed driver's name is not theirs: it is never shown. The driver stays with the
 	-- fare they said themselves, for as long as a driver who says nothing more (Net.Beacons Mod.namesake)
 	w:inject("Fair Lock", "D~1~Ratchet~1413~627~370~5000~Fair~open~1~1~H~1.0.0", "CHANNEL")
 	w:advance(1)
@@ -2001,14 +2001,14 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	clean(w)
 end)
 
-test("minimum fare 1g: /wx price and the Drive price box refuse less", function()
+test("minimum fare 1g: /w2 price and the Drive price box refuse less", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	d:slash("/wx price 10s")
-	ok(d:said("lowest fare on WarlockExpress is 1g"), "told")
+	d:slash("/w2 price 10s")
+	ok(d:said("lowest fare on Wuber2.0 is 1g"), "told")
 	eq(d.W.Char().price, 10000, "price unchanged")
-	d:slash("/wx price 2g")
+	d:slash("/w2 price 2g")
 	eq(d.W.Char().price, 20000, "2g taken")
 	openDrive(d)
 	d:clickOn(d.W.Driver.ui.console.fare)
@@ -2028,7 +2028,7 @@ test("summon: accepting in combat is refused, an expired summon goes back to wai
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
-	r.W.db.autoAccept = false -- this test clicks WarlockExpress's Accept invite button
+	r.W.db.autoAccept = false -- this test clicks Wuber2.0's Accept invite button
 	goOnline(d)
 	r.W.RequestRide("anita lift")
 	w:advance(1)
@@ -2068,7 +2068,7 @@ test("lost S messages: the rider still follows the ride from the game's own even
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
-	r.W.db.autoAccept = false -- this test clicks WarlockExpress's Accept invite button
+	r.W.db.autoAccept = false -- this test clicks Wuber2.0's Accept invite button
 	goOnline(d)
 	w.drop = { S = 100 }
 	r.W.RequestRide("anita lift")
@@ -2104,7 +2104,7 @@ test("a trade from another of the driver's Warlocks still counts as paying", fun
 	local helper = driver(w, BOB)
 	local r = rider(w)
 	settle(w)
-	r.W.db.autoAccept = false -- this test clicks WarlockExpress's Accept invite button
+	r.W.db.autoAccept = false -- this test clicks Wuber2.0's Accept invite button
 	goOnline(d)
 	r.W.RequestRide("anita lift")
 	w:advance(1)
@@ -2159,7 +2159,7 @@ for _, size in ipairs({ { 1024, 520 }, { 1920, 1080, 1.5 }, { 1920, 1080, 0.6 } 
 		goOnline(d)
 		if size[3] then r.W.db.scale = size[3] end
 		openConfirm(r, "anita lift")
-		local scale = H.effScale(r.env.WExpressFrame)
+		local scale = H.effScale(r.env.Wuber2Frame)
 		ok(math.abs(scale - 1) > 0.05, "the window is scaled: " .. scale)
 		-- move the window, as a player would, then ask again
 		local hits = r:findText("^Summon me")
@@ -2179,7 +2179,7 @@ test("the Request overlay follows the window when it is dragged", function()
 	settle(w)
 	goOnline(d)
 	openConfirm(r, "anita lift")
-	local win = r.env.WExpressFrame
+	local win = r.env.Wuber2Frame
 	local before = H.rect(win).l
 	local bar
 	for _, f in ipairs(r.frames) do
@@ -2206,7 +2206,7 @@ end)
 --   covered by round4 "scenario 18: secret values on names, money, trade money, spell ids and senders: no errors"
 
 -- () deleted, superseded by the 2.0 engine: "two riders at once: the driver takes one, shows busy, the other is declined"
---   covered by round4 "drive: WarlockExpress: the chat line first, then the request: still one rider; a second rider waits and is told"
+--   covered by round4 "drive: Wuber2.0: the chat line first, then the request: still one rider; a second rider waits and is told"
 
 ---------------------------------------------------------------------------
 -- Round two (tests/round2.lua): the same helpers, handed over in one table
@@ -2230,7 +2230,7 @@ do
 		clean = clean, goOnline = goOnline, msgs = msgs, fields = fields, HAVE_UI = HAVE_UI, HAVE_RR = HAVE_RR })
 end
 
--- The WarlockExpress community transport, the founder's invites, and ending a ride after arriving
+-- The Wuber2.0 community transport, the founder's invites, and ending a ride after arriving
 -- (tests/community.lua)
 do
 	local chunk = assert(loadfile(dir .. "/community.lua"))
@@ -2240,7 +2240,7 @@ do
 end
 
 -- Discovery (tests/discovery.lua): adverts in chat, rulesets and seeds, announces, the
--- founders' directory, the "How WarlockExpress finds drivers" page, the OpenMap hint
+-- founders' directory, the "How Wuber2.0 finds drivers" page, the OpenMap hint
 do
 	local chunk = assert(loadfile(dir .. "/discovery.lua"))
 	chunk({ H = H, test = test, pending = pending, take = take, clickGo = clickGo, netOnly = netOnly, goOffline = goOffline, eq = eq, ok = ok, list = list, newWorld = newWorld, driver = driver, rider = rider,
@@ -2268,7 +2268,7 @@ end
 -- tests/v3_<part>/retired.txt (tests/lib/retired.lua, tools/v3/README.md). A new one needs none either: tests/v3_<part>/ is found.
 H.live = dofile(dir .. "/lib/retired.lua")(dir, H.listFiles)
 
--- Round four (tests/round4.lua): WarlockExpress 2.0, Ritual Rides moved into WarlockExpress (SPEC3.md)
+-- Round four (tests/round4.lua): Wuber2.0 2.0, Ritual Rides moved into Wuber2.0 (SPEC3.md)
 do
 	local chunk = assert(loadfile(dir .. "/round4.lua"))
 	chunk({
@@ -2287,7 +2287,7 @@ do
 	chunk({ H = H, test = test, pending = pending, eq = eq, ok = ok, newWorld = newWorld, clean = clean, ANITA = ANITA })
 end
 
--- Round five (SPEC4.md, WarlockExpress 2.1: any class runs it, raid summons, stations): one file per
+-- Round five (SPEC4.md, Wuber2.0 2.1: any class runs it, raid summons, stations): one file per
 -- agent (engine A, action B, UI C), each loaded with the same helpers as round four
 for _, part in ipairs(H.live({ "round5_engine", "round5_action", "round5_ui" })) do
 	local chunk = assert(loadfile(dir .. "/" .. part .. ".lua"))
@@ -2300,7 +2300,7 @@ for _, part in ipairs(H.live({ "round5_engine", "round5_action", "round5_ui" }))
 	})
 end
 
--- Round six (SPEC5.md, WarlockExpress 2.2: the an outside review fixes, flight-cost savings): one file per
+-- Round six (SPEC5.md, Wuber2.0 2.2: the an outside review fixes, flight-cost savings): one file per
 -- agent (engine A, action B, UI C), loaded with the same helpers as round five
 for _, part in ipairs(H.live({ "round6_engine", "round6_action", "round6_ui", "round6_review", "round6_flights" })) do
 	local chunk = assert(loadfile(dir .. "/" .. part .. ".lua"))
@@ -2415,8 +2415,8 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"ui/driver/glow_driver_chip_test", "drive/glow_driver_bell_test", "fx/glow_toast_realm_ask_test", -- 2.9.0 GLOW UP (part D): the console chip and its tooltip, the settings rows, the bell lines
 	"ui/rider/glow_rider_screens_test", "net/glow_rider_paid_test", "ui/rider/glow_no_pressure_test", -- 2.9.0 GLOW UP (part C): the rider's screens, RIDE_GLOW, the no-pressure guard
 	"net/unknown_not_zero_test", -- 2.7.3: a D or driver addon with no seats is not "Group full"
-	"net/channel_note_test", -- 2.8: the one line while WarlockExpress cannot get on its own channel (full list, kept off); never at a normal login
-	"net/second_look_274_test", -- 2.7.4 second look: a /reload of a player without General and Trade keeps WarlockExpress's channel
+	"net/channel_note_test", -- 2.8: the one line while Wuber2.0 cannot get on its own channel (full list, kept off); never at a normal login
+	"net/second_look_274_test", -- 2.7.4 second look: a /reload of a player without General and Trade keeps Wuber2.0's channel
 	"net/unreachable_driver_test", -- 2.7.2: drop unreachable cross-realm drivers + 1-per-30m reachability ping
 	"net/all_for_one_265_test", -- 2.6.5: ask one driver in turn and hear all; the version in every question; one name upward
 	"net/gemini_rings_265_test", -- 2.6.5: Gemini's review, items 2, 3, 6, 10a and 12, each proven first
@@ -2446,7 +2446,7 @@ for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig
 	"round9_d",
 	"round8_f",
 	"round8_review_adv",
-	"drive/missed_invites_296_test", "drive/new_ride_fare_296_test", -- 2.9.6: invites nobody answers; a new ride's fare after EXPRESS HOUR
+	"drive/missed_invites_296_test", "drive/new_ride_fare_296_test", -- 2.9.6: invites nobody answers; a new ride's fare after WUBER2.0 HOUR
 	"helper_nudge_test" })) do
 	local chunk = assert(loadfile(dir .. "/" .. part .. ".lua"))
 	chunk({ contract = contract,
@@ -2509,7 +2509,7 @@ for _, part in ipairs({ "tools/forbidden_test", "tools/taint_test", "tools/known
 	end
 end
 
--- WarlockExpress Lab (the developer-only test mode, never shipped): tests/lab.lua, if it is there
+-- Wuber2.0 Lab (the developer-only test mode, never shipped): tests/lab.lua, if it is there
 do
 	local chunk = loadfile(dir .. "/lab.lua")
 	if chunk then
@@ -2518,13 +2518,13 @@ do
 	end
 end
 
--- WarlockExpress Lab's Pioneer emblem check (developer only, never shipped): tests/lab_emblem.lua (BRIEF15 agent B)
+-- Wuber2.0 Lab's Pioneer emblem check (developer only, never shipped): tests/lab_emblem.lua (BRIEF15 agent B)
 do
 	local chunk = loadfile(dir .. "/lab_emblem.lua")
 	if chunk then chunk({ H = H, test = test, eq = eq, ok = ok, list = list, newWorld = newWorld, settle = settle, clean = clean, HAVE_UI = HAVE_UI }) end
 end
 
--- WarlockExpress Lab's photo tour and Snap (developer only, never shipped): tests/lab_photo.lua, if it is there
+-- Wuber2.0 Lab's photo tour and Snap (developer only, never shipped): tests/lab_photo.lua, if it is there
 do
 	local chunk = loadfile(dir .. "/lab_photo.lua")
 	if chunk then
@@ -2532,7 +2532,7 @@ do
 	end
 end
 
--- WarlockExpress Lab's passive play (developer only, never shipped): tests/lab_passive.lua, if it is there
+-- Wuber2.0 Lab's passive play (developer only, never shipped): tests/lab_passive.lua, if it is there
 do
 	local chunk = loadfile(dir .. "/lab_passive.lua")
 	if chunk then
@@ -2540,7 +2540,7 @@ do
 	end
 end
 
--- WarlockExpress Lab's Auto check passes "Back on every page" and "Click every safe local button": tests/lab_buttons.lua, if it is there
+-- Wuber2.0 Lab's Auto check passes "Back on every page" and "Click every safe local button": tests/lab_buttons.lua, if it is there
 do
 	local chunk = loadfile(dir .. "/lab_buttons.lua")
 	if chunk then
@@ -2590,7 +2590,7 @@ do
 			if path:match("_test%.lua$") then assert(loadfile(path))(T) end
 		end
 	end
-	-- and every test in a feature's own folder, WarlockExpress/Features/<Name>/tests/*_test.lua
+	-- and every test in a feature's own folder, Wuber2/Features/<Name>/tests/*_test.lua
 	for _, t in ipairs(assert(loadfile(dir .. "/../tools/features.lua"))("--lib").tests(dir .. "/..")) do
 		assert(loadfile(dir .. "/../" .. t.path))(T)
 	end
@@ -2695,7 +2695,7 @@ for _, kv in ipairs(sorted(H.used.api)) do
 	end
 end
 if os.getenv("WUBER_REPORT") or not (filter or ONLY or NAMES) then
-	print("\nWidget methods and APIs used that Ritual Rides 1.3.0, WExpressTest and SPEC's Client facts never used (unproven in game):")
+	print("\nWidget methods and APIs used that Ritual Rides 1.3.0, Wuber2Test and SPEC's Client facts never used (unproven in game):")
 	for _, l in ipairs(unproven) do print(l) end
 	print("\nWidget methods looked up that the harness lacks (nil in the fake):")
 	for _, kv in ipairs(sorted(H.unknown)) do print("  " .. kv[1] .. "  (" .. tostring(kv[2]) .. ")") end

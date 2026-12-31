@@ -1,5 +1,5 @@
 -- "Remove riders after the thanks" is "At once" for everybody who has not chosen otherwise (3.0.0): the driver's thank-you click takes the rider
--- out of the group too (WarlockExpress/Drive/Plan.lua, step 3). What was saved moves over once (WarlockExpress/Drive/Core.lua, d.removeV). A summon that can go
+-- out of the group too (Wuber2/Drive/Plan.lua, step 3). What was saved moves over once (Wuber2/Drive/Core.lua, d.removeV). A summon that can go
 -- now goes first, a shift never stays open for somebody who can't be removed (DR.LastRideOwed), and who is no finished rider stays.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -58,7 +58,7 @@ end)
 test("remove at once: in somebody's crew the captain's When full stays in use, and the member's own old default moves over", function()
 	for _, own in ipairs({ true, false }) do
 		local w = T.newWorld()
-		local d = w:addClient(ANA, { spot = S.SPOT, class = "WARLOCK", saved = { WarlockExpress = { drive = { opts = { kickAfter = true, kickNow = false } },
+		local d = w:addClient(ANA, { spot = S.SPOT, class = "WARLOCK", saved = { Wuber2 = { drive = { opts = { kickAfter = true, kickNow = false } },
 			chars = { [S.key(ANA)] = { captain = BOB, wizard = true, crew = {}, crewOwn = { price = 20000, kickAfter = own, kickNow = false } } } } } })
 		w:advance(3)
 		local DR = d.W.Drive

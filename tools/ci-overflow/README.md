@@ -1,6 +1,6 @@
 # CI overflow: the heavy checks on borrowed runners
 
-WExpressAddon's own runners run 40 jobs at once; the wuber-garage organisation's run 60. A run of a pull request into main
+Wuber2Addon's own runners run 40 jobs at once; the wuber-garage organisation's run 60. A run of a pull request into main
 or into a long branch (`tools/long-branches.txt`), or of a push to main, is split across both at the same time, whether or not either pool is busy: of its 33 heavy jobs, 13
 run at home (suite 7 of 18, layout 4 of 9, languages 2 of 5) and 20 in the repository wuber-garage/wuber-overflow (suite 11,
 layout 5, layout-extra, languages 3). Both pools fill together and one run finishes sooner. quick, quick-changed, route,
@@ -46,6 +46,6 @@ it was more than 2 minutes old as a run started, that run stays home. Optional: 
 
 ## The garage gives way
 
-The garage's scoring loop reads a small file written every minute by a watcher on the maintainer's PC: while WarlockExpress work is
+The garage's scoring loop reads a small file written every minute by a watcher on the maintainer's PC: while Wuber2.0 work is
 waiting or borrowing the organisation's runners, the garage starts no new scoring run (running ones finish) and looks again every minute. The
-watcher also cancels an overflow run whose WarlockExpress run already ended. Neither can change a check's result.
+watcher also cancels an overflow run whose Wuber2.0 run already ended. Neither can change a check's result.

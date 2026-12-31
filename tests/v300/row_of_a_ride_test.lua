@@ -16,12 +16,12 @@ local function crewSaved(me, names, captain)
 	return { chars = { [key(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } }
 end
 
--- Three Warlocks of one crew (Ana leads), open; the rider asks with their WarlockExpress and joins.
+-- Three Warlocks of one crew (Ana leads), open; the rider asks with their Wuber2.0 and joins.
 local function scene()
 	local w = H.NewWorld({})
 	local names, cs = { ANA, BEA, CAL }, {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -35,7 +35,7 @@ local function book_ride(s)
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	s.w:advance(9)
 	local c = s.DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the WarlockExpress ride")
+	ok(c and c.wuberRide, "Ana took the Wuber2.0 ride")
 	return c
 end
 
@@ -65,7 +65,7 @@ end)
 test("v300 row: a repeat rider's row starts clean; the second paid ride counts too (BRIEF17 C6)", function()
 	local s = scene()
 	local DR = s.DR
-	s.r.W.db.autoLeave = false -- WarlockExpress stays in the group after the ride
+	s.r.W.db.autoLeave = false -- Wuber2.0 stays in the group after the ride
 	local c = book_ride(s)
 	c.tries = 1 -- (d4 g) summoned once: a rider who walks up with no summon now leaves the list
 	s.w:move(TESTCHAR, SPOT)
@@ -92,9 +92,9 @@ test("v300 row: a repeat rider's row starts clean; the second paid ride counts t
 	for k in pairs(stale) do
 		if k ~= "payeeBlind" then eq(c[k], nil, "cleared: " .. k) end
 	end
-	eq(c.wuberRide, nil, "no WarlockExpress ride on a whispered ride")
-	eq(c.wuberBuyer, nil, "no WarlockExpress buyer")
-	eq(c.wuberPrice, nil, "no WarlockExpress price")
+	eq(c.wuberRide, nil, "no Wuber2.0 ride on a whispered ride")
+	eq(c.wuberBuyer, nil, "no Wuber2.0 buyer")
+	eq(c.wuberPrice, nil, "no Wuber2.0 price")
 	ok(c.payeeBlind ~= true or DR.PayeeBlind(c), "payeeBlind worked out again for this ride")
 	s.w:advance(3)
 	eq(c.state, "arrived", "still standing here: arrived")

@@ -64,11 +64,11 @@ test("r33 m AUD-33: control: Accept invite joins the group and the box goes", fu
 	T.clean(w)
 end)
 
-test("r33 m AUD-33: AcceptGroup fails: WarlockExpress hides the game's invite box anyway, so the rider cannot accept", function()
+test("r33 m AUD-33: AcceptGroup fails: Wuber2.0 hides the game's invite box anyway, so the rider cannot accept", function()
 	local w, r = setup(true)
 	ok(r.popups.PARTY_INVITE ~= nil, "setup: the game's invite box should be showing, ride " .. tostring(r.W.ride.state))
 	r:clickText("Accept invite")
 	w:advance(1)
 	ok(not r.W.InGroup(), "setup: AcceptGroup failed so not in group")
-	ok(r.popups.PARTY_INVITE ~= nil, "AcceptGroup failed and WarlockExpress said 'Click Accept on the invite window', but the game's invite window is gone (hidden by WarlockExpress): no way left to accept")
+	ok(r.popups.PARTY_INVITE ~= nil, "AcceptGroup failed and Wuber2.0 said 'Click Accept on the invite window', but the game's invite window is gone (hidden by Wuber2.0): no way left to accept")
 end)

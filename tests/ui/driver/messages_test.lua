@@ -40,7 +40,7 @@ test("ui.driver.messages r13 I6: every placeholder chip is sized to its word, fo
 				local text = lab:GetText()
 				local need = W.Theme.MeasureText(text, lab.wuberBase or 11, lab.wuberWeight)
 				if H.truncation(lab) then bad[#bad + 1] = text .. " is cut short" end
-				-- the game's own width for a WarlockExpress font can run past our measure (a font loads late): a
+				-- the game's own width for a Wuber2.0 font can run past our measure (a font loads late): a
 				-- chip's word is never held to a width that only just fits
 				local room = H.textRoom(lab)
 				if room and room < need * 1.08 then bad[#bad + 1] = ("%s: held to %d px, its word needs %d (no spare)"):format(text, room, need) end
@@ -104,7 +104,7 @@ test("ui.driver.messages 2.3.2 S5: the tip preview is never below the fare; Gree
 	T.clean(w)
 end)
 
--- (BRIEF20 B6, design round 4) a chip's tip never covers the "118 / 190" counter above the row; since WarlockExpress's own tip
+-- (BRIEF20 B6, design round 4) a chip's tip never covers the "118 / 190" counter above the row; since Wuber2.0's own tip
 -- card (design 4, I2) the chip asks for no side and the card's own order applies (beside the chip, never over it)
 test("ui.driver.messages BRIEF20 B6: a placeholder chip's tooltip never covers the counter or the chip", function()
 	local w = T.newWorld()
@@ -131,7 +131,7 @@ test("ui.driver.messages BRIEF20 B6: a placeholder chip's tooltip never covers t
 	for _, b in ipairs(e.chips) do if b.code == "{price}" then chip = b end end
 	ok(chip, "the {price} chip exists")
 	S[chip].scripts.OnEnter(chip)
-	local card = d.env.WExpressTip
+	local card = d.env.Wuber2Tip
 	ok(card and card:IsShown() and W.Theme.TipOwner() == chip, "its tip card shows")
 	eq(chip.wuberTip.anchor, nil, "the chip asks for no side")
 	local m = e.meter
@@ -253,7 +253,7 @@ local function openBlockedDriver(w, name, opts)
 		class = "WARLOCK",
 		money = 100000,
 		shards = 12,
-		saved = { WarlockExpress = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
+		saved = { Wuber2 = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
 		screenW = opts.screenW,
 		screenH = opts.screenH,
 		physW = opts.physW,

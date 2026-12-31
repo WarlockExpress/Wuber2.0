@@ -1,5 +1,5 @@
--- A driver addon that is still installed next to WarlockExpress (job 2743): the stand-in in tests/fixtures/addons/OldDriver
--- registers itself through WExpressAPI.SetDriver. These tests check what WarlockExpress does with such an addon: what riders see,
+-- A driver addon that is still installed next to Wuber2.0 (job 2743): the stand-in in tests/fixtures/addons/OldDriver
+-- registers itself through Wuber2API.SetDriver. These tests check what Wuber2.0 does with such an addon: what riders see,
 -- how its requests, declines, cancels and queue places travel, and which window beacons. (Loaded by tests/run.lua.)
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -28,16 +28,16 @@ local function senders(w, kind, since)
 	return s, n
 end
 
-test("old driver addon: it is the driver, WarlockExpress's own driving stays off, only the leader's window beacons", function()
+test("old driver addon: it is the driver, Wuber2.0's own driving stays off, only the leader's window beacons", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
 	T.settle(w)
 	for _, c in ipairs(cs) do
-		eq(c.W.Drive.Lock(), "rr", c.player.name .. " WarlockExpress's engine is locked while the old addon is loaded")
+		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Wuber2.0's engine is locked while the old addon is loaded")
 		eq(c.W.Provider(), "Ritual Rides", c.player.name .. " provider set")
-		eq(c.env.WExpressAPI.Driving(), "provider")
-		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "WarlockExpress's own driver mode stays off with a provider")
+		eq(c.env.Wuber2API.Driving(), "provider")
+		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Wuber2.0's own driver mode stays off with a provider")
 	end
 	w:advance(10)
 	local s, n = senders(w, "D")
@@ -64,7 +64,7 @@ test("old driver addon: a beacon that is nil (closed window) sends nothing and t
 	T.clean(w)
 end)
 
-test("old driver addon: a request reaches onRequest once, is accepted through WExpressAPI, and a WarlockExpress cancel reaches onCancel", function()
+test("old driver addon: a request reaches onRequest once, is accepted through Wuber2API, and a Wuber2.0 cancel reaches onCancel", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -74,7 +74,7 @@ test("old driver addon: a request reaches onRequest once, is accepted through WE
 	r.W.RequestRide("ana smith")
 	w:advance(3)
 	eq(SI.count(SI.customers), 1, "one customer in the old addon")
-	eq(#T.msgs(w, "A", T.ANA, "WHISPER"), 1, "accepted through WExpressAPI.Accept")
+	eq(#T.msgs(w, "A", T.ANA, "WHISPER"), 1, "accepted through Wuber2API.Accept")
 	r.W.CancelRide()
 	w:advance(3)
 	eq(SI.count(SI.customers), 0, "off the old addon's list")
@@ -113,7 +113,7 @@ test("old driver addon: a decline travels as N with its reason: closed, price, b
 	T.clean(w)
 end)
 
-test("old driver addon: a queued WarlockExpress rider is told their place (P through WExpressAPI.Queue)", function()
+test("old driver addon: a queued Wuber2.0 rider is told their place (P through Wuber2API.Queue)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r1 = T.rider(w)

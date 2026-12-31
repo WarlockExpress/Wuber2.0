@@ -1,5 +1,5 @@
 -- Decisions round, group J: Polestar ideas 2 and 11 (BUGS-NEXT PST-02, and the fake-game half of PST-01).
--- 1. WarlockExpress opens the world map in ONE function, W.Map.Open, through the game's safe opener C_Map.OpenWorldMap.
+-- 1. Wuber2.0 opens the world map in ONE function, W.Map.Open, through the game's safe opener C_Map.OpenWorldMap.
 -- 2. The fake game holds three taint rules (tests/lib/maptaint.lua): (a) no frame created under the world map,
 --    (b) no click script on a frame under it, both except the cases of today listed in
 --    tests/fixtures/map-taint-known.txt; (c) the map is opened only through the safe opener. tools/check.lua holds
@@ -9,9 +9,9 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local MT = H.mapTaint
 
--- code that runs as if it stood in a shipped WarlockExpress file (the rules judge only WarlockExpress's own code)
+-- code that runs as if it stood in a shipped Wuber2.0 file (the rules judge only Wuber2.0's own code)
 local function asWuber(c, code, file)
-	local chunk = assert(loadstring(code, "@" .. (file or (H.ADDONS.WarlockExpress .. "/UI/Map/Probe.lua"))))
+	local chunk = assert(loadstring(code, "@" .. (file or (H.ADDONS.Wuber2 .. "/UI/Map/Probe.lua"))))
 	setfenv(chunk, c.env)
 	return chunk
 end
@@ -73,7 +73,7 @@ test("dec j: the map is not opened in combat, and the safe opener is not even as
 	eq(r.W.Map.ShowDriver("bob stone"), false, "ShowDriver refuses")
 	eq(safe.calls, 0, "C_Map.OpenWorldMap was not called")
 	ok(not env.WorldMapFrame:IsShown(), "the map stays shut")
-	-- the fake game: the safe opener from WarlockExpress's code in combat is a violation (the game blocks it)
+	-- the fake game: the safe opener from Wuber2.0's code in combat is a violation (the game blocks it)
 	asWuber(r, "C_Map.OpenWorldMap()")()
 	local left = taints(w)
 	eq(#left, 1, "one violation")
@@ -97,7 +97,7 @@ test("dec j: a game without the safe opener still gets its map (the fallback), a
 	T.clean(w)
 end)
 
-test("dec j: rule c seen red: each Lua way of opening the map raises from WarlockExpress's code, and fails the test", function()
+test("dec j: rule c seen red: each Lua way of opening the map raises from Wuber2.0's code, and fails the test", function()
 	local ways = {
 		{ "ShowUIPanel(WorldMapFrame)", "ShowUIPanel(WorldMapFrame)" },
 		{ "OpenWorldMap()", "OpenWorldMap()" },
@@ -122,7 +122,7 @@ test("dec j: rule c seen red: each Lua way of opening the map raises from Warloc
 		ok(not inner.c.env.WorldMapFrame:IsShown(), way[1] .. ": the map did not open")
 		inner.w.violations = {}
 	end
-	-- not WarlockExpress's code: a test (the player pressing M) and the game's safe opener may
+	-- not Wuber2.0's code: a test (the player pressing M) and the game's safe opener may
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(1)
@@ -144,7 +144,7 @@ test("dec j: rule a seen red: a new frame created under the world map fails the 
 		local c = T.rider(w, T.TESTCHAR)
 		w:advance(1)
 		inner = { w = w, c = c }
-		asWuber(c, "WExpressProbeA = CreateFrame('Frame', nil, WorldMapFrame.ScrollContainer.Child)")()
+		asWuber(c, "Wuber2ProbeA = CreateFrame('Frame', nil, WorldMapFrame.ScrollContainer.Child)")()
 	end)
 	eq(passed, false, "the test fails")
 	ok(tostring(why):find("a frame created with a parent under the world map", 1, true), tostring(why))
@@ -155,10 +155,10 @@ test("dec j: rule a seen red: a new frame created under the world map fails the 
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(1)
-	asWuber(c, "local f = CreateFrame('Frame') f:SetParent(WorldMapFrame.ScrollContainer.Child) WExpressProbeB = f")()
-	eq(c.env.WExpressProbeB:GetParent(), c.env.WorldMapFrame.ScrollContainer.Child, "the frame is under the map all the same")
+	asWuber(c, "local f = CreateFrame('Frame') f:SetParent(WorldMapFrame.ScrollContainer.Child) Wuber2ProbeB = f")()
+	eq(c.env.Wuber2ProbeB:GetParent(), c.env.WorldMapFrame.ScrollContainer.Child, "the frame is under the map all the same")
 	asWuber(c, "CreateFrame('Frame', nil, UIParent)")()
-	c.env.CreateFrame("Frame", nil, c.env.WorldMapFrame) -- a test's own frame is not WarlockExpress's
+	c.env.CreateFrame("Frame", nil, c.env.WorldMapFrame) -- a test's own frame is not Wuber2.0's
 	asWuber(c, "CreateFrame('Frame', nil, WorldMapFrame)", H.root .. "/OtherAddon/Probe.lua")() -- nor another addon's
 	eq(#taints(w), 0, "no violation: " .. table.concat(taints(w), "; "))
 	-- the direct child of the map itself counts too
@@ -170,10 +170,10 @@ end)
 
 test("dec j: rule b seen red: a new click script on a frame under the world map fails the test; a hover script does not", function()
 	for _, code in ipairs({
-		"WExpressProbeB:SetScript('OnClick', function() end)",
-		"WExpressProbeB:SetScript('OnMouseDown', function() end)",
-		"WExpressProbeB:SetScript('OnMouseUp', function() end)",
-		"WExpressProbeB:HookScript('OnMouseUp', function() end)",
+		"Wuber2ProbeB:SetScript('OnClick', function() end)",
+		"Wuber2ProbeB:SetScript('OnMouseDown', function() end)",
+		"Wuber2ProbeB:SetScript('OnMouseUp', function() end)",
+		"Wuber2ProbeB:HookScript('OnMouseUp', function() end)",
 	}) do
 		local inner
 		local passed, why = T.runOne(function()
@@ -181,7 +181,7 @@ test("dec j: rule b seen red: a new click script on a frame under the world map 
 			local c = T.rider(w, T.TESTCHAR)
 			w:advance(1)
 			inner = { w = w, c = c }
-			asWuber(c, "local f = CreateFrame('Button') f:SetParent(WorldMapFrame.ScrollContainer.Child) WExpressProbeB = f")()
+			asWuber(c, "local f = CreateFrame('Button') f:SetParent(WorldMapFrame.ScrollContainer.Child) Wuber2ProbeB = f")()
 			asWuber(c, code)()
 		end)
 		eq(passed, false, code .. ": the test fails")
@@ -192,16 +192,16 @@ test("dec j: rule b seen red: a new click script on a frame under the world map 
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(1)
-	asWuber(c, "local f = CreateFrame('Button') f:SetParent(WorldMapFrame.ScrollContainer.Child) WExpressProbeB = f")()
-	asWuber(c, "WExpressProbeB:SetScript('OnEnter', function() end) WExpressProbeB:SetScript('OnClick', nil)")()
+	asWuber(c, "local f = CreateFrame('Button') f:SetParent(WorldMapFrame.ScrollContainer.Child) Wuber2ProbeB = f")()
+	asWuber(c, "Wuber2ProbeB:SetScript('OnEnter', function() end) Wuber2ProbeB:SetScript('OnClick', nil)")()
 	asWuber(c, "local f = CreateFrame('Button', nil, UIParent) f:SetScript('OnClick', function() end)")()
 	asWuber(c, "WorldMapFrame:HookScript('OnShow', function() end)")()
-	c.env.WExpressProbeB:SetScript("OnClick", function() end) -- a test's own script is not WarlockExpress's
+	c.env.Wuber2ProbeB:SetScript("OnClick", function() end) -- a test's own script is not Wuber2.0's
 	eq(#taints(w), 0, "no violation: " .. table.concat(taints(w), "; "))
 	T.clean(w)
 end)
 
-test("dec j: the known list is what WarlockExpress's map does today: no frame lines and 3 click lines, none stale, and a line off the list fails", function()
+test("dec j: the known list is what Wuber2.0's map does today: no frame lines and 3 click lines, none stale, and a line off the list fails", function()
 	local frames, clicks = 0, 0
 	for key in pairs(MT.known) do
 		if key:find("^frame | ") then frames = frames + 1 elseif key:find("^click | ") then clicks = clicks + 1
@@ -219,7 +219,7 @@ test("dec j: the known list is what WarlockExpress's map does today: no frame li
 		ok(MT.known[key], "seen and listed: " .. key)
 		if key:find("^frame | ") then seenFrames = seenFrames + 1 else seenClicks = seenClicks + 1 end
 	end
-	eq(seenFrames, 0, "no WarlockExpress map frame is made with a parent under the map")
+	eq(seenFrames, 0, "no Wuber2.0 map frame is made with a parent under the map")
 	ok(seenClicks >= 3, "and its click scripts (" .. seenClicks .. " lines)")
 	eq(#taints(w), 0, "nothing off the list: " .. table.concat(taints(w), "; "))
 	T.clean(w)
@@ -263,7 +263,7 @@ test("dec j: check.lua fails on a map opener anywhere but W.Map.Open", function(
 	-- the shipped map files pass check 9, and a copy with the old opener does not
 	local res = T.CHECK.check({ root = H.root, files = { "UI/Map/Map.lua", "UI/Map/Base.lua", "UI/Window.lua" }, globals = nil })
 	for _, f in ipairs(res.fails) do ok(not f:find("W.Map.Open", 1, true), f) end
-	local src = T.readFile(H.ADDONS.WarlockExpress .. "/UI/Map/Map.lua")
+	local src = T.readFile(H.ADDONS.Wuber2 .. "/UI/Map/Map.lua")
 	eq(scan("UI/Map/Map.lua", src), nil, "UI/Map/Map.lua as shipped")
 	local line, name = scan("UI/Map/Map.lua", src .. "\nlocal function old(map) pcall(ShowUIPanel, map) end\n")
 	ok(line, "the old opener added back fails")

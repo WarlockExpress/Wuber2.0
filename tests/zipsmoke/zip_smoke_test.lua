@@ -15,7 +15,7 @@ local function tempBase()
 end
 local unique = os.tmpname()
 os.remove(unique) -- only the name is wanted; on Windows tmpname makes a file in the drive root
-local root = tempBase() .. "/wx-zip-smoke-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
+local root = tempBase() .. "/w2-zip-smoke-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
 	.. ((unique:gsub("\\", "/"):match("([^/]*)$")):gsub("%W", ""))
 local function cleanup()
 	if package.config:sub(1, 1) == "\\" then os.execute('rmdir /s /q "' .. root:gsub("/", "\\") .. '" 2>nul')
@@ -47,14 +47,14 @@ local function fixture(over)
 	local d = root .. "/f" .. n
 	mkdir(root)
 	mkdir(d)
-	mkdir(d .. "/WarlockExpress")
-	mkdir(d .. "/WarlockExpress/Core")
+	mkdir(d .. "/Wuber2")
+	mkdir(d .. "/Wuber2/Core")
 	local files = {
-		["WarlockExpress/WarlockExpress.toc"] = "## Interface: 16001\n## Title: WarlockExpress\n## Version: 2.4.4\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n",
-		["WarlockExpress/Core/Base.lua"] = 'local _, W = ...\nW.VERSION = "2.4.4"\n',
-		["WarlockExpress/Core/More.lua"] = "local x = 1\n",
-		["WarlockExpress/Main.xml"] = "<Ui/>\n",
-		["WarlockExpress/Bindings.xml"] = "<Bindings/>\n",
+		["Wuber2/Wuber2.toc"] = "## Interface: 16001\n## Title: Wuber2\n## Version: 2.4.4\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n",
+		["Wuber2/Core/Base.lua"] = 'local _, W = ...\nW.VERSION = "2.4.4"\n',
+		["Wuber2/Core/More.lua"] = "local x = 1\n",
+		["Wuber2/Main.xml"] = "<Ui/>\n",
+		["Wuber2/Bindings.xml"] = "<Bindings/>\n",
 	}
 	for k, v in pairs(over) do files[k] = v end
 	for path, text in pairs(files) do
@@ -63,7 +63,7 @@ local function fixture(over)
 	return d
 end
 local function run(d, version, tocs)
-	return check(d, version, { tocs = tocs or { "WarlockExpress/WarlockExpress.toc" }, top = { d .. "/WarlockExpress" } })
+	return check(d, version, { tocs = tocs or { "Wuber2/Wuber2.toc" }, top = { d .. "/Wuber2" } })
 end
 
 -- guard: infra (a tool test; the tool is new)
@@ -74,25 +74,25 @@ end)
 
 -- guard: infra
 test("zip smoke: a TOC that says another version fails, and so does a Base.lua that does", function()
-	local a = run(fixture({ ["WarlockExpress/WarlockExpress.toc"] = "## Version: 2.4.3\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n" }), "2.4.4")
+	local a = run(fixture({ ["Wuber2/Wuber2.toc"] = "## Version: 2.4.3\nCore\\Base.lua\nCore\\More.lua\nMain.xml\n" }), "2.4.4")
 	eq(#a, 1)
 	ok(a[1]:find("## Version: 2.4.3", 1, true), a[1])
-	local b = run(fixture({ ["WarlockExpress/Core/Base.lua"] = 'W.VERSION = "2.4.4-dev"\n' }), "2.4.4")
+	local b = run(fixture({ ["Wuber2/Core/Base.lua"] = 'W.VERSION = "2.4.4-dev"\n' }), "2.4.4")
 	eq(#b, 1)
 	ok(b[1]:find("W.VERSION 2.4.4-dev", 1, true), b[1])
 end)
 
 -- guard: infra
 test("zip smoke: every TOC in the folder must carry the release version", function()
-	local d = fixture({ ["WarlockExpress/Other.toc"] = "## Version: 1.0.0\n" })
-	local p = run(d, "2.4.4", { "WarlockExpress/WarlockExpress.toc", "WarlockExpress/Other.toc" })
+	local d = fixture({ ["Wuber2/Other.toc"] = "## Version: 1.0.0\n" })
+	local p = run(d, "2.4.4", { "Wuber2/Wuber2.toc", "Wuber2/Other.toc" })
 	eq(#p, 1)
-	ok(p[1]:find("WarlockExpress/Other.toc", 1, true), p[1])
+	ok(p[1]:find("Wuber2/Other.toc", 1, true), p[1])
 end)
 
 -- guard: infra
 test("zip smoke: a file the TOC lists that is not in the zip fails", function()
-	local d = fixture({ ["WarlockExpress/WarlockExpress.toc"] = "## Version: 2.4.4\nCore\\Base.lua\nCore\\Gone.lua\n" })
+	local d = fixture({ ["Wuber2/Wuber2.toc"] = "## Version: 2.4.4\nCore\\Base.lua\nCore\\Gone.lua\n" })
 	local p = run(d, "2.4.4")
 	eq(#p, 1)
 	ok(p[1]:find("Core\\Gone.lua", 1, true), p[1])
@@ -100,47 +100,47 @@ end)
 
 -- guard: infra
 test("zip smoke: a Lua file that does not compile fails, naming the file", function()
-	local p = run(fixture({ ["WarlockExpress/Core/More.lua"] = "local x = = 1\n" }), "2.4.4")
+	local p = run(fixture({ ["Wuber2/Core/More.lua"] = "local x = = 1\n" }), "2.4.4")
 	eq(#p, 1)
-	ok(p[1]:find("WarlockExpress/Core/More.lua", 1, true), p[1])
+	ok(p[1]:find("Wuber2/Core/More.lua", 1, true), p[1])
 end)
 
 -- guard: infra
 test("zip smoke: Bindings.xml must ship and must not be listed in the TOC", function()
-	local noBind = run(fixture({ ["WarlockExpress/Bindings.xml"] = false }), "2.4.4")
+	local noBind = run(fixture({ ["Wuber2/Bindings.xml"] = false }), "2.4.4")
 	eq(#noBind, 1)
 	ok(noBind[1]:find("Bindings.xml is not in", 1, true), noBind[1])
-	local listed = run(fixture({ ["WarlockExpress/WarlockExpress.toc"] = "## Version: 2.4.4\nCore\\Base.lua\nBindings.xml\n" }), "2.4.4")
+	local listed = run(fixture({ ["Wuber2/Wuber2.toc"] = "## Version: 2.4.4\nCore\\Base.lua\nBindings.xml\n" }), "2.4.4")
 	eq(#listed, 1)
 	ok(listed[1]:find("loads it by itself", 1, true), listed[1])
 end)
 
 -- guard: infra
-test("zip smoke: a folder next to WarlockExpress/ in the unpacked zip fails", function()
+test("zip smoke: a folder next to Wuber2/ in the unpacked zip fails", function()
 	local d = fixture()
-	local p = check(d, "2.4.4", { tocs = { "WarlockExpress/WarlockExpress.toc" }, top = { d .. "/WarlockExpress", d .. "/tests" } })
+	local p = check(d, "2.4.4", { tocs = { "Wuber2/Wuber2.toc" }, top = { d .. "/Wuber2", d .. "/tests" } })
 	eq(#p, 1)
 	ok(p[1]:find("tests", 1, true), p[1])
 end)
 
 -- guard: infra
-test("zip smoke: no WarlockExpress.toc at all fails with one problem", function()
+test("zip smoke: no Wuber2.toc at all fails with one problem", function()
 	local d = root .. "/empty"
 	mkdir(root)
 	mkdir(d)
 	local p = check(d, "2.4.4", { tocs = {}, top = {} })
 	eq(#p, 1)
-	ok(p[1]:find("WarlockExpress.toc is not in", 1, true), p[1])
+	ok(p[1]:find("Wuber2.toc is not in", 1, true), p[1])
 end)
 
 -- guard: infra
-test("zip smoke: the repository's own WarlockExpress/ passes the file checks (what a built zip is made of)", function()
-	local fh = assert(io.open(T.dir .. "/../WarlockExpress/WarlockExpress.toc", "rb"))
+test("zip smoke: the repository's own Wuber2/ passes the file checks (what a built zip is made of)", function()
+	local fh = assert(io.open(T.dir .. "/../Wuber2/Wuber2.toc", "rb"))
 	local text = fh:read("*a")
 	fh:close()
 	local version = text:match("## Version:%s*(%S+)")
 	ok(version, "the TOC has a version")
-	local p = check(T.dir .. "/..", version, { tocs = { "WarlockExpress/WarlockExpress.toc" }, top = { T.dir .. "/../WarlockExpress" } })
+	local p = check(T.dir .. "/..", version, { tocs = { "Wuber2/Wuber2.toc" }, top = { T.dir .. "/../Wuber2" } })
 	eq(#p, 0, table.concat(p, "; "))
 end)
 
@@ -152,8 +152,8 @@ test("zip smoke live: the unpacked zip loads in the fake game, logs in, and says
 	if not smokeDir or smokeDir == "" then smokeDir = T.dir .. "/.." end
 	local version = os.getenv("WUBER_SMOKE_VERSION")
 	local w = T.newWorld()
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress" },
-		addonDirs = { WarlockExpress = smokeDir .. "/WarlockExpress" } })
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2" },
+		addonDirs = { Wuber2 = smokeDir .. "/Wuber2" } })
 	eq(#w.errors, 0, "no load errors: " .. T.list(w.errors, "\n"))
 	ok(c.W.loggedIn, "the unpacked addon logged in")
 	if version and version ~= "" then eq(c.W.VERSION, version, "W.VERSION of the unpacked zip") end

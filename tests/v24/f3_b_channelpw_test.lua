@@ -1,10 +1,10 @@
--- WarlockExpress 2.4 fix round 3, group B: a password on the hidden channel (LRN-04) and the channel slot (LRN section 9).
+-- Wuber2.0 2.4 fix round 3, group B: a password on the hidden channel (LRN-04) and the channel slot (LRN section 9).
 -- Source of the notice names: Lego_ChannelTransport.lua:1663-1668 (another addon; the idea only). Not proven in game.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local OLD = "10 chat channels"
-local NEW = "The WarlockExpress channel has a password; requests still work by whisper."
+local NEW = "The Wuber2.0 channel has a password; requests still work by whisper."
 
 local function capture(W)
 	local lines = {}
@@ -96,9 +96,9 @@ test("v24 f3b: no SetChannelPassword on this client leaves things alone and does
 	T.clean(w)
 end)
 
--- Channel slot (section 9): a swap exchanges two channels, so WarlockExpress only ever swaps its own channel with the channel
+-- Channel slot (section 9): a swap exchanges two channels, so Wuber2.0 only ever swaps its own channel with the channel
 -- right after it, of any kind, while a game channel sits after ours (tests/look260/channel_slot_test.lua). The fake
--- game's swap of two game channels, which WarlockExpress leaves alone:
+-- game's swap of two game channels, which Wuber2.0 leaves alone:
 test("v24 f3b: the fake game's channel swap exchanges two slots", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })

@@ -1,4 +1,4 @@
--- WarlockExpress 2.3.0 round eight, agent D (driver UI): the fuel gauge (5.4),
+-- Wuber2.0 2.3.0 round eight, agent D (driver UI): the fuel gauge (5.4),
 -- the cut UI (5.5), the demand line and sheet (5.3), the passphrase on queue rows (5.7), the PvP
 -- chip (5.6), and the driver pages' unfolded
 -- layouts (2.8). Loaded by run.lua with the round-six helpers. Test names start "r8 driver:".
@@ -124,7 +124,7 @@ test("r8 driver: fuel - the floating mini console has a small gauge (words, 12 h
 	local w, a, W, DR = console({ shards = 5 })
 	local D = W.Driver
 	DR.opts().lowShards = 3
-	DR.button = DR.button or a.env.WExpressDriveButton
+	DR.button = DR.button or a.env.Wuber2DriveButton
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
@@ -345,7 +345,7 @@ test("r8 driver: fold - the unfolded console: no rows left (round 13, I4); the f
 	local D, UI = W.Driver, W.UI
 	eq(UI.Fold.Page(), "console", "the console page")
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(a.env.WExpressFrame:GetWidth(), 720, "720 wide")
+	eq(a.env.Wuber2Frame:GetWidth(), 720, "720 wide")
 	ok(D.Wide("console"), "drawn wide")
 	local v = D.ui.console
 	-- (r18, the author 00:33) the riders are on the left under the buttons, once; the right has crew, takings, best hours
@@ -417,7 +417,7 @@ test("r8 driver e2e: a rider's bounty reaches the console: the line folded, Want
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "WarlockExpress pins a bounty for Gadgetzan")
+	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Wuber2.0 pins a bounty for Gadgetzan")
 	w:advance(2)
 	openConsole(d)
 	local D = d.W.Driver

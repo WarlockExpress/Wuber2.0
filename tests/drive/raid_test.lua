@@ -21,8 +21,8 @@ test("drive.raid: contract (registered, deps, header, public names)", function()
 	T.clean(w)
 end)
 
--- A raid at Blackrock: Dru (Druid, assist) runs raid summons, Cal (Warlock, WarlockExpress) summons; Ray
--- (a rider with WarlockExpress, not crew) and Raider Ra-Rd wait in Orgrimmar. Ray's window mirrors the queue.
+-- A raid at Blackrock: Dru (Druid, assist) runs raid summons, Cal (Warlock, Wuber2.0) summons; Ray
+-- (a rider with Wuber2.0, not crew) and Raider Ra-Rd wait in Orgrimmar. Ray's window mirrors the queue.
 local function raidWithRay()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })

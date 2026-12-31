@@ -1,4 +1,4 @@
--- 3.0.0: a WarlockExpress rider keeps hearing their place in line after the invite; and a second click right after the one that accepted a
+-- 3.0.0: a Wuber2.0 rider keeps hearing their place in line after the invite; and a second click right after the one that accepted a
 -- trade goes to the same trade's button, never to anything else. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -11,7 +11,7 @@ local DAN, EVE = "Dan Miller", "Eve Moss"
 local function trading()
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { WarlockExpress = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber2 = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 	w:addBot(DAN, { spot = "Orgrimmar", class = "ROGUE", money = 500000 })
@@ -24,7 +24,7 @@ local function trading()
 	DR.Do("ADD", DAN)
 	w:advance(1)
 	DR.Button.Refresh()
-	ana:clickOn(ana.env.WExpressDriveButton)
+	ana:clickOn(ana.env.Wuber2DriveButton)
 	w:advance(2)
 	w:clickPortal(BOB) w:clickPortal(CAM)
 	ana:fire("BAG_UPDATE_DELAYED")
@@ -37,7 +37,7 @@ local function trading()
 	local n = 0
 	ana.env.TradeFrameTradeButton:HookScript("OnClick", function() n = n + 1 end)
 	eq(DR.Plan().title, "Accept 1g from Dan", "setup")
-	return w, ana, DR, function() DR.Button.Refresh() ana:clickOn(ana.env.WExpressDriveButton) return n end
+	return w, ana, DR, function() DR.Button.Refresh() ana:clickOn(ana.env.Wuber2DriveButton) return n end
 end
 
 test("v300 trade: a second click right after the first goes to the same trade button; a third, or a late one, does not", function()
@@ -98,7 +98,7 @@ test("v300 place: riders who were invited hear their place in the order of the s
 	T.clean(w)
 end)
 
--- six riders ask Ana at once and her group holds five. versions: { [rider's number] = the WarlockExpress they have }
+-- six riders ask Ana at once and her group holds five. versions: { [rider's number] = the Wuber2.0 they have }
 local LINE = { "Bob Stone", "Cal Reed", "Bea Jones", DAN, EVE, "Fay Reed" }
 local function six(versions)
 	local w = T.newWorld()
@@ -150,9 +150,9 @@ test("v300 place: a full group: who waits outside counts those inside too, and n
 	T.clean(w)
 end)
 
-test("v300 place: a rider with an older WarlockExpress is told place and time in the queue as before", function()
+test("v300 place: a rider with an older Wuber2.0 is told place and time in the queue as before", function()
 	local w, _, rs = six({ [5] = "2.9.25" })
 	eq(rs[5].W.ride.position .. " " .. rs[5].W.ride.eta, "1 0", "the first of the queue")
-	eq(rs[6].W.ride.position .. " " .. rs[6].W.ride.eta, "2 300", "the newer WarlockExpress behind them: five summons first")
+	eq(rs[6].W.ride.position .. " " .. rs[6].W.ride.eta, "2 300", "the newer Wuber2.0 behind them: five summons first")
 	T.clean(w)
 end)

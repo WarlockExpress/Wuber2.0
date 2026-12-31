@@ -47,7 +47,7 @@ test("297 late: a join that shows only after the window closed is left within a 
 	T.clean(w)
 end)
 
-test("297 late: an account that cannot send addon messages joins no stop once WarlockExpress knows it", function()
+test("297 late: an account that cannot send addon messages joins no stop once Wuber2.0 knows it", function()
 	local w, r = world()
 	r.addonFails = true
 	w:advance(40)
@@ -60,7 +60,7 @@ test("297 late: an account that cannot send addon messages joins no stop once Wa
 	ok(r.W.net.cantSend, "setup: the game takes nothing from this account")
 	local joins = spread(r).status().stats.joins
 	w:advance(300)
-	eq(spread(r).status().stats.joins, joins, "no join once WarlockExpress knows it")
+	eq(spread(r).status().stats.joins, joins, "no join once Wuber2.0 knows it")
 	eq(mine(r), 0, "stops")
 	T.clean(w)
 end)

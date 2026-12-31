@@ -1,15 +1,15 @@
 -- Tests for 2.6.4 step 00b: Lab pretend confirmed summons count (/lab pioneer <n> | stop, Tools button).
--- Checks: on, off, and gone after a reload, both ways; WExpressDB untouched; logout marker skips pretend data.
+-- Checks: on, off, and gone after a reload, both ways; Wuber2DB untouched; logout marker skips pretend data.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") then
-	test("lab pretend count: WExpressLab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") then
+	test("lab pretend count: Wuber2Lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function makeClient(saved)
 	local w = newWorld({})
@@ -19,12 +19,12 @@ local function makeClient(saved)
 		level = 60,
 		money = 100000,
 		faction = "Horde",
-		addons = { "WarlockExpress", "WExpressLab" },
+		addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI,
 		saved = saved,
 	})
 	settle(w)
-	return w, c, c.ns.WExpressLab
+	return w, c, c.ns.Wuber2Lab
 end
 
 local function findToolButton(panel, startsWith)
@@ -43,7 +43,7 @@ local function findToolButton(panel, startsWith)
 	return nil
 end
 
-test("lab pretend count: /lab pioneer <n> and stop work without touching WExpressDB and vanish on reload", function()
+test("lab pretend count: /lab pioneer <n> and stop work without touching Wuber2DB and vanish on reload", function()
 	local w, c, L = makeClient()
 	local W = c.W
 	local DR = W.Drive
@@ -58,7 +58,7 @@ test("lab pretend count: /lab pioneer <n> and stop work without touching WExpres
 		end
 	end
 
-	c.env.SlashCmdList.WEXPRESSLAB("pioneer 417")
+	c.env.SlashCmdList.WUBER2LAB("pioneer 417")
 	local info = DR.RankInfo()
 	eq(info.n, 417, "RankInfo reports 417")
 	local rung, title, nextAt = W.RankOf(417)
@@ -66,30 +66,30 @@ test("lab pretend count: /lab pioneer <n> and stop work without touching WExpres
 	eq(info.title, title, "title matches W.RankOf(417)")
 	eq(info.nextAt, nextAt, "nextAt matches W.RankOf(417)")
 	eq(info.toNext, nextAt - 417, "toNext matches 417")
-	eq(DR.RankCount(), 0, "RankCount in WExpressDB is still 0")
-	eq(W.Char().rank, nil, "WExpressDB char rank untouched")
+	eq(DR.RankCount(), 0, "RankCount in Wuber2DB is still 0")
+	eq(W.Char().rank, nil, "Wuber2DB char rank untouched")
 
 	local said = table.concat(chat, "\n")
 	ok(said:find("pretend confirmed summons 417", 1, true), "chat announces 417: " .. said)
 	ok(said:find("this window only", 1, true), "chat says this window only: " .. said)
 
-	c.env.SlashCmdList.WEXPRESSLAB("pioneer 420")
+	c.env.SlashCmdList.WUBER2LAB("pioneer 420")
 	eq(DR.RankInfo().n, 420, "RankInfo updates to 420")
 
 	-- Logout marker must not save pretend data while active
 	local mark = L.RestartMark()
 	ok(mark, "logout marker created")
-	eq(mark.wuber, nil, "logout marker skips WExpressDB fingerprint while pretend count is active")
+	eq(mark.wuber, nil, "logout marker skips Wuber2DB fingerprint while pretend count is active")
 
 	-- Stop restores real count
-	c.env.SlashCmdList.WEXPRESSLAB("pioneer stop")
+	c.env.SlashCmdList.WUBER2LAB("pioneer stop")
 	eq(DR.RankInfo().n, 0, "stop restores real count 0")
 	eq(L.pretendCount, nil, "pretendCount cleared on stop")
 
 	-- Turn back on and simulate /reload: must be gone after reload
-	c.env.SlashCmdList.WEXPRESSLAB("pioneer 419")
+	c.env.SlashCmdList.WUBER2LAB("pioneer 419")
 	eq(DR.RankInfo().n, 419, "RankInfo reports 419 before reload")
-	local saved = { WExpressDB = c.env.WExpressDB, WExpressLabDB = c.env.WExpressLabDB }
+	local saved = { Wuber2DB = c.env.Wuber2DB, Wuber2LabDB = c.env.Wuber2LabDB }
 	clean(w)
 
 	local w2, c2, L2 = makeClient(saved)
@@ -101,7 +101,7 @@ end)
 test("lab pretend count: Tools button toggles on, off, and is gone after reload", function()
 	local w, c, L = makeClient()
 	local DR = c.W.Drive
-	c.env.SlashCmdList.WEXPRESSLAB("show")
+	c.env.SlashCmdList.WUBER2LAB("show")
 	w:advance(0.1)
 
 	local toolsTab = findToolButton(L.panel and L.panel.frame, "Tools")
@@ -119,7 +119,7 @@ test("lab pretend count: Tools button toggles on, off, and is gone after reload"
 	w:advance(0.1)
 
 	eq(DR.RankInfo().n, 417, "Tools button sets pretend count to 417")
-	eq(c.W.Char().rank, nil, "WExpressDB untouched by Tools button")
+	eq(c.W.Char().rank, nil, "Wuber2DB untouched by Tools button")
 	local label = btn.label and btn.label:GetText() or ""
 	ok(label:find("417", 1, true), "button label shows 417 when active: " .. tostring(label))
 
@@ -132,7 +132,7 @@ test("lab pretend count: Tools button toggles on, off, and is gone after reload"
 	c:clickOn(btn)
 	w:advance(0.1)
 	eq(DR.RankInfo().n, 417, "button turns it back on before reload")
-	local saved = { WExpressDB = c.env.WExpressDB, WExpressLabDB = c.env.WExpressLabDB }
+	local saved = { Wuber2DB = c.env.Wuber2DB, Wuber2LabDB = c.env.Wuber2LabDB }
 	clean(w)
 
 	local w2, c2, L2 = makeClient(saved)

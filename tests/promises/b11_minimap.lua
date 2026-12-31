@@ -1,15 +1,15 @@
--- Bug hunt wave 4 promises for UI.Minimap (WarlockExpress/UI/Minimap.lua).
+-- Bug hunt wave 4 promises for UI.Minimap (Wuber2/UI/Minimap.lua).
 -- Prefix: b11minimap.
 return function(Hunt)
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
 	local function onScreen(ctx) return table.concat(ctx:texts(), " | ") end
-	local function mm(ctx) return ctx.me.env.WExpressMinimapButton end
+	local function mm(ctx) return ctx.me.env.Wuber2MinimapButton end
 
 	Hunt.promise{
 		id = "b11minimap.button_exists_and_visible_by_default",
 		area = "Minimap",
-		text = "WExpressMinimapButton is created at login and visible unless minimapHidden is set.",
-		source = "WarlockExpress/UI/Minimap.lua:104-193",
+		text = "Wuber2MinimapButton is created at login and visible unless minimapHidden is set.",
+		source = "Wuber2/UI/Minimap.lua:104-193",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -17,7 +17,7 @@ return function(Hunt)
 			if ctx.W.db.minimapHidden then ctx:na("minimapHidden=on") end
 			local b = mm(ctx)
 			if not (b and b:IsShown()) then
-				ctx:fail("WExpressMinimapButton is not shown after login.", onScreen(ctx))
+				ctx:fail("Wuber2MinimapButton is not shown after login.", onScreen(ctx))
 			end
 		end,
 	}
@@ -25,8 +25,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.left_click_toggles_main_window",
 		area = "Minimap",
-		text = "Left-clicking WExpressMinimapButton opens WarlockExpress when closed and closes it when open.",
-		source = "WarlockExpress/UI/Minimap.lua:129-144",
+		text = "Left-clicking Wuber2MinimapButton opens Wuber2.0 when closed and closes it when open.",
+		source = "Wuber2/UI/Minimap.lua:129-144",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -40,13 +40,13 @@ return function(Hunt)
 			ctx.me:clickOn(b, "LeftButton")
 			ctx:advance(0.3)
 			if not (ctx.W.UI.IsShown and ctx.W.UI.IsShown()) then
-				ctx:fail("Left-clicking minimap button did not open WarlockExpress.", onScreen(ctx))
+				ctx:fail("Left-clicking minimap button did not open Wuber2.0.", onScreen(ctx))
 			end
 			if ctx.me:frameAt(b:GetCenter()) ~= b then ctx:na("minimap button covered after open") end
 			ctx.me:clickOn(b, "LeftButton")
 			ctx:advance(0.3)
 			if ctx.W.UI.IsShown and ctx.W.UI.IsShown() then
-				ctx:fail("Second left-click on minimap button did not close WarlockExpress.", onScreen(ctx))
+				ctx:fail("Second left-click on minimap button did not close Wuber2.0.", onScreen(ctx))
 			end
 		end,
 	}
@@ -54,8 +54,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.right_click_opens_drive_or_toasts",
 		area = "Minimap",
-		text = "Right-clicking WExpressMinimapButton opens the Drive tab for a Warlock or toasts when driving is unavailable.",
-		source = "WarlockExpress/UI/Minimap.lua:130-141",
+		text = "Right-clicking Wuber2MinimapButton opens the Drive tab for a Warlock or toasts when driving is unavailable.",
+		source = "Wuber2/UI/Minimap.lua:130-141",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -78,7 +78,7 @@ return function(Hunt)
 		id = "b11minimap.may_pause_false_for_helper_true_for_lead",
 		area = "Minimap",
 		text = "UI.MayPause returns false for a crew helper and true otherwise.",
-		source = "WarlockExpress/UI/Minimap.lua:97-102",
+		source = "Wuber2/UI/Minimap.lua:97-102",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -99,7 +99,7 @@ return function(Hunt)
 		id = "b11minimap.flash_minimap_toggles_badge_and_pulse",
 		area = "Minimap",
 		text = "UI.FlashMinimap(true) starts the minimap pulse and UI.FlashMinimap(false) stops it.",
-		source = "WarlockExpress/UI/Minimap.lua:197-210",
+		source = "Wuber2/UI/Minimap.lua:197-210",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -121,7 +121,7 @@ return function(Hunt)
 		id = "b11minimap.minimap_hidden_setting_hides_button",
 		area = "Minimap",
 		text = "RefreshMinimap shows the minimap badge when an open driver exists and hides it when none do.",
-		source = "WarlockExpress/UI/Minimap.lua:226-235",
+		source = "Wuber2/UI/Minimap.lua:226-235",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -144,15 +144,15 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.dodges_drive_button_out_of_combat",
 		area = "Minimap",
-		text = "Out of combat, WExpressMinimapButton moves clear when WExpressDriveButton overlaps its base angle.",
-		source = "WarlockExpress/UI/Minimap.lua:42-94",
+		text = "Out of combat, Wuber2MinimapButton moves clear when Wuber2DriveButton overlaps its base angle.",
+		source = "Wuber2/UI/Minimap.lua:42-94",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local b = mm(ctx)
-			local db = ctx.me.env.WExpressDriveButton
+			local db = ctx.me.env.Wuber2DriveButton
 			if not (b and b:IsShown() and db and db:IsShown()) then ctx:na("missing visible minimap or drive button") end
 			local baseDeg = ctx.W.db.minimapAngle or 215
 			local r = ((ctx.me.env.Minimap:GetWidth() or 140) / 2) + 10
@@ -163,7 +163,7 @@ return function(Hunt)
 			local bl, br, bb, bt = b:GetLeft(), b:GetRight(), b:GetBottom(), b:GetTop()
 			local dl, dr, dbB, dt = db:GetLeft(), db:GetRight(), db:GetBottom(), db:GetTop()
 			if bl and dl and bl < dr and br > dl and bb < dt and bt > dbB then
-				ctx:fail("WExpressMinimapButton still overlaps WExpressDriveButton after RefreshMinimap.", "")
+				ctx:fail("Wuber2MinimapButton still overlaps Wuber2DriveButton after RefreshMinimap.", "")
 			end
 		end,
 	}
@@ -171,15 +171,15 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.stays_put_in_combat_and_repositions_after",
 		area = "Minimap",
-		text = "In combat WExpressMinimapButton does not move, and repositions on PLAYER_REGEN_ENABLED.",
-		source = "WarlockExpress/UI/Minimap.lua:43,87,240-256",
+		text = "In combat Wuber2MinimapButton does not move, and repositions on PLAYER_REGEN_ENABLED.",
+		source = "Wuber2/UI/Minimap.lua:43,87,240-256",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("already in combat") end
 			local b = mm(ctx)
-			local db = ctx.me.env.WExpressDriveButton
+			local db = ctx.me.env.Wuber2DriveButton
 			if not (b and b:IsShown() and db and db:IsShown()) then ctx:na("missing visible buttons") end
 			local baseDeg = ctx.W.db.minimapAngle or 215
 			local r = ((ctx.me.env.Minimap:GetWidth() or 140) / 2) + 10
@@ -192,12 +192,12 @@ return function(Hunt)
 			ctx.me.player.combat = true
 			ctx.W.UI.RefreshMinimap()
 			if math.abs((b:GetLeft() or 0) - (x0 or 0)) > 0.5 or math.abs((b:GetBottom() or 0) - (y0 or 0)) > 0.5 then
-				ctx:fail("WExpressMinimapButton moved during combat.", "")
+				ctx:fail("Wuber2MinimapButton moved during combat.", "")
 			end
 			ctx.me.player.combat = false
 			ctx.me:fire("PLAYER_REGEN_ENABLED")
 			if math.abs((b:GetLeft() or 0) - (x0 or 0)) < 1 and math.abs((b:GetBottom() or 0) - (y0 or 0)) < 1 then
-				ctx:fail("WExpressMinimapButton did not dodge after PLAYER_REGEN_ENABLED.", "")
+				ctx:fail("Wuber2MinimapButton did not dodge after PLAYER_REGEN_ENABLED.", "")
 			end
 		end,
 	}
@@ -205,8 +205,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.hover_shows_tooltip_with_driver_count",
 		area = "Minimap",
-		text = "Hovering WExpressMinimapButton shows the WarlockExpress tooltip with the open driver count.",
-		source = "WarlockExpress/UI/Minimap.lua:168-190",
+		text = "Hovering Wuber2MinimapButton shows the Wuber2.0 tooltip with the open driver count.",
+		source = "Wuber2/UI/Minimap.lua:168-190",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -216,12 +216,12 @@ return function(Hunt)
 			local onEnter = b:GetScript("OnEnter")
 			if onEnter then onEnter(b) end
 			if not (b.hover and b.hover:IsShown()) then
-				ctx:fail("Hovering WExpressMinimapButton did not show hover ring.", "")
+				ctx:fail("Hovering Wuber2MinimapButton did not show hover ring.", "")
 			end
 			local onLeave = b:GetScript("OnLeave")
 			if onLeave then onLeave(b) end
 			if b.hover and b.hover:IsShown() then
-				ctx:fail("Leaving WExpressMinimapButton did not hide hover ring.", "")
+				ctx:fail("Leaving Wuber2MinimapButton did not hide hover ring.", "")
 			end
 		end,
 	}
@@ -229,8 +229,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11minimap.shift_right_click_pauses_open_driver",
 		area = "Minimap",
-		text = "Shift-right-clicking WExpressMinimapButton while driving is open toggles pause and toasts.",
-		source = "WarlockExpress/UI/Minimap.lua:133-139",
+		text = "Shift-right-clicking Wuber2MinimapButton while driving is open toggles pause and toasts.",
+		source = "Wuber2/UI/Minimap.lua:133-139",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,

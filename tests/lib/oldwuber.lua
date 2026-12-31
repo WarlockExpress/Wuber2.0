@@ -1,4 +1,4 @@
--- tests/lib/oldwuber.lua: a released WarlockExpress as a running game had it, and the /reload into this tree's files.
+-- tests/lib/oldwuber.lua: a released Wuber2.0 as a running game had it, and the /reload into this tree's files.
 --
 -- local Old = dofile(dir .. "/lib/oldwuber.lua")(H)        (H = tests/harness.lua's table)
 --   Old.versions                 the packed releases, oldest first (tests/fixtures/reload/, tools/reload-pack.py)
@@ -8,7 +8,7 @@
 --                                knew. Returns the new window. how.order = "old": the game keeps the old file order instead of
 --                                the new .toc's; how.rewrite(addon, file, text): a changed copy of this tree;
 --                                how.gap: seconds the /reload takes, with everything sent meanwhile lost;
---                                how.dir: another folder than WarlockExpress/; how.extra: lower-case names the game knows as well
+--                                how.dir: another folder than Wuber2/; how.extra: lower-case names the game knows as well
 --   Old.missing(version)         this tree's code files that game does not load
 --   Old.throughDisk(v)           what the game's saved file keeps of a table
 --
@@ -31,9 +31,9 @@ end
 H.oldWubers = H.oldWubers or { packs = {}, lists = {} }
 local cache, lists = H.oldWubers.packs, H.oldWubers.lists
 
-local function dirOf(version) return H.ADDONS.WarlockExpress .. "@" .. version .. "/WarlockExpress" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for WarlockExpress's too)
+local function dirOf(version) return H.ADDONS.Wuber2 .. "@" .. version .. "/Wuber2" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber2.0's too)
 local function openPack(version)
-	local path = Old.DIR .. "/wx-" .. version .. ".pack"
+	local path = Old.DIR .. "/w2-" .. version .. ".pack"
 	local f = io.open(path, "rb")
 	if not f then error("no pack of the released " .. version .. ": " .. path .. " (python tools/reload-pack.py --add " .. version .. ")", 0) end
 	return f, path
@@ -45,14 +45,14 @@ local function listed(version)
 	if lists[version] then return lists[version] end
 	local f, path = openPack(version)
 	local head, name, block = f:read("*l"), f:read("*l"), f:read("*l")
-	local n = tonumber(tostring(block):match("^text (%d+) WarlockExpress%.toc$"))
+	local n = tonumber(tostring(block):match("^text (%d+) Wuber2%.toc$"))
 	if head ~= "wuber-pack 1" or name ~= "version " .. version or not n then error("not a pack of " .. version .. ": " .. path, 0) end
 	local toc = {}
 	for i = 1, n do toc[i] = f:read("*l") end
 	f:close()
-	H.memFiles[dirOf(version) .. "/WarlockExpress.toc"] = table.concat(toc, "\n") .. "\n"
+	H.memFiles[dirOf(version) .. "/Wuber2.toc"] = table.concat(toc, "\n") .. "\n"
 	local set = {}
-	for _, file in ipairs(H.tocFiles("WarlockExpress", dirOf(version))) do set[file:lower()] = true end
+	for _, file in ipairs(H.tocFiles("Wuber2", dirOf(version))) do set[file:lower()] = true end
 	lists[version] = set
 	return set
 end
@@ -83,7 +83,7 @@ function Old.get(version)
 			error("a line the pack reader does not know in " .. path .. ": " .. tostring(lines[i - 1]):sub(1, 80), 0)
 		end
 	end
-	o.list = H.tocFiles("WarlockExpress", o.dir)
+	o.list = H.tocFiles("Wuber2", o.dir)
 	for _, file in ipairs(o.list) do
 		o.code[file] = true
 		if H.memFiles[o.dir .. "/" .. file] == nil then error("the pack of " .. version .. " lists " .. file .. " and does not hold it", 0) end
@@ -95,8 +95,8 @@ end
 function Old.opts(version, opts)
 	local o = Old.get(version)
 	opts = opts or {}
-	opts.addonDirs = { WarlockExpress = o.dir }
-	opts.knownFiles = { WarlockExpress = o.known }
+	opts.addonDirs = { Wuber2 = o.dir }
+	opts.knownFiles = { Wuber2 = o.known }
 	opts.savedAfterFiles = true
 	return opts
 end
@@ -107,8 +107,8 @@ end
 -- or the second plays with files the first left there)
 function Old.copy(files, after)
 	H.memCopies = (H.memCopies or 0) + 1
-	local dir = H.ADDONS.WarlockExpress .. "@copy" .. H.memCopies .. "/WarlockExpress"
-	local f = assert(io.open(H.ADDONS.WarlockExpress .. "/WarlockExpress.toc", "rb"))
+	local dir = H.ADDONS.Wuber2 .. "@copy" .. H.memCopies .. "/Wuber2"
+	local f = assert(io.open(H.ADDONS.Wuber2 .. "/Wuber2.toc", "rb"))
 	local toc = f:read("*a"):gsub("\r\n", "\n")
 	f:close()
 	for new, at in pairs(after or {}) do
@@ -117,14 +117,14 @@ function Old.copy(files, after)
 		assert(s, "Old.copy: the .toc has no " .. at)
 		toc = toc:sub(1, e) .. new:gsub("/", "\\") .. "\n" .. toc:sub(e + 1)
 	end
-	H.memBase[dir] = H.ADDONS.WarlockExpress
-	H.memFiles[dir .. "/WarlockExpress.toc"] = toc
+	H.memBase[dir] = H.ADDONS.Wuber2
+	H.memFiles[dir .. "/Wuber2.toc"] = toc
 	for path, text in pairs(files) do H.memFiles[dir .. "/" .. path] = text end
 	return dir
 end
 -- the text of one of this tree's files with one place changed (it must be there exactly once)
 function Old.changed(path, from, to)
-	local f = assert(io.open(H.ADDONS.WarlockExpress .. "/" .. path, "rb"))
+	local f = assert(io.open(H.ADDONS.Wuber2 .. "/" .. path, "rb"))
 	local text = f:read("*a")
 	f:close()
 	local s, e = text:find(from, 1, true)
@@ -158,7 +158,7 @@ function Old.throughDisk(v)
 	end
 	local s = text(v)
 	if s == nil then return nil end
-	return assert(loadstring("return " .. s, "@SavedVariables/WarlockExpress.lua"))()
+	return assert(loadstring("return " .. s, "@SavedVariables/Wuber2.lua"))()
 end
 
 -- this tree's code files (or those of a copy in dir) a game started with that release does not load; extra: names it knows as well
@@ -166,7 +166,7 @@ function Old.missing(version, dir, extra)
 	local known, out = listed(version), {}
 	local more = {}
 	for _, k in ipairs(extra or {}) do more[k:lower()] = true end
-	for _, file in ipairs(H.tocFiles("WarlockExpress", dir)) do
+	for _, file in ipairs(H.tocFiles("Wuber2", dir)) do
 		if not known[file:lower()] and not more[file:lower()] then out[#out + 1] = file end
 	end
 	return out
@@ -175,18 +175,18 @@ end
 function Old.update(w, client, how)
 	how = how or {}
 	local known = {}
-	for k in pairs(client.knownFiles and client.knownFiles.WarlockExpress or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
+	for k in pairs(client.knownFiles and client.knownFiles.Wuber2 or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
 	for _, k in ipairs(how.extra or {}) do known[k:lower()] = true end
 	local order
 	if how.order == "old" then
 		order = {}
 		for _, file in ipairs(Old.get(how.from).list) do
-			if H.exists((how.dir or H.ADDONS.WarlockExpress) .. "/" .. file) then order[#order + 1] = file end
+			if H.exists((how.dir or H.ADDONS.Wuber2) .. "/" .. file) then order[#order + 1] = file end
 		end
 	end
 	return w:reload(client, {
-		addonDirs = { WarlockExpress = how.dir or H.ADDONS.WarlockExpress }, knownFiles = { WarlockExpress = known }, rewrite = how.rewrite,
-		tocOrder = order and { WarlockExpress = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
+		addonDirs = { Wuber2 = how.dir or H.ADDONS.Wuber2 }, knownFiles = { Wuber2 = known }, rewrite = how.rewrite,
+		tocOrder = order and { Wuber2 = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
 	})
 end
 

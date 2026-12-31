@@ -1,5 +1,5 @@
 -- The tabs' glyphs: Ride, Trips and Drive are plain white glyphs drawn by tools/make_media.py; Eats (3.0.0, where Clickers was) has the
--- painted "Express Eats" sign in its own colours, and no word under it. "click", the glyph of a portal click, is drawn with the others. The byte-for-byte rebuild of Media/click.tga is tools/test_make_media_click.py.
+-- painted "Wuber2.0 Eats" sign in its own colours, and no word under it. "click", the glyph of a portal click, is drawn with the others. The byte-for-byte rebuild of Media/click.tga is tools/test_make_media_click.py.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -49,10 +49,10 @@ test("ui.window: every tab glyph is a white glyph from tools/make_media.py, and 
 		ok(src:find('("' .. n .. '", ', 1, true), n .. " is registered in make_media's TEXTURES")
 	end
 	ok(src:find('("click", click_glyph)', 1, true), "click is drawn by click_glyph")
-	local win = readFile("WarlockExpress/UI/Window.lua")
+	local win = readFile("Wuber2/UI/Window.lua")
 	ok(win:find('["Eats"] = "eats_sign"', 1, true), "TAB_GLYPH gives Eats the sign")
-	local head = readFile("WarlockExpress/Media/icons.tga")
-	ok(head, "WarlockExpress/Media/icons.tga exists")
+	local head = readFile("Wuber2/Media/icons.tga")
+	ok(head, "Wuber2/Media/icons.tga exists")
 	if head then
 		local kind = head:byte(3)
 		ok(kind == 2 or kind == 10, "true colour (uncompressed or RLE)")

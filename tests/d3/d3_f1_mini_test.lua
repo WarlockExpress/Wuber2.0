@@ -13,7 +13,7 @@ local function mini(shards)
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or a.env.WExpressDriveButton
+	DR.button = DR.button or a.env.Wuber2DriveButton
 	H.state[DR.button].shown = true
 	D.FuelInfo = function() return shards, "accent", "tip", 1 end
 	return w, a, DR, D

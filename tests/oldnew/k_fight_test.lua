@@ -61,7 +61,7 @@ X.same("the rider asks on a page that was up before the fight, and cancels on on
 	w:advance(1)
 	w:enterCombat(r)
 	P.window(w, r)
-	r.W.db.autoLeave = false -- (after the cancel they stay in the group, as with a WarlockExpress before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	r.W.db.autoLeave = false -- (after the cancel they stay in the group, as with a Wuber2.0 before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	P.clickWords(r, "Cancel ride")
 	w:advance(1)
 	ok(not r.W.RideActive(), "cancelled, in the fight")
@@ -82,7 +82,7 @@ X.same("the driver's big button in a fight: three clicks do nothing, after it th
 	local before = done()
 	w:enterCombat(d)
 	for _ = 1, 3 do
-		d:clickOn(d.env.WExpressDriveButton)
+		d:clickOn(d.env.Wuber2DriveButton)
 		w:advance(1)
 	end
 	eq(done(), before, "nothing cast, whispered or targeted in the fight")
@@ -96,7 +96,7 @@ X.same("the driver's big button in a fight: three clicks do nothing, after it th
 	w:tradeAccept(r)
 	w:enterCombat(d)
 	w:advance(0.5)
-	d:clickOn(d.env.WExpressDriveButton)
+	d:clickOn(d.env.Wuber2DriveButton)
 	w:advance(1)
 	ok(r.player.trade, "the button accepts nothing in a fight")
 	w:leaveCombat(d)

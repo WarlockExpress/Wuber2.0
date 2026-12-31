@@ -3,7 +3,7 @@
 -- The hunt's harness starts every window in ADVANCED (tests/harness.lua: a window starts in
 -- Advanced unless opts.simple), the game starts in Simple: a promise that is about Simple sets ctx.clientOpts.simple = true in its pre.
 return function(Hunt)
-	local NOTE = "WarlockExpress is simpler now"
+	local NOTE = "Wuber2.0 is simpler now"
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
 
 	local function simplePre(ctx) ctx.clientOpts.simple = true end
@@ -25,7 +25,7 @@ return function(Hunt)
 		Hunt.promise(p)
 	end
 
-	local function frame(ctx) return ctx.me.env.WExpressFrame end
+	local function frame(ctx) return ctx.me.env.Wuber2Frame end
 	local function shown(ctx) local f = frame(ctx) return f and f:IsShown() end
 	local function openWin(ctx)
 		if not shown(ctx) then ctx.W.UI.Toggle(true) end
@@ -57,7 +57,7 @@ return function(Hunt)
 		end
 		return false
 	end
-	local function slashAdv(ctx) ctx.me:slash("/wx advanced") ctx:advance(1) end
+	local function slashAdv(ctx) ctx.me:slash("/w2 advanced") ctx:advance(1) end
 
 	-- a deep copy of the saved table as one sorted text, minus the keys the switch itself may write
 	local SKIP = { advanced = true, simpleNote = true }
@@ -80,7 +80,7 @@ return function(Hunt)
 	end
 	local function snap(ctx)
 		local out = {}
-		ser(ctx.me.env.WExpressDB, "db", out, 0)
+		ser(ctx.me.env.Wuber2DB, "db", out, 0)
 		return out
 	end
 	local function diff(a, b)
@@ -99,16 +99,16 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	promise{
 		id = "simple.fresh_start",
-		text = "On a fresh install WarlockExpress starts in Simple mode, shows no 'simpler now' note, and the window is phone-sized.",
-		source = "CHANGELOG 2.4.0 (WarlockExpress starts in Simple mode; Simple is always phone-sized; the note is only for a returning player)",
+		text = "On a fresh install Wuber2.0 starts in Simple mode, shows no 'simpler now' note, and the window is phone-sized.",
+		source = "CHANGELOG 2.4.0 (Wuber2.0 starts in Simple mode; Simple is always phone-sized; the note is only for a returning player)",
 		needs = { session = "first", coach = "not_done" },
 		check = function(ctx)
-			if ctx.W.Advanced() ~= false then ctx:fail("You install WarlockExpress for the first time and it starts in Advanced mode.") end
-			local db = ctx.me.env.WExpressDB
+			if ctx.W.Advanced() ~= false then ctx:fail("You install Wuber2.0 for the first time and it starts in Advanced mode.") end
+			local db = ctx.me.env.Wuber2DB
 			if db.advanced ~= false then ctx:fail("A fresh install does not save the mode as Simple.", tostring(db.advanced)) end
-			if db.simpleNote ~= nil then ctx:fail("A fresh install has the 'WarlockExpress is simpler now' note waiting.") end
+			if db.simpleNote ~= nil then ctx:fail("A fresh install has the 'Wuber2.0 is simpler now' note waiting.") end
 			openWin(ctx)
-			if noteShown(ctx) then ctx:fail("A brand new player is told 'WarlockExpress is simpler now'.") end
+			if noteShown(ctx) then ctx:fail("A brand new player is told 'Wuber2.0 is simpler now'.") end
 			local w = frame(ctx):GetWidth()
 			if math.abs(w - 360) > 1 then ctx:fail("A fresh install's window is not phone-sized.", "width " .. tostring(w)) end
 		end,
@@ -116,11 +116,11 @@ return function(Hunt)
 
 	promise{
 		id = "simple.returning_note_once",
-		text = "A returning player is told once 'WarlockExpress is simpler now. Everything else is in Settings: Advanced mode.', keeps every saved value, and never sees the note again (after closing, reopening or a /reload).",
-		source = "CHANGELOG 2.4.0 (If you used WarlockExpress before, it tells you once)",
+		text = "A returning player is told once 'Wuber2.0 is simpler now. Everything else is in Settings: Advanced mode.', keeps every saved value, and never sees the note again (after closing, reopening or a /reload).",
+		source = "CHANGELOG 2.4.0 (If you used Wuber2.0 before, it tells you once)",
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
-			local db = ctx.me.env.WExpressDB
+			local db = ctx.me.env.Wuber2DB
 			if db.simpleNote ~= true then ctx:na("the saved data is not from before (no note waiting)") end
 			if ctx.W.Advanced() then ctx:na("the saved data brought Advanced mode") end
 			if ctx.W.InCombat and ctx.W.InCombat() then ctx:na("in combat: the note waits for the fight to end (simple.note_waits_through_combat)") end
@@ -129,23 +129,23 @@ return function(Hunt)
 			openWin(ctx)
 			ctx:advance(1)
 			local n = 0
-			if noteShown(ctx) then n = n + 1 else ctx:fail("A returning player opens WarlockExpress and is not told it got simpler.") end
+			if noteShown(ctx) then n = n + 1 else ctx:fail("A returning player opens Wuber2.0 and is not told it got simpler.") end
 			ctx:advance(8)
 			if db.simpleNote ~= nil then ctx:fail("The 'simpler now' note was shown but is still marked to show again.") end
 			ctx.W.UI.Toggle(false) ctx:advance(1)
 			ctx.W.UI.Toggle(true) ctx:advance(1)
-			if noteShown(ctx) then ctx:fail("The 'WarlockExpress is simpler now' note shows a second time after closing and reopening.") end
+			if noteShown(ctx) then ctx:fail("The 'Wuber2.0 is simpler now' note shows a second time after closing and reopening.") end
 			ctx:reload()
 			ctx:advance(2)
 			openWin(ctx)
-			if noteShown(ctx) then ctx:fail("The 'WarlockExpress is simpler now' note shows again after a /reload.") end
+			if noteShown(ctx) then ctx:fail("The 'Wuber2.0 is simpler now' note shows again after a /reload.") end
 			local after = snap(ctx)
 			local d = diff(before, after)
 			-- opening the window may note a first-open guide; only values that existed before must be unchanged
 			for _, line in ipairs(d) do
 				local k = line:match("^(.-):")
 				if before[k] ~= nil and not k:find("seen") and not k:find("coach") and not k:find("tip") and not k:find("pos") and not k:find("fold") then
-					ctx:fail("A returning player's saved setting changed by itself when WarlockExpress became simple.", line)
+					ctx:fail("A returning player's saved setting changed by itself when Wuber2.0 became simple.", line)
 				end
 			end
 		end,
@@ -153,12 +153,12 @@ return function(Hunt)
 
 	promise{
 		id = "simple.note_waits_through_combat",
-		text = "If a returning player first opens WarlockExpress in combat, the 'simpler now' note is not lost: it still comes once after the fight, and not twice.",
+		text = "If a returning player first opens Wuber2.0 in combat, the 'simpler now' note is not lost: it still comes once after the fight, and not twice.",
 		source = "CHANGELOG 2.4.0 (it tells you once); Window.lua maybeSimpleNote",
 		needs = { combat = "no" },
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
-			local db = ctx.me.env.WExpressDB
+			local db = ctx.me.env.Wuber2DB
 			if db.simpleNote ~= true then ctx:na("no note waiting") end
 			if ctx.W.Advanced() then ctx:na("Advanced from the saved data") end
 			ctx.w:enterCombat(ctx.me)
@@ -169,7 +169,7 @@ return function(Hunt)
 			ctx:advance(3)
 			ctx.W.UI.Toggle(false) ctx:advance(1)
 			ctx.W.UI.Toggle(true) ctx:advance(2)
-			if not noteShown(ctx) and db.simpleNote == nil then ctx:fail("The returning player opened WarlockExpress in combat and was never told it got simpler.") end
+			if not noteShown(ctx) and db.simpleNote == nil then ctx:fail("The returning player opened Wuber2.0 in combat and was never told it got simpler.") end
 		end,
 	}
 
@@ -184,11 +184,11 @@ return function(Hunt)
 			local s0 = snap(ctx)
 			local start = ctx.W.Advanced()
 			slashAdv(ctx)
-			if ctx.W.Advanced() == start then ctx:fail("/wx advanced does not switch the mode.") end
+			if ctx.W.Advanced() == start then ctx:fail("/w2 advanced does not switch the mode.") end
 			ctx:advance(2)
 			slashAdv(ctx)
 			ctx:advance(2)
-			if ctx.W.Advanced() ~= start then ctx:fail("Typing /wx advanced twice does not bring you back to where you were.") end
+			if ctx.W.Advanced() ~= start then ctx:fail("Typing /w2 advanced twice does not bring you back to where you were.") end
 			local d = diff(s0, snap(ctx))
 			if #d > 0 then ctx:fail("You switch Advanced mode on and off and a saved setting is different afterwards.", table.concat(d, "; ")) end
 			slashAdv(ctx)
@@ -273,7 +273,7 @@ return function(Hunt)
 		check = function(ctx)
 			openWin(ctx)
 			ctx:advance(3) -- the big summon button settles into its place (a moment after the window opens) before the first reading
-			local btn = ctx.me.env.WExpressDriveButton
+			local btn = ctx.me.env.Wuber2DriveButton
 			local function sig(f)
 				if not f then return "none" end
 				local ok, p, rel, rp, x, y = pcall(f.GetPoint, f, 1)
@@ -284,7 +284,7 @@ return function(Hunt)
 			ctx.w:enterCombat(ctx.me)
 			ctx:advance(1)
 			slashAdv(ctx)
-			if ctx.W.Advanced() == start then ctx:fail("/wx advanced does nothing in combat.") end
+			if ctx.W.Advanced() == start then ctx:fail("/w2 advanced does nothing in combat.") end
 			ctx:advance(1)
 			slashAdv(ctx)
 			ctx:advance(1)
@@ -355,11 +355,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			s.WarlockExpress = s.WarlockExpress or {}
-			s.WarlockExpress.updateNotes = false
+			s.Wuber2 = s.Wuber2 or {}
+			s.Wuber2.updateNotes = false
 		end,
 		check = function(ctx)
-			local db = ctx.me.env.WExpressDB
+			local db = ctx.me.env.Wuber2DB
 			if db.updateNotes ~= false then ctx:na("the saved data did not keep updateNotes = false") end
 			local DR = ctx.W.Drive
 			local o = DR.opts()
@@ -370,18 +370,18 @@ return function(Hunt)
 			ctx.W.UI.Show("settings") ctx:advance(1)
 			slashAdv(ctx) slashAdv(ctx)
 			ctx:reload() ctx:advance(3)
-			if ctx.me.env.WExpressDB.updateNotes ~= false then ctx:fail("You had 'Tell me about updates' off and WarlockExpress turned it back on.") end
+			if ctx.me.env.Wuber2DB.updateNotes ~= false then ctx:fail("You had 'Tell me about updates' off and Wuber2.0 turned it back on.") end
 			for k, v in pairs(was) do
 				if ctx.W.Drive.opts()[k] ~= v then ctx:fail("A driver switch that left Settings changed by itself (" .. k .. ").", tostring(v) .. " -> " .. tostring(ctx.W.Drive.opts()[k])) end
 			end
-			ctx.me:slash("/wx updates on") ctx:advance(0.5)
-			if ctx.me.env.WExpressDB.updateNotes == false then ctx:fail("/wx updates on does not turn update notes on.") end
-			ctx.me:slash("/wx updates off") ctx:advance(0.5)
-			if ctx.me.env.WExpressDB.updateNotes ~= false then ctx:fail("/wx updates off does not turn update notes off.") end
-			ctx.me:slash("/wx drive away off") ctx:advance(0.5)
-			if ctx.W.Drive.opts().awayGuard ~= false then ctx:fail("/wx drive away off does not turn the away pause off.") end
-			ctx.me:slash("/wx drive away on") ctx:advance(0.5)
-			if ctx.W.Drive.opts().awayGuard ~= true then ctx:fail("/wx drive away on does not turn the away pause on.") end
+			ctx.me:slash("/w2 updates on") ctx:advance(0.5)
+			if ctx.me.env.Wuber2DB.updateNotes == false then ctx:fail("/w2 updates on does not turn update notes on.") end
+			ctx.me:slash("/w2 updates off") ctx:advance(0.5)
+			if ctx.me.env.Wuber2DB.updateNotes ~= false then ctx:fail("/w2 updates off does not turn update notes off.") end
+			ctx.me:slash("/w2 drive away off") ctx:advance(0.5)
+			if ctx.W.Drive.opts().awayGuard ~= false then ctx:fail("/w2 drive away off does not turn the away pause off.") end
+			ctx.me:slash("/w2 drive away on") ctx:advance(0.5)
+			if ctx.W.Drive.opts().awayGuard ~= true then ctx:fail("/w2 drive away on does not turn the away pause on.") end
 		end,
 	}
 
@@ -403,7 +403,7 @@ return function(Hunt)
 			for _, b in ipairs(st.find.items or {}) do
 				if ctx:visible(b) and b.m and b.m.label == "Request words" then hit = b end
 			end
-			if not hit then ctx:fail("You type 'request words' in Settings search in Simple mode and WarlockExpress finds nothing, although the setting exists in Advanced.") end
+			if not hit then ctx:fail("You type 'request words' in Settings search in Simple mode and Wuber2.0 finds nothing, although the setting exists in Advanced.") end
 			local where = hit.where and hit.where:GetText() or ""
 			if not where:find("Advanced", 1, true) then ctx:fail("A search result for an Advanced setting does not say 'Advanced' in Simple mode.", where) end
 			ctx.me:click(hit) ctx:advance(1)
@@ -468,7 +468,7 @@ return function(Hunt)
 
 	promise{
 		id = "simple.title_ladder",
-		text = "A driver's title is Learner, Cabbie at 10, Black Cab at 50, Chauffeur at 250 and Has The Knowledge at 1,000 verified summons, and WarlockExpress says how many are left to the next.",
+		text = "A driver's title is Learner, Cabbie at 10, Black Cab at 50, Chauffeur at 250 and Has The Knowledge at 1,000 verified summons, and Wuber2.0 says how many are left to the next.",
 		source = "CHANGELOG 2.4.0 (Titles for drivers)",
 		simple = false,
 		check = function(ctx)
@@ -476,7 +476,7 @@ return function(Hunt)
 			local want = { [0] = "Learner", [9] = "Learner", [10] = "Cabbie", [49] = "Cabbie", [50] = "Black Cab", [249] = "Black Cab",
 				[250] = "Chauffeur", [999] = "Chauffeur", [1000] = "Has The Knowledge", [1999] = "Has The Knowledge",
 				[2000] = "Been Busy, Mate?", [3000] = "2 Mins Away", [4000] = "Free Mints", [4999] = "Free Mints",
-				[5000] = "Knows a Shortcut", [10000] = "Card Machine's Broken", [20000] = "High Mileage", [30000] = "Epic WarlockExpress Driver",
+				[5000] = "Knows a Shortcut", [10000] = "Card Machine's Broken", [20000] = "High Mileage", [30000] = "Epic Wuber2.0 Driver",
 				[40000] = "The Dispatcher", [50000] = "Lord of the Rift", [75000] = "Cosmic Cabbie",
 				[99999] = "Literally Uber", [100000] = "Literally Uber" }
 			for n, t in pairs(want) do
@@ -495,7 +495,7 @@ return function(Hunt)
 
 	promise{
 		id = "simple.title_counts_once",
-		text = "A summon that really arrives through WarlockExpress adds exactly one to your count, the same ride reported again adds nothing, and the count is still there after a /reload.",
+		text = "A summon that really arrives through Wuber2.0 adds exactly one to your count, the same ride reported again adds nothing, and the count is still there after a /reload.",
 		source = "CHANGELOG 2.4.0 (A summon is verified when ... once per rider a day; the count starts at zero)",
 		needs = { role = "warlock", ride = "arrived" },
 		simple = false,
@@ -504,7 +504,7 @@ return function(Hunt)
 			local n = DR.RankCount()
 			if n ~= 1 then
 				if n == 0 then ctx:na("the built ride was not a verified summon (count 0)") end
-				ctx:fail("One summon through WarlockExpress arrived and your count is " .. n .. ".")
+				ctx:fail("One summon through Wuber2.0 arrived and your count is " .. n .. ".")
 			end
 			local rk = ctx.facts.riderName and key(ctx.facts.riderName)
 			local c = rk and DR.customers[rk]
@@ -520,33 +520,33 @@ return function(Hunt)
 			if ctx.W.Drive.RankCount() ~= 1 then ctx:fail("Your summon count is gone or changed after a /reload.", tostring(ctx.W.Drive.RankCount())) end
 		end,
 	}
-	-- The author's call (FOR-TESTCHAR, 22 Nov): on the FIRST open of a session with login tips on, WarlockExpress moves a phone that opens on
-	-- Drive to the Ride screen so the login tip can show (WarlockExpress/UI/Tips.lua:525; pinned on purpose by tests/r32/r32_f2_tipwait_test.lua:41,
-	-- a decision of round 26). Whether a typed /wx drive should be exempt is not decided, so this promise starts after that first open.
+	-- The author's call (FOR-TESTCHAR, 22 Nov): on the FIRST open of a session with login tips on, Wuber2.0 moves a phone that opens on
+	-- Drive to the Ride screen so the login tip can show (Wuber2/UI/Tips.lua:525; pinned on purpose by tests/r32/r32_f2_tipwait_test.lua:41,
+	-- a decision of round 26). Whether a typed /w2 drive should be exempt is not decided, so this promise starts after that first open.
 	promise{
 		id = "simple.show_drive_stays",
-		text = "After the first open of the session (or with login tips off), a Warlock who types /wx drive (or taps Drive) lands on the Drive screen and stays there, in Simple or Advanced.",
+		text = "After the first open of the session (or with login tips off), a Warlock who types /w2 drive (or taps Drive) lands on the Drive screen and stays there, in Simple or Advanced.",
 		source = "CHANGELOG 2.4.0 (The Drive tab shows to Warlocks); tests/v24/rem_simple_shell_test.lua (UI.Show('drive') opens Drive)",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			if shown(ctx) then ctx:na("the window is already open from the start") end
 			ctx:advance(1)
-			-- the first open of the session (the author's call, see above): open WarlockExpress, let the login tip settle, close it again
+			-- the first open of the session (the author's call, see above): open Wuber2.0, let the login tip settle, close it again
 			ctx.W.UI.Toggle(true)
-			ctx:note("open WarlockExpress once")
+			ctx:note("open Wuber2.0 once")
 			ctx:advance(6)
 			ctx.W.UI.Toggle(false)
-			ctx:note("close WarlockExpress")
+			ctx:note("close Wuber2.0")
 			ctx:advance(1)
 			if shown(ctx) then ctx:cannot("the window would not close again") end
 			local ok = ctx.W.UI.Show("drive")
-			ctx:note("/wx drive")
+			ctx:note("/w2 drive")
 			if not shown(ctx) then ctx:cannot("the window did not open") end
 			local first = ctx.W.UI.state.tab
 			ctx:advance(4)
 			local tab = ctx.W.UI.state.tab
 			if ok == true and tab ~= "Drive" then
-				ctx:fail("You type /wx drive as a Warlock: the Drive screen shows for a moment and the window falls back to the Ride screen.", "tab " .. tostring(first) .. " at once, " .. tostring(tab) .. " after 4 s; Advanced " .. tostring(ctx.W.Advanced()))
+				ctx:fail("You type /w2 drive as a Warlock: the Drive screen shows for a moment and the window falls back to the Ride screen.", "tab " .. tostring(first) .. " at once, " .. tostring(tab) .. " after 4 s; Advanced " .. tostring(ctx.W.Advanced()))
 			end
 		end,
 	}
@@ -558,11 +558,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			s.WarlockExpress = s.WarlockExpress or {}
-			s.WarlockExpress.chars = s.WarlockExpress.chars or {}
+			s.Wuber2 = s.Wuber2 or {}
+			s.Wuber2.chars = s.Wuber2.chars or {}
 			local k = key(ctx.name)
-			s.WarlockExpress.chars[k] = s.WarlockExpress.chars[k] or {}
-			s.WarlockExpress.chars[k].rank = { n = 9, seen = {} }
+			s.Wuber2.chars[k] = s.Wuber2.chars[k] or {}
+			s.Wuber2.chars[k].rank = { n = 9, seen = {} }
 		end,
 		check = function(ctx)
 			local n = ctx.W.Drive.RankCount()

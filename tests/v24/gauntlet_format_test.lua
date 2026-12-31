@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, chat gauntlet format: proves the chat-lines fixture schema, privacy rules and importer round-trip. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, chat gauntlet format: proves the chat-lines fixture schema, privacy rules and importer round-trip. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

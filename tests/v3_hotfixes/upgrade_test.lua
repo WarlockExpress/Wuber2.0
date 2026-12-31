@@ -1,4 +1,4 @@
--- Updating to version 3 loses nothing. Each case plays a ride with a released WarlockExpress (its own code, from its tag), fills its book, log, lists and
+-- Updating to version 3 loses nothing. Each case plays a ride with a released Wuber2.0 (its own code, from its tag), fills its book, log, lists and
 -- settings through that release's own functions, and hands the saved file to this tree: by /reload, where the game knows only the files it
 -- started with, and by a fresh start. Then the two saved files are held side by side, value by value: whatever is gone or different and is not in
 -- MEANT below is a fault. The windows are opened, a night goes by, and the file is held against the old one once more.
@@ -61,8 +61,8 @@ end
 local function files(dir, known)
 	local p = io.popen(package.config:sub(1, 1) == "\\" and ('dir /b /s /a-d "' .. dir:gsub("/", "\\") .. '"') or ('find "' .. dir .. '" -type f'))
 	for line in p:read("*a"):gmatch("[^\r\n]+") do
-		local rel = line:gsub("\\", "/"):lower():match("/wx/(.+)$")
-		if rel then known[(rel:gsub("^.*/wx/", ""))] = true end
+		local rel = line:gsub("\\", "/"):lower():match("/w2/(.+)$")
+		if rel then known[(rel:gsub("^.*/w2/", ""))] = true end
 	end
 	p:close()
 	return known
@@ -85,7 +85,7 @@ local function released(c)
 end
 
 -- a full life of a player of that release: what they set, wrote, earned and rode
-local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "WarlockExpress to {dest}, {price}, whisper me" }
+local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "Wuber2.0 to {dest}, {price}, whisper me" }
 local OPTS = { adEvery = 25, inviteCap = 10, inviteTimeout = 60, target = 250000, autoTrade = false, remindPay = false, lowShards = 5, shareNotes = false,
 	mailWhisper = "wuber", watchChannels = "trade, world", autoReply = false, scrollHopFee = 12000, skipLowOffers = false }
 local function fillDriver(w, d, DR, W)
@@ -160,7 +160,7 @@ end
 local function played(rel)
 	local w = T.newWorld()
 	local function add(name, o)
-		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { WarlockExpress = rel.dir }, { WarlockExpress = rel.known }, true, true, true
+		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { Wuber2 = rel.dir }, { Wuber2 = rel.known }, true, true, true
 		return w:addClient(name, o)
 	end
 	local d = add(DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 20 })
@@ -196,11 +196,11 @@ end
 local function update(w, c, how)
 	local name = c.player.name
 	if how == "reload" then
-		return w:reload(c, { addonDirs = { WarlockExpress = H.ADDONS.WarlockExpress }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
+		return w:reload(c, { addonDirs = { Wuber2 = H.ADDONS.Wuber2 }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
 	end
 	local p = c.player
 	local o = { spot = p.zone == "Orgrimmar" and "Orgrimmar" or P.SPOT, class = p.class, shards = 20, savedAfterFiles = true, simple = true }
-	o.saved = { WarlockExpress = Old.throughDisk(w:logout(c).WarlockExpress) }
+	o.saved = { Wuber2 = Old.throughDisk(w:logout(c).Wuber2) }
 	w:advance(5)
 	return w:addClient(name, o)
 end
@@ -215,11 +215,11 @@ for _, from in ipairs(FROM) do
 			for _, c in ipairs({ d, r }) do
 				local name = c.player.name
 				local tag = from[1] .. ", " .. how .. ", " .. name
-				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old WarlockExpress")
+				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old Wuber2.0")
 				local before = reads(c)
 				ok(before.trips >= 3 and (name ~= DRIVER or before.customers >= 5 and before.blocked >= 1), tag .. ": setup: something to lose: " .. before.trips .. ", " .. before.customers .. ", " .. before.blocked)
 				c:fire("PLAYER_LOGOUT")
-				local file = Old.throughDisk(c.env.WExpressDB)
+				local file = Old.throughDisk(c.env.Wuber2DB)
 				c = update(w, c, how)
 				w:advance(20)
 				same(before, reads(c), tag)

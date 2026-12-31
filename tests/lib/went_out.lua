@@ -21,7 +21,7 @@ return function(T)
 		eq(told(w, "G", "s~"), n, when .. ": told that the summon went out")
 	end
 
-	-- two Warlocks and a clicker, all with WarlockExpress; caster: who summons ("-": whoever clicks). A rider with WarlockExpress, and one without who is next
+	-- two Warlocks and a clicker, all with Wuber2.0; caster: who summons ("-": whoever clicks). A rider with Wuber2.0, and one without who is next
 	local function booked(w, caster)
 		local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1 }, { extra = { caster = caster or "-" } })
 		local r = P.rider(w, P.RIDER)

@@ -65,7 +65,7 @@ local function first(list, id, usable)
 end
 
 local BOOT = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_ENTERING_WORLD = true }
-local OURS = { WarlockExpress = true, WExpressRec = true, WExpressLab = true, WExpressLabBar = true }
+local OURS = { Wuber2 = true, Wuber2Rec = true, Wuber2Lab = true, Wuber2LabBar = true }
 
 -- a boot session's kind: the scene the fake ran (fx.scene), else what its PLAYER_ENTERING_WORLD says
 local function bootKind(fx)
@@ -155,7 +155,7 @@ CF.FACTS = {
 			end
 		end
 	end },
-	-- what was there when the recorder's own file ran (session.boot: WExpressRecDB, WExpressDB, WarlockExpress)
+	-- what was there when the recorder's own file ran (session.boot: Wuber2RecDB, Wuber2DB, Wuber2.0)
 	{ "boot:file", "equal", function(list, put)
 		for _, fx in ipairs(list) do
 			local kind = bootKind(fx)
@@ -177,12 +177,12 @@ CF.FACTS = {
 			end
 		end
 	end },
-	-- the chat channels at a /reload's PLAYER_LOGIN (kept: the real game's five and WarlockExpress's)
+	-- the chat channels at a /reload's PLAYER_LOGIN (kept: the real game's five and Wuber2.0's)
 	{ "channels:reload", "equal", function(list, put)
 		for _, fx in ipairs(list) do
 			if bootKind(fx) == "reload" then
 				local at = chanAt(fx)
-				-- (how many depends on whether WarlockExpress had joined its own channel yet: a count is info, kept or not is the fact)
+				-- (how many depends on whether Wuber2.0 had joined its own channel yet: a count is info, kept or not is the fact)
 				if at then
 					put("channels.reload.kept", at.d.n > 0)
 					put("channels.reload.count", at.d.n, "info")
@@ -190,7 +190,7 @@ CF.FACTS = {
 			end
 		end
 	end },
-	-- a settings snapshot (WExpressDB's switches) was taken
+	-- a settings snapshot (Wuber2DB's switches) was taken
 	{ "settings:known", "equal", function(list, put)
 		put("settings.known", first(list, "settings", function(d) return type(d.db) == "table" end) ~= nil)
 	end },
@@ -217,7 +217,7 @@ CF.FACTS = {
 		end
 		for e, set in pairs(n) do put("args." .. e, setOf(set)) end
 	end },
-	-- the events the client did not know (each event WarlockExpress listens to: known or not)
+	-- the events the client did not know (each event Wuber2.0 listens to: known or not)
 	{ "known", "equal", function(list, put)
 		local R = RP.recorder()
 		local unknown, names = {}, {}
@@ -255,7 +255,7 @@ CF.FACTS = {
 		end
 		put("client.sep", d.sep)
 	end },
-	-- the screen: UIParent's size and scale (identity facts), each game frame WarlockExpress reads
+	-- the screen: UIParent's size and scale (identity facts), each game frame Wuber2.0 reads
 	{ "screen", "info", function(list, put)
 		local s = first(list, "screen", function(d) return d.ui ~= nil end)
 		if not s then return end
@@ -347,7 +347,7 @@ CF.FACTS = {
 		put("taxi.mapID", d.mapID, "info")
 		for _, c in ipairs(d.c or {}) do put("taxi.c." .. tostring(c.fn) .. ".n", c.n, "info") end
 	end },
-	-- the map art, corners in world yards, children and their rects, per map WarlockExpress draws
+	-- the map art, corners in world yards, children and their rects, per map Wuber2.0 draws
 	{ "atlas", "equal", function(list, put)
 		local s = first(list, "atlas", function(d) return d.maps ~= nil end)
 		if not s then return end
@@ -767,7 +767,7 @@ function CF.scenes(T)
 		st.r = add(CF.ROCKS, opts)
 		st.r:slash("/rec on")
 		st.mark = function(scene)
-			local db = rawget(st.r.env, "WExpressRecDB")
+			local db = rawget(st.r.env, "Wuber2RecDB")
 			marks[#db.sessions] = scene
 		end
 		w:advance(5)

@@ -1,4 +1,4 @@
--- Express Eats E5, the top six jokes (approved, E6 A), each from a real fact only and never from a made-up value: the
+-- Wuber2.0 Eats E5, the top six jokes (approved, E6 A), each from a real fact only and never from a made-up value: the
 -- promotion toasts (titles_test.lua), the pin tooltip's second line, the Mage standing still for 60 s, a jump into a
 -- capital (a teleport), the distance growing for 2 minutes, and arriving within about 30 yards. None changes a number;
 -- none asks the buyer to move. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats jokes"

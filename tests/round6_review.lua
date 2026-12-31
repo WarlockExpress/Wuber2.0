@@ -1,4 +1,4 @@
--- WarlockExpress 2.2: the fixes for REVIEW-2.2.md (independent review). Loaded by run.lua with the same
+-- Wuber2.0 2.2: the fixes for REVIEW-2.2.md (independent review). Loaded by run.lua with the same
 -- helpers as the other round-six files. Test names start "r6 review:" and name the finding.
 
 local T = ...
@@ -24,7 +24,7 @@ end
 -- #1: only the driver, the payee/summoner or the crew the driver named may take the fare
 ---------------------------------------------------------------------------
 
--- WarlockExpress landed with Bob (a driver bot, Bea the summoner to pay); Rex, another rider, is in
+-- Wuber2.0 landed with Bob (a driver bot, Bea the summoner to pay); Rex, another rider, is in
 -- the same group. opts.tradeOrder: the harness's trade event order.
 local function landed(opts)
 	opts = opts or {}
@@ -149,7 +149,7 @@ local DRU, LEA = "Dru Oak", "Lea Dorn"
 local cal_, bea_ -- the summoners' windows of the last raidTwo
 local RAIDSPOT = "Blackrock Mountain"
 
--- A raid at Blackrock: Dru (Druid, assist) runs raid summons; Cal then Bea (Warlocks, WarlockExpress)
+-- A raid at Blackrock: Dru (Druid, assist) runs raid summons; Cal then Bea (Warlocks, Wuber2.0)
 -- summon, in that order; Raider Ra-Rf wait in Orgrimmar.
 local function raidTwo()
 	local w = H.NewWorld({})
@@ -212,7 +212,7 @@ test("r6 review #4: a raid claim by a summoner who left the raid goes back to th
 	eq(DRof(bea).raidRows[key("Raider Ra")].state, "queued", "and Bea's: she can take Ra now")
 end)
 
-test("r6 review #4: a claim by a WarlockExpress summoner whose window went silent is released after 45 s, not 330 s", function()
+test("r6 review #4: a claim by a Wuber2.0 summoner whose window went silent is released after 45 s, not 330 s", function()
 	local w, dru, cal = raidTwo()
 	queue(w, dru, "Raider Ra")
 	DRof(cal).Do("CAST", "Raider Ra")
@@ -299,7 +299,7 @@ test("r6 review #6: raid summons: a crew helper who leads the raid is never told
 	local w = H.NewWorld({})
 	local PIA = "Pia Helper"
 	local function saved(me, captain, crew)
-		return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+		return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 	end
 	local pia = w:addClient(PIA, { spot = RAIDSPOT, class = "PRIEST", saved = saved(PIA, CAL, { { name = CAL, role = "lock", app = true } }) })
 	local cal = w:addClient(CAL, { spot = RAIDSPOT, class = "WARLOCK", saved = saved(CAL, "", { { name = PIA, role = "helper", app = true } }) })
@@ -383,7 +383,7 @@ test("r6 review #9: paused raid summons say so in HI and hear no requests; leavi
 	w:advance(3)
 	eq(DD.RaidOn(), false, "raid summons stopped")
 	eq(DD.char().raidRun, false, "not saved as running")
-	-- a new party with a WarlockExpress user: no raid card, "123" is not queued
+	-- a new party with a Wuber2.0 user: no raid card, "123" is not queued
 	local gus = rider(w, "Gus Hill", { spot = RAIDSPOT })
 	w:advance(15)
 	w:group({ DRU, "Gus Hill" })
@@ -418,15 +418,15 @@ local function quoted(text)
 	return table.concat(out, "\n")
 end
 
-test("r6 review #10: no 'estimate' or 'about' flight wording in WarlockExpress's files or README; an inexact cost shows nothing", function()
+test("r6 review #10: no 'estimate' or 'about' flight wording in Wuber2.0's files or README; an inexact cost shows nothing", function()
 	local root = T.dir .. "/.."
 	local files = { "README.md" }
 	for _, old in ipairs({ "Core", "Net", "Places", "UI", "UI_Trips", "UI_Drive" }) do
 		local src = H.F.sources(old) -- the old file, or the modules its code moved to (tests/lib/files.lua)
 		ok(#src > 0, old .. "'s files in the TOC")
-		for _, f in ipairs(src) do files[#files + 1] = "WarlockExpress/" .. f end
+		for _, f in ipairs(src) do files[#files + 1] = "Wuber2/" .. f end
 	end
-	files[#files + 1] = "WarlockExpress/WarlockExpress.toc"
+	files[#files + 1] = "Wuber2/Wuber2.toc"
 	for _, f in ipairs(files) do
 		local text = T.readFile(root .. "/" .. f)
 		ok(text, f)
@@ -463,7 +463,7 @@ test("r6 review #11: an Alliance alt's learned flight cost is never shown to a H
 	eq(r.W.db.flights["ratchet|gadgetzan"], nil, "never without a faction")
 	-- the same account's Horde main
 	local saved = r.W.db
-	local h = rider(w, BOB, { spot = "Ratchet", faction = "Horde", saved = { WExpressDB = saved } })
+	local h = rider(w, BOB, { spot = "Ratchet", faction = "Horde", saved = { Wuber2DB = saved } })
 	settle(w, 3)
 	eq(h.W.FlightSeen(nil, "Gadgetzan"), nil, "nothing seen for the Horde: their own flight master hasn't shown it")
 	local hc, _, hsrc = h.W.FlightCost(nil, "Gadgetzan")
@@ -514,16 +514,16 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 	settle(w)
 	ok(DRof(bob).SetOpen(true))
 	w:advance(3)
-	-- WarlockExpress whispered Bob a Q a minute ago (the whisper fallback); Cal 10 min ago
+	-- Wuber2.0 whispered Bob a Q a minute ago (the whisper fallback); Cal 10 min ago
 	w:inject(TESTCHAR, "Q~1~0", "WHISPER", bob)
 	w:advance(2)
-	ok(bob.W.fallback.riders[key(TESTCHAR)], "Bob keeps pushing to WarlockExpress")
+	ok(bob.W.fallback.riders[key(TESTCHAR)], "Bob keeps pushing to Wuber2.0")
 	local fb = r.W.fallback
 	local t = r.env.GetTime()
 	fb.qAt[key(BOB)], fb.qAddr[key(BOB)] = t - 60, BOB
 	fb.qAt[key(CAL)], fb.qAddr[key(CAL)] = t - 600, CAL
 	fb.qAt[key(ANA)], fb.qAddr[key(ANA)] = t - 30, ANA
-	-- WarlockExpress's ride with Ana is accepted
+	-- Wuber2.0's ride with Ana is accepted
 	r.W.ride = { id = "abcdef", state = "requesting", driverKey = key(ANA), driver = ANA, addr = ANA, price = 5000,
 		at = t, changed = t, startedAt = r.env.time(), dest = "Ratchet" }
 	w:inject(ANA, "A~1~abcdef~5000~5", "WHISPER", r)
@@ -548,11 +548,11 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 		return n
 	end
 	-- when the pushes end without a B: Bob still tells her he closed while her question is younger than RIDER_KEEP ...
-	ok(not bob.W.RiderBooked(key(TESTCHAR)), "Bob: WarlockExpress is not booked with him")
+	ok(not bob.W.RiderBooked(key(TESTCHAR)), "Bob: Wuber2.0 is not booked with him")
 	local mark = #w.addonLog
 	DRof(bob).SetOpen(false)
 	w:advance(10)
-	ok(pushesTo(mark) >= 1, "Bob's close notice is pushed to WarlockExpress (her question is younger than RIDER_KEEP)")
+	ok(pushesTo(mark) >= 1, "Bob's close notice is pushed to Wuber2.0 (her question is younger than RIDER_KEEP)")
 	-- ... and stops once it is older: the pushes end RIDER_KEEP after her last question, with no B
 	w:advance(bob.W.Mod("Net.Base").NETK.RIDER_KEEP)
 	eq(bob.W.fallback.riders[key(TESTCHAR)], nil, "her question is past RIDER_KEEP: dropped from the pushes")
@@ -566,11 +566,11 @@ test("r6 review #14 (spec A9): booked with Ana, a 2.6.5 rider whispers no B; Bob
 	ok(bob.W.fallback.riders[key(TESTCHAR)], "a new question: Bob pushes to her again")
 	w:inject(TESTCHAR, "B~1", "WHISPER", bob)
 	w:advance(1)
-	ok(bob.W.RiderBooked(key(TESTCHAR)), "Bob: WarlockExpress is booked")
+	ok(bob.W.RiderBooked(key(TESTCHAR)), "Bob: Wuber2.0 is booked")
 	eq(bob.W.fallback.riders[key(TESTCHAR)], nil, "no more pushes")
 	mark = #w.addonLog
 	DRof(bob).SetOpen(false)
 	w:advance(10)
-	eq(pushesTo(mark), 0, "Bob's close notice isn't pushed to WarlockExpress after her B")
+	eq(pushesTo(mark), 0, "Bob's close notice isn't pushed to Wuber2.0 after her B")
 	clean(w)
 end)

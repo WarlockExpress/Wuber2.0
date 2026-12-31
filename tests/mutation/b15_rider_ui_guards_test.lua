@@ -1,22 +1,22 @@
--- Guard tests for WarlockExpress/UI/Toasts.lua, WarlockExpress/UI/Rider/Done.lua, WarlockExpress/UI/Tips.lua,
--- WarlockExpress/Core/Words.lua, and WarlockExpress/UI/Rider/Wrapped.lua.
+-- Guard tests for Wuber2/UI/Toasts.lua, Wuber2/UI/Rider/Done.lua, Wuber2/UI/Tips.lua,
+-- Wuber2/Core/Words.lua, and Wuber2/UI/Rider/Wrapped.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- WarlockExpress/UI/Rider/Done.lua guards
+-- Wuber2/UI/Rider/Done.lua guards
 ---------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------
--- WarlockExpress/Core/Words.lua guards
+-- Wuber2/Core/Words.lua guards
 ---------------------------------------------------------------------------
 
--- guards WarlockExpress/Core/Words.lua:31 (BLOCKED holds spam words)
--- guards WarlockExpress/Core/Words.lua:35 (ANYWHERE catches www/http inside words)
--- guards WarlockExpress/Core/Words.lua:36 (ALLOWED_PLACES allows org in own sentence)
--- guards WarlockExpress/Core/Words.lua:37 (ALLOWED_OWN allows wts in own sentence)
--- guards WarlockExpress/Core/Words.lua:41 (SPAM_WORDS aliases W.Words.BLOCKED)
+-- guards Wuber2/Core/Words.lua:31 (BLOCKED holds spam words)
+-- guards Wuber2/Core/Words.lua:35 (ANYWHERE catches www/http inside words)
+-- guards Wuber2/Core/Words.lua:36 (ALLOWED_PLACES allows org in own sentence)
+-- guards Wuber2/Core/Words.lua:37 (ALLOWED_OWN allows wts in own sentence)
+-- guards Wuber2/Core/Words.lua:41 (SPAM_WORDS aliases W.Words.BLOCKED)
 test("mutation b15 words lists block spam in names while allowing org and wts in own sentences", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

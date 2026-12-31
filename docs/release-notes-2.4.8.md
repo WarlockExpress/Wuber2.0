@@ -4,13 +4,13 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# WarlockExpress 2.4.8
+# Wuber2.0 2.4.8
 
-This update covers everything since WarlockExpress 2.4.7.
+This update covers everything since Wuber2.0 2.4.7.
 
 ### Important
 
-* **Full game restart needed:** this update adds new addon files (`WarlockExpress/Media/fx/arcane_tether.tga`, `WarlockExpress/Media/fx/constellation.tga`, `WarlockExpress/Media/fx/dimensional_rift.tga`, `WarlockExpress/Media/fx/hourglass.tga`, `WarlockExpress/Media/fx/portal_key.tga`, `WarlockExpress/Media/fx/soulshard.tga`, `WarlockExpress/Media/fx/summon.tga`, `WarlockExpress/Media/fx/title_emblems.tga` and `WarlockExpress/Media/fx/wisp_swarm.tga`), so exit the game completely and start it again. A `/reload` is not enough.
+* **Full game restart needed:** this update adds new addon files (`Wuber2/Media/fx/arcane_tether.tga`, `Wuber2/Media/fx/constellation.tga`, `Wuber2/Media/fx/dimensional_rift.tga`, `Wuber2/Media/fx/hourglass.tga`, `Wuber2/Media/fx/portal_key.tga`, `Wuber2/Media/fx/soulshard.tga`, `Wuber2/Media/fx/summon.tga`, `Wuber2/Media/fx/title_emblems.tga` and `Wuber2/Media/fx/wisp_swarm.tga`), so exit the game completely and start it again. A `/reload` is not enough.
 * **Drivers need 2 helpers to open (selling only):** a summon needs two more players to click the portal, so a driver now needs 2 helpers in their own group (riders do not count) before they can open. Until then "Open" is greyed out and says "Open needs 2 others in your group to click the portal: invite them from Crew." If the crew drops while open, the Drive screen says "Paused: crew not complete" and you leave the list; a ride already going on finishes. You open again by yourself when the crew is back. Raid summons is unchanged.
 
 ### New

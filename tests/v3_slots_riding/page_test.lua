@@ -351,7 +351,7 @@ for _, id in ipairs({ "riding_long", "arrived", "pay_max", "custom_open", "stran
 	end)
 end
 
--- the note of a button is read while the page is still used: the sum to type, who WarlockExpress waits for and the other buttons stay free
+-- the note of a button is read while the page is still used: the sum to type, who Wuber2.0 waits for and the other buttons stay free
 test("v3 riding page: landed, no button's note lies over the page, in English, German and Russian", function()
 	for _, loc in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w, c = S.scene("pay_max", { locale = loc ~= "enUS" and loc or nil })
@@ -361,7 +361,7 @@ test("v3 riding page: landed, no button's note lies over the page, in English, G
 			if H.visible(b) then
 				c:hoverOn(b)
 				w:advance(1)
-				local card = c.env.WExpressTip
+				local card = c.env.Wuber2Tip
 				ok(card and H.visible(card), loc .. ": its note shows")
 				local r = rectOf(c, card)
 				ok(r.l >= win.l + win.w or r.l + r.w <= win.l, ("%s: the note of %q stands beside the window, not over it"):format(loc, tostring(card.title:GetText())))

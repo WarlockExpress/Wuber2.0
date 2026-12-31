@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 2. WarlockExpress/UI/Bird.lua
+-- 2. Wuber2/UI/Bird.lua
 ---------------------------------------------------------------------------
 
 local function setupBirdCard(ctx)

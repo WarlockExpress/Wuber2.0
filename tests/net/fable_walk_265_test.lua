@@ -48,7 +48,7 @@ local function silentJoins(w, bad)
 	end
 end
 
--- M1: a driver whose beacon comes from another addon (WExpressAPI.SetDriver, or Net's own plain driver with the engine
+-- M1: a driver whose beacon comes from another addon (Wuber2API.SetDriver, or Net's own plain driver with the engine
 -- locked off: the simulations' light drivers) is an open driver for the slots (the beacon) but was never one for the walk
 -- (W.Drive.IsOpen): on a world whose first name is dead she held the dead name for ever and never reached name 2.
 test("fable 265 M1: a driver whose addon drives for her on a world whose first name is dead speaks on name 2", function()
@@ -135,7 +135,7 @@ test("fable 265 M11: a rider whose saved name stays silent falls back to the fir
 end)
 
 -- M11, place 1: her saved name is place 1 (WuberNet; under faction first, her faction's name), where her walk falls
--- back to anyway. A returning rider who opened WarlockExpress while no driver was online had place 1 set aside after 60 s and was
+-- back to anyway. A returning rider who opened Wuber2.0 while no driver was online had place 1 set aside after 60 s and was
 -- moved onto place 2 for ten minutes, away from where her drivers come online.
 test("fable 265 M11 (place 1): a rider whose saved name is place 1 stays there while no driver is online", function()
 	local w = slotWorld(16)

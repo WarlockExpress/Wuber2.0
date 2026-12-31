@@ -4,7 +4,7 @@
 --   local X = dofile(T.dir .. "/lib/twin.lua")(T)
 --   X.same(name, script, want)   a test: the script played by old windows only and by new windows only must send the same
 --                                bytes, in the same order, and leave the same game behind (X.differ says what is compared)
---   X.world(sides, opts)         a world whose windows load either WarlockExpress: sides[player name] or sides.all = "old" | "new"
+--   X.world(sides, opts)         a world whose windows load either Wuber2.0: sides[player name] or sides.all = "old" | "new"
 --   X.play(side, script)         one run; X.differ(a, b): nil, or the first difference in words
 --   WUBER_TWIN_SHOW=1 prints everything each run sent (to look at, never needed).
 --   X.sent(w, from, prefix)      a player's addon messages; X.kinds(w, prefix, from): their kinds, counted
@@ -39,7 +39,7 @@ return function(T)
 	X.allowed = dofile(T.dir .. "/oldnew/allowed.lua")
 
 	-- what every window of a "same bytes" run says it is
-	X.OWN = (T.readFile(H.ADDONS.WarlockExpress .. "/Core/Base.lua") or ""):match('\nW%.VERSION = "(%d+%.%d+%.%d+)') or error("no W.VERSION in this tree", 0)
+	X.OWN = (T.readFile(H.ADDONS.Wuber2 .. "/Core/Base.lua") or ""):match('\nW%.VERSION = "(%d+%.%d+%.%d+)') or error("no W.VERSION in this tree", 0)
 	do
 		local major = tonumber(X.OWN:match("^%d+"))
 		X.NEXT = major >= 3 and X.OWN or "3.0.0"
@@ -75,7 +75,7 @@ return function(T)
 				local info = debug.getinfo(level, "S")
 				if not info then break end
 				local file = info.source:gsub("\\", "/")
-				part = file:match("/WarlockExpress/(Net/ChannelScale)%.lua") or file:match("/WarlockExpress/([%w_]+)/")
+				part = file:match("/Wuber2/(Net/ChannelScale)%.lua") or file:match("/Wuber2/([%w_]+)/")
 				if part then break end
 			end
 			part = part or "?"
@@ -95,14 +95,14 @@ return function(T)
 	-- Worlds
 	---------------------------------------------------------------------------
 
-	-- A window really runs the WarlockExpress it is meant to: every file of its own list loaded, from its own folder
+	-- A window really runs the Wuber2.0 it is meant to: every file of its own list loaded, from its own folder
 	local PROBES = { { "RequestRide" }, { "CancelRide" }, { "Booking", "Start" }, { "Bounty", "Pin" }, { "Drive", "Plan" }, { "Drive", "Send" },
 		{ "UI", "SyncSecure" }, { "Eats", "PlaceOrder" } }
 	local function proveSide(c, side, oldDir)
 		local who = c.player.name .. " (" .. side .. ")"
-		if not c.W then error(who .. ": no WarlockExpress loaded", 0) end
+		if not c.W then error(who .. ": no Wuber2.0 loaded", 0) end
 		if c.skipped and #c.skipped > 0 then error(who .. ": files left out while loading: " .. table.concat(c.skipped, ", "), 0) end
-		local want = (side == "old" and oldDir or H.ADDONS.WarlockExpress):gsub("\\", "/") .. "/"
+		local want = (side == "old" and oldDir or H.ADDONS.Wuber2):gsub("\\", "/") .. "/"
 		for _, path in ipairs(PROBES) do
 			local v = c.W
 			for _, k in ipairs(path) do v = type(v) == "table" and v[k] or nil end
@@ -155,8 +155,8 @@ return function(T)
 			local own = {}
 			for k, v in pairs(o or {}) do own[k] = v end
 			local side = sides[name] or sides.all
-			if side ~= "old" and side ~= "new" then error("X.world: which WarlockExpress does " .. name .. " run?", 2) end
-			own.addonDirs = side == "old" and { WarlockExpress = oldDir } or nil
+			if side ~= "old" and side ~= "new" then error("X.world: which Wuber2.0 does " .. name .. " run?", 2) end
+			own.addonDirs = side == "old" and { Wuber2 = oldDir } or nil
 			own.version = versionOf(side)
 			own.allowMissing = false
 			own.simple = not opts.advanced
@@ -184,15 +184,15 @@ return function(T)
 	-- While old windows run, the fake game must know their files as an addon's (its rules for lines sent without a click name
 	-- the file that sent them), and must not look for their pictures, which are not unpacked.
 	local function withOld(fn)
-		local before, check = H.ADDONS.WExpressBefore, H.checkFile
+		local before, check = H.ADDONS.Wuber2Before, H.checkFile
 		local oldDir = Base.dir()
-		H.ADDONS.WExpressBefore = oldDir
+		H.ADDONS.Wuber2Before = oldDir
 		H.checkFile = function(client, ...)
-			if client.addonDirs and client.addonDirs.WarlockExpress == oldDir then return true end
+			if client.addonDirs and client.addonDirs.Wuber2 == oldDir then return true end
 			return check(client, ...)
 		end
 		local good, err = xpcall(fn, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
-		H.ADDONS.WExpressBefore, H.checkFile = before, check
+		H.ADDONS.Wuber2Before, H.checkFile = before, check
 		if not good then error(err, 0) end
 	end
 	X.withOld = withOld
@@ -263,7 +263,7 @@ return function(T)
 		return table.concat(out, "\n")
 	end
 
-	-- nil when the two runs are the same, else where they first part (a = the old WarlockExpress's run, b = this tree's)
+	-- nil when the two runs are the same, else where they first part (a = the old Wuber2.0's run, b = this tree's)
 	function X.differ(a, b)
 		local ids, seen, first = {}, {}, nil
 		for _, r in ipairs({ a, b }) do for _, id in ipairs(r.order) do if not seen[id] then seen[id] = true ids[#ids + 1] = id end end end
@@ -317,7 +317,7 @@ return function(T)
 	function X.act(w, script, who)
 		local good, err = xpcall(function() script(w, X) end, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
 		if good then return end
-		error(("%s WarlockExpress, at %.2f s: %s\nwhat was sent last:\n%s"):format(who, w.time, tostring(err), X.tell(X.record(w), 25)), 0)
+		error(("%s Wuber2.0, at %.2f s: %s\nwhat was sent last:\n%s"):format(who, w.time, tostring(err), X.tell(X.record(w), 25)), 0)
 	end
 
 	-- What this tree has and main has not yet, kept quiet while the messages are compared: it would add its own questions to every
@@ -326,7 +326,7 @@ return function(T)
 	-- rule = true: main has the file, but not this rule of it, one that only moves messages by a moment, in every script. Why it is there
 	-- and the test it has of its own are said here; the line goes once main has the text.
 	-- PLAINLY: the two Drive/Queue.lua lines below switch the new guild rule OFF in this comparison (a whisper of a guild member books again,
-	-- and every ride counts as booked), so nothing in tests/oldnew/ says that "free only when booked through WarlockExpress" works. That is tested in
+	-- and every ride counts as booked), so nothing in tests/oldnew/ says that "free only when booked through Wuber2.0" works. That is tested in
 	-- tests/v3_guild_rides/driver_test.lua, crew_test.lua and rider_test.lua, and how such a ride ends in the last test of
 	-- tests/oldnew/g_free_test.lua.
 	X.LATER = {
@@ -340,9 +340,9 @@ return function(T)
 		-- (tests/net/cold_ask_test.lua, "the second a rider listens")
 		{ "Net/ChannelSlots.lua", "at = math.max(t - K.COLD_LISTEN, math.min(t, S.inSince[l] or t))", "at = t", rule = true },
 		-- (3.0.0) a guild member's whisper alone books nothing any more, the request beside it does, a moment later, and only a ride booked
-		-- through WarlockExpress is free (tests/v3_guild_rides/driver_test.lua; how such a ride ends: the last test of tests/oldnew/g_free_test.lua)
-		{ "Drive/Queue.lua", "local line = DR.WExpressLine(text) and not DR.CrewRideKey(key)",
-			"local line = DR.WExpressLine(text) and not DR.CrewRideKey(key) and not DR.GuildHouseFree(sender)", rule = true },
+		-- through Wuber2.0 is free (tests/v3_guild_rides/driver_test.lua; how such a ride ends: the last test of tests/oldnew/g_free_test.lua)
+		{ "Drive/Queue.lua", "local line = DR.Wuber2Line(text) and not DR.CrewRideKey(key)",
+			"local line = DR.Wuber2Line(text) and not DR.CrewRideKey(key) and not DR.GuildHouseFree(sender)", rule = true },
 		{ "Drive/Queue.lua", "booked = booked,", "booked = true,", rule = true },
 		{ "Net/Rides.lua", "(not fromDriver or r.fareToCome)", "(not fromDriver)", rule = true }, -- (they join with the driver's yes: tests/v300/fare_as_read_test.lua)
 		-- (3.0.0) an open driver whose window is shown asks for the list as a rider does (tests/v300/driver_sees_list_test.lua)
@@ -354,14 +354,14 @@ return function(T)
 		-- thanked leaves the group (tests/v3_remove_now/default_test.lua). Here both have main's
 		{ "Drive/Core.lua", "kickAfter = true, kickNow = true,", "kickAfter = true, kickNow = false,", rule = true },
 		{ "Drive/Core.lua", "if d.removeV ~= 1 then", "if false then", rule = true },
-		-- (3.0.0) crew members who stand here and whose window said nothing (these scripts have some without WarlockExpress) get the crew question by
+		-- (3.0.0) crew members who stand here and whose window said nothing (these scripts have some without Wuber2.0) get the crew question by
 		-- itself once, and the group the crew list and the settings (tests/crew/clicker_window_300_test.lua: how often, to whom, and when not)
 		{ "Drive/Team.lua", "W.After(after == LOOK_STEP and after or LOOK_AFTER, silentLook)", "lookDue = true", rule = true },
 	}
 	local function quietLater(before)
 		return function(addon, name, text)
 			if before then text = before(addon, name, text) end
-			for _, l in ipairs(addon == "WarlockExpress" and X.LATER or {}) do
+			for _, l in ipairs(addon == "Wuber2" and X.LATER or {}) do
 				if name:gsub("\\", "/") == l[1] then
 					local a, z = text:find(l[2], 1, true)
 					if not a then error(l[1] .. ": the text that keeps it quiet is not there any more: " .. l[2], 0) end
@@ -430,7 +430,7 @@ return function(T)
 		end
 	end
 
-	-- broken: lines of main's WarlockExpress to break, one run each: { what, file, its text, what it becomes, times (how often the text is
+	-- broken: lines of main's Wuber2.0 to break, one run each: { what, file, its text, what it becomes, times (how often the text is
 	-- there; left out: once) }. The script must see each: it stops, a kind of message is missing, or the records part. A text that is
 	-- not there any more is a failure: main changed the line, put the new one here.
 	-- where: words the difference must have, when the break is about one message
@@ -438,7 +438,7 @@ return function(T)
 		local what, file, was, now = unpack(b)
 		times = b.times or 1
 		return function(addon, name, text)
-			if addon ~= "WarlockExpress" or name:gsub("\\", "/") ~= file then return text end
+			if addon ~= "Wuber2" or name:gsub("\\", "/") ~= file then return text end
 			local parts, at = {}, 1
 			while true do
 				local a, z = text:find(was, at, true)
@@ -465,10 +465,10 @@ return function(T)
 				for _, side in ipairs({ "old", "new" }) do
 					local w = X.play(side, script, opts)
 					local no = lacks(w, want)
-					if no then error(("the %s WarlockExpress sent %s"):format(side, no), 0) end
+					if no then error(("the %s Wuber2.0 sent %s"):format(side, no), 0) end
 					rec[side] = X.record(w)
 					if side == "old" then whole = X.record(w) end
-					if os.getenv("WUBER_TWIN_SHOW") then print(("==== %s, %s WarlockExpress\n%s"):format(name, side, X.tell(rec[side]))) end
+					if os.getenv("WUBER_TWIN_SHOW") then print(("==== %s, %s Wuber2\n%s"):format(name, side, X.tell(rec[side]))) end
 				end
 				X.allow(name, rec)
 				local d = X.differ(rec.old, rec.new)
@@ -476,7 +476,7 @@ return function(T)
 			end)
 		end)
 		for _, b in ipairs(broken or {}) do
-			T.test("same messages, a broken WarlockExpress is seen: " .. b[1], function()
+			T.test("same messages, a broken Wuber2.0 is seen: " .. b[1], function()
 				withOld(function()
 					local own = {}
 					for k, v in pairs(opts or {}) do own[k] = v end

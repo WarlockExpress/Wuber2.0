@@ -22,7 +22,7 @@ return {
 	-- (2.6.0) the Trophy shelf's button beside the Milestones heading of Trips (the Wrapped screens draw over the same page: TODO.lua)
 	{
 		id = "[circle] <Button> @Trips.lua",
-		srcName = "Trips.lua trophy shelf", srcMatch = S.src("WarlockExpress/UI/Rider/Trips.lua", 'p.shelf = T.RoundButton(main.body, "trophy"'),
+		srcName = "Trips.lua trophy shelf", srcMatch = S.src("Wuber2/UI/Rider/Trips.lua", 'p.shelf = T.RoundButton(main.body, "trophy"'),
 		on = "trips",
 		does = "The trophy button beside the Milestones heading opens the Trophy shelf.",
 		before = function(ctx)
@@ -36,20 +36,20 @@ return {
 	-- Window header, tab bar, and phone chrome controls (probed once on home)
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua close", srcMatch = S.src("WarlockExpress/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
+		srcName = "Window.lua close", srcMatch = S.src("Wuber2/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
 		on = "home",
-		does = "Close button hides the WarlockExpress window.",
+		does = "Close button hides the Wuber2.0 window.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking close")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "close button did not hide WarlockExpress window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "close button did not hide Wuber2.0 window")
 		end,
 	},
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua gear", srcMatch = S.src("WarlockExpress/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
+		srcName = "Window.lua gear", srcMatch = S.src("Wuber2/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
 		on = "home",
 		does = "Gear button opens the Settings panel.",
 		before = function(ctx)
@@ -97,13 +97,13 @@ return {
 	{
 		id = "(no label) Phone.lua <Button> @Phone.lua",
 		on = "home",
-		does = "Home indicator bar at the bottom hides the WarlockExpress window.",
+		does = "Home indicator bar at the bottom hides the Wuber2.0 window.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking home bar")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "home bar did not hide WarlockExpress window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "home bar did not hide Wuber2.0 window")
 		end,
 	},
 	{
@@ -172,7 +172,7 @@ return {
 	{
 		id = "Eats <Button> @Window.lua",
 		on = "home",
-		does = "Eats tab (3.0.0) switches the active tab to Express Eats.",
+		does = "Eats tab (3.0.0) switches the active tab to Wuber2.0 Eats.",
 		before = function(ctx)
 			return { tab = ctx.W.UI.state and ctx.W.UI.state.tab }
 		end,
@@ -184,13 +184,13 @@ return {
 	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
-		does = "Minimap button toggles the WarlockExpress window closed when open.",
+		does = "Minimap button toggles the Wuber2.0 window closed when open.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking minimap button")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "minimap button did not hide WarlockExpress window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "minimap button did not hide Wuber2.0 window")
 		end,
 	},
 
@@ -377,7 +377,7 @@ return {
 	-- Help and Help Bug screens (help, help_bug)
 	{
 		id = "[circle] <Button> @Panel.lua",
-		srcName = "Panel.lua Help back", srcMatch = S.src("WarlockExpress/UI/Settings/Panel.lua", 'local back = T.RoundButton(p, "back", 32, "card")', "local function newPage("),
+		srcName = "Panel.lua Help back", srcMatch = S.src("Wuber2/UI/Settings/Panel.lua", 'local back = T.RoundButton(p, "back", 32, "card")', "local function newPage("),
 		on = "help",
 		does = "Help back button closes the Help panel.",
 		before = function(ctx)
@@ -391,25 +391,25 @@ return {
 	{
 		id = "Bug report <Button> @Find.lua",
 		on = "settings",
-		does = "Bug report opens the WExpressBug report window.",
+		does = "Bug report opens the Wuber2Bug report window.",
 		before = function(ctx)
-			return { shown = isShown(ctx.c.env.WExpressBug) }
+			return { shown = isShown(ctx.c.env.Wuber2Bug) }
 		end,
 		check = function(ctx, before)
-			assert(not before.shown, "WExpressBug should be hidden before clicking Bug report")
-			assert(isShown(ctx.c.env.WExpressBug), "Bug report did not open WExpressBug")
+			assert(not before.shown, "Wuber2Bug should be hidden before clicking Bug report")
+			assert(isShown(ctx.c.env.Wuber2Bug), "Bug report did not open Wuber2Bug")
 		end,
 	},
 	{
 		id = "Send feedback <Button> @Panel.lua",
 		on = "help_bug",
-		does = "Send feedback opens the WExpressFeedback sheet.",
+		does = "Send feedback opens the Wuber2Feedback sheet.",
 		before = function(ctx)
-			return { shown = isShown(ctx.c.env.WExpressFeedback) }
+			return { shown = isShown(ctx.c.env.Wuber2Feedback) }
 		end,
 		check = function(ctx, before)
-			assert(not before.shown, "WExpressFeedback should be hidden before clicking Send feedback")
-			assert(isShown(ctx.c.env.WExpressFeedback), "Send feedback did not open WExpressFeedback")
+			assert(not before.shown, "Wuber2Feedback should be hidden before clicking Send feedback")
+			assert(isShown(ctx.c.env.Wuber2Feedback), "Send feedback did not open Wuber2Feedback")
 		end,
 	},
 }

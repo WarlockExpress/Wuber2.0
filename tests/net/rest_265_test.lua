@@ -338,7 +338,7 @@ local function qsTo(w, r, from, since, starter)
 	end
 	return n
 end
-local OWN = "Ada Quiet" -- online, not running WarlockExpress: she never answers and never bounces (her answer is lost, as in T1)
+local OWN = "Ada Quiet" -- online, not running Wuber2.0: she never answers and never bounces (her answer is lost, as in T1)
 local function ownWorld()
 	local w = T.newWorld({ seed = SEED, realm = H.FOUNDER_REALM })
 	w:addBot(OWN)
@@ -423,7 +423,7 @@ test("rest 2.6.5 outbox: a throttled channel message does not hold the whispers 
 	T.clean(w)
 end)
 
--- Old clients see "a newer WarlockExpress is out" only from a version they read: D field 11 (also by whisper), R field 6 and the crew's
+-- Old clients see "a newer Wuber2.0 is out" only from a version they read: D field 11 (also by whisper), R field 6 and the crew's
 -- HI. A 2.6.5 driver's whispered answer to an old client's plain question is a D carrying the version there.
 test("rest 2.6.5 update: the whispered answer to an old client's question carries the driver's version where old clients read it", function()
 	local w, d = pair()

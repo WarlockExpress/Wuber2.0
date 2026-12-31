@@ -8,7 +8,7 @@
 --      2.8.2 D; a 2.9.0 rider takes no glow and no claim from an older D; a claim is never read as a glow or a glow as a
 --      claim, also when one stands in the other's field;
 --   3. the size: a D with every field in use and the longest real values goes out whole, note included, under the 250
---      bytes WarlockExpress keeps to; with every text field at its byte maximum the texts give way (the note first) and no flag,
+--      bytes Wuber2.0 keeps to; with every text field at its byte maximum the texts give way (the note first) and no flag,
 --      number, glow or claim is cut.
 -- The same file runs on a checkout that has only GLOW UP, only the realm claim, or both: it asks for what is there.
 -- Part 2 needs the release tags in the clone: a shallow checkout without them fetches them.
@@ -51,9 +51,9 @@ local FULL = { dest = "Ratchet", mapID = 1413, x = 0.62, y = 0.38, price = 12340
 local NOTE = "Quick and friendly"
 
 -- A Warlock driven by the network code alone (a light client: Core and Net), whose beacon is FULL plus extra. dir: the
--- WarlockExpress folder of a release (nil: this checkout). The driver knows her realm type (her own pick), so field 29 is sent.
+-- Wuber2.0 folder of a release (nil: this checkout). The driver knows her realm type (her own pick), so field 29 is sent.
 local function driver(Swarm, w, name, dir, extra)
-	local c = Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { WarlockExpress = dir } or nil })
+	local c = Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wuber2 = dir } or nil })
 	onServer(c, SERVER)
 	local W = c.W
 	W.SetLocalDriver(function()
@@ -67,7 +67,7 @@ local function driver(Swarm, w, name, dir, extra)
 end
 
 local function rider(Swarm, w, name, dir)
-	local c = Swarm.addClient(w, name, { light = true, addonDirs = dir and { WarlockExpress = dir } or nil })
+	local c = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wuber2 = dir } or nil })
 	onServer(c, SERVER)
 	return c
 end
@@ -326,7 +326,7 @@ end)
 -- 3. The size
 ---------------------------------------------------------------------------
 
--- the longest place name WarlockExpress knows
+-- the longest place name Wuber2.0 knows
 local function longestPlace(W)
 	local best = "Ratchet"
 	for _, p in ipairs(W.PLACES or {}) do
@@ -367,7 +367,7 @@ test("beacon 290 fields: every field in use with the longest real values goes ou
 	local note = ("Fast and friendly, tips welcome, just ask"):sub(1, DL.NOTE_MAX)
 	local place = longestPlace(probe.W)
 	-- two 12-letter names, the game's longest; the realm as the game has named them ("CAMWOW EU4 Realm 7"), with room for
-	-- two more digits; the longest service line WarlockExpress keeps (24 bytes); a fare of 9999 gold; a 5-digit server id (today's
+	-- two more digits; the longest service line Wuber2.0 keeps (24 bytes); a fare of 9999 gold; a 5-digit server id (today's
 	-- have 4)
 	local o = { dest = place, service = "Summons anywhere anytime", summoner = "Abcdefghijkl Mnopqrstuvwx", realm = "CAMWOW EU44 Realm 77",
 		note = note, price = 99990000, server = 99999 }

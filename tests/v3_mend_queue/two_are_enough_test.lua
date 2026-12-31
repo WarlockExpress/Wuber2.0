@@ -1,4 +1,4 @@
--- "Ready to drive?" on the Drive page (WarlockExpress/Drive/Ready.lua: DR.Readiness): two clickers beside the Warlock are enough. A third one saved in
+-- "Ready to drive?" on the Drive page (Wuber2/Drive/Ready.lua: DR.Readiness): two clickers beside the Warlock are enough. A third one saved in
 -- the crew who is not here is no fault then; with one clicker gone the box says so again.
 local T = ...
 local test, eq = T.test, T.eq

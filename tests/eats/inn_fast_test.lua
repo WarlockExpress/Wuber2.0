@@ -1,4 +1,4 @@
--- Express Eats faster delivery at an Inn (GOOGLE-EATS-INN-FAST):
+-- Wuber2.0 Eats faster delivery at an Inn (GOOGLE-EATS-INN-FAST):
 --   Wire: optional trailing `rest` field on `o` and `w`, empty middle optional fields preserved, length < 80, legacy compat
 --   Rule 1: buyer accepted order card shows resting vs non-resting Inn line (hidden when not accepted; updates on PLAYER_UPDATE_RESTING)
 --   Rule 2: Mage accepted offer shows buyer Inn state (hidden when nil) and Scroll of Liminal Passage line when resting + in group
@@ -415,7 +415,7 @@ test("eats inn fast: Rule 5 zero portal wording and buyer lines registered in BU
 	ok(set[INN_KEYS[2]], "at-Inn line in BUYER_WORDS")
 	ok(set[INN_KEYS[8]], "flight line in BUYER_WORDS")
 	for _, loc in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(H.root .. "/WarlockExpress/Locales/" .. loc .. ".lua", "r"))
+		local f = assert(io.open(H.root .. "/Wuber2/Locales/" .. loc .. ".lua", "r"))
 		local text = f:read("*a")
 		f:close()
 		local cut = text:find("-- No longer in the code", 1, true)

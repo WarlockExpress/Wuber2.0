@@ -4,7 +4,7 @@
 --   (all of it, joined: bash tools/affected/build-map.sh)
 --
 -- For every test file ("part", as in tests/run.lua --files=) it records:
---   * the functions of the addon and of the Lab (WarlockExpress/, lab/) that ran while it ran, the start of every game window included:
+--   * the functions of the addon and of the Lab (Wuber2/, lab/) that ran while it ran, the start of every game window included:
 --     tools/affected/chunks.lua puts a marker at the start of each function, on the same line;
 --   * every other file it opened to read (a fixture, a document, a tool, an addon file read as text), every file it looked for
 --     and did not find, and every folder it listed (H.listFiles);
@@ -82,7 +82,7 @@ end
 local function byGame(level) return callerFile(level + 1):find("tests/harness%.lua$") ~= nil end
 local function byRunner(level)
 	local f = callerFile(level + 1)
-	return f:find("tests/run%.lua$") or f:find("tests/lib/shard%.lua$") or f:find("tests/harness%.lua$") or f:find("^@WarlockExpress/") or f:find("/WarlockExpress/")
+	return f:find("tests/run%.lua$") or f:find("tests/lib/shard%.lua$") or f:find("tests/harness%.lua$") or f:find("^@Wuber2/") or f:find("/Wuber2/")
 end
 local relOf = {} -- a chunk's source -> its path from the root, or false
 -- the helpers whose code is on the stack now
@@ -288,7 +288,7 @@ print = function(...)
 end
 -- the Lab folder by its name from the root, however the caller gave it
 os.getenv = function(name)
-	if name == "WUBER_LAB_DIR" then return root .. "/lab/WExpressLab" end
+	if name == "WUBER_LAB_DIR" then return root .. "/lab/Wuber2Lab" end
 	return real.getenv(name)
 end
 

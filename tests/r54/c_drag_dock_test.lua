@@ -1,4 +1,4 @@
--- r54 C: dragging the WarlockExpress window never shows or hides another WarlockExpress frame.
+-- r54 C: dragging the Wuber2.0 window never shows or hides another Wuber2.0 frame.
 -- Promise: while the window is dragged (ui.top OnDragStart .. OnDragStop), the driver's big button keeps the state
 -- it had (docked in the Drive tab stays docked; its floating mini console does not open) however long the drag lasts.
 local T = ...
@@ -18,7 +18,7 @@ local function dragCase(step)
 	return function()
 		local w, d, W = setup()
 		local DR = W.Drive
-		local b = d.env.WExpressDriveButton
+		local b = d.env.Wuber2DriveButton
 		ok(DR.Button.Docked() and b:IsShown(), "control: docked in the Drive tab")
 		local top = W.UI.state.top
 		top:GetScript("OnDragStart")(top)

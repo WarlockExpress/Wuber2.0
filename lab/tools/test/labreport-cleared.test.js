@@ -12,26 +12,26 @@ test('a BLOCKED with no cap and no func is not counted; one with a cap or func s
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'labcleared-'));
   const sv = path.join(dir, 'WTF', 'Account', 'A', 'SavedVariables');
   fs.mkdirSync(sv, { recursive: true });
-  const body = 'WExpressLabDB = { ["chars"] = { ["Ana Smith"] = { ["lines"] = {' +
+  const body = 'Wuber2LabDB = { ["chars"] = { ["Ana Smith"] = { ["lines"] = {' +
     '"1794943000.100|Ana Smith|block|W BLOCKED cap=nil func=nil",' +
     '"1794943001.100|Ana Smith|block|W BLOCKED cap=nil func=nil",' +
     '"1794943002.100|Ana Smith|block|W BLOCKED cap=\\"chat\\" func=SendChatMessage",' +
-    '"1794943003.100|Ana Smith|block|ADDON_ACTION_BLOCKED addon=WarlockExpress func=AcceptTrade()"' +
+    '"1794943003.100|Ana Smith|block|ADDON_ACTION_BLOCKED addon=Wuber2.0 func=AcceptTrade()"' +
     '} } }, ["passive"] = { ["sessions"] = { { ["char"] = "Ana Smith", ["started"] = 1794943000, ["ended"] = 1794943100, ["wuber"] = "2.4.2", ["lab"] = "1", ["taint"] = "1", ' +
     '["pass"] = 1, ["fail"] = 3, ["skip"] = 0, ["look"] = 0, ["lines"] = {' +
-    '"blocked|WarlockExpress|fail|W BLOCKED cap=nil func=nil|1794943000.100|",' +
-    '"blocked|WarlockExpress|fail|W BLOCKED cap=nil func=nil|1794943001.100|",' +
-    '"blocked|WarlockExpress|fail|W BLOCKED cap=\\"chat\\" func=SendChatMessage|1794943002.100|" } } },' +
-    ' ["release"] = { ["blocked"] = { ["n"] = 1, ["fail"] = { ["at"] = 1794943001, ["why"] = "W BLOCKED cap=nil func=nil", ["wuber"] = "2.4.2", ["subject"] = "WarlockExpress", ["char"] = "Ana Smith" } } } } }';
-  fs.writeFileSync(path.join(sv, 'WExpressLab.lua'), body);
+    '"blocked|Wuber2.0|fail|W BLOCKED cap=nil func=nil|1794943000.100|",' +
+    '"blocked|Wuber2.0|fail|W BLOCKED cap=nil func=nil|1794943001.100|",' +
+    '"blocked|Wuber2.0|fail|W BLOCKED cap=\\"chat\\" func=SendChatMessage|1794943002.100|" } } },' +
+    ' ["release"] = { ["blocked"] = { ["n"] = 1, ["fail"] = { ["at"] = 1794943001, ["why"] = "W BLOCKED cap=nil func=nil", ["wuber"] = "2.4.2", ["subject"] = "Wuber2", ["char"] = "Ana Smith" } } } } }';
+  fs.writeFileSync(path.join(sv, 'Wuber2Lab.lua'), body);
   const data = R.load(R.findFiles(path.join(dir, 'WTF')));
   const ch = (Array.isArray(data.chars) ? data.chars.find((c) => c.name === 'Ana Smith') : data.chars['Ana Smith']);
   assert.strictEqual(ch.blocked, 2, 'only the two real blocks count');
   assert.strictEqual(ch.cleared, 2);
   const files = R.findFiles(path.join(dir, 'WTF'));
   const txt = R.textReport(data, [], files, new Date());
-  assert.ok(!/FAIL blocked WarlockExpress: W BLOCKED cap=nil func=nil/.test(txt), 'no FAIL line for the cleared list');
-  assert.ok(/FAIL blocked WarlockExpress: W BLOCKED cap="chat"/.test(txt), 'a real one still fails');
+  assert.ok(!/FAIL blocked Wuber2.0: W BLOCKED cap=nil func=nil/.test(txt), 'no FAIL line for the cleared list');
+  assert.ok(/FAIL blocked Wuber2.0: W BLOCKED cap="chat"/.test(txt), 'a real one still fails');
   assert.ok(/blocked list cleared \(Retry\): 2 times/.test(txt), 'shown as an info line');
   assert.ok(!/block W BLOCKED cap=nil func=nil/.test(txt.split('== Rides')[0].split('== Errors and blocked actions')[1] || ''), 'not in the errors list');
   const sess = data.passive.sessions[0];

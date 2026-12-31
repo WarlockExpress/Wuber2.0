@@ -4,21 +4,21 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# WarlockExpress 2.6.0
+# Wuber2.0 2.6.0
 
-A new flat look for every badge and medal, a Trophy shelf, a weekly recap, a "Best" sort for riders, a heads-up when a favourite driver starts driving, and Express Eats: Mages can deliver conjured water and food to other WarlockExpress players for a small fee.
+A new flat look for every badge and medal, a Trophy shelf, a weekly recap, a "Best" sort for riders, a heads-up when a favourite driver starts driving, and Wuber2.0 Eats: Mages can deliver conjured water and food to other Wuber2.0 players for a small fee.
 
 ### Important
 
 * **Exit the game completely and start it again once.** This update adds new addon files, so `/reload` is not enough.
 * **New settings, on by default:** Settings, Riding, "Favourite drivers online" and "Weekly recap". Turn either off and it stays quiet.
-* **Express Eats can be turned off** in Settings ("Express Eats: on/off") or with /wx eats off. A Mage delivers only after switching Delivering on, and it is off by default.
+* **Wuber2.0 Eats can be turned off** in Settings ("Wuber2.0 Eats: on/off") or with /w2 eats off. A Mage delivers only after switching Delivering on, and it is off by default.
 
 ### New
 
-* **Express Eats (everyone):** a Mage signs up as a courier and switches Delivering on; other WarlockExpress players then see their conjured water or food, their zone and their fee. "Thirsty? A Mage can bring it." shows on Ride home when a Mage is delivering with stock, when you have an order, or for a Mage who has signed up or carries conjured water or food, and opens the list of Mages and an order sheet. The Mage comes to you and the hand-over is a normal trade: the Mage right-clicks your portrait and chooses Trade, and you type the fee. Afterwards you can rate the delivery and order again. While an order is open, each side shares its position with the other only, and nothing is saved. Mages earn titles from their deliveries and can post an "Advertise deliveries" line with their own click.
+* **Wuber2.0 Eats (everyone):** a Mage signs up as a courier and switches Delivering on; other Wuber2.0 players then see their conjured water or food, their zone and their fee. "Thirsty? A Mage can bring it." shows on Ride home when a Mage is delivering with stock, when you have an order, or for a Mage who has signed up or carries conjured water or food, and opens the list of Mages and an order sheet. The Mage comes to you and the hand-over is a normal trade: the Mage right-clicks your portrait and chooses Trade, and you type the fee. Afterwards you can rate the delivery and order again. While an order is open, each side shares its position with the other only, and nothing is saved. Mages earn titles from their deliveries and can post an "Advertise deliveries" line with their own click.
 * **Trophy shelf (everyone):** the trophy button on the Milestones card in Trips shows every medal, driver title and rider level, and how to earn the ones you don't have yet. New medals for ride streaks, your first city, town and dungeon, and portal clicks for Warlocks.
-* **Your week (everyone):** once a week, on your first login after Monday, WarlockExpress offers a card with your last week: rides, time saved, top driver and medals, and for drivers summons, riders served and title progress. "Show my week" on Trips opens it any time.
+* **Your week (everyone):** once a week, on your first login after Monday, Wuber2.0 offers a card with your last week: rides, time saved, top driver and medals, and for drivers summons, riders served and title progress. "Show my week" on Trips opens it any time.
 * **Favourite drivers online (riders):** when a driver you gave a heart starts driving, one quiet note with a Ride button, at most once per driver every 2 hours and never in combat or in an instance.
 * **Best sort (riders):** "Sort: Best" orders the driver list by who is ready now, with a complete crew, a short queue, a quick usual summon, a low price and more confirmed summons.
 * **Riders looking for a ride (drivers):** the Drive tab shows how many riders asked for a driver in the last 10 minutes, and the zone most of them asked to go to.
@@ -35,7 +35,7 @@ A new flat look for every badge and medal, a Trophy shelf, a weekly recap, a "Be
 
 ### Fixed
 
-* **Chat channel /1 (everyone):** WarlockExpress no longer takes chat channel /1: General and Trade keep their numbers.
+* **Chat channel /1 (everyone):** Wuber2.0 no longer takes chat channel /1: General and Trade keep their numbers.
 
 ### Translations
 

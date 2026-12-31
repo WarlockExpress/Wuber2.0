@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "WarlockExpress summons to Ashenvale"
+local NOTE = "Wuber2.0 summons to Ashenvale"
 local W_SEARCH = "Search the Group Finder"
 
 local function world(on)
@@ -77,7 +77,7 @@ test("gf b2-2: setting on: the button shows; a real click finds the driver and h
 	T.clean(w)
 end)
 
-test("gf b2-3: an unknown leader with a WarlockExpress note: the count line says 1, no extra card, no name", function()
+test("gf b2-3: an unknown leader with a Wuber2.0 note: the count line says 1, no extra card, no name", function()
 	local w, d, r = world(true)
 	local bob = T.rider(w, T.BOB)
 	T.settle(w)
@@ -86,7 +86,7 @@ test("gf b2-3: an unknown leader with a WarlockExpress note: the count line says
 	local before = cardCount(r)
 	r:clickText(W_SEARCH)
 	w:advance(1.5)
-	ok(has(r, "1 more listings mention WarlockExpress: open the Group Finder"), "the count line (" .. table.concat(r:visibleTexts(), " | ") .. ")")
+	ok(has(r, "1 more listings mention Wuber2.0: open the Group Finder"), "the count line (" .. table.concat(r:visibleTexts(), " | ") .. ")")
 	eq(cardCount(r), before, "no extra card")
 	eq(has(r, "Duskwood"), nil, "no zone of the stranger")
 	eq(has(r, T.BOB), nil, "no name of the stranger")
@@ -189,13 +189,13 @@ test("gf b2-10: hovering Search the Group Finder shows a plain one-line tooltip 
 	local onEnter = b:GetScript("OnEnter")
 	ok(type(onEnter) == "function", "search button has OnEnter")
 	if type(onEnter) == "function" then onEnter(b) end
-	local card = r.env.WExpressTip
+	local card = r.env.Wuber2Tip
 	ok(card and T.H.visible(card), "tooltip card shows on hover")
 	eq(r.W.Theme.TipOwner(), b, "tooltip owner is the search button")
 	if card then
 		eq(card.title:GetText(), W_SEARCH, "tooltip title")
 		ok(card.lines[1] and card.lines[1]:IsShown(), "tooltip body line shows")
-		eq(card.lines[1]:GetText(), "Checks the game's Group Finder for WarlockExpress summon listings.", "tooltip body line")
+		eq(card.lines[1]:GetText(), "Checks the game's Group Finder for Wuber2.0 summon listings.", "tooltip body line")
 		ok(not (card.lines[2] and card.lines[2]:IsShown()), "tooltip is one line")
 	end
 	local onLeave = b:GetScript("OnLeave")

@@ -1,4 +1,4 @@
-# Known failures of WarlockExpress on localised clients
+# Known failures of Wuber2.0 on localised clients
 
 Measured on main (the merge of pull request 365) with the fake game's localised clients: `w:setLocale(loc)` in
 `tests/harness.lua`, the layer `tests/lib/locales.lua`, the names in `tests/lib/locales/<locale>.lua`. The test file is
@@ -48,16 +48,16 @@ from the language, not the shape. The one enUS failure (money-words) is English-
 
 ## Why each check fails (one line per check; the per-locale "got:" values are in known_failures.lua)
 
-- **advert-general-only** (koKR): W.ChannelBase (WarlockExpress/Net/Outreach.lua:78-84) reads only English channel names, so the local General channel is not an advert channel: the player is told to join General while in it (the German player's report).
-- **driver-adtargets** (esES): DR.AdTargets (WarlockExpress/Drive/Service.lua) picks channels by W.ChannelBase, English names only.
-- **channel-base-general** (koKR): W.ChannelBase (WarlockExpress/Net/Outreach.lua:83) takes the first ASCII word: a local name is not mapped to 'general' (accented or non-Latin letters even cut it short).
-- **channel-base-localdefense** (zhCN, zhTW, ruRU, koKR): W.ChannelBase (WarlockExpress/Net/Outreach.lua:83): the local LocalDefense name is not mapped to 'localdefense'.
-- **channel-base-lookingforgroup** (esES): W.ChannelBase (WarlockExpress/Net/Outreach.lua:83): the local LookingForGroup name is not mapped to 'lookingforgroup'.
-- **channel-base-services** (esES, esMX, ptBR, zhCN, zhTW, ruRU): W.ChannelBase (WarlockExpress/Net/Outreach.lua:82) knows only the English 'Trade (Services)'.
-- **buyer-watch-trade** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (WarlockExpress/Drive/Queue.lua:646-656) matches the channel name against the English words of watchChannels (WarlockExpress/Drive/Core.lua:78): a driver hears no buyers in the local Trade channel.
-- **buyer-watch-lfg** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (WarlockExpress/Drive/Queue.lua:646-656) matches English words only: a driver hears no buyers in the local LookingForGroup channel.
-- **money-symbols** (frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (WarlockExpress/Core/Runtime.lua:320-339) reads only the letters g, s and c, not the client's own coin letters.
-- **money-words** (enUS, deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (WarlockExpress/Core/Runtime.lua:320-339) reads only g/s/c letters, not the coin words of GOLD_AMOUNT (in English either).
+- **advert-general-only** (koKR): W.ChannelBase (Wuber2/Net/Outreach.lua:78-84) reads only English channel names, so the local General channel is not an advert channel: the player is told to join General while in it (the German player's report).
+- **driver-adtargets** (esES): DR.AdTargets (Wuber2/Drive/Service.lua) picks channels by W.ChannelBase, English names only.
+- **channel-base-general** (koKR): W.ChannelBase (Wuber2/Net/Outreach.lua:83) takes the first ASCII word: a local name is not mapped to 'general' (accented or non-Latin letters even cut it short).
+- **channel-base-localdefense** (zhCN, zhTW, ruRU, koKR): W.ChannelBase (Wuber2/Net/Outreach.lua:83): the local LocalDefense name is not mapped to 'localdefense'.
+- **channel-base-lookingforgroup** (esES): W.ChannelBase (Wuber2/Net/Outreach.lua:83): the local LookingForGroup name is not mapped to 'lookingforgroup'.
+- **channel-base-services** (esES, esMX, ptBR, zhCN, zhTW, ruRU): W.ChannelBase (Wuber2/Net/Outreach.lua:82) knows only the English 'Trade (Services)'.
+- **buyer-watch-trade** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Wuber2/Drive/Queue.lua:646-656) matches the channel name against the English words of watchChannels (Wuber2/Drive/Core.lua:78): a driver hears no buyers in the local Trade channel.
+- **buyer-watch-lfg** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Wuber2/Drive/Queue.lua:646-656) matches English words only: a driver hears no buyers in the local LookingForGroup channel.
+- **money-symbols** (frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Wuber2/Core/Runtime.lua:320-339) reads only the letters g, s and c, not the client's own coin letters.
+- **money-words** (enUS, deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Wuber2/Core/Runtime.lua:320-339) reads only g/s/c letters, not the coin words of GOLD_AMOUNT (in English either).
 
 ## Guards (pass on every locale today)
 - **fake-client**: the fake itself plays each client (GetLocale, channel names, class name, globals, zone text).
@@ -65,7 +65,7 @@ from the language, not the shape. The one enUS failure (money-words) is English-
 - **dest-city-no-position**, **dest-town-no-position**, **dest-name-shared**, **mixed-dest**, **flights-learn** (3.0.0): the place table knows
   its places by the game's own names in every language, so the driver's copy sends the English name with or without a position. Every
   place in every language: tests/localisation/place_grid_test.lua.
-- **class-warlock**: WarlockExpress keys on the class token ("WARLOCK"), never on the class name.
+- **class-warlock**: Wuber2.0 keys on the class token ("WARLOCK"), never on the class name.
 - **system-not-found**: W.NotFoundName builds its pattern from the client's own ERR_CHAT_PLAYER_NOT_FOUND_S.
 - **ride-complete**: a whole ride (request, invite, the localised Ritual of Summoning, summon, arrival) counts for the driver.
 
@@ -74,7 +74,7 @@ Each data file names its sources at the top, and every name carries "CONFIRMED <
 keeps many English town names (Undercity, Ratchet, Booty Bay: Polestar's names from the German client's own tables).
 
 ## What the fake cannot prove
-- Fonts and glyphs: the fake draws no letters, so it cannot say whether WarlockExpress's fonts have Cyrillic, Hangul or Chinese glyphs.
+- Fonts and glyphs: the fake draws no letters, so it cannot say whether Wuber2.0's fonts have Cyrillic, Hangul or Chinese glyphs.
 - The real client's string tables: the data is what the sources say (UNCONFIRMED entries are best knowledge); a real client may differ.
 - Real channel numbering and renaming: the fake names General and LocalDefense after the zone at login and does not rename them on a zone change.
 - Real CHAT_MSG_CHANNEL argument shapes per language (the fake uses the English shape with the local names).

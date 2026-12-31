@@ -1,24 +1,24 @@
 -- Hunt dial file (tests/hunt/README.md): the switches a player can flip. Owner: WORLD.
--- One dial per saved key that Settings (WarlockExpress/UI/Settings/Panel.lua, Rows.lua) or a slash command changes. Values are
+-- One dial per saved key that Settings (Wuber2/UI/Settings/Panel.lua, Rows.lua) or a slash command changes. Values are
 -- "default" (nothing saved: the addon's own default), "on" and "off" (what the game would have saved at the last
 -- logout), written into ctx.saved in "pre" so they are there at login. The value says what is SAVED: "on" is the
 -- literal true, so for minimapHidden "on" means the minimap button is hidden.
--- Names: the saved key (WExpressDB.<key>); the driver's options (WExpressDB.drive.opts.<key>) are "opt_<key>", the big
--- button's (WExpressDB.drive.button.<key>) "button_<key>", this character's (WExpressDB.chars[me].<key>) "char_<key>".
--- (WExpressDB.autoAccept is the rider's switch, opt_autoAccept the driver's.)
+-- Names: the saved key (Wuber2DB.<key>); the driver's options (Wuber2DB.drive.opts.<key>) are "opt_<key>", the big
+-- button's (Wuber2DB.drive.button.<key>) "button_<key>", this character's (Wuber2DB.chars[me].<key>) "char_<key>".
+-- (Wuber2DB.autoAccept is the rider's switch, opt_autoAccept the driver's.)
 -- Not here: the window size and place (phone.lua: size, pos), wide pages (phone.lua: fold), time (time.lua).
 -- A first run ever (dial session = first) has no saved data, so every saved value is excluded from it; coach "done" too
 -- (a first run has coach = false: its situation is coach = not_done).
 -- Hunt.settingPairs at the end lists the pairs the briefs and reports name together.
 return function(Hunt)
-	-- WExpressDB inside ctx.saved (the harness's form is { WarlockExpress = WExpressDB }; a bare WExpressDB is taken too)
+	-- Wuber2DB inside ctx.saved (the harness's form is { Wuber2.0 = Wuber2DB }; a bare Wuber2DB is taken too)
 	local function wdb(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		if type(s.WarlockExpress) == "table" then return s.WarlockExpress end
+		if type(s.Wuber2) == "table" then return s.Wuber2 end
 		if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then return s end
-		s.WarlockExpress = {}
-		return s.WarlockExpress
+		s.Wuber2 = {}
+		return s.Wuber2
 	end
 	local function sub(t, k)
 		if type(t[k]) ~= "table" then t[k] = {} end
@@ -63,16 +63,16 @@ return function(Hunt)
 	-- Riding (db)
 	dial("db", "autoAccept", "Auto-accept my driver's invite (Settings > Riding)", ONOFF)
 	dial("db", "autoLeave", "Leave the driver's group after I pay (Settings > Riding)", ONOFF)
-	dial("db", "tipsOn", "Login tips (Settings > Riding; /wx tips on|off)", ONOFF)
+	dial("db", "tipsOn", "Login tips (Settings > Riding; /w2 tips on|off)", ONOFF)
 	dial("db", "birdTip", "Flight offers (Settings > Riding)", ONOFF)
 	dial("db", "timeValue", "the price of the player's time, as 2.9 and older saved it (copper an hour; 3.0.0: no row for it)",
 		{ { "low", 10000 }, { "high", 1000000 } })
 	-- Map and heads
-	dial("db", "mapPins", "Drivers on the world map (Settings > Map; /wx map)", ONOFF)
+	dial("db", "mapPins", "Drivers on the world map (Settings > Map; /w2 map)", ONOFF)
 	dial("db", "plates", "Crowns and badges over heads (Settings > Map)", ONOFF)
 	dial("db", "emblems", "Pioneer emblems over heads (Settings > Map, only when a Pioneer list names someone)", ONOFF)
 	dial("db", "myEmblem", "Show my Pioneer emblem (Settings > Map, only for a Pioneer)", ONOFF)
-	dial("db", "minimapHidden", "Minimap button: on = hidden (Settings > Map; /wx minimap)", ONOFF)
+	dial("db", "minimapHidden", "Minimap button: on = hidden (Settings > Map; /w2 minimap)", ONOFF)
 	-- Sound and effects
 	dial("db", "sound", "Sounds (Settings > Sound)", ONOFF)
 	dial("db", "fx", "Effects level (Settings > Sound and effects)", { { "full", "full" }, { "light", "light" }, { "off", "off" } })
@@ -80,7 +80,7 @@ return function(Hunt)
 	dial("db", "updateNotes", "Tell me about updates (Settings > This window)", ONOFF)
 	dial("db", "advertOnline", "Post an advert when I go online (Settings > Driving)", ONOFF)
 
-	-- Driving options (WExpressDB.drive.opts)
+	-- Driving options (Wuber2DB.drive.opts)
 	dial("opt", "autoInvite", "Invite riders who whisper me", ONOFF)
 	dial("opt", "autoPublic", "Invite public chat riders (off unless chosen through the warning)", ONOFF, public)
 	dial("opt", "watchPublic", "Watch public chat for buyers", ONOFF)
@@ -105,11 +105,11 @@ return function(Hunt)
 	dial("opt", "adChannels", "Advert channels (Used in turn)",
 		{ { "services_only", "services" }, { "services_trade", "services, trade" } })
 	dial("opt", "lowShards", "Warn me at this many shards (0 = never)", { { "never", 0 }, { "ten", 10 } })
-	-- the big button (WExpressDB.drive.button) and this character
+	-- the big button (Wuber2DB.drive.button) and this character
 	dial("button", "locked", "Lock the big button", ONOFF)
 	dial("button", "shown", "Show the big button", ONOFF)
 	dial("button", "keepClosed", "Keep the big button on screen when closed", ONOFF)
-	dial("char", "starter", "List me in WarlockExpress's starter list (this character)", ONOFF)
+	dial("char", "starter", "List me in Wuber2.0's starter list (this character)", ONOFF)
 
 	-- the first-open coach marks (W.db.coach: true once they were seen or skipped; a fresh player has false)
 	Hunt.dial{

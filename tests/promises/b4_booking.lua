@@ -1,4 +1,4 @@
--- New promises for Rider Booking flow (WarlockExpress/UI/Rider/Booking.lua, Confirm.lua, Done.lua).
+-- New promises for Rider Booking flow (Wuber2/UI/Rider/Booking.lua, Confirm.lua, Done.lua).
 -- Prefix: b4booking. Written from source contracts, tooltips, and player-visible screen behaviour.
 return function(Hunt)
 	local function is(sit, dial, want)
@@ -102,9 +102,9 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("press Escape over what is open")
 			if not UI.IsShown() then
-				ctx.me:slash("/wx")
+				ctx.me:slash("/w2")
 				ctx:advance(2.5)
-				ctx:note("/wx again")
+				ctx:note("/w2 again")
 			end
 		end
 	end
@@ -112,9 +112,9 @@ return function(Hunt)
 	local function openPhone(ctx)
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wx")
+			ctx.me:slash("/w2")
 			ctx:advance(0.3)
-			ctx:note("/wx")
+			ctx:note("/w2")
 		end
 		ctx:advance(2.5)
 		clearOverlays(ctx)
@@ -241,7 +241,7 @@ return function(Hunt)
 
 	local function setAdvanced(ctx, want)
 		if ctx.W.Advanced() ~= want then
-			ctx.me:slash("/wx advanced")
+			ctx.me:slash("/w2 advanced")
 			ctx:advance(0.6)
 			ctx:note("toggle advanced mode " .. (want and "on" or "off"))
 		end
@@ -270,7 +270,7 @@ return function(Hunt)
 		id = "b4booking.back_returns_home",
 		area = "Booking",
 		text = "Clicking the back button on the booking screen returns you to the list of drivers on Home.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:235,394 (safeScript(s.back, OnClick -> UI.Show('home')))",
+		source = "Wuber2/UI/Rider/Confirm.lua:235,394 (safeScript(s.back, OnClick -> UI.Show('home')))",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] end,
 		check = function(ctx)
@@ -294,7 +294,7 @@ return function(Hunt)
 		id = "b4booking.favourite_heart_toggles",
 		area = "Booking",
 		text = "Clicking Favourite on the booking screen toggles the driver's heart on, and clicking it again toggles it off.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:287-303,479-480 (card.heart toggles favourite)",
+		source = "Wuber2/UI/Rider/Confirm.lua:287-303,479-480 (card.heart toggles favourite)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] end,
 		check = function(ctx)
@@ -330,7 +330,7 @@ return function(Hunt)
 		id = "b4booking.driver_goes_offline_on_confirm",
 		area = "Booking",
 		text = "If the driver you are viewing on the booking screen goes offline, the Request button says that driver has gone offline and is disabled.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:588,623-625 (not UI.Driver(ui.confirmKey) -> why='gone', BLOCK_TEXT['gone']='That driver has gone offline', request:SetActive(false))",
+		source = "Wuber2/UI/Rider/Confirm.lua:588,623-625 (not UI.Driver(ui.confirmKey) -> why='gone', BLOCK_TEXT['gone']='That driver has gone offline', request:SetActive(false))",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and is(sit, "net", { one = true, many = true }) end,
 		check = function(ctx)
@@ -362,7 +362,7 @@ return function(Hunt)
 		id = "b4booking.in_combat_request_no_whisper",
 		area = "Booking",
 		text = "Entering combat on the booking screen labels Summon me with '(in combat: no whisper)' and clicking it still sends the request.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:369-380,627-632 (inCombat -> '(in combat: no whisper)' and W.RequestRide)",
+		source = "Wuber2/UI/Rider/Confirm.lua:369-380,627-632 (inCombat -> '(in combat: no whisper)' and W.RequestRide)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] and is(sit, "group", "solo") end,
 		check = function(ctx)
@@ -392,7 +392,7 @@ return function(Hunt)
 		id = "b4booking.pvp_warning_shown_when_danger",
 		area = "Booking",
 		text = "When a driver's summon spot has PvP danger nearby, the booking screen shows the PvP warning card.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:326-329,558-569 (UI.DangerOf -> s.pvp shown)",
+		source = "Wuber2/UI/Rider/Confirm.lua:326-329,558-569 (UI.DangerOf -> s.pvp shown)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and is(sit, "net", { one = true, many = true }) end,
 		check = function(ctx)
@@ -416,7 +416,7 @@ return function(Hunt)
 		id = "b4booking.simple_mode_replaces_dial",
 		area = "Booking",
 		text = "In Simple mode, the driver page hides the Fly or summon dial and flying maths, showing the price and pay line.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:709-737,791-792 (not adv hides dial, dialSimple, saved)",
+		source = "Wuber2/UI/Rider/Confirm.lua:709-737,791-792 (not adv hides dial, dialSimple, saved)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] end,
 		check = function(ctx)
@@ -443,7 +443,7 @@ return function(Hunt)
 		id = "b4booking.unfolded_shows_about_driver",
 		area = "Booking",
 		text = "In Advanced mode when unfolded, the booking screen shows 'About this driver' with your ride history and who clicks the portal.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:867-894,1046-1085 (wideBlocks -> About this driver)",
+		source = "Wuber2/UI/Rider/Confirm.lua:867-894,1046-1085 (wideBlocks -> About this driver)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] and sit.fold ~= "narrow" end,
 		check = function(ctx)
@@ -466,7 +466,7 @@ return function(Hunt)
 		id = "b4booking.returning_rider_again_chip",
 		area = "Booking",
 		text = "In Advanced mode, booking a driver you have ridden with before shows your ride count with them on the driver card.",
-		source = "WarlockExpress/UI/Rider/Confirm.lua:481-485,858-863 (againLine -> 'Nth ride with ...')",
+		source = "Wuber2/UI/Rider/Confirm.lua:481-485,858-863 (againLine -> 'Nth ride with ...')",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] end,
 		check = function(ctx)
@@ -490,7 +490,7 @@ return function(Hunt)
 		id = "b4booking.route_header_updates_on_zone_change",
 		area = "Booking",
 		text = "When you move to a different zone while the booking screen is open, the route header updates its origin to your new location.",
-		source = "WarlockExpress/UI/Rider/Booking.lua:539-546 (ZONE_CHANGED -> refreshHeaders)",
+		source = "Wuber2/UI/Rider/Booking.lua:539-546 (ZONE_CHANGED -> refreshHeaders)",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] end,
 		check = function(ctx)
@@ -514,7 +514,7 @@ return function(Hunt)
 		id = "b4booking.done_button_returns_home",
 		area = "Booking",
 		text = "Clicking Done on the post-ride Done screen dismisses the completed ride and returns you to Home.",
-		source = "WarlockExpress/UI/Rider/Done.lua:220-226 (s.done -> UI.Dismiss())",
+		source = "Wuber2/UI/Rider/Done.lua:220-226 (s.done -> UI.Dismiss())",
 		kind = "scenario",
 		needs = { ride = "ended" },
 		when = function(sit) return is(sit, "role", "rider") and is(sit, "combat", "no") and sit.net ~= "none" end,
@@ -540,7 +540,7 @@ return function(Hunt)
 		id = "b4booking.unpaid_done_shows_warning_no_stars",
 		area = "Booking",
 		text = "Ending a ride without paying shows 'Ride ended' with the non-payment warning and hides the star rating.",
-		source = "WarlockExpress/UI/Rider/Done.lua:294-334 (unpaid -> 'Ride ended', warning, stars hidden)",
+		source = "Wuber2/UI/Rider/Done.lua:294-334 (unpaid -> 'Ride ended', warning, stars hidden)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
 		when = function(sit) return is(sit, "role", "rider") and is(sit, "combat", "no") and sit.net ~= "none" end,

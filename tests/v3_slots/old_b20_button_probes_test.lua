@@ -53,7 +53,7 @@ end
 -- 2. UI/Rider/HeardRows.lua + UI/Secure.lua: Heard in chat Whisper button
 ---------------------------------------------------------------------------
 
-test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, sends whisper, updates row, and blocks in combat", function()
+test("probes2 b20 HeardRows: Whisper button clicks through Wuber2HeardButton, sends whisper, updates row, and blocks in combat", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
 	w:addBot("Cal Seller", { class = "WARLOCK" })
@@ -67,7 +67,7 @@ test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, 
 	w:advance(2.5)
 
 	ok(hasText(c, "Heard in chat"), "Heard in chat heading is visible")
-	ok(hasText(c, "Not WarlockExpress drivers. WarlockExpress can't check what they wrote in public chat."), "non-driver warning is visible")
+	ok(hasText(c, "Not Wuber2.0 drivers. Wuber2.0 can't check what they wrote in public chat."), "non-driver warning is visible")
 	ok(hasText(c, "Cal Seller") and hasText(c, "Bea Seller"), "both sellers listed")
 
 	-- Most recently heard seller (Bea Seller) is row 1; Cal Seller is row 2
@@ -78,8 +78,8 @@ test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, 
 	w:advance(1.2)
 	W.UI.SyncSecure()
 
-	local heardOverlay = c.env.WExpressHeardButton
-	ok(heardOverlay ~= nil and isVisible(heardOverlay), "WExpressHeardButton secure overlay is placed over Whisper")
+	local heardOverlay = c.env.Wuber2HeardButton
+	ok(heardOverlay ~= nil and isVisible(heardOverlay), "Wuber2HeardButton secure overlay is placed over Whisper")
 	assertTopmost(c, row1.button, "Heard row 1 Whisper button", heardOverlay)
 
 	local whispers0 = #w.whispers
@@ -90,7 +90,7 @@ test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, 
 	eq(w.whispers[#w.whispers].text, "WTB summon to Stratholme", "no-price seller gets plain WTB line")
 	ok(hasText(c, "Whispered. Watch your chat for the answer."), "row updated to Whispered confirmation")
 	eq(row1.button.inactive, true, "row 1 Whisper button greyed out after click")
-	eq(heardOverlay:GetAttribute("macrotext") or "", "", "WExpressHeardButton macrotext cleared after click")
+	eq(heardOverlay:GetAttribute("macrotext") or "", "", "Wuber2HeardButton macrotext cleared after click")
 
 	-- In combat, clicking the second unwhispered row sends nothing and warns
 	c:scrollIntoView(row2.button)
@@ -105,12 +105,12 @@ test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, 
 	w:leaveCombat(c)
 	w:advance(0.6)
 
-	-- Out of combat again, scroll row 2 (Cal Seller) fully inside s.clip so WExpressHeardButton sits on top of it
+	-- Out of combat again, scroll row 2 (Cal Seller) fully inside s.clip so Wuber2HeardButton sits on top of it
 	c:wheelOn(s.clip, -4)
 	w:advance(1.5)
 	W.UI.SyncSecure()
 	local taker2 = assertTopmost(c, row2.button, "Heard row 2 Whisper button", heardOverlay)
-	eq(taker2, heardOverlay, "WExpressHeardButton is topmost over row 2 Whisper button")
+	eq(taker2, heardOverlay, "Wuber2HeardButton is topmost over row 2 Whisper button")
 	c:clickOn(row2.button)
 	w:advance(0.8)
 	eq(#w.whispers, whispers1 + 1, "clicking row 2 Whisper out of combat sent 1 whisper")
@@ -120,7 +120,7 @@ test("probes2 b20 HeardRows: Whisper button clicks through WExpressHeardButton, 
 end)
 
 ---------------------------------------------------------------------------
--- 3. UI/Driver/Mini.lua: WExpressDriveMini Main window pill and crew-short Open pill
+-- 3. UI/Driver/Mini.lua: Wuber2DriveMini Main window pill and crew-short Open pill
 ---------------------------------------------------------------------------
 
 test("probes2 b20 Mini: Main window pill opens Drive tab, and refuses in combat or cinematic", function()
@@ -136,9 +136,9 @@ test("probes2 b20 Mini: Main window pill opens Drive tab, and refuses in combat 
 	W.Driver.UpdateMini()
 	w:advance(0.4)
 
-	local mini = c.env.WExpressDriveMini
-	ok(isShown(mini) and isVisible(mini.main), "WExpressDriveMini and Main window pill are visible")
-	assertTopmost(c, mini.main, "WExpressDriveMini Main window pill")
+	local mini = c.env.Wuber2DriveMini
+	ok(isShown(mini) and isVisible(mini.main), "Wuber2DriveMini and Main window pill are visible")
+	assertTopmost(c, mini.main, "Wuber2DriveMini Main window pill")
 
 	-- In combat: refuses to open window and toasts Not in combat.
 	w:enterCombat(c)
@@ -162,12 +162,12 @@ test("probes2 b20 Mini: Main window pill opens Drive tab, and refuses in combat 
 	eq(W.UI.IsShown(), false, "window stays closed during cinematic")
 	ok(hasText(c, "Not during a cinematic."), "cinematic toast shown")
 
-	-- Normal out-of-combat click: opens full WarlockExpress window on Drive tab
+	-- Normal out-of-combat click: opens full Wuber2.0 window on Drive tab
 	c:clickOn(mini.main)
 	w:advance(1.2)
 	W.UI.SyncSecure()
 	W.Driver.UpdateMini()
-	eq(W.UI.IsShown(), true, "clicking Main window opened WarlockExpress window")
+	eq(W.UI.IsShown(), true, "clicking Main window opened Wuber2.0 window")
 	eq(W.UI.state.tab, "Drive", "Main window opened Drive tab")
 	eq(#w.errors, ctx.errors0, "no Lua errors")
 end)
@@ -191,9 +191,9 @@ test("probes2 b20 Mini: the grip left of Main window moves the big button when d
 	if W.UI.drive and W.UI.drive.mini then W.UI.drive.mini.dirty = true end
 	W.Driver.UpdateMini()
 	w:advance(1)
-	local mini = c.env.WExpressDriveMini
+	local mini = c.env.Wuber2DriveMini
 	ok(isShown(mini) and isVisible(mini.grip), "the console and its grip are visible")
-	assertTopmost(c, mini.grip, "WExpressDriveMini grip")
+	assertTopmost(c, mini.grip, "Wuber2DriveMini grip")
 	local before = H.rect(W.Drive.button)
 	c:drag(mini.grip, 60, -40)
 	w:advance(1)
@@ -217,16 +217,16 @@ test("probes2 b20 Mini: closed mini console has the button that brings the crew 
 	W.Drive.Button.Floating = function() return true end
 	W.Drive.Button.KeepClosed(true)
 	w:advance(0.8)
-	W.Drive.button = W.Drive.button or c.env.WExpressDriveButton
+	W.Drive.button = W.Drive.button or c.env.Wuber2DriveButton
 	if W.UI.drive and W.UI.drive.mini then W.UI.drive.mini.dirty = true end
 	W.Driver.UpdateMini()
 	w:advance(0.4)
 
-	local mini = c.env.WExpressDriveMini
-	ok(isShown(mini) and isVisible(mini.close), "closed WExpressDriveMini Open pill is visible")
+	local mini = c.env.Wuber2DriveMini
+	ok(isShown(mini) and isVisible(mini.close), "closed Wuber2DriveMini Open pill is visible")
 	eq(mini.close.label:GetText(), "Invite my crew", "the pill brings the crew while it is short")
 	ok(not mini.close.inactive, "and is not greyed")
-	assertTopmost(c, mini.close, "WExpressDriveMini Open pill")
+	assertTopmost(c, mini.close, "Wuber2DriveMini Open pill")
 	c:clickOn(mini.close)
 	w:advance(0.4)
 	eq(W.Drive.IsOpen(), false, "driver stays closed when crew is short")
@@ -266,7 +266,7 @@ test("probes2 b20 Driver Build: Open and Advertise pills grey out and toast when
 	w:joinChannel(c, "Trade - City")
 	w:advance(0.5)
 
-	-- Solo Warlock (closed, crew short): Open is greyed, uncovered by WExpressGoButton, and toasts why
+	-- Solo Warlock (closed, crew short): Open is greyed, uncovered by Wuber2GoButton, and toasts why
 	local v = openDriveConsole(ctx)
 	eq(W.Drive.IsOpen(), false, "starts closed")
 	eq(v.open.inactive, true, "Open pill is greyed when crew is short")

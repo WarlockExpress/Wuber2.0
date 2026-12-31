@@ -1,20 +1,20 @@
--- WarlockExpress Lab (developer only, never ship): the Auto check prints the text fit report after its summary (AutoCheck.lua,
--- L.AutoFitLines): the count of WarlockExpress.Theme.FitReport() and its first lines; a WarlockExpress without the report says
--- "fit report: n/a". The lines are in the log (kind "auto") and in the saved run (WExpressLabDB autoCheck.fit).
+-- Wuber2.0 Lab (developer only, never ship): the Auto check prints the text fit report after its summary (AutoCheck.lua,
+-- L.AutoFitLines): the count of Wuber2.Theme.FitReport() and its first lines; a Wuber2.0 without the report says
+-- "fit report: n/a". The lines are in the log (kind "auto") and in the saved run (Wuber2LabDB autoCheck.fit).
 -- Skipped with one passing note when the Lab isn't there. Loaded by tests/run.lua; lua tests/run.lua "lab auto fit"
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
 	test("lab auto fit: AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -23,10 +23,10 @@ end
 test("lab auto fit: the lines are the report's count and its first five; no report is 'fit report: n/a'", function()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	ok(type(L.AutoFitLines) == "function", "L.AutoFitLines")
-	eq(L.AutoFitLines(nil)[1], "fit report: n/a", "no WarlockExpress")
-	eq(L.AutoFitLines({ Theme = {} })[1], "fit report: n/a", "a WarlockExpress without FitReport")
+	eq(L.AutoFitLines(nil)[1], "fit report: n/a", "no Wuber2.0")
+	eq(L.AutoFitLines({ Theme = {} })[1], "fit report: n/a", "a Wuber2.0 without FitReport")
 	eq(#L.AutoFitLines({ Theme = {} }), 1, "and nothing more")
 	eq(L.AutoFitLines({ Theme = { FitReport = function() error("boom") end } })[1], "fit report: n/a", "a report that throws")
 	eq(L.AutoFitLines({ Theme = { FitReport = function() return {} end } })[1], "fit report: 0 labels not fitted", "an empty report")
@@ -46,9 +46,9 @@ end)
 test("lab auto fit: a finished Auto check logs the fit report right after its summary and saves it", function()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	local Wu = c.W
-	ok(Wu and Wu.Theme and type(Wu.Theme.FitReport) == "function", "this WarlockExpress has the report")
+	ok(Wu and Wu.Theme and type(Wu.Theme.FitReport) == "function", "this Wuber2.0 has the report")
 	local logged = {}
 	L.listeners[#L.listeners + 1] = function(kind, text) if kind == "auto" then logged[#logged + 1] = text end end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end

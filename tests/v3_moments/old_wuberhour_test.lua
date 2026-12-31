@@ -42,7 +42,7 @@ test("wuberhour: CFG field 2/17, skewed-PC advertSrvAt waiver, BallerTipFor raw 
 		if kind == "CFG" then sentCfg = { ... } end
 		return origSend(kind, ...)
 	end
-	DR.WExpressHourJoinToday()
+	DR.Wuber2HourJoinToday()
 	ok(sentCfg ~= nil, "CFG sent on join")
 	eq(sentCfg[2], 10000, "CFG field 2 never mutated to 6700")
 	eq(sentCfg[17], "1", "CFG field 17 = '1' when active")

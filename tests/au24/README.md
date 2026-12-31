@@ -1,6 +1,6 @@
 # tests/au24: audit of the areas unchanged since 2.4 (branch audit-241)
 
-Proof tests (`proof_<area>_test.lua`): each proves one bug of BUGS-NEXT (AU24-nn) in a WarlockExpress file that did not change
+Proof tests (`proof_<area>_test.lua`): each proves one bug of BUGS-NEXT (AU24-nn) in a Wuber2.0 file that did not change
 between the 2.4 release commit (662d7040) and 2.4.1-joust (5d8ec29f). Each FAILS on 2.4.1-joust.
 So the suite stays green, the normal run wraps the body: the test passes while the body fails, and fails
 ("now passes: the bug looks fixed") once the fix lands; then turn it into a normal test.

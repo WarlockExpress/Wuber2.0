@@ -1,9 +1,9 @@
--- WarlockExpress 2.7.0 translations ahead: ptBR
+-- Wuber2.0 2.7.0 translations ahead: ptBR
 -- Terms: Motorista, Passageiro, Evocar/Evocação, Portal, Equipe, Turno, Tarifa, Gorjeta,
 --        Mapa de voo, Rota de voo, Mestre de voo, Recompensa, Configurações, Combate, Clandestino/Clandestinos, Lista de passageiros.
--- Gender: WarlockExpress is masculine (o WarlockExpress, do WarlockExpress) per TRANSLATION-REVIEW-265.md.
+-- Gender: Wuber2.0 is masculine (o Wuber2.0, do Wuber2.0) per TRANSLATION-REVIEW-265.md.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wx tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /w2 tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -16,7 +16,7 @@ return {
   ["All %d flight paths. Nice one!"] = "Todas as %d rotas de voo. Muito bem!",
   ["Flight map %d of %d · %d Stowaways out today"] = "Mapa de voo %d de %d · %d clandestinos hoje",
   ["Flight map %d of %d · 1 Stowaway out today"] = "Mapa de voo %d de %d · 1 clandestino hoje",
-  ["Open any flight map and WarlockExpress starts counting"] = "Abra qualquer mapa de voo e o WarlockExpress começa a contar",
+  ["Open any flight map and Wuber2.0 starts counting"] = "Abra qualquer mapa de voo e o Wuber2.0 começa a contar",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "Explorar",
@@ -30,7 +30,7 @@ return {
   ["Nobody summons there right now"] = "Ninguém evoca para lá agora",
   ["Get me there"] = "Leve-me lá",
   ["Pin a bounty"] = "Fixar uma recompensa", -- LEN>1.4x (20/12 = 1.67x)
-  ["WarlockExpress counts your flight paths when you open a flight map. Nothing is sent."] = "O WarlockExpress conta suas rotas de voo quando você abre um mapa de voo. Nada é enviado.",
+  ["Wuber2.0 counts your flight paths when you open a flight map. Nothing is sent."] = "O Wuber2.0 conta suas rotas de voo quando você abre um mapa de voo. Nada é enviado.",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "Já tem uma dessas? Abra o mapa de voo lá para marcá-la.",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s: uma rota de voo e %s, %s. Uma viagem, duas conquistas.",
 
@@ -56,7 +56,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "Meu tempo vale",
-  ["What an hour of your time is worth, in gold. WarlockExpress uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Quanto vale uma hora do seu tempo, em ouro. O WarlockExpress usa isso para dizer se uma tarifa compensa antes de pedir. O valor é seu: ajuste como quiser.",
+  ["What an hour of your time is worth, in gold. Wuber2.0 uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Quanto vale uma hora do seu tempo, em ouro. O Wuber2.0 usa isso para dizer se uma tarifa compensa antes de pedir. O valor é seu: ajuste como quiser.",
   ["Flight map card"] = "Cartão do mapa de voo",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "Mostra as rotas de voo que faltam e quem pode evocar você lá. Nada é enviado.",
   ["Stowaways"] = "Clandestinos",
@@ -124,10 +124,10 @@ return {
   ["\"Five more minutes.\""] = "\"Só mais cinco minutos.\"",
   ["\"What day is it?\""] = "\"Que dia é hoje?\"",
 
-  -- H & I. /wx <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wx tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wx tanaris or /ride booty bay."] = "Sabe para onde vai? Digite /wx tanaris ou /ride booty bay.",
-  ["What's new in WarlockExpress 2.7"] = "Novidades do WarlockExpress 2.7",
+  -- H & I. /w2 <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/w2 tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /w2 tanaris or /ride booty bay."] = "Sabe para onde vai? Digite /w2 tanaris ou /ride booty bay.",
+  ["What's new in Wuber2.0 2.7"] = "Novidades do Wuber2.0 2.7",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "Explorar: veja as rotas de voo que faltam, quem pode evocar você lá e se a tarifa vale seu tempo.",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "Clandestinos: pequenas criaturas de portal surgem pelo mundo todo dia. Ache uma, vença o jogo e adicione à Lista de passageiros.",
   ["Exit the game completely and start it again once: this update adds new files."] = "Saia do jogo por completo e abra-o de novo uma vez: esta atualização adiciona arquivos novos.",

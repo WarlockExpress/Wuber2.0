@@ -6,15 +6,15 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/LangRound.lua") then
 	test("lab language round: LangRound.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function client(w, locale)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= nil,
 		prepare = locale and function(env) env.GetLocale = function() return locale end end or nil })
 	settle(w)
@@ -28,7 +28,7 @@ local function reloadKeep(w, c, locale)
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(c.allAddons or c.addons) do
-		local sv = addon == "WarlockExpress" and "WExpressDB" or (addon .. "DB")
+		local sv = addon == "Wuber2" and "Wuber2DB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = v
@@ -43,7 +43,7 @@ local function reloadKeep(w, c, locale)
 end
 
 local function runRound(c, w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	c.W.UI.Toggle(true)
 	w:advance(2)
 	L.RoundStart({ words = L.LANG_SCREENS, mode = "full" }) -- (job 4579) the whole round's way (the language run: lang_run_test.lua)
@@ -64,7 +64,7 @@ test("lab language round: a German client answers every question, then switches 
 	local c = client(w, "deDE")
 	eq(c.W.Locale.Code(), "deDE", "the fake client shows German")
 	-- (2.8.1) Sort and Open now chips are off by default; turn them on so LNG-1 can check the Sort chip
-	c.env.WExpressDB.listButtons = true
+	c.env.Wuber2DB.listButtons = true
 	local last = runRound(c, w)
 	local steps = last.steps or {}
 	local seen = {}
@@ -79,7 +79,7 @@ test("lab language round: a German client answers every question, then switches 
 	for _, id in ipairs({ "LNG-1", "LNG-5", "LNG-7", "LNG-13" }) do
 		eq(steps[id], "pass", id .. " (" .. table.concat(seen, " ") .. ")")
 	end
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	ok(last.round, "the report says it was an Auto round")
 	-- one set of screenshots: every walked tour screen once per view, no second pass
 	local seenShot, dup = {}, nil
@@ -94,24 +94,24 @@ test("lab language round: a German client answers every question, then switches 
 	end
 	local lr = L.db.langRound
 	ok(type(lr) == "table" and lr.phase == "english", "the English switch is under way")
-	eq(c.env.WExpressDB.showEnglish, true, "Show WarlockExpress in English is saved for the first reload")
+	eq(c.env.Wuber2DB.showEnglish, true, "Show Wuber2.0 in English is saved for the first reload")
 	local b = L.LangReloadButton()
 	ok(b and b:IsShown(), "the big Reload button shows")
 	eq(b:GetAttribute("macrotext"), "/reload", "it is a /reload macro button")
 	-- the click: a reload
 	c = reloadKeep(w, c, "deDE")
 	w:advance(12)
-	L = c.ns.WExpressLab
+	L = c.ns.Wuber2Lab
 	lr = L.db.langRound
-	eq(c.W.Locale.Code(), "enUS", "after the reload WarlockExpress shows English")
+	eq(c.W.Locale.Code(), "enUS", "after the reload Wuber2.0 shows English")
 	eq(lr.steps["LNG-10"], "pass", "LNG-10: " .. tostring(lr.details and lr.details["LNG-10"]))
 	eq(lr.phase, "back", "then the way back")
-	ok(c.env.WExpressDB.showEnglish == nil, "the saved choice of English is taken away for the second reload")
+	ok(c.env.Wuber2DB.showEnglish == nil, "the saved choice of English is taken away for the second reload")
 	c = reloadKeep(w, c, "deDE")
 	w:advance(12)
-	L = c.ns.WExpressLab
+	L = c.ns.Wuber2Lab
 	lr = L.db.langRound
-	eq(c.W.Locale.Code(), "deDE", "after the second reload WarlockExpress shows German again")
+	eq(c.W.Locale.Code(), "deDE", "after the second reload Wuber2.0 shows German again")
 	eq(lr.steps["LNG-11"], "pass", "LNG-11: " .. tostring(lr.details and lr.details["LNG-11"]))
 	eq(lr.phase, "done", "the switch is done")
 	w:advance(6)
@@ -133,8 +133,8 @@ test("lab language round: an English client has no language answers and no switc
 	local last = runRound(c, w)
 	ok(last.round, "an Auto round")
 	for _, id in ipairs(ASKED) do ok((last.steps or {})[id] == nil, id .. " is not asked on an English client") end
-	local L = c.ns.WExpressLab
-	ok(c.env.WExpressDB.showEnglish == nil, "nothing was switched")
+	local L = c.ns.Wuber2Lab
+	ok(c.env.Wuber2DB.showEnglish == nil, "nothing was switched")
 	local b = L.LangReloadButton()
 	ok(not (b and b:IsShown()), "no Reload button")
 	local said = false
@@ -147,7 +147,7 @@ test("lab language round: a plain Auto check is not a round", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, nil)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	c.W.UI.Toggle(true)
 	w:advance(2)
 	L.AutoStart({ words = { "home_search" } })

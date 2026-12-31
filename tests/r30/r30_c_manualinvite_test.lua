@@ -78,8 +78,8 @@ end
 
 test("r30 C HUNT-12: whisper invites off, in a crew: only the leading window's row click invites", function()
 	local w = T.newWorld()
-	local mia = w:addClient(MIA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { WarlockExpress = crewSaved(MIA, MIA) } })
-	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { WarlockExpress = crewSaved(BEA, MIA) } })
+	local mia = w:addClient(MIA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber2 = crewSaved(MIA, MIA) } })
+	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber2 = crewSaved(BEA, MIA) } })
 	w:group({ MIA, BEA })
 	w:advance(2)
 	mia.W.Drive.opts().autoInvite = false

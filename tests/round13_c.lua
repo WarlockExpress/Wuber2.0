@@ -1,11 +1,11 @@
 -- Round 13 (a reviewer's in-game screenshot findings, ITEMS13), agent C (rider and map): I8, I12, I14,
 -- I15, I16, I21, I22, I23, I25. Test names start "r13 c:". Loaded by run.lua with the module tests'
 -- helpers (as round12_c.lua).
---   I8   no "ritual" in anything a player can see (every string literal in WarlockExpress, the TOC, the
+--   I8   no "ritual" in anything a player can see (every string literal in Wuber2.0, the TOC, the
 --        rider's ride screens); the spell's own name still reaches the game.
 --   I12  Trips: one ride count on the whole page; a milestone whose rule holds shows earned.
 --   I14  Confirm by zeppelin or boat: compared against that (free), never "Fly ... 23s".
---   I15  Earnings: the bars, the summary and the heatmap come from one log and agree (WarlockExpress code;
+--   I15  Earnings: the bars, the summary and the heatmap come from one log and agree (Wuber2.0 code;
 --        the tour's numbers are the lab's).
 --   I16  Found: the route and the level chip on a dark bar above the portal; "Orgrimmar" whole.
 --   I21  World map: every listed driver has a pin (above the bounty coins); the legend names
@@ -160,9 +160,9 @@ end
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
 local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
 
-test("r13 c: I8 - no string a player can see says ritual (every literal in WarlockExpress's files and the TOC)", function()
-	local root = T.dir .. "/../WarlockExpress/"
-	local toc = assert(T.readFile(root .. "WarlockExpress.toc"), "the TOC")
+test("r13 c: I8 - no string a player can see says ritual (every literal in Wuber2.0's files and the TOC)", function()
+	local root = T.dir .. "/../Wuber2/"
+	local toc = assert(T.readFile(root .. "Wuber2.toc"), "the TOC")
 	for l in toc:gmatch("[^\r\n]+") do
 		if not l:match("^##%s*SavedVariables") then ok(not l:lower():find("ritual", 1, true), "the TOC: " .. l) end
 	end
@@ -218,7 +218,7 @@ test("r13 c: I8 - the spell's own name still reaches the game (the button's /cas
 	eq(DR.RITUAL_NAME, "Ritual of Summoning", "the English name handed to the game")
 	local spell = DR.Ritual()
 	eq(spell, "Ritual of Summoning", "the lookup /cast uses")
-	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/wx drive spell (the help's word) and ritual (the old one) are one command")
+	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/w2 drive spell (the help's word) and ritual (the old one) are one command")
 	-- the reasons a crew member can't summon read "summoning spell" / "summon on cooldown"
 	local _, why = DR.CanCast("nobody here")
 	ok(not tostring(why):lower():find("ritual", 1, true), "why: " .. tostring(why))

@@ -5,18 +5,18 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 -- from tests/winners/drive_ready_test.lua: line 425; line 800
 -- (3.0.0) Two clickers beside the Warlock are enough (tests/v3_mend_queue/two_are_enough_test.lua): with all three here the card "Ready to
--- drive?" has nothing to put right, and who is not heard is told by "/wx drive status" and on that player's own row of the Crew page,
+-- drive?" has nothing to put right, and who is not heard is told by "/w2 drive status" and on that player's own row of the Crew page,
 -- with the button for it. While somebody is missing the card says it as before.
 test("breakit Drive.Ready: a partially heard crew is reported as partially heard (2 cases)", function()
 	local failed = {}
 	local cases = {
-		{ "breakit Drive.Ready: a partially heard crew is reported as partially heard", all = true, says = "1 of 2 have WarlockExpress on" },
-		{ "breakit Drive.Ready: the crew hearing line appears when someone is not heard", all = false, says = "0 of 1 have WarlockExpress on" },
+		{ "breakit Drive.Ready: a partially heard crew is reported as partially heard", all = true, says = "1 of 2 have Wuber2.0 on" },
+		{ "breakit Drive.Ready: the crew hearing line appears when someone is not heard", all = false, says = "0 of 1 have Wuber2.0 on" },
 	}
 	for _, case in ipairs(cases) do
 		local good, err = pcall(function()
 			local w = T.newWorld()
-			local saved = { WarlockExpress = { chars = { [T.ANA:lower()] = { crew = { { name = T.BEA, role = 'lock', app = true }, { name = T.CAL, role = 'helper', app = true } }, captain = '', wizard = true } } } }
+			local saved = { Wuber2 = { chars = { [T.ANA:lower()] = { crew = { { name = T.BEA, role = 'lock', app = true }, { name = T.CAL, role = 'helper', app = true } }, captain = '', wizard = true } } } }
 			local ana = T.rider(w, T.ANA, { spot = 'Undercity', class = 'WARLOCK', saved = saved })
 			if case.all then T.rider(w, T.BEA, { spot = 'Undercity', class = 'WARLOCK' }) end
 			w:addBot(T.CAL, { spot = 'Undercity' })
@@ -26,7 +26,7 @@ test("breakit Drive.Ready: a partially heard crew is reported as partially heard
 			w:advance(0.2)
 			eq(#ana:findText(case.says, false, true) > 0, not case.all, "the card says who is not heard only while the crew is short")
 			eq(#ana:findText("Ready to drive?", false, true) > 0, not case.all, "and is there only then")
-			ana:slash("/wx drive status")
+			ana:slash("/w2 drive status")
 			w:advance(0.2)
 			ok(ana:said(case.says), "the status says it either way")
 			ana.W.UI.ShowDrive('crew')
@@ -56,7 +56,7 @@ test("breakit Drive.Ready: a lone Warlock is not told about a main caster (2 cas
 	  local w = T.newWorld()
 	  local d = T.driver(w, T.TESTCHAR)
 	  T.settle(w)
-	  d:slash("/wx drive status")
+	  d:slash("/w2 drive status")
 	  local n = 0
 	  for _, line in ipairs(d.chatLines or {}) do
 	    if line:find("summons first.", 1, true) or line:find("summons instead.", 1, true)

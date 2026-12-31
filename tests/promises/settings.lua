@@ -1,7 +1,7 @@
 -- Promises about Settings (owner SHELL). Written from what the player is told: every switch's label and tooltip,
 -- the search box ("Click and type a word ... to find a setting"), "No settings match", "Check my game", the Help rows,
 -- "Report a bug" ("A report to copy. Nothing is sent."), "Window position: Back to its usual place".
--- Switches are clicked where they are drawn (a real click); a promise looks at what the switch face says, what WarlockExpress
+-- Switches are clicked where they are drawn (a real click); a promise looks at what the switch face says, what Wuber2.0
 -- then does (the effect the label names) and what is still true after a /reload.
 return function(Hunt)
 	local function is(sit, dial, want)
@@ -36,16 +36,16 @@ return function(Hunt)
 		end
 	end
 
-	-- the player types /wx help: WarlockExpress opens on its Settings (what Help says)
+	-- the player types /w2 help: Wuber2.0 opens on its Settings (what Help says)
 	-- the section: the player taps its card in the folded Settings (it is one long page when the phone is open out)
 	local function openSettings(ctx, section)
 		if not settingsUp(ctx) then
-			ctx.me:slash("/wx help")
-			ctx:note("/wx help")
+			ctx.me:slash("/w2 help")
+			ctx:note("/w2 help")
 			ctx:advance(2.4)
 		end
 		local st = settingsUp(ctx)
-		if not st then ctx:cannot("/wx help did not open Settings") end
+		if not st then ctx:cannot("/w2 help did not open Settings") end
 		if section and type(ctx.W.UI.OpenSettings) == "function" then
 			ctx.W.UI.OpenSettings(section)
 			ctx:advance(1)
@@ -130,7 +130,7 @@ return function(Hunt)
 				ctx:fail(("You click the \"%s\" switch in Settings and its knob does not move: it still says %s."):format(s.label, before and "on" or "off"))
 			end
 			if val(s.t) == before then
-				ctx:fail(("You click the \"%s\" switch in Settings: it shows %s but WarlockExpress still treats it as %s."):format(s.label, face(s.t) and "on" or "off", before and "on" or "off"))
+				ctx:fail(("You click the \"%s\" switch in Settings: it shows %s but Wuber2.0 still treats it as %s."):format(s.label, face(s.t) and "on" or "off", before and "on" or "off"))
 			end
 		end
 		-- the state now: each switch the opposite of what it was
@@ -311,7 +311,7 @@ return function(Hunt)
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if ctx.me.player.combat then ctx:na("in combat") end
-			ctx.me:slash("/wx")
+			ctx.me:slash("/w2")
 			ctx:advance(2.4)
 			local x0, y0, l0 = centre(ctx)
 			local top = topBar(ctx)
@@ -382,31 +382,31 @@ return function(Hunt)
 	}
 	Hunt.promise{
 		id = "settings.minimap_switch_hides_button", area = "Settings",
-		text = "Turning the Minimap button switch off hides the WarlockExpress button by the minimap, and on shows it again.",
-		source = "tooltip (Minimap button: \"Shows the WarlockExpress button by the minimap\")", kind = "scenario",
+		text = "Turning the Minimap button switch off hides the Wuber2.0 button by the minimap, and on shows it again.",
+		source = "tooltip (Minimap button: \"Shows the Wuber2.0 button by the minimap\")", kind = "scenario",
 		check = function(ctx)
 			local st = openSettings(ctx, "map")
 			local t = st.controls.minimap
 			if not t then ctx:cannot("no Minimap button switch") end
-			local b = ctx.me.env.WExpressMinimapButton
-			if not b then ctx:cannot("this game has no WarlockExpress minimap button") end
+			local b = ctx.me.env.Wuber2MinimapButton
+			if not b then ctx:cannot("this game has no Wuber2.0 minimap button") end
 			if t.get() ~= true then press(ctx, t) ctx:advance(0.6) end -- make sure it starts on
 			ctx:advance(0.5)
-			if not ctx:visible(b) then ctx:fail("The Minimap button switch says on and the WarlockExpress button by the minimap is not there.") end
+			if not ctx:visible(b) then ctx:fail("The Minimap button switch says on and the Wuber2.0 button by the minimap is not there.") end
 			press(ctx, t)
 			ctx:advance(0.6)
 			ctx:note("click Minimap button (off)")
-			if ctx:visible(b) then ctx:fail("You turn the Minimap button switch off and the WarlockExpress button is still by the minimap.") end
+			if ctx:visible(b) then ctx:fail("You turn the Minimap button switch off and the Wuber2.0 button is still by the minimap.") end
 			press(ctx, t)
 			ctx:advance(0.6)
 			ctx:note("click Minimap button (on)")
-			if not ctx:visible(b) then ctx:fail("You turn the Minimap button switch back on and the WarlockExpress button does not come back.") end
+			if not ctx:visible(b) then ctx:fail("You turn the Minimap button switch back on and the Wuber2.0 button does not come back.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "settings.sound_switch_silences", area = "Settings",
-		text = "With the Sounds switch off WarlockExpress plays no sound when you click, and with it on a click plays one.",
+		text = "With the Sounds switch off Wuber2.0 plays no sound when you click, and with it on a click plays one.",
 		source = "tooltip (Sounds: \"Plays a sound when a driver accepts, when the summon is up, and on milestones\"; Settings > Sound)", kind = "scenario",
 		check = function(ctx)
 			local st = openSettings(ctx, "sound")
@@ -433,12 +433,12 @@ return function(Hunt)
 
 	-- the typed words that change a switch (older words still work, quietly; Help does not list them, but they work)
 	local TYPED = {
-		{ line = "/wx minimap", key = "minimap", what = "the Minimap button" },
-		{ line = "/wx map", key = "mapPins", what = "Drivers on the world map" },
+		{ line = "/w2 minimap", key = "minimap", what = "the Minimap button" },
+		{ line = "/w2 map", key = "mapPins", what = "Drivers on the world map" },
 	}
 	Hunt.promise{
 		id = "settings.typed_words_move_switch", area = "Settings",
-		text = "When you type /wx minimap or /wx map while Settings is open, the matching switch in Settings changes with it.",
+		text = "When you type /w2 minimap or /w2 map while Settings is open, the matching switch in Settings changes with it.",
 		source = "inferred (Commands.lua: the words change the same setting the switch shows)", kind = "scenario",
 		check = function(ctx)
 			local st = openSettings(ctx, "map")

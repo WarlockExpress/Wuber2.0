@@ -5,10 +5,10 @@ local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
 
 local function setup(place, opts)
 	opts = opts or {}
-	local untag = E.tag({ WarlockExpress = H.ADDONS.WarlockExpress })
+	local untag = E.tag({ Wuber2 = H.ADDONS.Wuber2 })
 	local w = T.newWorld()
 	-- (an Alliance rider: the longest place name is an Alliance town)
-	local c = T.rider(w, T.TESTCHAR, { spot = "Stormwind", faction = "Alliance", screenW = 1920, screenH = 1080, saved = { WarlockExpress = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { spot = "Stormwind", faction = "Alliance", screenW = 1920, screenH = 1080, saved = { Wuber2 = { coach = true } } })
 	w:advance(15)
 	local W, UI = c.W, c.W.UI
 	if opts.gf then

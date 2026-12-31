@@ -2,7 +2,7 @@
 # wuber-garage/wuber-overflow holds it as .github/workflows/split.yml, unchanged except the @ref of the "uses:" line
 # (the dispatcher on the maintainer's PC writes main's copy there). WuberAddon/wuber's own run checks that before it
 # trusts a result (tools/ci-overflow/wait.py), so the two cannot drift. It holds no test steps of its own: it calls
-# WuberAddon/wuber's checks-heavy.yml, the very file the home run calls, on the commit WarlockExpress's run asked for, for the
+# WuberAddon/wuber's checks-heavy.yml, the very file the home run calls, on the commit Wuber2.0's run asked for, for the
 # overflow's share of the jobs (part: overflow). No secrets; the checkout is a public read.
 name: split
 run-name: ${{ inputs.title }}
@@ -18,7 +18,7 @@ on:
         type: string
         required: true
       event:
-        description: the event of WarlockExpress's own run
+        description: the event of Wuber2.0's own run
         type: string
         required: true
       base_ref:

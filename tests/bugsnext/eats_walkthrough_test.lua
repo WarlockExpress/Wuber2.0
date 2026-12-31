@@ -1,4 +1,4 @@
--- Express Eats walkthrough proof tests (#1039-#1043).
+-- Wuber2.0 Eats walkthrough proof tests (#1039-#1043).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats walkthrough"
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok

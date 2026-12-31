@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function start(simple, group)
 	local w = T.newWorld()
 	local d = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = simple, crewRule = true,
-		saved = { WarlockExpress = { advanced = not simple } } })
+		saved = { Wuber2 = { advanced = not simple } } })
 	if group then
 		for _, n in ipairs({ "Annika Axe", "Borisa Oak" }) do w:addBot(n, { spot = "Ratchet", class = "MAGE" }) end
 		w:group({ T.ANITA, "Annika Axe", "Borisa Oak" })
@@ -29,7 +29,7 @@ local function small(w, d)
 	d.W.Drive.Button.KeepClosed(true)
 	d.W.UI.Toggle(false)
 	w:advance(2)
-	local m = d.env.WExpressDriveMini
+	local m = d.env.Wuber2DriveMini
 	ok(m and m:IsVisible(), "control: the small window shows")
 	return m
 end

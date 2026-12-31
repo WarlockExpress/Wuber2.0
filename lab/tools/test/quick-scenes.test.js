@@ -11,7 +11,7 @@ const Q = require('../quick-scenes.js');
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 
 function collectKnownLabSceneIds() {
-  const labDir = path.join(REPO_ROOT, 'lab', 'WExpressLab');
+  const labDir = path.join(REPO_ROOT, 'lab', 'Wuber2Lab');
   const files = fs.readdirSync(labDir).filter((f) => f === 'PhotoShots.lua' || /^Auto.*\.lua$/.test(f));
   const ids = new Set();
   for (const f of files) {
@@ -49,33 +49,33 @@ test('latestTag and changedFilesSince work in a temp git repo with v2.9.9 and v2
     git('init');
     git('config', 'user.name', 'Anita Lift');
     git('config', 'user.email', 'noreply@example.com');
-    fs.mkdirSync(path.join(dir, 'WarlockExpress', 'UI', 'Rider'), { recursive: true });
-    fs.mkdirSync(path.join(dir, 'WarlockExpress', 'UI', 'Driver'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'Wuber2', 'UI', 'Rider'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'Wuber2', 'UI', 'Driver'), { recursive: true });
 
-    fs.writeFileSync(path.join(dir, 'WarlockExpress', 'UI', 'Rider', 'Home.lua'), '-- v2.9.9\n');
+    fs.writeFileSync(path.join(dir, 'Wuber2', 'UI', 'Rider', 'Home.lua'), '-- v2.9.9\n');
     git('add', '.');
     git('commit', '-m', 'c1');
     git('tag', 'v2.9.9');
 
-    fs.writeFileSync(path.join(dir, 'WarlockExpress', 'UI', 'Driver', 'Earnings.lua'), '-- v2.9.10\n');
+    fs.writeFileSync(path.join(dir, 'Wuber2', 'UI', 'Driver', 'Earnings.lua'), '-- v2.9.10\n');
     git('add', '.');
     git('commit', '-m', 'c2');
     git('tag', 'v2.9.10');
 
-    fs.writeFileSync(path.join(dir, 'WarlockExpress', 'UI', 'Rider', 'Trips.lua'), '-- after 2.9.10\n');
+    fs.writeFileSync(path.join(dir, 'Wuber2', 'UI', 'Rider', 'Trips.lua'), '-- after 2.9.10\n');
     git('add', '.');
     git('commit', '-m', 'c3');
 
     assert.strictEqual(Q.latestTag(dir), 'v2.9.10');
     const res = Q.changedFilesSince(dir);
     assert.strictEqual(res.since, 'v2.9.10');
-    assert.deepStrictEqual(res.files, ['WarlockExpress/UI/Rider/Trips.lua']);
+    assert.deepStrictEqual(res.files, ['Wuber2/UI/Rider/Trips.lua']);
     const mapped = Q.mapFilesToScenes(res.files);
     assert.deepStrictEqual(mapped.scenes, ['trips']);
 
     const sinceOld = Q.changedFilesSince(dir, 'v2.9.9');
     assert.strictEqual(sinceOld.since, 'v2.9.9');
-    assert.deepStrictEqual(sinceOld.files.sort(), ['WarlockExpress/UI/Driver/Earnings.lua', 'WarlockExpress/UI/Rider/Trips.lua']);
+    assert.deepStrictEqual(sinceOld.files.sort(), ['Wuber2/UI/Driver/Earnings.lua', 'Wuber2/UI/Rider/Trips.lua']);
 
     const luaOut = cp.execFileSync(process.execPath, [path.join(__dirname, '..', 'quick-scenes.js'), dir, '--emit-lua'], { encoding: 'utf8' }).trim();
     assert.strictEqual(luaOut, 'quick = { "trips" },');
@@ -90,23 +90,23 @@ test('latestTag and changedFilesSince work in a temp git repo with v2.9.9 and v2
 
 test('mapFilesToScenes maps files, falls back to core, deduplicates, and caps at max', () => {
   assert.deepStrictEqual(Q.mapFilesToScenes(['README.md', 'docs/FOO.md']).scenes, Q.CORE_SCENES);
-  assert.deepStrictEqual(Q.mapFilesToScenes(['WarlockExpress/UI/Rider/Trips.lua', 'WarlockExpress/UI/Rider/Trips.lua']).scenes, ['trips']);
-  assert.deepStrictEqual(Q.mapFilesToScenes(['WarlockExpress\\Eats\\Order.lua']).scenes, ['home_eats_order']);
+  assert.deepStrictEqual(Q.mapFilesToScenes(['Wuber2/UI/Rider/Trips.lua', 'Wuber2/UI/Rider/Trips.lua']).scenes, ['trips']);
+  assert.deepStrictEqual(Q.mapFilesToScenes(['Wuber2\\Eats\\Order.lua']).scenes, ['home_eats_order']);
 
   const many = Q.mapFilesToScenes([
-    'WarlockExpress/UI/Rider/Home.lua',
-    'WarlockExpress/UI/Rider/Confirm.lua',
-    'WarlockExpress/UI/Rider/Pay.lua',
-    'WarlockExpress/UI/Rider/Done.lua',
-    'WarlockExpress/UI/Rider/Trips.lua',
-    'WarlockExpress/UI/Rider/Wrapped.lua',
-    'WarlockExpress/UI/Driver/Console.lua',
-    'WarlockExpress/UI/Driver/Crew.lua',
-    'WarlockExpress/UI/Driver/Messages.lua',
-    'WarlockExpress/UI/Driver/Earnings.lua',
-    'WarlockExpress/UI/Driver/Customers.lua',
-    'WarlockExpress/UI/Driver/Raid.lua',
-    'WarlockExpress/UI/Settings/Panel.lua',
+    'Wuber2/UI/Rider/Home.lua',
+    'Wuber2/UI/Rider/Confirm.lua',
+    'Wuber2/UI/Rider/Pay.lua',
+    'Wuber2/UI/Rider/Done.lua',
+    'Wuber2/UI/Rider/Trips.lua',
+    'Wuber2/UI/Rider/Wrapped.lua',
+    'Wuber2/UI/Driver/Console.lua',
+    'Wuber2/UI/Driver/Crew.lua',
+    'Wuber2/UI/Driver/Messages.lua',
+    'Wuber2/UI/Driver/Earnings.lua',
+    'Wuber2/UI/Driver/Customers.lua',
+    'Wuber2/UI/Driver/Raid.lua',
+    'Wuber2/UI/Settings/Panel.lua',
   ], { max: 5 });
   assert.strictEqual(many.scenes.length, 5);
   assert.strictEqual(many.capped, true);
@@ -114,17 +114,17 @@ test('mapFilesToScenes maps files, falls back to core, deduplicates, and caps at
   assert.ok(many.allScenes.length > 5);
   assert.ok(many.estimateSecs < 180);
   const budgeted = Q.mapFilesToScenes([
-    'WarlockExpress/UI/Rider/Home.lua',
-    'WarlockExpress/UI/Rider/Confirm.lua',
-    'WarlockExpress/UI/Rider/Pay.lua',
-    'WarlockExpress/UI/Driver/Console.lua',
-    'WarlockExpress/UI/Driver/Earnings.lua',
+    'Wuber2/UI/Rider/Home.lua',
+    'Wuber2/UI/Rider/Confirm.lua',
+    'Wuber2/UI/Rider/Pay.lua',
+    'Wuber2/UI/Driver/Console.lua',
+    'Wuber2/UI/Driver/Earnings.lua',
   ], { maxSecs: 18 });
   assert.ok(budgeted.estimateSecs <= 18, 'respects maxSecs cap: ' + budgeted.estimateSecs);
   assert.strictEqual(Q.formatLua(['home', 'trips']), 'quick = { "home", "trips" },');
 });
 
-test('every scene ID referenced in RULES exists in lab/WExpressLab', () => {
+test('every scene ID referenced in RULES exists in lab/Wuber2Lab', () => {
   const known = collectKnownLabSceneIds();
   const missing = [];
   for (const rule of Q.RULES) {

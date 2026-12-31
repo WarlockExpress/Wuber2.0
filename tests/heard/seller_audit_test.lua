@@ -1,6 +1,6 @@
--- Audit of DR.SellerLine (WarlockExpress/Drive/Careful.lua) on real chat lines already in the repository's test files,
+-- Audit of DR.SellerLine (Wuber2/Drive/Careful.lua) on real chat lines already in the repository's test files,
 -- hand-sorted into sellers and not-sellers before running DR.SellerLine, plus invented edge-case lines kept apart.
--- Test-only: nothing under WarlockExpress/ is changed. Loaded by tests/run.lua; lua5.1 tests/run.lua "seller audit"
+-- Test-only: nothing under Wuber2/ is changed. Loaded by tests/run.lua; lua5.1 tests/run.lua "seller audit"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -115,7 +115,7 @@ local BOOK_CHAT_NOT_SELLERS = {
 	"[Wuber] Selling summons to Undercity, 50s.",
 	"[wuber] Selling summons to Undercity, 50s.",
 	"[Wuber] Selling summons to Orgrimmar, 50s.",
-	"[Express Eats] Conjured water in Orgrimmar!",
+	"[Wuber2.0 Eats] Conjured water in Orgrimmar!",
 }
 
 -- Invented edge-case lines (kept strictly apart from repo lines; zero player names)
@@ -153,7 +153,7 @@ local INVENTED = {
 	},
 }
 
--- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; WarlockExpress/Drive/Careful.lua untouched)
+-- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; Wuber2/Drive/Careful.lua untouched)
 local KNOWN_MISSED_SELLERS = {
 	["tests/chatlines/real_lines_test.lua: long way to THUNDER BLUFF? summons for tips /w me"] = true,
 }

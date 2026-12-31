@@ -176,7 +176,7 @@ test("297 share: a password is asked for while she is in a fight: that name is a
 	T.clean(w)
 end)
 
--- She asks a driver she heard herself, whose WarlockExpress never hears of it: no answer.
+-- She asks a driver she heard herself, whose Wuber2.0 never hears of it: no answer.
 local function letDown(w, r, ds)
 	for _, d in ipairs(ds) do
 		local fire = d.fire

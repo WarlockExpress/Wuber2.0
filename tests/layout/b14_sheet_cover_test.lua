@@ -14,7 +14,7 @@ local function screen()
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "WarlockExpress"
+		S[f].lcTag = "Wuber2"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)

@@ -103,7 +103,7 @@ return function(Hunt)
 		return ok, err
 	end
 
-	-- a stranger without WarlockExpress whispers the driver
+	-- a stranger without Wuber2.0 whispers the driver
 	local function strangerWhisper(ctx, name, text)
 		local w = ctx.w
 		if not w:player(name) then w:addBot(name, {}) end
@@ -139,9 +139,9 @@ return function(Hunt)
 
 	local function confirmClose(ctx)
 		local env = ctx.me and ctx.me.env
-		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WEXPRESS_CLOSE_RIDERS") then
-			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WEXPRESS_CLOSE_RIDERS
-			env.StaticPopup_Hide("WEXPRESS_CLOSE_RIDERS")
+		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER2_CLOSE_RIDERS") then
+			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER2_CLOSE_RIDERS
+			env.StaticPopup_Hide("WUBER2_CLOSE_RIDERS")
 			local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 			if yes then yes() end
 			ctx:advance(1)
@@ -180,7 +180,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.go_online_posts_one",
 		area = "Adverts",
-		text = "With 'Post an advert when I go online' on, tapping Open also posts one [Wuber] line in public chat (Trade here, not your own WarlockExpress channel).",
+		text = "With 'Post an advert when I go online' on, tapping Open also posts one [Wuber] line in public chat (Trade here, not your own Wuber2.0 channel).",
 		source = "Settings tooltip (Post an advert when I go online); Open tooltip (This click also posts one advert line)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -204,7 +204,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.line_shape",
 		area = "Adverts",
-		text = "The advert line starts with [Wuber], names your place and your price, says to get the WarlockExpress addon, and is short (200 bytes at most) with no link codes.",
+		text = "The advert line starts with [Wuber], names your place and your price, says to get the Wuber2.0 addon, and is short (200 bytes at most) with no link codes.",
 		source = "Settings tooltip (the line shown in quotes); Advertise tooltip (always starting [Wuber])",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -226,7 +226,7 @@ return function(Hunt)
 			local price = DR(ctx).char().price
 			local say = ctx.W.Money and ctx.W.Money(price) or nil
 			if say and not line:find(say, 1, true) then ctx:fail("Your price is " .. say .. " and the advert does not say so: " .. line) end
-			if not line:lower():find("wuber", 5, true) then ctx:fail("The advert does not tell buyers to get the WarlockExpress addon: " .. line) end
+			if not line:lower():find("wuber", 5, true) then ctx:fail("The advert does not tell buyers to get the Wuber2.0 addon: " .. line) end
 		end,
 	}
 
@@ -249,7 +249,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.never_without_click",
 		area = "Adverts",
-		text = "WarlockExpress never posts an advert without your click: going online by the /wx drive open command posts nothing, and no advert appears by itself over twenty minutes open.",
+		text = "Wuber2.0 never posts an advert without your click: going online by the /w2 drive open command posts nothing, and no advert appears by itself over twenty minutes open.",
 		source = "Settings tooltip (never without your click); reminder tooltip (It never posts by itself)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -257,12 +257,12 @@ return function(Hunt)
 		check = function(ctx)
 			need(ctx)
 			local before = #myPosts(ctx)
-			ctx.me:slash("/wx drive close")
+			ctx.me:slash("/w2 drive close")
 			ctx:advance(1)
-			ctx.me:slash("/wx drive open")
-			ctx:note("/wx drive open")
+			ctx.me:slash("/w2 drive open")
+			ctx:note("/w2 drive open")
 			ctx:advance(2)
-			if #myPosts(ctx) > before then ctx:fail("You go online by typing /wx drive open and an advert goes out in public chat without a click.", myPosts(ctx)[#myPosts(ctx)].text) end
+			if #myPosts(ctx) > before then ctx:fail("You go online by typing /w2 drive open and an advert goes out in public chat without a click.", myPosts(ctx)[#myPosts(ctx)].text) end
 			for _ = 1, 20 do
 				ctx:advance(60)
 				if #myPosts(ctx) > before then

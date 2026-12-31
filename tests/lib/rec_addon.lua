@@ -5,7 +5,7 @@
 -- written for ONE version of it (A.WANT, the TOC's "## Version"). When the folder is missing, or holds
 -- another version (the addon moved on, or this branch is older than the addon), those tests are
 -- skipped with one passing note each instead of failing for a reason that is not this branch's.
--- When the addon changes: bump its version (WExpressRec.toc and R.VERSION in Rec.lua) and A.WANT here in
+-- When the addon changes: bump its version (Wuber2Rec.toc and R.VERSION in Rec.lua) and A.WANT here in
 -- the same piece of work.
 --
 --   local A = dofile(T.dir .. "/lib/rec_addon.lua")
@@ -16,17 +16,17 @@ A.WANT = "1.1.0"
 
 -- The copy made for THIS tree (Data.lua from tools/rec/gen-data.lua, the policy lines of the Decisions round):
 -- an older recorder copy makes three rec: tests fail on v2.4 (the recorder keeps the first name
--- "Bob" of a G message, the sample fixtures read stale, the replay misses WExpressFlightPins). Used when it exists.
+-- "Bob" of a G message, the sample fixtures read stale, the replay misses Wuber2FlightPins). Used when it exists.
 
 function A.dir()
 	local d = os.getenv("WUBER_REC_DIR")
 	if d and d ~= "" then return (d:gsub("\\", "/"):gsub("/+$", "")) end
-	return "WExpressRec" -- (the recorder is not in this repo: WUBER_REC_DIR names it; this relative name is never there)
+	return "Wuber2Rec" -- (the recorder is not in this repo: WUBER_REC_DIR names it; this relative name is never there)
 end
 
 -- the TOC's "## Version", or nil when there is no TOC there
 function A.version(dir)
-	local f = io.open((dir or A.dir()) .. "/WExpressRec.toc", "rb")
+	local f = io.open((dir or A.dir()) .. "/Wuber2Rec.toc", "rb")
 	if not f then return nil end
 	local text = f:read("*a")
 	f:close()

@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local BROKEN = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\NoSuchFont.ttf"
+local BROKEN = "Interface\\AddOns\\Wuber2\\Media\\fonts\\NoSuchFont.ttf"
 
 local function fontsRow(W)
 	for _, x in ipairs(W.SelfTest()) do
@@ -69,7 +69,7 @@ test("ui.commands: Check my game: a font that loads works even when SetFont says
 	eq(row.ok, false, "a font that never loads: not working")
 	eq(row.detail, "NoSuchFont.ttf", "the row names the file")
 	W.Theme.FONTS.zzBroken = nil
-	eq(fontsRow(W).ok, true, "the game's and WarlockExpress's own fonts all work")
+	eq(fontsRow(W).ok, true, "the game's and Wuber2.0's own fonts all work")
 	w.missingFiles[BROKEN] = nil -- (on purpose)
 	T.clean(w)
 end)
@@ -84,7 +84,7 @@ test("ui.commands: Check my game in a plain client: every font works", function(
 	T.clean(w)
 end)
 
-test("ui.commands B7: /wx drive off after a paid ride shows the Shift complete card", function()
+test("ui.commands B7: /w2 drive off after a paid ride shows the Shift complete card", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	local W = d.W
@@ -96,9 +96,9 @@ test("ui.commands B7: /wx drive off after a paid ride shows the Shift complete c
 	ok(W.Drive.SetOpen(true), "open for shift")
 	w:advance(1)
 	W.Drive.LogRide(50000, T.ANA, "t", 50000)
-	d:slash("/wx drive off")
+	d:slash("/w2 drive off")
 	w:advance(1)
-	ok(not W.Drive.IsOpen(), "closed by /wx drive off")
+	ok(not W.Drive.IsOpen(), "closed by /w2 drive off")
 	local sh = W.Driver.ui and W.Driver.ui.sheets and W.Driver.ui.sheets.shift
 	ok(sh and sh.frame and sh.frame.open, "Shift complete card is shown")
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))

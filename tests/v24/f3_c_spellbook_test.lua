@@ -1,4 +1,4 @@
--- WarlockExpress 2.4 fix round 3, group C: LRN-08, a spellbook that cannot be read just after login must not say
+-- Wuber2.0 2.4 fix round 3, group C: LRN-08, a spellbook that cannot be read just after login must not say
 -- "cannot summon" (DR.CanCast, the Ready list) before it has been asked again. Fake switch: addClient opts.spellbookLate.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

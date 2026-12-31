@@ -96,8 +96,8 @@ end
 
 local function addonSrc(src)
 	src = tostring(src or ""):gsub("\\", "/")
-	if src:find("WExpressLab", 1, true) then return nil end
-	local p = src:match("(WarlockExpress/.*)$")
+	if src:find("Wuber2Lab", 1, true) then return nil end
+	local p = src:match("(Wuber2/.*)$")
 	return p
 end
 

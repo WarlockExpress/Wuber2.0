@@ -1,5 +1,5 @@
 -- Tests for Living Themes: Theme.Skins.Registry, all 9 living skins, colourblind-safe overrides,
--- live switching, UI.ThemePicker (+ 20s /wx theme test showcase), UI.QuickSetup, and /wx theme commands.
+-- live switching, UI.ThemePicker (+ 20s /w2 theme test showcase), UI.QuickSetup, and /w2 theme commands.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -132,7 +132,7 @@ test("LivingThemes.ThemePicker: builds live picker, controls particle intensity 
 	ok(type(TP) == "table", "UI.ThemePicker loaded")
 
 	-- Open the real Settings panel first so ThemePicker builds inside Settings > This window
-	r:slash("/wx settings")
+	r:slash("/w2 settings")
 	T.settle(w)
 
 	local h = TP.Sync and TP.Sync() or true
@@ -162,18 +162,18 @@ test("LivingThemes.ThemePicker: builds live picker, controls particle intensity 
 	eq(TP.IsTesting(), false, "StopTest stopped showcase")
 
 	-- Slash commands work end-to-end
-	r:slash("/wx theme particles low")
-	eq(W.db.particleIntensity, "low", "/wx theme particles low")
-	r:slash("/wx theme particles high")
-	eq(W.db.particleIntensity, "high", "/wx theme particles high")
-	r:slash("/wx theme cb on")
-	eq(W.db.colorblind, true, "/wx theme cb on")
-	r:slash("/wx theme cb off")
-	eq(W.db.colorblind, false, "/wx theme cb off")
-	r:slash("/wx theme frost")
-	eq(W.Theme.activeTheme, "frost", "/wx theme frost")
-	r:slash("/wx theme test")
-	eq(TP.IsTesting(), true, "/wx theme test starts showcase")
+	r:slash("/w2 theme particles low")
+	eq(W.db.particleIntensity, "low", "/w2 theme particles low")
+	r:slash("/w2 theme particles high")
+	eq(W.db.particleIntensity, "high", "/w2 theme particles high")
+	r:slash("/w2 theme cb on")
+	eq(W.db.colorblind, true, "/w2 theme cb on")
+	r:slash("/w2 theme cb off")
+	eq(W.db.colorblind, false, "/w2 theme cb off")
+	r:slash("/w2 theme frost")
+	eq(W.Theme.activeTheme, "frost", "/w2 theme frost")
+	r:slash("/w2 theme test")
+	eq(TP.IsTesting(), true, "/w2 theme test starts showcase")
 	TP.StopTest()
 
 	T.clean(w)
@@ -297,10 +297,10 @@ end
 test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power-of-two, and < 12 MB total", function()
 	local W, w = loadWorld()
 	local S = W.Theme.Skins
-	-- Default WarlockExpress look must remain opt-in (not a living skin at fresh login)
-	eq(S.Active(), nil, "default WarlockExpress theme is not a living skin on fresh login")
+	-- Default Wuber2.0 look must remain opt-in (not a living skin at fresh login)
+	eq(S.Active(), nil, "default Wuber2.0 theme is not a living skin on fresh login")
 
-	local mediaDir = T.dir .. "/../WarlockExpress/Media/skins/"
+	local mediaDir = T.dir .. "/../Wuber2/Media/skins/"
 	local required = {
 		"coin_burst_sheet",
 		"ready_flash_sheet",
@@ -330,7 +330,7 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 			end
 		end
 	end
-	-- Also include any other .tga files in WarlockExpress/Media/skins/ in the 12 MB budget
+	-- Also include any other .tga files in Wuber2/Media/skins/ in the 12 MB budget
 	local extraFiles = {
 		"border_runner", "cta_border_sweep", "expanding_ring", "glow_halo",
 		"liquid_fill_body", "liquid_wave_mask", "mat_fel_flames", "mat_frost_corners",
@@ -351,7 +351,7 @@ test("LivingThemes.Assets: default look untouched; all painted TGAs exist, power
 	eq(#missing, 0, "missing painted TGAs: " .. table.concat(missing, ", "))
 	eq(#badDim, 0, "non-power-of-two TGAs: " .. table.concat(badDim, ", "))
 	local maxBytes = 12 * 1024 * 1024
-	ok(totalBytes < maxBytes, ("WarlockExpress/Media/skins total %.2f MB >= 12 MB limit"):format(totalBytes / (1024 * 1024)))
+	ok(totalBytes < maxBytes, ("Wuber2/Media/skins total %.2f MB >= 12 MB limit"):format(totalBytes / (1024 * 1024)))
 	T.clean(w)
 end)
 

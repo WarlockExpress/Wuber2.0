@@ -4,10 +4,10 @@ return function(T)
 	local L = {}
 	local H = T.H
 
-	-- a rider at Ratchet with WarlockExpress settled, in a world that draws a frame every 0.02 s
+	-- a rider at Ratchet with Wuber2.0 settled, in a world that draws a frame every 0.02 s
 	function L.load(saved)
 		local w = T.newWorld({ frameStep = 0.02 })
-		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { WarlockExpress = saved } or nil })
+		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { Wuber2 = saved } or nil })
 		T.settle(w)
 		return w, c, c.W.Stow
 	end

@@ -1,25 +1,25 @@
-# Express Eats — In-Game Flows (L2 Design)
+# Wuber2.0 Eats — In-Game Flows (L2 Design)
 
-> **Scope:** Three complete in-game player flows (A, B, C) for **Express Eats** (mage food/water delivery inside WarlockExpress), mapped onto existing WarlockExpress modules (`Net.Base`, `Net.Transport`, `Net.Beacons`, `Net.Rides`, `Net.Portal`, `Net.Favourites`, `Drive.Queue`, `Drive.Plan`, `Drive.Button`, `Drive.Trade`, `Drive.Rank`, `UI.Secure`, `UI.Rider.Pay`, `UI.Rider.HomeMap`, `UI.Driver.Mini`), WoW Forever (Interface 16001, Lua 5.1) hardware-click and protected-action rules, and `docs/POLITE-SENDING.md`.
+> **Scope:** Three complete in-game player flows (A, B, C) for **Wuber2.0 Eats** (mage food/water delivery inside Wuber2.0), mapped onto existing Wuber2.0 modules (`Net.Base`, `Net.Transport`, `Net.Beacons`, `Net.Rides`, `Net.Portal`, `Net.Favourites`, `Drive.Queue`, `Drive.Plan`, `Drive.Button`, `Drive.Trade`, `Drive.Rank`, `UI.Secure`, `UI.Rider.Pay`, `UI.Rider.HomeMap`, `UI.Driver.Mini`), WoW Forever (Interface 16001, Lua 5.1) hardware-click and protected-action rules, and `docs/POLITE-SENDING.md`.
 >
 > **Hard rules respected throughout:**
 > - Protected actions (casting, `/target`, `/w`, `/click TradeFrameTradeButton`) happen **only** from a `SecureActionButtonTemplate` button created at `PLAYER_LOGIN`, on a real hardware click, and never shown/hidden/moved/edited in combat (`CODE-RULES.md`, `UI.Secure`, `Drive.Button`).
-> - `C_TradeInfo.SetTradeMoney` is **forbidden** (`CODE-RULES.md`, `tests/harness.lua`). WarlockExpress never puts gold in a trade; the customer types the gold by hand.
+> - `C_TradeInfo.SetTradeMoney` is **forbidden** (`CODE-RULES.md`, `tests/harness.lua`). Wuber2.0 never puts gold in a trade; the customer types the gold by hand.
 > - No `SendChatMessage` from addon code; no forbidden calls (`tools/forbidden.lua`).
-> - Every addon message is `<= 250` bytes (`NETK.MAX_BYTES` is 255; WarlockExpress stays at 250), sent through the single throttled outbox in `WarlockExpress/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`, `NETK.MAX_QUEUE = 40`).
+> - Every addon message is `<= 250` bytes (`NETK.MAX_BYTES` is 255; Wuber2.0 stays at 250), sent through the single throttled outbox in `Wuber2/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`, `NETK.MAX_QUEUE = 40`).
 > - **Trust only the event sender** (`CHAT_MSG_ADDON` sender), never a player name carried inside a payload (`Net.Base`).
 > - Items marked **`UNVERIFIED`** require a real-client check by the maintainer on WoW Forever 1.60.1 before shipping.
 
 ---
 
-## Shared Primitives Mapped from Existing WarlockExpress
+## Shared Primitives Mapped from Existing Wuber2.0
 
-| Express Eats concept | Reused WarlockExpress module / mechanism | Notes |
+| Wuber2.0 Eats concept | Reused Wuber2.0 module / mechanism | Notes |
 |---|---|---|
 | Mage online beacon | `Net.Beacons` + `W.NetKind` (`E` kind, channel + whisper fallback) | Same 60 s +/- 10 s beacon (`NETK.BEACON_EVERY`), 5 s change gap (`NETK.BEACON_GAP`), 150 s TTL (`NETK.DRIVER_TTL`). |
 | Outbox & throttling | `Net.Transport` (`W.SendChannel`, `W.SendTo`, `W.FlushQueue`) | One shared token bucket (`BURST = 4`, `RATE = 1/s`). Coalesces duplicate beacons/stages for the same order ID. |
 | Customer order queue | `Drive.Queue` (`DR.customers`, `DR.Create`, `DR.SetState`, `DR.Sorted`) | Same state machine pattern, extended with Eats states (`ordered` -> `accepted` -> `conjuring` -> `enroute` -> `arrived` -> `trading` -> `served`). |
-| Big action button | `Drive.Button` (`WExpressDriveButton`) + `Drive.Plan` | One secure button created at `PLAYER_LOGIN`; macro text updated out of combat to match the next step (Conjure -> Target/Trade -> Accept Trade). |
+| Big action button | `Drive.Button` (`Wuber2DriveButton`) + `Drive.Plan` | One secure button created at `PLAYER_LOGIN`; macro text updated out of combat to match the next step (Conjure -> Target/Trade -> Accept Trade). |
 | Floating mini console | `UI.Driver.Mini` (`D.UpdateMini`, `UI.CrewOffer`) | Shows active delivery, customer zone/coords, stack count, and incoming order offer card. |
 | Customer map & pin | `UI.Rider.HomeMap` + `UI.Map.Base` + `UI.Map.Route` | Customer explicitly opts in to share their current `mapID, x, y` only for the active order; never saved to disk or broadcast to the channel. |
 | Tip & trade pay strip | `UI.Rider.Pay` (`UI.TIP_STOPS`, `UI.SetTipPct`, `UI.TradePartnerOK`) | Shows "Type 50s (or 60s with 20% tip) in the trade box" under `TradeFrame`. Never claims one-click payment. |
@@ -32,34 +32,34 @@
 ## Flow A: "Order, the Mage Conjures, Trade Handoff" (Cook-to-Order)
 
 ### Story (Customer & Mage)
-1. **Mage goes online:** A Mage opens WarlockExpress -> **Eats** (or Drive -> Eats mode), sets a delivery fee (e.g. `50s`, compared to a Warlock's `2g` summon) and menu (Water, Food, or Combo), and toggles **Open**. `Net.Beacons` broadcasts an Eats beacon (`E`) on the hidden channel.
-2. **Customer orders:** A hungry rider in Ironforge opens WarlockExpress -> **Eats**, sees online Mages sorted by distance/price (and their "Your usual" from `W.Usual`), picks a Mage, selects "2 stacks Water + 1 stack Food", and ticks "Share my map pin for this order". They click **Order** (a secure button overlay in `UI.Secure` that can also send a fallback `/w` if the account is whisper-only, while `W.SendTo` sends the `O` addon message).
+1. **Mage goes online:** A Mage opens Wuber2.0 -> **Eats** (or Drive -> Eats mode), sets a delivery fee (e.g. `50s`, compared to a Warlock's `2g` summon) and menu (Water, Food, or Combo), and toggles **Open**. `Net.Beacons` broadcasts an Eats beacon (`E`) on the hidden channel.
+2. **Customer orders:** A hungry rider in Ironforge opens Wuber2.0 -> **Eats**, sees online Mages sorted by distance/price (and their "Your usual" from `W.Usual`), picks a Mage, selects "2 stacks Water + 1 stack Food", and ticks "Share my map pin for this order". They click **Order** (a secure button overlay in `UI.Secure` that can also send a fallback `/w` if the account is whisper-only, while `W.SendTo` sends the `O` addon message).
 3. **Mage accepts:** The Mage sees an incoming order card (reusing `UI.CrewOffer` style) in `UI.Driver.Mini`: customer name, zone + distance, requested stacks, and fee. Mage clicks **Accept**. `W.SendTo` sends `A` (accepted) with ETA.
-4. **Mage conjures on demand:** `Drive.Plan` sees the Mage's bags do not yet hold the requested stacks. Out of combat, `WExpressDriveButton` arms `/cast Conjure Water` (or `Conjure Food` / `Conjure Refreshment`). The Mage clicks `WExpressDriveButton` (real hardware click) until bag counts match the order. Each stage change sends a compact `S` update (`conjuring` -> `enroute`).
+4. **Mage conjures on demand:** `Drive.Plan` sees the Mage's bags do not yet hold the requested stacks. Out of combat, `Wuber2DriveButton` arms `/cast Conjure Water` (or `Conjure Food` / `Conjure Refreshment`). The Mage clicks `Wuber2DriveButton` (real hardware click) until bag counts match the order. Each stage change sends a compact `S` update (`conjuring` -> `enroute`).
 5. **Mage travels to customer:** The Mage's map (`UI.Map.Route`) shows the customer's shared pin (`mapID, x, y` from the `O` message). As the Mage rides/blinks/portals over, the customer's live screen (`UI.Rider.Ride` adapted for Eats) shows "Preparing -> On the way -> Here!" (reusing `Net.Portal` live-tracker feel).
-6. **Arrival & Trade:** Within trade range, `WExpressDriveButton` arms `/targetexact <Customer>` (out of combat). Mage clicks it (hardware click), then opens trade (either clicking Blizzard's portrait Trade or a hardware-clicked macro `/trade` — see `UNVERIFIED` note below).
+6. **Arrival & Trade:** Within trade range, `Wuber2DriveButton` arms `/targetexact <Customer>` (out of combat). Mage clicks it (hardware click), then opens trade (either clicking Blizzard's portrait Trade or a hardware-clicked macro `/trade` — see `UNVERIFIED` note below).
 7. **Handoff & Payment:**
    - The Mage places the conjured stacks into the trade window by hand (right-click/drag from bags). `Drive.Trade` watches `TRADE_PLAYER_ITEM_CHANGED` and verifies the item count matches the order.
    - `UI.Rider.Pay` shows the pay strip under `TradeFrame`: *"50s + 10s tip = 60s — type 60s in the gold box and click Trade"*. The customer types the gold by hand.
-   - Once both stacks and gold are present, `WExpressDriveButton` arms `/click TradeFrameTradeButton` (matching existing `Drive.Trade` + `Drive.Button`). Both players click Trade (real hardware clicks).
+   - Once both stacks and gold are present, `Wuber2DriveButton` arms `/click TradeFrameTradeButton` (matching existing `Drive.Trade` + `Drive.Button`). Both players click Trade (real hardware clicks).
 8. **Proof & Rating:** `TRADE_CLOSED` + `UI_INFO_MESSAGE` ("Trade complete") fires on both clients. The customer's Done screen (`UI.Rider.Done`) offers a 1-5 star rating (`T` message) and "Save as usual". The Mage's "Served" counter (`Drive.Rank` equivalent) increments by 1.
 
 ### Action & Permission Table (Flow A)
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Toggle Eats driver online | Mage | Normal UI button click | Yes (sends `E` beacon via `W.SendChannel` outbox) | `WarlockExpress/Net/Beacons.lua`, `WarlockExpress/Net/Transport.lua` |
-| 2. Pick menu, opt-in map pin, click Order | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O`; secure macro sends fallback `/w` only if needed) | `WarlockExpress/UI/Secure.lua`, `CODE-RULES.md` |
-| 3. Click Accept on order card | Mage | Normal UI button click | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `WarlockExpress/UI/Driver/Mini.lua`, `WarlockExpress/Net/Requests.lua` |
-| 4. Cast Conjure Water / Food / Refreshment | Mage | Real hardware click on `WExpressDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `WarlockExpress/Drive/Button.lua` |
-| 5. Read bag counts to check if stacks are ready | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only `GetItemCount` / `C_Container`; exact 1.60.1 bag API `UNVERIFIED`) | `WarlockExpress/Core/Runtime.lua` (`pcall` guard), `UNVERIFIED` |
-| 6. Share customer map pin (`mapID, x, y`) | Customer | Opt-in checkbox + Order click | Yes (`C_Map.GetBestMapForUnit` + `GetPlayerMapPosition`, guarded with `W.Num`/`W.Plain`; sent only to accepted/chosen mage) | `WarlockExpress/UI/Map/Base.lua`, `CODE-RULES.md` |
-| 7. Target customer on arrival | Mage | Real hardware click on `WExpressDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `WarlockExpress/Drive/Button.lua` |
+| 1. Toggle Eats driver online | Mage | Normal UI button click | Yes (sends `E` beacon via `W.SendChannel` outbox) | `Wuber2/Net/Beacons.lua`, `Wuber2/Net/Transport.lua` |
+| 2. Pick menu, opt-in map pin, click Order | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O`; secure macro sends fallback `/w` only if needed) | `Wuber2/UI/Secure.lua`, `CODE-RULES.md` |
+| 3. Click Accept on order card | Mage | Normal UI button click | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber2/UI/Driver/Mini.lua`, `Wuber2/Net/Requests.lua` |
+| 4. Cast Conjure Water / Food / Refreshment | Mage | Real hardware click on `Wuber2DriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Wuber2/Drive/Button.lua` |
+| 5. Read bag counts to check if stacks are ready | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only `GetItemCount` / `C_Container`; exact 1.60.1 bag API `UNVERIFIED`) | `Wuber2/Core/Runtime.lua` (`pcall` guard), `UNVERIFIED` |
+| 6. Share customer map pin (`mapID, x, y`) | Customer | Opt-in checkbox + Order click | Yes (`C_Map.GetBestMapForUnit` + `GetPlayerMapPosition`, guarded with `W.Num`/`W.Plain`; sent only to accepted/chosen mage) | `Wuber2/UI/Map/Base.lua`, `CODE-RULES.md` |
+| 7. Target customer on arrival | Mage | Real hardware click on `Wuber2DriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Wuber2/Drive/Button.lua` |
 | 8. Open trade window (`InitiateTrade` / `/trade`) | Mage or Customer | Real hardware click (Blizzard UI or macro) | `UNVERIFIED` whether `InitiateTrade("target")` works from non-secure click on 1.60.1; safe path is player clicking Blizzard Trade or secure `/trade` macro | `UNVERIFIED` (needs real-client check) |
 | 9. Place conjured stacks in trade slots | Mage | Real hardware click (player right-clicks/drags from bags) | Automated `PickupContainerItem`+`ClickTradeButton` is `UNVERIFIED` / likely hardware-gated; player places items by hand | `UNVERIFIED` (safe default: manual) |
 | 10. Enter gold + tip in trade window | Customer | Manual typing in Blizzard `TradePlayerInputMoneyFrame` | **Addon automation FORBIDDEN** (`C_TradeInfo.SetTradeMoney` is banned); player types gold | `CODE-RULES.md`, `tests/harness.lua` |
-| 11. Accept trade | Mage & Customer | Real hardware click (`TradeFrameTradeButton` or `WExpressDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `WarlockExpress/Drive/Trade.lua`, `WarlockExpress/Drive/Button.lua` |
-| 12. Submit 1-5 star rating | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`, trusted only from order's customer) | `WarlockExpress/Net/Rides.lua`, `WarlockExpress/UI/Rider/Done.lua` |
+| 11. Accept trade | Mage & Customer | Real hardware click (`TradeFrameTradeButton` or `Wuber2DriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber2/Drive/Trade.lua`, `Wuber2/Drive/Button.lua` |
+| 12. Submit 1-5 star rating | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`, trusted only from order's customer) | `Wuber2/Net/Rides.lua`, `Wuber2/UI/Rider/Done.lua` |
 
 ### Where Flow A Works
 - **Cities (Stormwind, Orgrimmar, Ironforge, Dalaran, etc.):** Best case. `C_Map` coords work, no combat, short travel, easy trade.
@@ -69,8 +69,8 @@
 - **Different continents / zones:** Allowed to order, but UI warns "Mage is in another zone (~X min)" and shows `Booking.RouteHeader` distance.
 
 ### Edge Cases (Flow A)
-- **Mage OOM:** `UnitPower("player", 0)` check in `Drive.Plan` detects low mana; `WExpressDriveButton` switches to *"Drink first (OOM)"* (or arms `/use` drink macro out of combat) and sends stage `conjuring` so the customer sees "Mage is drinking / conjuring".
-- **In combat:** `WExpressDriveButton` cannot change attributes or show/hide (`PLAYER_REGEN_DISABLED`). Queue still accepts addon messages; UI shows "In combat — button updates when clear".
+- **Mage OOM:** `UnitPower("player", 0)` check in `Drive.Plan` detects low mana; `Wuber2DriveButton` switches to *"Drink first (OOM)"* (or arms `/use` drink macro out of combat) and sends stage `conjuring` so the customer sees "Mage is drinking / conjuring".
+- **In combat:** `Wuber2DriveButton` cannot change attributes or show/hide (`PLAYER_REGEN_DISABLED`). Queue still accepts addon messages; UI shows "In combat — button updates when clear".
 - **Mage AFK / Dead / Logs out:** `UnitIsAFK` / `UnitIsDeadOrGhost` auto-pauses Eats (`DR.AutoPauseLine` pattern) and stops sending `E` beacons. If the Mage disconnects mid-order, `NETK.QUEUE_SILENCE` (150 s) times out the customer's order cleanly with a Sorry screen (`UI.Rider.Done`).
 - **Two customers ask at once:** `Drive.Queue` queues both (FIFO, capped at `NETK.MAX_INCOMING = 20`). Customer #2 receives `P` (queue position + ETA) just like Warlock summons.
 - **Customer is a Mage:** Allowed (maybe low-level Mage wanting higher-rank water, or lazy!), with a playful tooltip/toast: *"Ordering water as a Mage — we won't tell Dalaran."*
@@ -78,10 +78,10 @@
 
 ### Screens Shown (Flow A)
 - **Customer:** Eats Home (reuses `UI.Rider.Home` + `UI.Rider.Cards` + `UI.Rider.HomeMap`), Order Confirm sheet (`UI.Rider.Confirm` with stack steppers + map-pin opt-in), Live Delivery tracker (`UI.Rider.Ride` with Preparing / On the way / Arrived), Trade Pay strip (`UI.Rider.Pay`), Done & Rate (`UI.Rider.Done`).
-- **Mage:** Eats Console tab (`UI.Driver.Console` with Open/Pause toggle, fee, menu), Floating Mini Console (`UI.Driver.Mini` with queue rows + `UI.CrewOffer` incoming card), `WExpressDriveButton` (Conjure -> Target -> Accept Trade).
+- **Mage:** Eats Console tab (`UI.Driver.Console` with Open/Pause toggle, fee, menu), Floating Mini Console (`UI.Driver.Mini` with queue rows + `UI.CrewOffer` incoming card), `Wuber2DriveButton` (Conjure -> Target -> Accept Trade).
 
 ### Addon Message Bytes Table (Flow A)
-All messages use `W.Encode` (`1|<KIND>|...`), sent via `WarlockExpress/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`), hard cap `<= 250` bytes. Event sender is always authoritative; no player names are trusted from payloads.
+All messages use `W.Encode` (`1|<KIND>|...`), sent via `Wuber2/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`), hard cap `<= 250` bytes. Event sender is always authoritative; no player names are trusted from payloads.
 
 | Kind | Direction & Channel | Wire Format (`|`-delimited) | Max Bytes | Worst-Case Example | Throttle / Budget Rule |
 |---|---|---|---|---|---|
@@ -99,27 +99,27 @@ All messages use `W.Encode` (`1|<KIND>|...`), sent via `WarlockExpress/Net/Trans
 ## Flow B: "Standing Stock: Mage Keeps Stacks, Customer Takes What They Need" (Hot-Bag Pantry)
 
 ### Story (Customer & Mage)
-1. **Mage pre-stocks before going online:** While sitting in a capital city, the Mage conjures 6-12 stacks of Water and Food in advance (using `WExpressDriveButton` in "Restock" mode out of combat). `BAG_UPDATE_DELAYED` scans the Mage's bags and updates their live inventory (`stockW = 8, stockF = 4`).
+1. **Mage pre-stocks before going online:** While sitting in a capital city, the Mage conjures 6-12 stacks of Water and Food in advance (using `Wuber2DriveButton` in "Restock" mode out of combat). `BAG_UPDATE_DELAYED` scans the Mage's bags and updates their live inventory (`stockW = 8, stockF = 4`).
 2. **Mage opens with live stock:** The Mage toggles **Open (Standing Stock)** and sets a per-stack price (e.g. `15s/stack`, or `50s` flat for up to 4 stacks). Their `E` beacon advertises exact live stock (`stockW=8, stockF=4`). If stock hits `0`, the Mage auto-pauses ("Out of stock — click Restock") just like a Warlock out of Soul Shards (`Drive.Service`).
-3. **Customer shops from live stock:** The customer opens WarlockExpress -> **Eats**, sees a green **"Ready now (8 Water, 4 Food)"** badge on the Mage's card (sorted to the top by `Net.DriverList` ready-now sort). The customer picks `2 Water, 1 Food` (clamped to available stock), shares their pin (or selects "I'll come to you" if both are in the same city), and clicks **Reserve & Order**.
+3. **Customer shops from live stock:** The customer opens Wuber2.0 -> **Eats**, sees a green **"Ready now (8 Water, 4 Food)"** badge on the Mage's card (sorted to the top by `Net.DriverList` ready-now sort). The customer picks `2 Water, 1 Food` (clamped to available stock), shares their pin (or selects "I'll come to you" if both are in the same city), and clicks **Reserve & Order**.
 4. **Instant reservation & zero-conjure dispatch:** The Mage's addon reserves `2W, 1F` in memory (`reservedW`, `reservedF`) so a second customer cannot claim the last stack. The Mage clicks **Accept** (or rides straight over) — no drinking, no conjuring delay.
-5. **Fast trade handoff:** At the meetup spot, the Mage targets the customer (hardware click on `WExpressDriveButton`), opens trade, and drops the pre-conjured stacks into the trade window. `UI.Rider.Pay` displays the exact total for the stacks taken + chosen tip. Customer types the gold and both click Trade (hardware clicks).
-6. **Automatic stock decrement & restock prompt:** On `TRADE_CLOSED` ("Trade complete"), `BAG_UPDATE_DELAYED` sees `stockW` dropped from 8 to 6 and `stockF` from 4 to 3. The next `E` beacon (throttled by `NETK.BEACON_GAP = 5 s`) broadcasts the new stock. When stock drops below the Mage's threshold (e.g. `< 2`), `WExpressDriveButton` offers **Restock** out of combat.
+5. **Fast trade handoff:** At the meetup spot, the Mage targets the customer (hardware click on `Wuber2DriveButton`), opens trade, and drops the pre-conjured stacks into the trade window. `UI.Rider.Pay` displays the exact total for the stacks taken + chosen tip. Customer types the gold and both click Trade (hardware clicks).
+6. **Automatic stock decrement & restock prompt:** On `TRADE_CLOSED` ("Trade complete"), `BAG_UPDATE_DELAYED` sees `stockW` dropped from 8 to 6 and `stockF` from 4 to 3. The next `E` beacon (throttled by `NETK.BEACON_GAP = 5 s`) broadcasts the new stock. When stock drops below the Mage's threshold (e.g. `< 2`), `Wuber2DriveButton` offers **Restock** out of combat.
 
 ### Action & Permission Table (Flow B)
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Pre-conjure stacks ("Restock" button) | Mage | Real hardware click on `WExpressDriveButton` (`SecureActionButtonTemplate`) | Yes (protected spell cast; macro set out of combat) | `CODE-RULES.md`, `WarlockExpress/Drive/Button.lua` |
-| 2. Scan bags for live stock count | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only bag scan; exact 1.60.1 `C_Container` vs legacy API `UNVERIFIED`) | `WarlockExpress/Core/Runtime.lua`, `UNVERIFIED` |
-| 3. Broadcast live stock in `E` beacon | Addon (Mage) | Automatic on timer / stock change | Yes (via `W.SendChannel`, capped by `NETK.BEACON_GAP = 5 s`) | `docs/POLITE-SENDING.md`, `WarlockExpress/Net/Beacons.lua` |
-| 4. Select stack counts & click Reserve | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `mode=stock`; fallback `/w` if needed) | `WarlockExpress/UI/Secure.lua` |
-| 5. Reserve stock & click Accept | Mage | Normal UI button click | Yes (in-memory reservation in `Drive.Queue`, sends `A` via `W.SendTo`) | `WarlockExpress/Drive/Queue.lua`, `WarlockExpress/Net/Requests.lua` |
-| 6. Target customer on arrival | Mage | Real hardware click on `WExpressDriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `WarlockExpress/Drive/Button.lua` |
+| 1. Pre-conjure stacks ("Restock" button) | Mage | Real hardware click on `Wuber2DriveButton` (`SecureActionButtonTemplate`) | Yes (protected spell cast; macro set out of combat) | `CODE-RULES.md`, `Wuber2/Drive/Button.lua` |
+| 2. Scan bags for live stock count | Addon (Mage) | Automatic (`BAG_UPDATE_DELAYED`) | Yes (read-only bag scan; exact 1.60.1 `C_Container` vs legacy API `UNVERIFIED`) | `Wuber2/Core/Runtime.lua`, `UNVERIFIED` |
+| 3. Broadcast live stock in `E` beacon | Addon (Mage) | Automatic on timer / stock change | Yes (via `W.SendChannel`, capped by `NETK.BEACON_GAP = 5 s`) | `docs/POLITE-SENDING.md`, `Wuber2/Net/Beacons.lua` |
+| 4. Select stack counts & click Reserve | Customer | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `mode=stock`; fallback `/w` if needed) | `Wuber2/UI/Secure.lua` |
+| 5. Reserve stock & click Accept | Mage | Normal UI button click | Yes (in-memory reservation in `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber2/Drive/Queue.lua`, `Wuber2/Net/Requests.lua` |
+| 6. Target customer on arrival | Mage | Real hardware click on `Wuber2DriveButton` (`/targetexact`) | Yes (protected `/target`; set out of combat) | `CODE-RULES.md`, `Wuber2/Drive/Button.lua` |
 | 7. Open trade & place stacks | Mage | Real hardware click (Blizzard Trade + manual bag click/drag) | Opening via `InitiateTrade` & auto-slotting via `PickupContainerItem` are `UNVERIFIED`; manual trade + drag is 100% safe | `UNVERIFIED` (safe default: manual) |
-| 8. Type gold & accept trade | Customer | Manual typing + real hardware click on Trade | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); Trade accept is hardware-gated | `CODE-RULES.md`, `WarlockExpress/Drive/Trade.lua` |
-| 9. Accept trade & verify delivery | Mage | Real hardware click on `WExpressDriveButton` (`/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `WarlockExpress/Drive/Trade.lua`, `WarlockExpress/Drive/Button.lua` |
-| 10. Rate delivery & update served count | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`; trusted only from order's customer) | `WarlockExpress/Net/Rides.lua` |
+| 8. Type gold & accept trade | Customer | Manual typing + real hardware click on Trade | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); Trade accept is hardware-gated | `CODE-RULES.md`, `Wuber2/Drive/Trade.lua` |
+| 9. Accept trade & verify delivery | Mage | Real hardware click on `Wuber2DriveButton` (`/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber2/Drive/Trade.lua`, `Wuber2/Drive/Button.lua` |
+| 10. Rate delivery & update served count | Customer | Normal UI button click on Done screen | Yes (sends `T` via `W.SendTo`; trusted only from order's customer) | `Wuber2/Net/Rides.lua` |
 
 ### Where Flow B Works
 - **Cities & Hub towns (Ironforge bridge, Orgrimmar bank roof, Dalaran fountain):** Ideal. High turnover, zero conjuring downtime, customers can even choose "I'll come to you" for a 10-second pickup.
@@ -129,14 +129,14 @@ All messages use `W.Encode` (`1|<KIND>|...`), sent via `WarlockExpress/Net/Trans
 
 ### Edge Cases (Flow B)
 - **Mage OOM:** Doesn't block active deliveries because stock is already in bags! Only blocks Restock when stock runs low.
-- **In combat:** Reservation and beacons still work; `WExpressDriveButton` waits for `PLAYER_REGEN_ENABLED` to arm `/targetexact` or Restock.
+- **In combat:** Reservation and beacons still work; `Wuber2DriveButton` waits for `PLAYER_REGEN_ENABLED` to arm `/targetexact` or Restock.
 - **Mage AFK / Dead / Logs out:** Conjured items **disappear after 15 minutes offline** in WoW! On login, `BAG_UPDATE_DELAYED` reads live bags (never trusts stale saved stock, per `CODE-RULES.md`: *"work state out again from the live game"*). If bags are empty, stock is `0` and Eats starts paused.
 - **Two customers ask at once for the last 2 stacks:** First `O` received reserves the 2 stacks; second `O` gets `N|orderId|out_of_stock` immediately (or is offered a fallback to Flow A cook-to-order).
 - **Customer is a Mage or Warlock:** Same as Flow A; a Warlock buying 4 stacks of water for a raid night can still be marked a "Regular" in `Drive.Book` (`DR.BookEntry`).
 
 ### Screens Shown (Flow B)
 - **Customer:** Eats Home with **"Ready now: 8W / 4F"** stock pill on each Mage card; Order sheet with stack steppers capped to live stock + "Deliver to me" / "I'll pick up" toggle; Live Delivery + Trade Pay strip + Done/Rate.
-- **Mage:** Eats Console with **Stock Gauge** (reusing `UI.Driver.Draw` `D.PaintFuel` Soul Shard gauge style, showing Water/Food stacks instead of shards!), Reserved count, Restock button on `WExpressDriveButton`, and Mini Console queue.
+- **Mage:** Eats Console with **Stock Gauge** (reusing `UI.Driver.Draw` `D.PaintFuel` Soul Shard gauge style, showing Water/Food stacks instead of shards!), Reserved count, Restock button on `Wuber2DriveButton`, and Mini Console queue.
 
 ### Addon Message Bytes Table (Flow B)
 Reuses Flow A's wire kinds (`E`, `O`, `A`, `N`, `S`, `C`, `T`) with stock fields already built into `E` (`stockW|stockF`) and one optional field on `O` (`pickup` flag: `0` = deliver, `1` = customer comes to mage). Total bytes remain well under 250 B.
@@ -153,38 +153,38 @@ Reuses Flow A's wire kinds (`E`, `O`, `A`, `N`, `S`, `C`, `T`) with stock fields
 
 ---
 
-## Flow C (Original Idea): "WarlockExpress Catering — The Table Drop & Group Split (with Soulwell Crossover)"
+## Flow C (Original Idea): "Wuber2.0 Catering — The Table Drop & Group Split (with Soulwell Crossover)"
 
 ### Why Nobody Has Thought of This
 Individual 50s water deliveries are great comedy, but the **biggest real pain point** in WoW is a 5-man dungeon party or 25-man raid (or a city guild hangout) with **no Mage** — or a Mage who doesn't want to trade 15 people one by one.
-**WarlockExpress Catering** turns a Mage into a **mobile food-truck**:
+**Wuber2.0 Catering** turns a Mage into a **mobile food-truck**:
 1. A party/raid leader (or any group member) posts a **Catering Order** ("Table drop at Stormwind gates / Karazhan entrance — 2g flat").
 2. A Mage accepts, travels to the pin, joins the group briefly (via `W.Invite` / `W.AcceptInvite`), and casts **Ritual of Refreshment** (a Refreshment Table) on a real hardware click — with 2 group members clicking the portal just like a Warlock summon!
-3. Every WarlockExpress user in the group sees a live **"Table is up! Grab your snacks"** toast/card (reusing `Net.Portal`'s live ritual tracker!).
-4. **Group Split / Chip-In:** The host pays the agreed flat fee via normal trade, *or* any group member can click "Chip in" on their Express Eats card to see a suggested per-person split (e.g. `40s each` for a 5-man) in `UI.Rider.Pay` and trade the Mage directly.
-5. **The Warlock Soulwell Crossover (Joke Feature):** If a Warlock is already in the group and drops a **Ritual of Souls (Soulwell)** while the Mage's Refreshment Table is up, WarlockExpress detects both casts (via `UNIT_SPELLCAST_SUCCEEDED` on party/raid units — **never** `COMBAT_LOG_EVENT_UNFILTERED`, which is forbidden!) and shows a playful celebratory toast: *"Full Combo! Mage Table + Warlock Soulwell — dinner and green rocks."* Warlocks are **never** listed as Eats drivers in `W.drivers`; it's purely a delightful in-group moment.
+3. Every Wuber2.0 user in the group sees a live **"Table is up! Grab your snacks"** toast/card (reusing `Net.Portal`'s live ritual tracker!).
+4. **Group Split / Chip-In:** The host pays the agreed flat fee via normal trade, *or* any group member can click "Chip in" on their Wuber2.0 Eats card to see a suggested per-person split (e.g. `40s each` for a 5-man) in `UI.Rider.Pay` and trade the Mage directly.
+5. **The Warlock Soulwell Crossover (Joke Feature):** If a Warlock is already in the group and drops a **Ritual of Souls (Soulwell)** while the Mage's Refreshment Table is up, Wuber2.0 detects both casts (via `UNIT_SPELLCAST_SUCCEEDED` on party/raid units — **never** `COMBAT_LOG_EVENT_UNFILTERED`, which is forbidden!) and shows a playful celebratory toast: *"Full Combo! Mage Table + Warlock Soulwell — dinner and green rocks."* Warlocks are **never** listed as Eats drivers in `W.drivers`; it's purely a delightful in-group moment.
 
 ### Story (Host, Group, Mage)
-1. **Host posts a Catering Order:** A party leader outside a dungeon opens WarlockExpress -> **Eats -> Catering**, selects "Refreshment Table", sets a flat offer (e.g. `2g`, or picks a Mage's listed table price), and shares their map pin. Clicking **Request Table** sends `O` with `kind=table` and `groupSize=5`.
+1. **Host posts a Catering Order:** A party leader outside a dungeon opens Wuber2.0 -> **Eats -> Catering**, selects "Refreshment Table", sets a flat offer (e.g. `2g`, or picks a Mage's listed table price), and shares their map pin. Clicking **Request Table** sends `O` with `kind=table` and `groupSize=5`.
 2. **Mage accepts & travels:** The Mage sees a **"Catering: 5-player Table (2g)"** offer card in `UI.Driver.Mini`, clicks **Accept**, and travels to the pin.
 3. **Brief group join:** On arrival, the host invites the Mage (`W.Invite`, or Mage requests invite); `W.AcceptInvite` joins the group so the Mage can drop a party/raid-usable Refreshment Table.
-4. **The Table Drop:** Out of combat, `WExpressDriveButton` arms `/cast Ritual of Refreshment` (or if the Mage is below table level, falls back to Flow A/B stack trades). The Mage clicks `WExpressDriveButton` (real hardware click). Two party members click the ritual portal in-world.
-5. **Live Table Tracker:** `UNIT_SPELLCAST_SUCCEEDED` on `"player"` (the Mage) triggers a `G` (or `S|table_up`) addon message to the host/group (reusing `Net.Portal` pattern). Everyone in the group with WarlockExpress gets a toast: *"Refreshment Table is up — click it to grab food & water!"*
+4. **The Table Drop:** Out of combat, `Wuber2DriveButton` arms `/cast Ritual of Refreshment` (or if the Mage is below table level, falls back to Flow A/B stack trades). The Mage clicks `Wuber2DriveButton` (real hardware click). Two party members click the ritual portal in-world.
+5. **Live Table Tracker:** `UNIT_SPELLCAST_SUCCEEDED` on `"player"` (the Mage) triggers a `G` (or `S|table_up`) addon message to the host/group (reusing `Net.Portal` pattern). Everyone in the group with Wuber2.0 gets a toast: *"Refreshment Table is up — click it to grab food & water!"*
 6. **Payment & Proof:** The host opens trade with the Mage, types `2g` (guided by `UI.Rider.Pay`, never automated), and both click Trade (real hardware clicks). On `TRADE_CLOSED` ("Trade complete"), the Mage leaves the group (`W.LeaveGroup`, optional manual button), the host rates the delivery (`T`), and the Mage's Catering / Served counter increments.
 
 ### Action & Permission Table (Flow C)
 
 | step | who | click type | allowed? | source |
 |---|---|---|---|---|
-| 1. Request Catering Table + share pin | Host (Customer) | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `table=1`; fallback `/w` if needed) | `WarlockExpress/UI/Secure.lua`, `WarlockExpress/Net/Transport.lua` |
-| 2. Accept Catering Order | Mage | Normal UI button click on `UI.CrewOffer`-style card | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `WarlockExpress/UI/Driver/Mini.lua`, `WarlockExpress/Net/Requests.lua` |
-| 3. Invite Mage / Accept group invite | Host & Mage | Normal UI button click (`W.Invite` / `W.AcceptInvite`) | Yes (already used in `WarlockExpress/Net/Transport.lua`) | `WarlockExpress/Net/Transport.lua` |
-| 4. Cast `Ritual of Refreshment` | Mage | Real hardware click on `WExpressDriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `WarlockExpress/Drive/Button.lua` |
+| 1. Request Catering Table + share pin | Host (Customer) | Secure button overlay (`UI.Secure`) on real hardware click | Yes (`W.SendTo` sends `O` with `table=1`; fallback `/w` if needed) | `Wuber2/UI/Secure.lua`, `Wuber2/Net/Transport.lua` |
+| 2. Accept Catering Order | Mage | Normal UI button click on `UI.CrewOffer`-style card | Yes (updates `Drive.Queue`, sends `A` via `W.SendTo`) | `Wuber2/UI/Driver/Mini.lua`, `Wuber2/Net/Requests.lua` |
+| 3. Invite Mage / Accept group invite | Host & Mage | Normal UI button click (`W.Invite` / `W.AcceptInvite`) | Yes (already used in `Wuber2/Net/Transport.lua`) | `Wuber2/Net/Transport.lua` |
+| 4. Cast `Ritual of Refreshment` | Mage | Real hardware click on `Wuber2DriveButton` (`SecureActionButtonTemplate`) | Yes (protected cast; macro set out of combat only) | `CODE-RULES.md`, `Wuber2/Drive/Button.lua` |
 | 5. Click ritual portal & loot Refreshment Table | Group members | Real hardware click in 3D world | Yes (native Blizzard world interaction; addon never automates) | Game client |
-| 6. Detect Table (and optional Warlock Soulwell) cast | Addon (Mage / Group) | Automatic (`UNIT_SPELLCAST_SUCCEEDED` on `"player"` / `"partyN"` / `"raidN"`) | Yes (`UNIT_SPELLCAST_SUCCEEDED` is allowed; `COMBAT_LOG_EVENT_UNFILTERED` is **never** used) | `tools/forbidden.lua`, `WarlockExpress/Drive/Cast.lua` |
+| 6. Detect Table (and optional Warlock Soulwell) cast | Addon (Mage / Group) | Automatic (`UNIT_SPELLCAST_SUCCEEDED` on `"player"` / `"partyN"` / `"raidN"`) | Yes (`UNIT_SPELLCAST_SUCCEEDED` is allowed; `COMBAT_LOG_EVENT_UNFILTERED` is **never** used) | `tools/forbidden.lua`, `Wuber2/Drive/Cast.lua` |
 | 7. Open trade & type flat fee (or group chip-in) | Host (or Group) | Real hardware click + manual gold typing | **Addon gold-setting FORBIDDEN** (`C_TradeInfo.SetTradeMoney`); player types gold | `CODE-RULES.md`, `tests/harness.lua` |
-| 8. Accept trade | Mage & Host | Real hardware click (`TradeFrameTradeButton` or `WExpressDriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `WarlockExpress/Drive/Trade.lua`, `WarlockExpress/Drive/Button.lua` |
-| 9. Leave group & rate | Mage & Host | Normal UI button clicks (`W.LeaveGroup`, `W.Rate`) | Yes (`W.LeaveGroup` in `Net.Transport`; `T` message via `W.SendTo`) | `WarlockExpress/Net/Transport.lua`, `WarlockExpress/Net/Rides.lua` |
+| 8. Accept trade | Mage & Host | Real hardware click (`TradeFrameTradeButton` or `Wuber2DriveButton` `/click TradeFrameTradeButton`) | Yes (protected; hardware click required) | `Wuber2/Drive/Trade.lua`, `Wuber2/Drive/Button.lua` |
+| 9. Leave group & rate | Mage & Host | Normal UI button clicks (`W.LeaveGroup`, `W.Rate`) | Yes (`W.LeaveGroup` in `Net.Transport`; `T` message via `W.SendTo`) | `Wuber2/Net/Transport.lua`, `Wuber2/Net/Rides.lua` |
 
 ### Where Flow C Works
 - **Cities & Raid/Dungeon Entrances:** Best case. Easy to invite the Mage temporarily, drop the table, pay, and part ways.
@@ -195,18 +195,18 @@ Individual 50s water deliveries are great comedy, but the **biggest real pain po
 ### Edge Cases (Flow C)
 - **Mage OOM or missing Arcane Powder:** `Drive.Plan` checks mana and reagent count (`GetItemCount(17020)` for Arcane Powder, `UNVERIFIED` whether Forever 1.60.1 requires reagents for Ritual of Refreshment) before accepting or casting, and warns the Mage if missing.
 - **Group is full (5/5 or 40/40):** Host's UI warns *"Your group is full — make 1 temporary spot for the Mage, or order individual stacks (Flow A/B)."*
-- **In combat:** Cannot cast Ritual of Refreshment or change `WExpressDriveButton`; UI waits for `PLAYER_REGEN_ENABLED`.
+- **In combat:** Cannot cast Ritual of Refreshment or change `Wuber2DriveButton`; UI waits for `PLAYER_REGEN_ENABLED`.
 - **Mage AFK / Dead / Logs out:** Auto-pauses; if Mage drops before the table is cast, host can cancel cleanly with `C`.
 - **Two groups ask at once:** Queued in `Drive.Queue`; group #2 gets `P` (position + ETA).
 - **Host is a Mage:** Allowed with a joke (*"Subcontracting the table — respect."*).
-- **Warlock Soulwell Crossover:** If a Warlock in the group casts `Ritual of Souls`, WarlockExpress shows the *"Full Combo! Mage Table + Warlock Soulwell"* toast. Never adds the Warlock to `W.drivers` or claims payment for Healthstones.
+- **Warlock Soulwell Crossover:** If a Warlock in the group casts `Ritual of Souls`, Wuber2.0 shows the *"Full Combo! Mage Table + Warlock Soulwell"* toast. Never adds the Warlock to `W.drivers` or claims payment for Healthstones.
 
 ### Screens Shown (Flow C)
 - **Host / Group:** Eats -> Catering card ("Table Drop — 2g flat"), Live Table Tracker (reusing `Net.Portal` progress bar: *"Mage on the way -> Casting Table (need 2 clickers!) -> Table is up!"*), Trade Pay strip with optional per-person split calculator (display-only), Done & Rate.
-- **Mage:** Eats Console with "Catering" toggle + table fee, Mini Console with group size & pin, `WExpressDriveButton` (`Cast Table` -> `Accept Trade`).
+- **Mage:** Eats Console with "Catering" toggle + table fee, Mini Console with group size & pin, `Wuber2DriveButton` (`Cast Table` -> `Accept Trade`).
 
 ### Addon Message Bytes Table (Flow C)
-Extends Flow A/B with `table` flag on `E`/`O` and reuses `S` for table phases (`casting_table`, `table_up`). All messages `<= 250` bytes, sent through `WarlockExpress/Net/Transport.lua`, trusting only the event sender.
+Extends Flow A/B with `table` flag on `E`/`O` and reuses `S` for table phases (`casting_table`, `table_up`). All messages `<= 250` bytes, sent through `Wuber2/Net/Transport.lua`, trusting only the event sender.
 
 | Kind | Direction & Channel | Wire Format (`|`-delimited) | Max Bytes | Worst-Case Example | Throttle / Budget Rule |
 |---|---|---|---|---|---|

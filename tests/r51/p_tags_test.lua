@@ -1,4 +1,4 @@
--- r51 group P (F006): two flight map price tags never lie over each other when a free side exists, also after WarlockExpress's
+-- r51 group P (F006): two flight map price tags never lie over each other when a free side exists, also after Wuber2.0's
 -- window is dropped over a tag. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -66,7 +66,7 @@ test("r51 P F006: no two price tags overlap on a crowded flight map", function()
 	eq(#bad, 0, "tags touching: " .. table.concat(bad, ", "))
 end)
 
-test("r51 P F006: no two price tags overlap after WarlockExpress's window is dropped over a tag", function()
+test("r51 P F006: no two price tags overlap after Wuber2.0's window is dropped over a tag", function()
 	local FP = crowded(true)
 	local bad, n = pairsTouching(FP)
 	ok(n >= 1, "tags shown (" .. n .. ")")

@@ -1,4 +1,4 @@
--- HI carries the captain a window follows (its last field, 3.0.0). An older WarlockExpress does not read it, and the message holds the longest
+-- HI carries the captain a window follows (its last field, 3.0.0). An older Wuber2.0 does not read it, and the message holds the longest
 -- names, places and letters of two bytes.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -14,10 +14,10 @@ local MOST = 250 -- (Drive.Team: MAX_BYTES)
 local function crew(captain, old)
 	local w = H.NewWorld({})
 	local function saved(me, other, cap)
-		return { WarlockExpress = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = cap, wizard = true } } } }
+		return { Wuber2 = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = cap, wizard = true } } } }
 	end
 	local cap = w:addClient(captain, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(captain, BEA, ""),
-		addonDirs = old and { WarlockExpress = old } or nil })
+		addonDirs = old and { Wuber2 = old } or nil })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(BEA, captain, captain) })
 	w:group({ captain, BEA })
 	w:advance(10)
@@ -30,7 +30,7 @@ test("HI names the captain: 2.9.12 reads the same from it as from one without th
 	if not dir then print("SKIP HI beside 2.9.12: " .. tostring(why)) return end
 	local w, cap, bea = crew(LONG, dir)
 	local DR = cap.W.Drive
-	eq(cap.W.VERSION, "2.9.12", "setup: the old WarlockExpress")
+	eq(cap.W.VERSION, "2.9.12", "setup: the old Wuber2.0")
 	bea.W.Drive.Hello()
 	w:advance(3)
 	local list = hellos(w)

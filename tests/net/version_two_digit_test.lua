@@ -1,7 +1,7 @@
 -- Two-digit version audit proof test (2.9.10, 2.10.0, 3.0.0, 2.99.99, and prereleases).
 -- Loaded by tests/run.lua with its helper table T.
 -- Explicitly proves plain text comparison fails ("2.9.10" > "2.9.9" is false) and verifies
--- every WarlockExpress / WExpressLab / WExpressLabBar version comparison path handles multi-digit parts and
+-- every Wuber2.0 / Wuber2Lab / Wuber2LabBar version comparison path handles multi-digit parts and
 -- optional prerelease suffixes properly.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -213,7 +213,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local m = T.driver(w, BOB, {
 			spot = "Orgrimmar",
 			version = "2.9.9",
-			saved = { WarlockExpress = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
+			saved = { Wuber2 = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
 		})
 		T.settle(w)
 		w:advance(120)
@@ -251,13 +251,13 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local leader = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { WarlockExpress = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
+			saved = { Wuber2 = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
 		})
 		local clicker = w:addClient(clickerName, {
 			spot = "Undercity",
 			class = "WARRIOR",
 			faction = "Horde",
-			saved = { WarlockExpress = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
+			saved = { Wuber2 = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
 		})
 		w:group({ ANITA, clickerName })
 		T.settle(w)
@@ -302,7 +302,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local a = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { WarlockExpress = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
+			saved = { Wuber2 = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
 		})
 		T.driver(w, BOB, { spot = "Orgrimmar", version = "2.9.10" })
 		w:group({ ANITA, BOB })
@@ -348,7 +348,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 	end
 end)
 
-test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WExpressLab.Versions, and WExpressLabBar.Bar", function()
+test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, Wuber2Lab.Versions, and Wuber2LabBar.Bar", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true, version = "2.9.10" })
 	T.settle(w)
@@ -394,10 +394,10 @@ test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WExpressL
 		"Bug.NetReport orders equal-count versions numerically descending: " .. tostring(report))
 	T.clean(w)
 
-	-- lab/WExpressLab/Versions.lua
+	-- lab/Wuber2Lab/Versions.lua
 	local lv = { On = function() end }
-	local vChunk = assert(loadfile(H.root .. "/lab/WExpressLab/Versions.lua"))
-	vChunk("WExpressLab", lv)
+	local vChunk = assert(loadfile(H.root .. "/lab/Wuber2Lab/Versions.lua"))
+	vChunk("Wuber2Lab", lv)
 	for _, v in ipairs({ "2.9.10", "2.10.0", "3.0.0", "2.99.99", "2.9.10-rc1" }) do
 		local role, got = lv.Versions.Read("D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. v)
 		local expect = v:gsub("%-.*$", "")
@@ -405,8 +405,8 @@ test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WExpressL
 		eq(got, expect, "Lab Versions parsed " .. v)
 	end
 
-	-- lab/WExpressLabBar/Bar.lua versionMatches (extracted directly from file)
-	local f = assert(io.open(H.root .. "/lab/WExpressLabBar/Bar.lua", "r"))
+	-- lab/Wuber2LabBar/Bar.lua versionMatches (extracted directly from file)
+	local f = assert(io.open(H.root .. "/lab/Wuber2LabBar/Bar.lua", "r"))
 	local barSrc = f:read("*a")
 	f:close()
 	local fnSrc = barSrc:match("(local function versionMatches%(have, want%).-\nend)")

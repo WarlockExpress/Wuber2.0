@@ -7,7 +7,7 @@
 --   the band    who shares and who does not, the edges to the copper, who sets the lowest price
 --   steady      the order heard in changes nothing; one rider always gets the same driver
 --   even        over many riders everybody in the band gets the same share (fixed names: the same numbers at every run)
---   as before   a VIG, EXPRESS HOUR, own word first, let down last, riders waiting, counts, the lists
+--   as before   a VIG, WUBER2.0 HOUR, own word first, let down last, riders waiting, counts, the lists
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "close prices"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -256,7 +256,7 @@ test("close prices: a VIG with a proof is no exception: last when dearer than th
 	T.clean(w)
 end)
 
-test("close prices: a EXPRESS HOUR driver is before a normal one at a close or lower price", function()
+test("close prices: a WUBER2.0 HOUR driver is before a normal one at a close or lower price", function()
 	local w = T.newWorld()
 	local r = T.rider(w, ME)
 	T.settle(w)

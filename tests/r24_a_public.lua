@@ -1,5 +1,5 @@
 -- BRIEF24 group A, P1: "Invite public chat riders" must show its real value after the warning is answered
--- (Yes, Cancel) or goes away another way (hidden, replaced), and after /wx drive market asks while Settings
+-- (Yes, Cancel) or goes away another way (hidden, replaced), and after /w2 drive market asks while Settings
 -- is open. The knob position (t.pos) and t.on both count: the click's own slide used to leave the knob ticked.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -69,9 +69,9 @@ test("r24 a: Invite public chat riders when the popup closes without an answer s
 	T.clean(w)
 end)
 
-test("r24 a: /wx drive market asking while Settings is open: the box follows the real value", function()
+test("r24 a: /w2 drive market asking while Settings is open: the box follows the real value", function()
 	local w, d, t = world()
-	d:slash("/wx drive market on")
+	d:slash("/w2 drive market on")
 	w:advance(0.5)
 	ok(pop(d), "the slash command asks")
 	shows(t, false, "while it asks")
@@ -80,10 +80,10 @@ test("r24 a: /wx drive market asking while Settings is open: the box follows the
 	dlg.OnAccept()
 	w:advance(1)
 	shows(t, true, "Yes through the command")
-	d:slash("/wx drive market off")
+	d:slash("/w2 drive market off")
 	w:advance(1)
 	shows(t, false, "off through the command")
-	d:slash("/wx drive market on")
+	d:slash("/w2 drive market on")
 	w:advance(0.5)
 	dlg = d.env.StaticPopupDialogs[d.W.Drive.PUBLIC_POPUP]
 	d.env.StaticPopup_Hide(d.W.Drive.PUBLIC_POPUP)

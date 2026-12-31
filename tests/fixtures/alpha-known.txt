@@ -1,12 +1,12 @@
-# (BRIEF24 F1) WarlockExpress lines the alpha hold flags since the fake also holds a texture's own SetAlpha under an
+# (BRIEF24 F1) Wuber2.0 lines the alpha hold flags since the fake also holds a texture's own SetAlpha under an
 # Alpha animation (the game ignores it there). The round's brief said: report them, fix none this round.
 # tests/ui/alpha_test.lua and tests/lab_photo.lua skip these; any other line still fails them.
 # Remove a line here when its fix lands. Each line is "<file> | <statement text>" (tests/lib/srctext.lua finds its
 # line number), so a line that only moves stays known; a changed statement fails until listed again or fixed.
-WarlockExpress/FX/Effects.lua | book.glow:SetAlpha(a)
-WarlockExpress/FX/Effects.lua | book.glint:SetAlpha(k)
-WarlockExpress/FX/Effects.lua | m:SetAlpha(0.35 + 0.45 * (depth + 1) / 2)
-WarlockExpress/Theme/Tokens.lua | for _, t in pairs(self.parts) do t:SetAlpha(a) end
-WarlockExpress/UI/Driver/Build.lua | for i = 1, MAX_ROWS do
-WarlockExpress/UI/Driver/Console.lua | self.shine:SetAlpha(0.25 * math.sin(math.pi * p))
-WarlockExpress/Theme/Tokens.lua | for _, t in ipairs(self.parts) do t:SetVertexColor(r, g, b, a) end
+Wuber2/FX/Effects.lua | book.glow:SetAlpha(a)
+Wuber2/FX/Effects.lua | book.glint:SetAlpha(k)
+Wuber2/FX/Effects.lua | m:SetAlpha(0.35 + 0.45 * (depth + 1) / 2)
+Wuber2/Theme/Tokens.lua | for _, t in pairs(self.parts) do t:SetAlpha(a) end
+Wuber2/UI/Driver/Build.lua | for i = 1, MAX_ROWS do
+Wuber2/UI/Driver/Console.lua | self.shine:SetAlpha(0.25 * math.sin(math.pi * p))
+Wuber2/Theme/Tokens.lua | for _, t in ipairs(self.parts) do t:SetVertexColor(r, g, b, a) end

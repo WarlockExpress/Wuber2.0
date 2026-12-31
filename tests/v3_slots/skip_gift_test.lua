@@ -15,10 +15,10 @@ local function world()
 	W.Fire("SETTINGS", "advanced")
 	W.Drive.SetOpen(true)
 	w:advance(5)
-	ok(not (d.env.WExpressFrame and d.env.WExpressFrame:IsShown()), "control: the window is shut")
+	ok(not (d.env.Wuber2Frame and d.env.Wuber2Frame:IsShown()), "control: the window is shut")
 	return w, d, W.Drive
 end
--- a rider who only whispered: no WarlockExpress on their side
+-- a rider who only whispered: no Wuber2.0 on their side
 local function chat(w, d, DR, name)
 	DR.opts().autoInvite = false
 	w:addBot(name, { spot = "Ratchet", class = "MAGE" })
@@ -30,7 +30,7 @@ local function wuber(w, d, DR, name)
 	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:advance(10)
 	local asked
-	for _ = 1, 12 do -- (the rider's WarlockExpress has to hear of the driver first)
+	for _ = 1, 12 do -- (the rider's Wuber2.0 has to hear of the driver first)
 		asked = r.W.RequestRide(key(DRIVER))
 		if asked then break end
 		w:advance(5)
@@ -57,19 +57,19 @@ local function clean(w)
 	T.clean(w)
 end
 
-for _, how in ipairs({ { "a rider with WarlockExpress", wuber, T.TESTCHAR }, { "a rider who only whispered", chat, "Dan Miller" } }) do
+for _, how in ipairs({ { "a rider with Wuber2.0", wuber, T.TESTCHAR }, { "a rider who only whispered", chat, "Dan Miller" } }) do
 	for _, s in ipairs({ "queued", "invited", "joined", "summoning", "waiting", "arrived" }) do
 		test("skip and gift: " .. how[1] .. ", " .. s .. ": Gift ride is on the small bar and works, and the big button does not change", function()
 			local w, d, DR = world()
 			local c = how[2](w, d, DR, how[3])
 			to(w, d, DR, c, s)
 			eq(c.state, s, "control: the state")
-			local b = d.env.WExpressDriveButton
+			local b = d.env.Wuber2DriveButton
 			if s == "waiting" or s == "arrived" then ok(not (b.plan and b.plan.summon), "control: the next click summons nobody") end
 			local title, macro = b.title:GetText(), H.state[b].attrs.macrotext
 			local who = DR.SkipTarget()
 			ok(who == c, "Skip and Gift are about them: " .. tostring(who and who.name))
-			local m = d.env.WExpressDriveMini
+			local m = d.env.Wuber2DriveMini
 			m.dirty = true
 			d.W.Driver.UpdateMini()
 			ok(m:IsVisible() and m.gift:IsVisible(), "Gift ride is on the bar")

@@ -21,7 +21,7 @@ test("net.inbox: contract (registered, deps, header, public names)", function()
 	T.clean(w)
 end)
 
--- a rider (WarlockExpress) on the network; the messages below are handed to his game as CHAT_MSG_ADDON
+-- a rider (Wuber2.0) on the network; the messages below are handed to his game as CHAT_MSG_ADDON
 local function setup()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)

@@ -1,4 +1,4 @@
--- tools/perf-audit.lua --own counts the garbage made while WarlockExpress's code is running, apart from the fake game's. Each test
+-- tools/perf-audit.lua --own counts the garbage made while Wuber2.0's code is running, apart from the fake game's. Each test
 -- here plants something in a copy of the addon and measures it with the real tool (a one-minute rider session). And the
 -- addon's loadstring: what it makes runs in the addons' globals, never in the real ones. Loaded by tests/run.lua.
 local T = ...
@@ -25,7 +25,7 @@ end
 local temp = (os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
 local unique = os.tmpname()
 os.remove(unique) -- only the name is wanted; on Windows tmpname makes a file in the drive root
-local mine = temp .. "/wx-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
+local mine = temp .. "/w2-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
 	.. ((unique:gsub("\\", "/"):match("([^/]*)$")):gsub("%W", ""))
 local tests, base, copied = 0, nil, false -- the running test's folder, and whether the addon is in it yet
 local function remove(dir)
@@ -44,13 +44,13 @@ local function test(name, fn)
 	end)
 end
 
--- a copy of the addon, in a folder named WarlockExpress as the tool wants it
+-- a copy of the addon, in a folder named Wuber2.0 as the tool wants it
 local originals = {}
-for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.WarlockExpress .. "/" .. file) end
+for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.Wuber2 .. "/" .. file) end
 local function copy()
-	local to = base .. "/WarlockExpress"
+	local to = base .. "/Wuber2"
 	if not copied then
-		local from = H.ADDONS.WarlockExpress
+		local from = H.ADDONS.Wuber2
 		if windows then
 			os.execute('mkdir "' .. base:gsub("/", "\\") .. '" 2>nul')
 			os.execute('xcopy /E /I /Q /Y "' .. from:gsub("/", "\\") .. '" "' .. to:gsub("/", "\\") .. '" >nul')

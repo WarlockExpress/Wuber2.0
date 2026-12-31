@@ -7,7 +7,7 @@
 --            [Wuber] advert in Trade (as its Advertise click does), so the whisper fallback can find it
 --   late     one driver, and every addon message (everyone's) arrives 0.1 to 3 s late (one sender's stay in order;
 --            different senders' cross)
---   oldpeer  one driver on the installed round-one WarlockExpress (tests/round1/WarlockExpress, version 1.0.0)
+--   oldpeer  one driver on the installed round-one Wuber2.0 (tests/round1/Wuber2, version 1.0.0)
 -- For a rider these are the drivers to ride with: ctx.peers.driver is the first (the one the ride dial books).
 -- For a Warlock, a runner or a crew member they are rivals (ctx.peers.rivals); the customer is the ride dial's.
 -- Facts: drivers = { { name, dest, price, copy, version } }, netDrivers (how many), lateMessages (true for late).
@@ -48,7 +48,7 @@ local function addDrivers(ctx, list)
 	for i, d in ipairs(list) do
 		local o = { spot = d.spot, class = "WARLOCK", shards = 10, money = 100000 }
 		if d.copy then o.channelCopy, o.realm = d.copy, OTHER_REALM end
-		if d.old then o.addonDirs = { WarlockExpress = ctx.H.ADDONS.WExpress1 } end
+		if d.old then o.addonDirs = { Wuber2 = ctx.H.ADDONS.Wuber21 } end
 		ctx.w:addClient(names[i], o)
 		ctx.facts.drivers[i] = { name = names[i], dest = d.spot, price = d.price, copy = d.copy, version = d.old and "1.0.0" or nil,
 			advert = d.advert }
@@ -125,7 +125,7 @@ end
 
 Hunt.dial{
 	name = "net",
-	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old WarlockExpress",
+	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old Wuber2.0",
 	phase = 50,
 	default = "one",
 	values = {
@@ -157,7 +157,7 @@ Hunt.dial{
 				addDrivers(ctx, { { spot = "Ratchet", price = 5000 } })
 			end,
 			apply = openDrivers },
-		{ id = "oldpeer", about = "one driver on the round-one WarlockExpress (1.0.0)",
+		{ id = "oldpeer", about = "one driver on the round-one Wuber2.0 (1.0.0)",
 			world = function(ctx) addDrivers(ctx, { { spot = "Ratchet", price = 5000, old = true } }) end,
 			apply = openDrivers },
 	},

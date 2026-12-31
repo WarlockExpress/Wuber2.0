@@ -16,8 +16,8 @@ local function openConsole(w, a, raid)
 	return a.W.Driver.ui.console
 end
 
--- guards WarlockExpress/UI/Driver/Build.lua:554 (== to ~= on m.app == false in crewChip tooltip)
-test("mutation b3 driver build: crew chip tooltip does not claim a WarlockExpress crewmate lacks WarlockExpress", function()
+-- guards Wuber2/UI/Driver/Build.lua:554 (== to ~= on m.app == false in crewChip tooltip)
+test("mutation b3 driver build: crew chip tooltip does not claim a Wuber2.0 crewmate lacks Wuber2.0", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -36,23 +36,23 @@ test("mutation b3 driver build: crew chip tooltip does not claim a WarlockExpres
 	local chip = a.W.Mod("UI.Driver.Build").crewChip(a.W.Driver.ui.root)
 	chip.m = bea
 	ok(has(tip(chip), "A clicker in your crew."), "control: the tooltip is read: " .. tip(chip))
-	eq(has(tip(chip), "can't hear theirs"), false, "a crewmate with WarlockExpress: the tooltip does not say that theirs isn't heard")
-	-- (3.0.0) one taken with "Add anyway" may have WarlockExpress on a trial account: the tooltip says only what is sure
+	eq(has(tip(chip), "can't hear theirs"), false, "a crewmate with Wuber2.0: the tooltip does not say that theirs isn't heard")
+	-- (3.0.0) one taken with "Add anyway" may have Wuber2.0 on a trial account: the tooltip says only what is sure
 	bea.app = false
-	ok(has(tip(chip), "Your WarlockExpress can't hear theirs: they click by hand and are never treated as a rider."), "not heard, and what that means: " .. tip(chip))
-	eq(has(tip(chip), "Doesn't have WarlockExpress"), false, "nobody knows that")
+	ok(has(tip(chip), "Your Wuber2.0 can't hear theirs: they click by hand and are never treated as a rider."), "not heard, and what that means: " .. tip(chip))
+	eq(has(tip(chip), "Doesn't have Wuber2.0"), false, "nobody knows that")
 	-- the row that the Drive page lays: a Warlock's says why nobody knows their shards, a clicker's nothing about it
 	local D, row = a.W.Driver, nil
 	row = D.SideChip(a.W.Driver.ui.root)
 	D.PaintSideChip(row, bea, nil)
 	ok(has(tip(row), "Clicks the portal."), "control: the row's tooltip is read: " .. tip(row))
-	eq(has(tip(row), "WarlockExpress"), false, "a clicker's row claims nothing about WarlockExpress: " .. tip(row))
+	eq(has(tip(row), "Wuber2"), false, "a clicker's row claims nothing about Wuber2.0: " .. tip(row))
 	bea.role = "lock"
 	D.PaintSideChip(row, bea, nil)
-	ok(has(tip(row), "Your WarlockExpress can't hear theirs: nobody sees their Soul Shards."), "a Warlock's: " .. tip(row))
-	eq(has(tip(row), "No WarlockExpress"), false, "nobody knows that")
+	ok(has(tip(row), "Your Wuber2.0 can't hear theirs: nobody sees their Soul Shards."), "a Warlock's: " .. tip(row))
+	eq(has(tip(row), "No Wuber2.0"), false, "nobody knows that")
 	bea.app = true
 	D.PaintSideChip(row, bea, nil)
-	eq(has(tip(row), "can't hear theirs"), false, "a Warlock with WarlockExpress: " .. tip(row))
+	eq(has(tip(row), "can't hear theirs"), false, "a Warlock with Wuber2.0: " .. tip(row))
 	T.clean(w)
 end)

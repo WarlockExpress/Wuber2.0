@@ -103,13 +103,13 @@ test("v3 customers data: rows, the latest ride first, with rides, place, note, m
 	T.clean(w)
 end)
 
-test("v3 customers data: the mail line and the reason for no Get WarlockExpress stand on the row and in its tooltip", function()
+test("v3 customers data: the mail line and the reason for no Get Wuber2.0 stand on the row and in its tooltip", function()
 	local w, a, W, DR, Mod = driver({ queue = { rider(DAN, { source = "wuber", wuberRide = "abcdef" }) } })
 	ride(a, DR, DAN, 600)
 	DR.MailNote = function() return "Mail seen: 5g from Dan, 21 Nov." end
 	local row = Mod.Data().rows[1]
 	has(row.sub, " · Mail seen: 5g from Dan, 21 Nov.")
-	has(row.tip(), "Already uses WarlockExpress.")
+	has(row.tip(), "Already uses Wuber2.0.")
 	T.clean(w)
 end)
 
@@ -299,7 +299,7 @@ test("v3 customers data: Blocked with its reason, no reason, and never my crew",
 	T.clean(w)
 end)
 
-test("v3 customers data: Get WarlockExpress on the record, state by state", function()
+test("v3 customers data: Get Wuber2.0 on the record, state by state", function()
 	local dan = rider(DAN)
 	local w, a, W, DR, Mod = driver({ queue = { dan } })
 	ride(a, DR, DAN, 600)
@@ -307,20 +307,20 @@ test("v3 customers data: Get WarlockExpress on the record, state by state", func
 	local page = { view = "customers", wide = true, picked = DAN }
 	local sheet = { view = "note", name = DAN }
 	local s = Mod.Data(page).side
-	eq(s.invite.label, "Invite to WarlockExpress") eq(s.invite.arg.queued, false) eq(s.app, nil) eq(s.inviteWhy, nil)
+	eq(s.invite.label, "Invite to Wuber2.0") eq(s.invite.arg.queued, false) eq(s.app, nil) eq(s.inviteWhy, nil)
 	has(s.invite.tip, "At most once a day per rider.")
 	dan.getapp = true
 	s = Mod.Data(page).side
 	eq(s.invite.label, "Next click sends") eq(s.inviteQueued, true) eq(s.invite.arg.queued, true) has(s.invite.tip, "Click again to cancel.")
-	eq(Mod.Data(sheet).sub, "Your note · \"Get WarlockExpress\" queued")
+	eq(Mod.Data(sheet).sub, "Your note · \"Get Wuber2\" queued")
 	dan.getapp = nil
 	local real = DR.GetAppState
 	for _, c in ipairs({
-		{ "app", "Already uses WarlockExpress", "Invite to WarlockExpress: this rider already has WarlockExpress." },
-		{ "crew", "Already uses WarlockExpress", "Invite to WarlockExpress: this rider is one of your crew." },
-		{ "sent", "Sent \"Get WarlockExpress\" today", "Invite to WarlockExpress: already sent today." },
-		{ "off", "\"Get WarlockExpress\" is off", "Invite to WarlockExpress: your whisper text is empty." },
-		{ "raid", nil, "Invite to WarlockExpress: not in raid mode." },
+		{ "app", "Already uses Wuber2.0", "Invite to Wuber2.0: this rider already has Wuber2.0." },
+		{ "crew", "Already uses Wuber2.0", "Invite to Wuber2.0: this rider is one of your crew." },
+		{ "sent", "Sent \"Get Wuber2\" today", "Invite to Wuber2.0: already sent today." },
+		{ "off", "\"Get Wuber2\" is off", "Invite to Wuber2.0: your whisper text is empty." },
+		{ "raid", nil, "Invite to Wuber2.0: not in raid mode." },
 	}) do
 		DR.GetAppState = function(_, peek) eq(peek, true, "read only") return c[1] end
 		s = Mod.Data(page).side
@@ -329,11 +329,11 @@ test("v3 customers data: Get WarlockExpress on the record, state by state", func
 	end
 	DR.GetAppState = function() return "off" end
 	DR.ChatMode = function() return "off" end
-	eq(Mod.Data(page).side.inviteWhy, "Invite to WarlockExpress: whispers to customers are off.")
+	eq(Mod.Data(page).side.inviteWhy, "Invite to Wuber2.0: whispers to customers are off.")
 	DR.GetAppState = real
 	page.picked = EVE
 	s = Mod.Data(page).side
-	eq(s.invite, nil) eq(s.inviteWhy, "Invite to WarlockExpress: only for a rider in your queue now.")
+	eq(s.invite, nil) eq(s.inviteWhy, "Invite to Wuber2.0: only for a rider in your queue now.")
 	T.clean(w)
 end)
 
@@ -346,22 +346,22 @@ test("v3 customers data: the row menu's items in every state", function()
 	local w, _, W, DR, Mod = driver({ queue = { dan } })
 	local arg = { view = "menu", key = "dan rider" }
 	local d = Mod.Data(arg)
-	eq(d.getapp.label, "Send \"Get WarlockExpress\"") eq(d.getapp.foot, "Your next big-button click whispers how to get WarlockExpress")
-	eq(d.getapp.tipTitle, "Get WarlockExpress") eq(d.whynot, nil)
+	eq(d.getapp.label, "Send \"Get Wuber2\"") eq(d.getapp.foot, "Your next big-button click whispers how to get Wuber2.0")
+	eq(d.getapp.tipTitle, "Get Wuber2.0") eq(d.whynot, nil)
 	eq(d.note.label, "Note...") eq(d.note.act, "openNote") eq(d.note.arg, DAN)
 	eq(d.gift, nil, "a lead is no ride yet")
-	-- a ride to be paid, a note, Get WarlockExpress waiting
+	-- a ride to be paid, a note, Get Wuber2.0 waiting
 	dan.state, dan.getapp = "joined", true
 	DR.SetNote(DAN, "regular")
 	d = Mod.Data(arg, d)
-	eq(d.getapp.label, "Cancel \"Get WarlockExpress\"") eq(d.getapp.arg.queued, true)
+	eq(d.getapp.label, "Cancel \"Get Wuber2\"") eq(d.getapp.arg.queued, true)
 	eq(d.note.label, "Edit note") has(d.note.tip, "\"regular\"\n\n")
 	eq(d.gift.label, "Gift ride") eq(d.gift.act, "giftRide") has(d.gift.tip, "no fare, no reminder, nobody is blocked.")
-	-- paid and stamped, and WarlockExpress knows them
+	-- paid and stamped, and Wuber2.0 knows them
 	dan.state, dan.source = "paid", "wuber"
 	DR.SetGifted(DAN)
 	d = Mod.Data(arg, d)
-	eq(d.getapp, nil) eq(d.whynot.label, "Already uses WarlockExpress") eq(d.whynot.foot, "No need to tell them about it")
+	eq(d.getapp, nil) eq(d.whynot.label, "Already uses Wuber2.0") eq(d.whynot.foot, "No need to tell them about it")
 	eq(d.gift, nil, "nothing left to give away")
 	-- where there are none
 	for what, a2 in pairs({ raid = { view = "menu", key = "dan rider", raid = true } }) do
@@ -394,7 +394,7 @@ test("v3 customers data: a queue row's marks and tooltip lines", function()
 	eq(#d.lines, 4)
 	dan.helperOf = EVE
 	d = Mod.Data(arg, d)
-	eq(#d.lines, 3, "note, stamp and mail; no Get WarlockExpress")
+	eq(#d.lines, 3, "note, stamp and mail; no Get Wuber2.0")
 	T.clean(w)
 end)
 

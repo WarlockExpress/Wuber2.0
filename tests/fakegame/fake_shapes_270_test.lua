@@ -1,4 +1,4 @@
--- The fake game answers in the shapes of Blizzard UI 1.60.1.71037 for the calls WarlockExpress makes. Loaded by tests/run.lua
+-- The fake game answers in the shapes of Blizzard UI 1.60.1.71037 for the calls Wuber2.0 makes. Loaded by tests/run.lua
 -- with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -57,7 +57,7 @@ test("fake shapes 270: spell, group finder, party invite, tooltip types", functi
 	eq(type(got[8]), "string") -- inviterGUID
 end)
 
-test("fake shapes 270: calls WarlockExpress makes that the fake did not have", function()
+test("fake shapes 270: calls Wuber2.0 makes that the fake did not have", function()
 	local w, a = pair()
 	local env = a.env
 	eq(env.InCinematic(), false)

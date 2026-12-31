@@ -45,7 +45,7 @@ test("net.transport: contract (registered, deps, header, public names); the whis
 	T.clean(w)
 end)
 
--- a rider (WarlockExpress) and a bot (Bob Helper) in Orgrimmar; the send bucket is full (30 s quiet after settling)
+-- a rider (Wuber2.0) and a bot (Bob Helper) in Orgrimmar; the send bucket is full (30 s quiet after settling)
 local function setup(worldOpts)
 	local w = T.newWorld(worldOpts)
 	local r = T.rider(w, TESTCHAR)
@@ -55,7 +55,7 @@ local function setup(worldOpts)
 	return w, r, r.W.Mod("Net.Transport")
 end
 
--- the texts of WarlockExpress's addon whispers to Bob that the game took (result 0), oldest first
+-- the texts of Wuber2.0's addon whispers to Bob that the game took (result 0), oldest first
 local function sentTo(w, who)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do

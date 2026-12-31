@@ -18,7 +18,7 @@ end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
 
 local function press(c)
-	local b = c.env.WExpressDriveButton
+	local b = c.env.Wuber2DriveButton
 	ok(b and H.visible(b), "the big button is drawn")
 	return c:click(b)
 end
@@ -29,7 +29,7 @@ local function reloadWith(w, client, between, edit)
 	client:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "WarlockExpress" and "WExpressDB" or (addon .. "DB")
+		local sv = addon == "Wuber2" and "Wuber2DB" or (addon .. "DB")
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end
 		saved[addon] = v
@@ -116,7 +116,7 @@ test("r28 AUD-49b: a saved queue from before (no came-with list) still brings th
 	local w, lock = story(true)
 	local had
 	lock = reloadWith(w, lock, nil, function(saved)
-		for _, ch in pairs(saved.WarlockExpress.chars or {}) do
+		for _, ch in pairs(saved.Wuber2.chars or {}) do
 			if type(ch) == "table" and type(ch.queue) == "table" then had = true; ch.queue.with = nil end
 		end
 	end)

@@ -7,7 +7,7 @@
 # It prints first "fresh clone: <path> at <sha>, tests/out empty: yes". A fresh-clone final run only COMPARES the
 # transcript: --update-transcript is refused. --dry prints what it would do and touches nothing.
 # Env: WUBER_FRESH_ROOT (default $TMPDIR/wuber-fresh), and the two the suite may use (WUBER_LAB_DIR, default
-# the repo's lab/WExpressLab; WUBER_REC_DIR is optional).
+# the repo's lab/Wuber2Lab; WUBER_REC_DIR is optional).
 dry=0
 if [ "$1" = "--dry" ]; then dry=1; shift; fi
 repo="$1"; commit="$2"
@@ -24,9 +24,9 @@ for a in "$@"; do
     exit 2
   fi
 done
-root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/wx-fresh}"
+root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/w2-fresh}"
 clone="$root/$(basename "$repo")"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WExpressLab}"
+export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/Wuber2Lab}"
 here="$(cd "$(dirname "$0")" && pwd)"
 if [ "$dry" = 1 ]; then
   sha=$(git -C "$repo" rev-parse "$commit" 2>/dev/null) || { echo "fresh-suite: no such commit $commit in $repo"; exit 2; }

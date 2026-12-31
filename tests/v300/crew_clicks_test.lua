@@ -11,8 +11,8 @@ local SPOT, FAR = "Undercity", "Orgrimmar"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
 
--- o.crew: who is linked by the Crew page of Ana's window: { { name, class, how } }; how: "yes" (has WarlockExpress and says Yes), "mute" (has
--- WarlockExpress, and nothing it sends ever arrives, as on a trial account: taken with "Add anyway"), "plain" (no WarlockExpress: "Add anyway").
+-- o.crew: who is linked by the Crew page of Ana's window: { { name, class, how } }; how: "yes" (has Wuber2.0 and says Yes), "mute" (has
+-- Wuber2.0, and nothing it sends ever arrives, as on a trial account: taken with "Add anyway"), "plain" (no Wuber2.0: "Add anyway").
 -- o.others: names in the group at the spot who are not in the crew. o.riders: who is summoned (Dan). o.events: the game tells of a click.
 local function world(o)
 	local w = H.NewWorld({ senderFormat = o.sender })
@@ -75,10 +75,10 @@ local function paid(w, c, name) return (row(c, name) or {}).state end
 for _, k in ipairs({
 	{ "trial accounts whose messages never arrive", "mute", "MAGE" },
 	{ "a trial account that is a Warlock", "mute", "WARLOCK" },
-	{ "helpers who have WarlockExpress", "yes", "MAGE" },
-	{ "a Warlock of the crew who has WarlockExpress", "yes", "WARLOCK" },
-	{ "helpers without WarlockExpress", "plain", "MAGE" },
-	{ "a Warlock without WarlockExpress", "plain", "WARLOCK" },
+	{ "helpers who have Wuber2.0", "yes", "MAGE" },
+	{ "a Warlock of the crew who has Wuber2.0", "yes", "WARLOCK" },
+	{ "helpers without Wuber2.0", "plain", "MAGE" },
+	{ "a Warlock without Wuber2.0", "plain", "WARLOCK" },
 }) do
 	for _, sender in ipairs({ "space", "realm" }) do
 		test("crew clicks: " .. k[1] .. (sender == "realm" and ", names with their world" or "") .. ": both who clicked are counted, once each", function()
@@ -193,7 +193,7 @@ test("crew clicks: a summon by another Warlock of the crew: their window names w
 	T.clean(w)
 end)
 
-test("crew clicks: a summon by a Warlock without WarlockExpress: the driver's window names who helped, itself too", function()
+test("crew clicks: a summon by a Warlock without Wuber2.0: the driver's window names who helped, itself too", function()
 	local w, ana = world({ crew = { { WES, "WARLOCK", "plain" }, { BOB, "MAGE", "plain" } } })
 	w:botCast(WES, DAN)
 	w:advance(4)

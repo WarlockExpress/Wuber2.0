@@ -13,18 +13,18 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and WarlockExpress are in German (the real German pack, the saved test switch on), or in English
+-- a client whose game and Wuber2.0 are in German (the real German pack, the saved test switch on), or in English
 local function client(w, name, class, german)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	if german then
 		w:setLocale("deDE")
 		opts.locale = "deDE"
-		opts.saved = { WarlockExpress = { languageTest = true } }
+		opts.saved = { Wuber2 = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return "deDE" end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), german and "deDE" or "enUS", "the language WarlockExpress shows")
+	eq(c.W.Locale.Code(), german and "deDE" or "enUS", "the language Wuber2.0 shows")
 	return c
 end
 
@@ -124,7 +124,7 @@ local function casterProbe(german)
 	T.openDrive(d)
 	ok(DR.AddPlainHelper("Zed Lock", "lock"), "a second Warlock joined the crew")
 	local zk = W.Key("Zed Lock")
-	-- he has WarlockExpress, 12 shards and was not heard for a while
+	-- he has Wuber2.0, 12 shards and was not heard for a while
 	local crew = DR.Crew
 	DR.Crew = function(...)
 		local list = crew(...)

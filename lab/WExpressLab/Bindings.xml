@@ -1,8 +1,0 @@
-<Bindings>
-	<!-- WarlockExpress Lab (developer only, never ship). Esc > Options > Keybindings > WExpressLab.
-	     Huh: one "huh" line in the lab's log (the clock time, the last 30 s of the usage trail),
-	     then one screenshot. Trail.lua has the code (L.HuhKey). -->
-	<Binding name="WEXPRESSLAB_HUH" header="WEXPRESSLAB" runOnUp="false">
-		if WExpressLab and WExpressLab.HuhKey then WExpressLab.HuhKey() end
-	</Binding>
-</Bindings>

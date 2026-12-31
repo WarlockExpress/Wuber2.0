@@ -1,5 +1,5 @@
 -- 2.8.2: the Wuber Helper's list is loaded, but not for this character's realm type or side. The game names no realm
--- on WoW Forever, so a character on a server WarlockExpress has no memory of has no realm type in game, while the player picked
+-- on WoW Forever, so a character on a server Wuber2.0 has no memory of has no realm type in game, while the player picked
 -- one in the Helper: the Helper's one list for this side is used then. When no list fits, the signal bars say why
 -- (never "not installed"), and a realm type picked in Settings later loads the list with no /reload.
 -- Loaded by tests/run.lua with its helper table T.
@@ -36,8 +36,8 @@ end
 test("helper elsewhere 282: no realm type in game, one Helper list for this side -> that list is used", function()
 	local w = T.newWorld({ realm = "" })
 	local c = client(w, "", "Alliance", { ["EU-PvP"] = { A = TWO } })
-	-- (2.8.2, zero setup) the Helper's one list is the player's own pick there: WarlockExpress takes it as a guess (never saved or sent)
-	eq(c.W.Ruleset(), "EU-PvP", "the game names no realm, WarlockExpress has no memory: the Helper's one list says it")
+	-- (2.8.2, zero setup) the Helper's one list is the player's own pick there: Wuber2.0 takes it as a guess (never saved or sent)
+	eq(c.W.Ruleset(), "EU-PvP", "the game names no realm, Wuber2.0 has no memory: the Helper's one list says it")
 	eq(c.W.RulesetSource(), "helperlist")
 	eq(c.W.HelperStatus(), "ok", "the Helper's own list for this side is used")
 	local info = c.W.HelperListInfo()
@@ -73,7 +73,7 @@ test("helper elsewhere 282: no realm type in game, two Helper lists -> asks to p
 	local c = client(w, "", "Alliance", { ["EU-PvP"] = { A = TWO }, ["EU-PvE"] = { A = { "Pip Cogwhistle|d|0|0" } } })
 	eq(c.W.HelperStatus(), "elsewhere", "which of the two cannot be told")
 	local tip = tipOf(c)
-	ok(tip:find("Wuber Helper is running, but its list is for EU-PvE Alliance, EU-PvP Alliance, and WarlockExpress doesn't know this character's server type yet.", 1, true), "says the server type is unknown: " .. tip)
+	ok(tip:find("Wuber Helper is running, but its list is for EU-PvE Alliance, EU-PvP Alliance, and Wuber2.0 doesn't know this character's server type yet.", 1, true), "says the server type is unknown: " .. tip)
 	ok(tip:find("Pick your server type in Settings, or change it in the Helper.", 1, true), "says what to do: " .. tip)
 	ok(c.W.SetRuleset("EU-PvP"), "the player picks EU-PvP in Settings")
 	eq(c.W.HelperStatus(), "ok", "the list is used at once, no /reload")

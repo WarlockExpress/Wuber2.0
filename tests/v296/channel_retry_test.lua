@@ -1,4 +1,4 @@
--- 2.9.6: what an open driver does while "WarlockExpress's channel isn't answering" (Net.Channels' outage: her own messages come back
+-- 2.9.6: what an open driver does while "Wuber2.0's channel isn't answering" (Net.Channels' outage: her own messages come back
 -- on no name she tried). A player's report on 2.9.5: others were heard on the second name all the time, yet after the first
 -- round no later try asked that name again (it stayed joined as NEXT and held the slot, so each later try tested one new
 -- name and gave up), and when her messages came back she settled on an empty name, up to an hour away from the riders. The
@@ -21,7 +21,7 @@ local function world(seed)
 end
 -- a driver or a rider on the network code alone (many of them, for an hour, in a few seconds). dir: another version's folder
 local function client(w, name, isDriver, dir, channels)
-	return Swarm.addClient(w, name, { light = true, driver = isDriver, addonDirs = dir and { WarlockExpress = dir } or nil, channels = channels })
+	return Swarm.addClient(w, name, { light = true, driver = isDriver, addonDirs = dir and { Wuber2 = dir } or nil, channels = channels })
 end
 local function open(c) ok(c.W.SetDriving(true) ~= false, "the driver goes online") end
 -- the game takes c's messages on places from..to of the walk and nothing comes back, or (on = false) all is well again
@@ -177,7 +177,7 @@ test("channel retry 296: place 2 is bad for her too: she goes to the name she he
 	clean(w2)
 end)
 
-test("channel retry 296: room for one WarlockExpress channel only: place 2 is asked again at the next try", function()
+test("channel retry 296: room for one Wuber2.0 channel only: place 2 is asked again at the next try", function()
 	local w, d = cast(2, 2, nil, 17)
 	silent(w, d, 1, 40)
 	ok(until_(w, 900, function() return chan(d).resting() end), "she rests")

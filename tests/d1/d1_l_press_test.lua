@@ -2,7 +2,7 @@
 -- and the one soft click on mouse down; no click handler adds a second; A.Tap scales nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local CLICK = "Interface\\AddOns\\WarlockExpress\\Media\\sound\\tap.ogg"
+local CLICK = "Interface\\AddOns\\Wuber2\\Media\\sound\\tap.ogg"
 
 local function clicks(c, from)
 	local n = 0
@@ -286,7 +286,7 @@ test("d1 l: A.Tap scales nothing", function()
 end)
 
 ---------------------------------------------------------------------------
--- The walk: every pressable thing under the WarlockExpress window
+-- The walk: every pressable thing under the Wuber2.0 window
 ---------------------------------------------------------------------------
 local function walk(f, fn, seen)
 	if seen[f] then return end
@@ -348,8 +348,8 @@ end
 -- unchanged-fill and second-click controls, and the number checked.
 local function tour(w, c, steps, site)
 	local res = { silent = {}, double = {}, still = {}, second = {}, skipped = {}, reached = {}, checked = 0, clicked = 0 }
-	local root = c.env.WExpressFrame
-	ok(root, "the WarlockExpress window exists")
+	local root = c.env.Wuber2Frame
+	ok(root, "the Wuber2.0 window exists")
 	local known = {}
 	local function id(step, e) return step .. ": " .. (site[e.f] or "?") .. " \"" .. textOf(e.f) .. "\"" end
 	-- A button that raised a sheet (Pick summoners, the price sheet) leaves it over the page: the player lets it finish rising, then
@@ -371,7 +371,7 @@ local function tour(w, c, steps, site)
 		if c:topAt(f) ~= f and not c:onScreen(f) then pcall(c.scrollIntoView, c, f) end
 		local top = c:topAt(f)
 		if top == f then return f end
-		if top and top.GetName and top:GetName() == "WExpressRequestButton" then return top end
+		if top and top.GetName and top:GetName() == "Wuber2RequestButton" then return top end
 		return nil, "the mouse reaches " .. (top and top:GetDebugName() or "nothing (clipped out)") .. " there"
 	end
 	for _, step in ipairs(steps) do
@@ -467,8 +467,8 @@ local function sites()
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = tostring(info.short_src):gsub("\\", "/")
-			if src:find("WarlockExpress/") and not src:find("WarlockExpress/Theme/") then
-				site[f] = src:match("WarlockExpress/(.+)$") .. ":" .. tostring(info.currentline)
+			if src:find("Wuber2/") and not src:find("Wuber2/Theme/") then
+				site[f] = src:match("Wuber2/(.+)$") .. ":" .. tostring(info.currentline)
 				break
 			end
 		end
@@ -510,7 +510,7 @@ test("d1 l walk: every rider and settings control answers a mouse down with one 
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	local site, prepare = sites()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { WarlockExpress = { coach = true } }, prepare = prepare })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber2 = { coach = true } }, prepare = prepare })
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(5)
@@ -518,7 +518,7 @@ test("d1 l walk: every rider and settings control answers a mouse down with one 
 	W.db.sound = true
 	local key = d.W.myKey
 	local function base()
-		if not r.env.WExpressFrame or not r.env.WExpressFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
+		if not r.env.Wuber2Frame or not r.env.Wuber2Frame:IsShown() then UI.Toggle(true) w:advance(2.5) end
 		if UI.CloseHelp then pcall(UI.CloseHelp) end
 		if UI.CloseSettings then pcall(UI.CloseSettings) end
 	end
@@ -551,7 +551,7 @@ test("d1 l walk: every driver control answers a mouse down with one click, and i
 	w:advance(5)
 	local UI, D = d.W.UI, d.W.Driver
 	local function base()
-		if not d.env.WExpressFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
+		if not d.env.Wuber2Frame:IsShown() then UI.Toggle(true) w:advance(2.5) end
 		if UI.CloseHelp then pcall(UI.CloseHelp) end
 		if UI.CloseSettings then pcall(UI.CloseSettings) end
 		UI.SelectTab("Drive")
@@ -579,7 +579,7 @@ test("d1 l: the Request overlay passes the press on: one click, the pill's press
 	r.W.db.sound = true
 	T.openConfirm(r, d.W.myKey)
 	w:advance(1)
-	local over = r.env.WExpressRequestButton
+	local over = r.env.Wuber2RequestButton
 	ok(over and over:IsShown(), "the secure Request overlay is up")
 	local pill = over.pill
 	ok(pill and pill:IsVisible(), "over the Request pill")
@@ -604,11 +604,11 @@ test("d1 l: the hand-written clicks that stay are the map's, Enter in the price 
 		local n = 0
 		for line in io.lines(path) do
 			n = n + 1
-			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("WarlockExpress/(.+)$") .. ":" .. n end
+			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("Wuber2/(.+)$") .. ":" .. n end
 		end
 	end
-	local root = T.dir .. "/../WarlockExpress/"
-	for line in io.lines(root .. "WarlockExpress.toc") do
+	local root = T.dir .. "/../Wuber2/"
+	for line in io.lines(root .. "Wuber2.toc") do
 		local rel = line:match("^%s*([%w_\\/]+%.lua)%s*$")
 		if rel then scan(root .. rel:gsub("\\", "/")) end
 	end
@@ -633,7 +633,7 @@ test("d1 l: the driver's big button gives one click for a whole click (in its ow
 	w:advance(5)
 	T.openDrive(d)
 	d.W.db.sound = true
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	ok(b and b:IsVisible(), "the big button is up")
 	eq(b:GetScript("OnMouseDown"), nil, "no mouse-down script on the secure button")
 	ok(not b.wuberPress, "T.Press was never put on it")

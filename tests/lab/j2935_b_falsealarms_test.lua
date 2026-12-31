@@ -3,15 +3,15 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
 	test("lab auto false alarms: AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -19,11 +19,11 @@ end
 
 
 local function run(c, w, id)
-	c.env.WExpressLabBarSteps = { name = "STEPS-T", auto = { id } }
+	c.env.Wuber2LabBarSteps = { name = "STEPS-T", auto = { id } }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.W.UI.Toggle(true)
 	w:advance(2)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	ok(L.AutoStart({}), "the Auto check started")
 	for i = 1, 6000 do
 		if not L.AutoRunning() then break end
@@ -43,7 +43,7 @@ end
 
 test("lab false alarm F5: the raid page's '+N more below' pill is allowed, other text under a button is not", function()
 	local w = newWorld()
-	local L = client(w).ns.WExpressLab
+	local L = client(w).ns.Wuber2Lab
 	local function allowedFor(screen, text)
 		for _, a in ipairs(L.AUTO_ALLOW) do
 			if a.kind == "under" and screen:find(a.screen or "") and text:find(a.text or "") then return true end
@@ -58,7 +58,7 @@ end)
 test("lab false alarm F6: the key-binding screen waits past the big button's 2 s re-place before it samples", function()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	local s = screenById(L, "a_keybinding")
 	ok(s, "the screen exists")
 	local ready, first, doneAt = s.ready, nil, nil
@@ -88,7 +88,7 @@ end)
 test("lab false alarm F7: a look still reports its controls (buttons are compared on a fresh read)", function()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	c.W.UI.Toggle(true)
 	w:advance(3)
 	local F, meta = L.AutoLook(c.W, "home+folded")

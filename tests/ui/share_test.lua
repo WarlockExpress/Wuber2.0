@@ -1,9 +1,9 @@
--- Tests of UI.Share and the WExpressShareButton overlay. Loaded by tests/run.lua
+-- Tests of UI.Share and the Wuber2ShareButton overlay. Loaded by tests/run.lua
 -- with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-local LINE = "Summoned to Undercity by Anita with WarlockExpress - 9 min saved."
+local LINE = "Summoned to Undercity by Anita with Wuber2.0 - 9 min saved."
 
 -- (3.0.0) in a group the empty Ride page has a share button of its own, "Tell a Warlock": with a driver on the list it has none, so the
 -- pill of these tests is the only one there
@@ -47,7 +47,7 @@ local function group(w, raid)
 	w:advance(1.5)
 end
 
-test("ui.share: contract (registered, deps, header, public names); WExpressShareButton made at login, hidden", function()
+test("ui.share: contract (registered, deps, header, public names); Wuber2ShareButton made at login, hidden", function()
 	local W, w, r, Mod = T.contract("UI.Share", "tests/ui/share_test.lua", {
 		["UI.Share"] = "table",
 		["UI.Share.Register"] = "function",
@@ -59,8 +59,8 @@ test("ui.share: contract (registered, deps, header, public names); WExpressShare
 	})
 	ok(Mod, "W.Mod(\"UI.Share\")")
 	eq(W.UI.Share.Target(), nil, "nothing registered: no target")
-	local b = r.env.WExpressShareButton
-	ok(b, "WExpressShareButton exists (UI.Secure, at login)")
+	local b = r.env.Wuber2ShareButton
+	ok(b, "Wuber2ShareButton exists (UI.Secure, at login)")
 	ok(H.state[b].secure, "secure")
 	ok(not b:IsShown(), "hidden")
 	eq(b:GetAttribute("macrotext"), "", "no macro text")
@@ -70,7 +70,7 @@ end)
 
 test("ui.share: hidden when not grouped; in a group the overlay docks on the pill and a click posts /p", function()
 	local w, r, W, pill, st = setup()
-	local b = r.env.WExpressShareButton
+	local b = r.env.Wuber2ShareButton
 	W.UI.RefreshNow()
 	ok(not pill:IsShown(), "no pill when not in a group")
 	eq(W.UI.Share.State(pill), "solo", "state solo")
@@ -110,7 +110,7 @@ end)
 
 test("ui.share: in combat the pill reads 'Share after combat', no overlay; a raid posts /ra", function()
 	local w, r, W, pill, st = setup()
-	local b = r.env.WExpressShareButton
+	local b = r.env.Wuber2ShareButton
 	group(w)
 	W.UI.RefreshNow()
 	ok(b:IsVisible(), "overlay out of combat")
@@ -151,14 +151,14 @@ test("ui.share: the line is one line of at most 240 characters; spam, links and 
 	ok(m and not line:find("[\r\n|]"), "one line, no pipes: " .. tostring(line))
 	st.line = "Cheap gold at our site"
 	eq(S.Macro(pill), nil, "'gold' refused")
-	-- (round 9, C1) the whole word only, and no letters rule over WarlockExpress's own sentences
-	st.line = "Summoned to Goldshire by Marigold with WarlockExpress - about 1 h 5 min saved."
+	-- (round 9, C1) the whole word only, and no letters rule over Wuber2.0's own sentences
+	st.line = "Summoned to Goldshire by Marigold with Wuber2.0 - about 1 h 5 min saved."
 	m, line = S.Macro(pill)
 	eq(line, st.line, "Goldshire, Marigold and '1 h 5 min' pass")
 	st.line = "Buy GOLD here"
 	eq(S.Macro(pill), nil, "'GOLD' refused")
-	eq(W.SentenceSpam("My October on WarlockExpress: 14 summons, 3 h 20 min saved."), nil, "SentenceSpam: short words fine")
-	eq(W.SpamReason("My October on WarlockExpress: 14 summons, 3 h 20 min saved."), "letters", "SpamReason keeps its letters rule (service names)")
+	eq(W.SentenceSpam("My October on Wuber2.0: 14 summons, 3 h 20 min saved."), nil, "SentenceSpam: short words fine")
+	eq(W.SpamReason("My October on Wuber2.0: 14 summons, 3 h 20 min saved."), "letters", "SpamReason keeps its letters rule (service names)")
 	eq(W.SentenceSpam("g o l d for you"), "word", "SentenceSpam: split spam words still caught")
 	st.line = "Visit www.example.com now"
 	eq(S.Macro(pill), nil, "a link refused")
@@ -200,14 +200,14 @@ test("ui.share: the short form Register(pill, textFn, onShared): onShared runs o
 	eq(W.UI.Share.State(pill), "ok", "state ok in a group")
 	ok(asked > 0, "textFn asked for the line")
 	eq(#calls, 0, "still no onShared (only shown)")
-	r:click(r.env.WExpressShareButton)
+	r:click(r.env.Wuber2ShareButton)
 	eq(#(w.groupPosts or {}), 1, "one post")
 	eq(#calls, 1, "onShared once")
 	eq(calls[1], LINE, "with the line")
 	eq(postsAtCall[1], 1, "after the post (PostClick)")
 	W.UI.RefreshNow()
 	ok(not pill:IsShown(), "textFn nil now: the pill hides")
-	ok(not r.env.WExpressShareButton:IsShown(), "no overlay to click again")
+	ok(not r.env.Wuber2ShareButton:IsShown(), "no overlay to click again")
 	eq(W.UI.Share.Macro(pill), nil, "no macro either")
 	eq(#calls, 1, "onShared not called again")
 	T.clean(w)

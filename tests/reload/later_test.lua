@@ -18,7 +18,7 @@ end
 
 -- every word the chat command knows (UI/Commands.lua), read from its source so that none is forgotten
 test("reload 2.9.0: every chat command answers without a Lua error", function()
-	local f = assert(io.open(T.H.ADDONS.WarlockExpress .. "/UI/Commands.lua", "rb"))
+	local f = assert(io.open(T.H.ADDONS.Wuber2 .. "/UI/Commands.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local words, seen = { "" }, {}
@@ -28,10 +28,10 @@ test("reload 2.9.0: every chat command answers without a Lua error", function()
 	ok(#n.notLoaded > 0, "control: a file is missing")
 	for _, word in ipairs(words) do
 		for _, rest in ipairs({ "", " on", " off", " 70s", " clear" }) do
-			n:slash("/wx " .. word .. rest)
+			n:slash("/w2 " .. word .. rest)
 			w:advance(1)
 			local e = n.W.errorLog[1]
-			ok(not e, "/wx " .. word .. rest .. ": " .. (e and tostring(e.where) .. ": " .. tostring(e.text) or ""))
+			ok(not e, "/w2 " .. word .. rest .. ": " .. (e and tostring(e.where) .. ": " .. tostring(e.text) or ""))
 		end
 	end
 	T.clean(w)

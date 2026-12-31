@@ -1,4 +1,4 @@
--- 2.9.1 EXPRESS HOUR refresh: when the realm clock crosses 16:15, 16:20 or 17:20 with no other action, every surface
+-- 2.9.1 WUBER2.0 HOUR refresh: when the realm clock crosses 16:15, 16:20 or 17:20 with no other action, every surface
 -- that shows the hour updates within one tick (the price did not change until Settings was opened and closed), and the
 -- driver's beacon goes out once per change, never a flood. A /reload during the hour starts in the right state.
 local T = ...
@@ -47,21 +47,21 @@ test("wuberhour refresh: crossing 16:15, 16:20 and 17:20 updates the Drive tab w
 	w:advance(2)
 
 	local fired = {}
-	W.Listen("WEXPRESS_HOUR_CHANGED", function(old, new) fired[#fired + 1] = tostring(old) .. ">" .. tostring(new) end)
+	W.Listen("WUBER2_HOUR_CHANGED", function(old, new) fired[#fired + 1] = tostring(old) .. ">" .. tostring(new) end)
 
 	-- 16:15, nothing else done: the 4:15 card shows by itself
 	setClock(d, 16, 15)
 	w:advance(1.5)
-	eq(table.concat(fired, ","), "nil>pre", "one WEXPRESS_HOUR_CHANGED nil -> pre")
+	eq(table.concat(fired, ","), "nil>pre", "one WUBER2_HOUR_CHANGED nil -> pre")
 	ok(shown(v.wuberHourCard), "the 4:15 card shows within one tick, with no other action")
 	ok(fareText(v):find("1g", 1, true) ~= nil, "16:15 fare still 1g: " .. fareText(v))
 
-	DR.WExpressHourJoinToday()
+	DR.Wuber2HourJoinToday()
 	w:advance(6) -- let the join's own redraw and beacon settle
 
 	-- count the D messages that really go out (W.SendBeacon may be called more than once and hold a send)
 	local sent = 0
-	-- stub: real W.SendChannel(kind, ...) queues the message on the WarlockExpress channel and returns nothing useful here; this wrapper
+	-- stub: real W.SendChannel(kind, ...) queues the message on the Wuber2.0 channel and returns nothing useful here; this wrapper
 	-- only counts the D messages and passes every call through, since the fake game keeps no per-kind count of channel sends
 	local send = W.SendChannel
 	W.SendChannel = function(kind, ...)
@@ -72,15 +72,15 @@ test("wuberhour refresh: crossing 16:15, 16:20 and 17:20 updates the Drive tab w
 	local sendCfg = DR.SendConfig
 	DR.SendConfig = function(...) cfgs = cfgs + 1; return sendCfg(...) end
 
-	-- 16:20, nothing else done: 67s + EXPRESS HOUR tag and one beacon
+	-- 16:20, nothing else done: 67s + WUBER2.0 HOUR tag and one beacon
 	setClock(d, 16, 20)
 	w:advance(1.5)
-	eq(fired[#fired], "pre>active", "WEXPRESS_HOUR_CHANGED pre -> active")
+	eq(fired[#fired], "pre>active", "WUBER2_HOUR_CHANGED pre -> active")
 	local txt = fareText(v)
 	ok(txt:find("67s", 1, true) ~= nil, "16:20 fare shows 67s within one tick: " .. txt)
-	ok(txt:find("EXPRESS HOUR", 1, true) ~= nil, "16:20 fare shows the EXPRESS HOUR tag: " .. txt)
+	ok(txt:find("WUBER2.0 HOUR", 1, true) ~= nil, "16:20 fare shows the WUBER2.0 HOUR tag: " .. txt)
 	eq(sent, 1, "one D goes out at once at 16:20")
-	eq(W.DriverBeacon().wuberHour, true, "the beacon says EXPRESS HOUR")
+	eq(W.DriverBeacon().wuberHour, true, "the beacon says WUBER2.0 HOUR")
 	eq(W.DriverBeacon().price, 6700, "the beacon carries 67s")
 	w:advance(4)
 	eq(sent, 1, "one beacon for the change, not a flood")
@@ -90,12 +90,12 @@ test("wuberhour refresh: crossing 16:15, 16:20 and 17:20 updates the Drive tab w
 	sent, cfgs = 0, 0
 	setClock(d, 17, 20)
 	w:advance(1.5)
-	eq(fired[#fired], "active>nil", "WEXPRESS_HOUR_CHANGED active -> nil")
+	eq(fired[#fired], "active>nil", "WUBER2_HOUR_CHANGED active -> nil")
 	txt = fareText(v)
 	ok(txt:find("1g", 1, true) ~= nil, "17:20 fare back to 1g within one tick: " .. txt)
-	eq(txt:find("EXPRESS HOUR", 1, true) ~= nil, false, "17:20 fare has no EXPRESS HOUR tag")
+	eq(txt:find("WUBER2.0 HOUR", 1, true) ~= nil, false, "17:20 fare has no WUBER2.0 HOUR tag")
 	eq(sent, 1, "one D goes out at once at 17:20")
-	eq(W.DriverBeacon().wuberHour, nil, "the beacon no longer says EXPRESS HOUR")
+	eq(W.DriverBeacon().wuberHour, nil, "the beacon no longer says WUBER2.0 HOUR")
 	w:advance(4)
 	eq(sent, 1, "one beacon for the end, not a flood")
 	ok(cfgs <= 1, "at most one CFG for the end, got " .. cfgs)
@@ -103,7 +103,7 @@ test("wuberhour refresh: crossing 16:15, 16:20 and 17:20 updates the Drive tab w
 
 	-- no change, no event: a quiet minute fires nothing
 	w:advance(60)
-	eq(#fired, 3, "no WEXPRESS_HOUR_CHANGED while the window stays the same")
+	eq(#fired, 3, "no WUBER2_HOUR_CHANGED while the window stays the same")
 
 	W.SendChannel, DR.SendConfig = send, sendCfg
 	T.clean(w)
@@ -136,7 +136,7 @@ end)
 test("wuberhour refresh: a /reload during the hour starts in the right state", function()
 	local w = T.newWorld()
 	local d = makeDriver(w, "Reload Lock")
-	d.W.Drive.WExpressHourSetAuto(true)
+	d.W.Drive.Wuber2HourSetAuto(true)
 	setClock(d, 16, 30)
 	w:advance(2)
 	local d2 = w:reload(d)
@@ -146,8 +146,8 @@ test("wuberhour refresh: a /reload during the hour starts in the right state", f
 	local v = openDrive(w, d2)
 	local txt = fareText(v)
 	ok(txt:find("67s", 1, true) ~= nil, "after /reload in the hour the fare shows 67s: " .. txt)
-	ok(txt:find("EXPRESS HOUR", 1, true) ~= nil, "after /reload the EXPRESS HOUR tag shows: " .. txt)
-	eq(d2.W.DriverBeacon().wuberHour, true, "after /reload the beacon says EXPRESS HOUR")
+	ok(txt:find("WUBER2.0 HOUR", 1, true) ~= nil, "after /reload the WUBER2.0 HOUR tag shows: " .. txt)
+	eq(d2.W.DriverBeacon().wuberHour, true, "after /reload the beacon says WUBER2.0 HOUR")
 	eq(d2.W.DriverBeacon().price, 6700, "after /reload the beacon carries 67s")
 	T.clean(w)
 end)

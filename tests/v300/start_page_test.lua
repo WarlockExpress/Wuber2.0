@@ -10,14 +10,14 @@ local MORE = { "Dee White", "Eve Stone", "Fay Green", "Gil Brown", "Hal Black", 
 local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- opts: wuber (Bob and Cam have WarlockExpress), group (who stands in Ana's group; default Bob and Cam), class (Ana's), advanced
+-- opts: wuber (Bob and Cam have Wuber2.0), group (who stands in Ana's group; default Bob and Cam), class (Ana's), advanced
 local function setup(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
 	w.helperEvents = false
 	-- (crewRule, youDecide: the real rules, which most tests of this suite switch off)
 	local a = w:addClient(ANA, { spot = SPOT, class = opts.class or "WARLOCK", shards = 10, simple = true, youDecide = true, crewRule = true,
-		saved = opts.class and { WarlockExpress = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
+		saved = opts.class and { Wuber2 = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
 	local friends = {}
 	for i, n in ipairs({ BOB, CAM }) do
 		if opts.wuber then friends[i] = w:addClient(n, { spot = SPOT, class = i == 1 and opts.bobClass or "MAGE", simple = true, shards = 5 })
@@ -51,13 +51,13 @@ local function row(a, name)
 end
 local function crew(DR)
 	local out = {}
-	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (WarlockExpress)" or "") end
+	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (Wuber2.0)" or "") end
 	table.sort(out)
 	return table.concat(out, ", ")
 end
 
 for _, wuber in ipairs({ false, true }) do
-	test("start page: two friends " .. (wuber and "with" or "without") .. " WarlockExpress in the group: the Drive tab and Start, and Ana is open", function()
+	test("start page: two friends " .. (wuber and "with" or "without") .. " Wuber2.0 in the group: the Drive tab and Start, and Ana is open", function()
 		local w, a, DR, friends = setup({ wuber = wuber })
 		local W = a.W
 		W.UI.Toggle(true)
@@ -70,7 +70,7 @@ for _, wuber in ipairs({ false, true }) do
 		eq(gold(a), "Start", "one button")
 		ok(page(a).second == nil or not page(a).second:IsShown(), "and no second one beside it")
 		ok(not page(a).back:IsShown(), "nor a way back to nowhere")
-		eq(#a:findText("WarlockExpress invites and whispers riders for you.", false, true), 1, "it says what opening does")
+		eq(#a:findText("Wuber2.0 invites and whispers riders for you.", false, true), 1, "it says what opening does")
 		click(page(a).main)
 		eq(clicks, 2, "two clicks from the window to open")
 		eq(DR.IsOpen(), true, "open")
@@ -81,11 +81,11 @@ for _, wuber in ipairs({ false, true }) do
 		if wuber then
 			w:advance(5)
 			for _, f in ipairs(friends) do
-				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with WarlockExpress has the one card")
+				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with Wuber2.0 has the one card")
 				f.W.Drive.AnswerOffer(ANA, true)
 			end
 			w:advance(3)
-			eq(crew(DR), "Bob Helper (WarlockExpress), Cam Helper (WarlockExpress)", "one Yes each, and they are crew with their WarlockExpress")
+			eq(crew(DR), "Bob Helper (Wuber2.0), Cam Helper (Wuber2.0)", "one Yes each, and they are crew with their Wuber2.0")
 			eq(DR.IsOpen(), true, "still open")
 		else
 			eq(crew(DR), "Bob Helper, Cam Helper", "both are helpers, at once")
@@ -220,7 +220,7 @@ test("start page: the whisper is remembered over a /reload, and for an hour", fu
 	T.clean(w)
 end)
 
-test("start page: Cam asked in public, in WarlockExpress, or rides with another driver: a rider, not a helper", function()
+test("start page: Cam asked in public, in Wuber2.0, or rides with another driver: a rider, not a helper", function()
 	for what, ask in pairs({
 		public = function(w) w:chatFrom(CAM, "LF summon to org, paying 1g", "SAY") end,
 		wuber = function(_, a) a.W.Mod("Net.Requests").heardRequest(CAM, CAM, key(CAM), { "abcdef", "Orgrimmar", "10000", "0", "3", "2.9.12" }) end,
@@ -312,7 +312,7 @@ test("start page: a list full of old helpers does not stop Start: whoever has be
 	eq(DR.IsOpen(), true, "one click, and open")
 	ok(DR.CrewEntry(key(BOB)) and DR.CrewEntry(key(CAM)), "both count")
 	eq(#DR.char().crew, DR.CREW_MAX)
-	eq(DR.CrewEntry("old gxy"), nil, "the two without WarlockExpress went") eq(DR.CrewEntry("old hxy"), nil)
+	eq(DR.CrewEntry("old gxy"), nil, "the two without Wuber2.0 went") eq(DR.CrewEntry("old hxy"), nil)
 	ok(DR.CrewEntry("old axy"), "friends who said Yes stay as long as there is somebody else")
 	T.clean(w)
 end)
@@ -472,7 +472,7 @@ test("start page: a Warlock too low for the summoning spell is no Warlock to dri
 	T.clean(w)
 end)
 
-test("start page: any other class who types /wx open without a crew lands on the page, not on a line that goes away", function()
+test("start page: any other class who types /w2 open without a crew lands on the page, not on a line that goes away", function()
 	local w, a, DR = setup({ class = "WARRIOR", group = {} })
 	a.W.UI.Toggle(true)
 	w:advance(3)

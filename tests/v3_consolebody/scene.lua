@@ -61,7 +61,7 @@ function S.data(g)
 	if d.helper then D.Role = always("helper") end
 	D.SetupDue = always(d.setup == true and d.closed == true) -- (the setup was not seen yet)
 	D.ShowRaidCard, D.ShowWuberHourCard = always(d.raidCard == true), always(d.hour == true)
-	if D.WExpressHourPopShown then D.WExpressHourPopShown = always(false) end
+	if D.Wuber2HourPopShown then D.Wuber2HourPopShown = always(false) end
 	if d.shift then D.ShiftTimerText = function() return W.Plural(d.shift, "Open for %d more minute", "Open for %d more minutes"), "muted" end end
 	if d.praise then D.PraiseLine = always(W.L[d.praise]) end
 	if d.pioneer then

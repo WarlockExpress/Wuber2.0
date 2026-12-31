@@ -1,4 +1,4 @@
--- 20261220-073701-H-WarlockExpress-Net-Favourites-lua
+-- 20261220-073701-H-Wuber2-Net-Favourites-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

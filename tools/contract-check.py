@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Contract checker for WarlockExpress: extracts registered WoW events and game value
-assumptions from repo/WarlockExpress/**/*.lua and cross-checks them against real
-WExpressRec recordings and lab-real-facts fixtures.
+"""Contract checker for Wuber2.0: extracts registered WoW events and game value
+assumptions from repo/Wuber2/**/*.lua and cross-checks them against real
+Wuber2Rec recordings and lab-real-facts fixtures.
 
 Exits non-zero when critical contract violations are found (default / --strict).
 
@@ -10,10 +10,10 @@ the recordings, a value the recordings show unusable, an API the client lacks) i
 in FALLBACKS covers it or tools/contract-known.txt lists it (name<TAB>reason). Exit 0 pass / 1 fail / 2 could not
 run. Last line: GAUNTLET recordings result=<pass|fail|error> unseen= covered= known= events= values=
 
-Where the recordings come from: the real WExpressRec SavedVariables (--wtf, default the game's _forever_/WTF
-Account/*/SavedVariables/WExpressRec.lua; --rec adds files) plus the fixtures folder (--fixtures; default
+Where the recordings come from: the real Wuber2Rec SavedVariables (--wtf, default the game's _forever_/WTF
+Account/*/SavedVariables/Wuber2Rec.lua; --rec adds files) plus the fixtures folder (--fixtures; default
 <target>/../tests/fixtures/rec when the target has its own, else this tool's repo): lab-real-facts.lua and any
-game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only WarlockExpress/) therefore borrows
+game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only Wuber2/) therefore borrows
 the recordings of the repo this tool lives in.
 """
 
@@ -31,7 +31,7 @@ from typing import Any
 
 
 DEFAULT_WTF = Path("C:/Program Files (x86)/World of Warcraft/_forever_/WTF")
-DEFAULT_WUBERREC_DATA = Path("lab/WExpressRec/Data.lua")
+DEFAULT_WUBERREC_DATA = Path("lab/Wuber2Rec/Data.lua")
 
 # Paired events: if the counterpart is observed in real recordings while the
 # target event is never observed, that is a critical contract violation.
@@ -47,7 +47,7 @@ EVENT_COUNTERPARTS: dict[str, list[str]] = {
     "CONFIRM_SUMMON": ["CANCEL_SUMMON"],
 }
 
-# Key game value / API contracts that WarlockExpress relies on.
+# Key game value / API contracts that Wuber2.0 relies on.
 KEY_APIS = [
     "GetRealmName",
     "GetNormalizedRealmName",
@@ -64,7 +64,7 @@ KEY_APIS = [
 
 
 # Known fallbacks (job 206, after the in-game run 1 fixes). A contract the real client breaks is only CRITICAL
-# while some place that relies on it has no fallback. Each entry says, per source file (path under WarlockExpress/), a regex
+# while some place that relies on it has no fallback. Each entry says, per source file (path under Wuber2/), a regex
 # that must match the comment-stripped code of that file; a file that matches is covered, a file that does not
 # (or is not listed) stays CRITICAL. A covered finding is still printed, as [INFO] COVERED_BY_FALLBACK, never hidden.
 # Add an entry only when the code really has the fallback, and say which commit made it.
@@ -74,7 +74,7 @@ FALLBACKS: dict[str, dict[str, str]] = {
     "GetRealmName()": {
         "Core/Base.lua": r"UnitFullName",
         "Core/Runtime.lua": r"IsRealmTail[\s\S]*?%d",
-        # RealmHere is only shown by /wx status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
+        # RealmHere is only shown by /w2 status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
         "Net/Beacons.lua": r"W\.RealmHere[\s\S]*?CleanRealm[\s\S]*?return \"\"",
     },
     # in-game run 1: the real client fires TAXIMAP_CLOSED, never TAXIMAP_OPENED; the map frame's OnShow opens it too.
@@ -177,7 +177,7 @@ def line_number_at(src: str, pos: int) -> int:
 
 
 def scan_wuber_source(wuber_dir: Path) -> dict[str, Any]:
-    """Scan repo/WarlockExpress/**/*.lua for registered WoW events and key game value/API uses."""
+    """Scan repo/Wuber2/**/*.lua for registered WoW events and key game value/API uses."""
     events: dict[str, list[dict[str, Any]]] = defaultdict(list)
     api_uses: dict[str, list[dict[str, Any]]] = defaultdict(list)
     lua_files = sorted(wuber_dir.rglob("*.lua"))
@@ -258,7 +258,7 @@ def _extract_balanced_block(text: str, start_brace: int) -> str:
 
 
 def parse_wuberrec_sv(path: Path) -> dict[str, Any]:
-    """Parse a real WExpressRec.lua SavedVariables file (read-only) for seen events,
+    """Parse a real Wuber2Rec.lua SavedVariables file (read-only) for seen events,
     unknownEvents, realmGot, and missing APIs."""
     text = path.read_text(encoding="utf-8", errors="replace")
     seen_counts: dict[str, int] = defaultdict(int)
@@ -362,7 +362,7 @@ def collect_recordings(
     rec_files: list[Path],
     include_sim: bool = False,
 ) -> dict[str, Any]:
-    """Aggregate real recording evidence from WExpressRec.lua files and fixtures."""
+    """Aggregate real recording evidence from Wuber2Rec.lua files and fixtures."""
     seen_real: dict[str, int] = defaultdict(int)
     seen_sim: dict[str, int] = defaultdict(int)
     unknown_events: set[str] = set()
@@ -373,7 +373,7 @@ def collect_recordings(
 
     sv_paths: list[Path] = list(rec_files)
     if wtf_dir and wtf_dir.exists():
-        for p in sorted(wtf_dir.glob("Account/*/SavedVariables/WExpressRec.lua")):
+        for p in sorted(wtf_dir.glob("Account/*/SavedVariables/Wuber2Rec.lua")):
             if p not in sv_paths:
                 sv_paths.append(p)
 
@@ -428,7 +428,7 @@ def evaluate_contracts(
     fail_on_all_unseen: bool = False,
     wuber_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Cross-check WarlockExpress's extracted events and API assumptions against real recordings."""
+    """Cross-check Wuber2.0's extracted events and API assumptions against real recordings."""
     violations: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
     covered_notes: list[dict[str, Any]] = []
@@ -456,7 +456,7 @@ def evaluate_contracts(
                     "severity": "CRITICAL",
                     "kind": "UNKNOWN_EVENT",
                     "symbol": ev,
-                    "message": f"{ev} is registered by WarlockExpress ({loc_str}) but refused by real client (unknownEvents).",
+                    "message": f"{ev} is registered by Wuber2.0 ({loc_str}) but refused by real client (unknownEvents).",
                     "locations": locs,
                 }
             )
@@ -575,7 +575,7 @@ def evaluate_contracts(
                 }
             )
 
-    # 2c. APIs missing in real client that WarlockExpress references
+    # 2c. APIs missing in real client that Wuber2.0 references
     for api in sorted(missing_apis):
         if api in api_uses:
             locs = api_uses[api]
@@ -585,7 +585,7 @@ def evaluate_contracts(
                     "severity": "WARN",
                     "kind": "MISSING_API",
                     "symbol": api,
-                    "message": f"API {api} is missing on real client (WExpressRec once.client.missing); referenced at {loc_str}.",
+                    "message": f"API {api} is missing on real client (Wuber2Rec once.client.missing); referenced at {loc_str}.",
                     "locations": locs,
                 }
             )
@@ -637,7 +637,7 @@ def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result
             return
         fails.append(
             f"FAIL {symbol}: {what} at {_locs(locs)}; {why}. Clear it: add a fallback (FALLBACKS in "
-            f"tools/contract-check.py), record it with WExpressRec, or add '{symbol}<TAB>reason' to tools/contract-known.txt."
+            f"tools/contract-check.py), record it with Wuber2Rec, or add '{symbol}<TAB>reason' to tools/contract-known.txt."
         )
 
     reg = wuber_scan["events"]
@@ -664,8 +664,8 @@ def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result
 
 def main(argv: list[str] | None = None) -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="Check WarlockExpress event & game-value contracts against real recordings.")
-    parser.add_argument("--wuber", type=Path, default=repo_root / "WarlockExpress", help="Path to WarlockExpress addon source directory.")
+    parser = argparse.ArgumentParser(description="Check Wuber2.0 event & game-value contracts against real recordings.")
+    parser.add_argument("--wuber", type=Path, default=repo_root / "Wuber2", help="Path to Wuber2.0 addon source directory.")
     parser.add_argument(
         "--fixtures",
         type=Path,
@@ -676,14 +676,14 @@ def main(argv: list[str] | None = None) -> int:
         "--wtf",
         type=Path,
         default=DEFAULT_WTF if DEFAULT_WTF.exists() else None,
-        help="Optional WoW _forever_/WTF directory containing Account/*/SavedVariables/WExpressRec.lua.",
+        help="Optional WoW _forever_/WTF directory containing Account/*/SavedVariables/Wuber2Rec.lua.",
     )
     parser.add_argument(
         "--rec",
         type=Path,
         action="append",
         default=[],
-        help="Explicit path to a WExpressRec.lua SavedVariables file (can be repeated).",
+        help="Explicit path to a Wuber2Rec.lua SavedVariables file (can be repeated).",
     )
     parser.add_argument(
         "--include-sim",
@@ -712,7 +712,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if not args.wuber.is_dir() or not any(args.wuber.rglob("*.lua")):
-        return fail_run(f"WarlockExpress source directory not found or has no .lua files: {args.wuber}")
+        return fail_run(f"Wuber2.0 source directory not found or has no .lua files: {args.wuber}")
     if args.fixtures is None:
         own = args.wuber.resolve().parent / "tests" / "fixtures" / "rec"
         args.fixtures = own if own.is_dir() else repo_root / "tests" / "fixtures" / "rec"
@@ -732,7 +732,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.gate and not recordings["seen_real"]:
-        return fail_run("no real event recordings found (WExpressRec.lua under --wtf, --rec, or game-*.lua in --fixtures)")
+        return fail_run("no real event recordings found (Wuber2Rec.lua under --wtf, --rec, or game-*.lua in --fixtures)")
 
     payload = {
         "wuber_files_scanned": wuber_scan["files_scanned"],

@@ -11,7 +11,7 @@ local function names(rows)
 end
 
 -- A raid at Blackrock: Dru (Druid, assist) runs raid summons, Cal (Warlock) summons for Dru;
--- Ray (a rider with WarlockExpress, not crew) and Raider Ra-Rh wait in Orgrimmar.
+-- Ray (a rider with Wuber2.0, not crew) and Raider Ra-Rh wait in Orgrimmar.
 local function raid()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })

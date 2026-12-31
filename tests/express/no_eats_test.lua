@@ -1,4 +1,4 @@
--- WarlockExpress 0.0.2 ships without Express Eats (Eats/Switch.lua: Eats.ENABLED needs W.EATS_ON): nothing of it is built,
+-- Wuber2.0 0.0.2 ships without Wuber2.0 Eats (Eats/Switch.lua: Eats.ENABLED needs W.EATS_ON): nothing of it is built,
 -- shown, sent or said. The fake game builds Eats in for its own tests; w.eats = false plays the release.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -15,7 +15,7 @@ local function allTexts(c)
 	return out
 end
 
-test("no eats: the release builds no Express Eats, and no word of it is drawn, sent or said", function()
+test("no eats: the release builds no Wuber2.0 Eats, and no word of it is drawn, sent or said", function()
 	local w = T.newWorld({ seed = 11, frameStep = 0.1 })
 	w.eats = false
 	local m = T.rider(w, TESTCHAR, { class = "MAGE" })

@@ -2,9 +2,9 @@
 --   the rule      for ten minutes a driver keeps the place of the highest price heard from them; a raise counts at once; time
 --                 alone moves them when it is over, with one redraw; what is shown, asked and limited is the present price
 --   every road    up and down, a little lower each time, another place, closing and opening, another realm type, the driver's
---                 own table, the community's channel, the EXPRESS HOUR mark: a lower price settles for ten minutes all the same
+--                 own table, the community's channel, the WUBER2.0 HOUR mark: a lower price settles for ten minutes all the same
 --   own word      nobody else's word gets into a driver's record, and no price of one ride does
---   at once       a driver who travelled, a slip put right, EXPRESS HOUR, a rider who has just logged in
+--   at once       a driver who travelled, a slip put right, WUBER2.0 HOUR, a rider who has just logged in
 --   the driver    the price hint and the board of places go by the same prices
 --   the cost      records stay small and go; a list of 300 costs no more to sort
 --   measured      one driver whose price moves, five steady ones, twenty riders: who is asked first
@@ -51,7 +51,7 @@ local function names(list)
 	for i, d in ipairs(list) do out[i] = d.name end
 	return table.concat(out, ",")
 end
--- a driver's place, the same in every order of the rider's WarlockExpress, or the orders where it is not
+-- a driver's place, the same in every order of the rider's Wuber2.0, or the orders where it is not
 local function place(r, name)
 	local W = r.W
 	local plan = {}
@@ -131,7 +131,7 @@ test("296 settled: a raise counts at once", function()
 end)
 
 test("296 settled: time alone moves the driver when it is over: one redraw then, none before", function()
-	local s = scene(3, { screenW = 1365, screenH = 768, saved = { WarlockExpress = { coach = false } } })
+	local s = scene(3, { screenW = 1365, screenH = 768, saved = { Wuber2 = { coach = false } } })
 	local w, r = s.w, s.r
 	r.W.UI.Toggle(true)
 	w:advance(3)
@@ -560,7 +560,7 @@ test("296 settled: a rider who has just logged in goes by the present prices, an
 		for k, v in pairs(t) do out[#out + 1] = tostring(k) .. "=" .. (type(v) == "table" and dump(v, seen) or tostring(v)) end
 		return table.concat(out, ";")
 	end
-	local saved = dump(s.r.env.WExpressDB)
+	local saved = dump(s.r.env.Wuber2DB)
 	for _, word in ipairs({ "orderPrice", "hourPrices", "calm", "till" }) do eq(saved:find(word .. "=", 1, true), nil, word .. " in the saved data") end
 	local w, r = rider(46)
 	say(w, r, FAIR[1], 8000)
@@ -571,7 +571,7 @@ test("296 settled: a rider who has just logged in goes by the present prices, an
 end)
 
 ---------------------------------------------------------------------------
--- EXPRESS HOUR
+-- WUBER2.0 HOUR
 ---------------------------------------------------------------------------
 
 local MARK = { [33] = "1" }
@@ -760,7 +760,7 @@ end)
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
 
 -- One driver whose price moves as pattern(seconds, W) says, five steady ones at 2g to 2g 80s (twice what 2.9.6 took: version 3's lowest is 1g), twenty riders with the window open.
--- settle: the seconds of the rule (0: without it). Returns whom the riders' WarlockExpress would ask first, looked at every 5 s.
+-- settle: the seconds of the rule (0: without it). Returns whom the riders' Wuber2.0 would ask first, looked at every 5 s.
 local function evening(settle, pattern, minutes)
 	local w = T.newWorld({ seed = 80 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 40

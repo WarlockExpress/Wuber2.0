@@ -1,7 +1,7 @@
 -- tests/soak/long_session_test.lua: a streamer's long session (6-10 hours) in the fake game, checked hour by hour.
 --
 -- One session, seeded (the same code gives the same run), on the fake game's clock: Ana, a Warlock driver, opens at
--- Undercity with auto-invite on and stays open; a rider with WarlockExpress sits in Orgrimmar; riders without WarlockExpress come and go
+-- Undercity with auto-invite on and stays open; a rider with Wuber2.0 sits in Orgrimmar; riders without Wuber2.0 come and go
 -- (they whisper or ask in Trade; Ana invites, summons, they pay and leave); Trade spam every few seconds; Bea, a second
 -- driver, opens and closes. 3 zone changes, 2 /reloads and a disconnect:
 --   1:30 Ana /reloads; 2:20 the rider goes to Thunder Bluff; 2:30 Ana disconnects (back 90 s later with her saved data:
@@ -66,11 +66,11 @@ local function upvalue(fn, name)
 end
 
 -- every table reachable from the addon's namespace by a stable path, with its entries (widgets are not walked; functions
--- written in WarlockExpress/ are walked through their upvalues: each module's local tables). Saved data (W.db, WExpressDB) is left
+-- written in Wuber2/ are walked through their upvalues: each module's local tables). Saved data (W.db, Wuber2DB) is left
 -- out: it grows by design, each list with its own cap.
 local function addonFn(f)
 	local info = debug.getinfo(f, "S")
-	return (info and info.source or ""):find("[/\\@]WarlockExpress[/\\]%u%w*[/\\]") ~= nil
+	return (info and info.source or ""):find("[/\\@]Wuber2.0[/\\]%u%w*[/\\]") ~= nil
 end
 -- a table's keys in a fixed order: strings, then numbers, each sorted, then the rest. Walked in pairs() order, a table
 -- reached by two paths took whichever the walk met first, and that order changes with the table addresses: after the
@@ -252,10 +252,10 @@ local function median(list)
 end
 
 -- o.ana: "engine" (Core, Net, Drive), "net" (Core and Net, a Net-only driver) or "full"; o.rider: "light" or "full";
--- o.bea: a second driver; o.bots: riders without WarlockExpress and Trade spam; o.anaBreaks / o.riderBreaks: the breaks
+-- o.bea: a second driver; o.bots: riders without Wuber2.0 and Trade spam; o.anaBreaks / o.riderBreaks: the breaks
 local ENGINE_FOLDERS = { Core = true, Net = true, Drive = true }
 local function engineRewrite(addon, file, text)
-	if addon ~= "WarlockExpress" then return text end
+	if addon ~= "Wuber2" then return text end
 	local top = file:match("^([^\\/]+)[\\/]")
 	return (top and ENGINE_FOLDERS[top]) and text or ""
 end
@@ -520,8 +520,8 @@ local function session(o)
 			x.timersA, x.kindsA = timersOf(w, ac)
 			x.timersR, x.kindsR = timersOf(w, rc)
 			collectgarbage("collect")
-			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "WExpressDB"))
-			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "WExpressDB"))
+			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "Wuber2DB"))
+			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "Wuber2DB"))
 			x.kb = collectgarbage("count")
 			hours[h] = x
 			if PRINT then

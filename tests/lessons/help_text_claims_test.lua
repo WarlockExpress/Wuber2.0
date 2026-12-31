@@ -11,31 +11,31 @@ local function read(rel)
 end
 
 local FIX = {
-	{ "WarlockExpress/UI/Settings/Panel.lua",
-		{ [[every WarlockExpress nearby hears them]], [[It reaches every layer and every copy of the world.]], [[Nobody can fake a driver or a price.]], [[It reaches every WarlockExpress on your realm.]], [[Nothing here is shared outside the game]] },
-		{ [[You see every open driver on your realm who uses WarlockExpress.]], [[A driver's price comes only from that driver's own character.]] } },
-	{ "WarlockExpress/UI/Coach.lua",
+	{ "Wuber2/UI/Settings/Panel.lua",
+		{ [[every Wuber2.0 nearby hears them]], [[It reaches every layer and every copy of the world.]], [[Nobody can fake a driver or a price.]], [[It reaches every Wuber2.0 on your realm.]], [[Nothing here is shared outside the game]] },
+		{ [[You see every open driver on your realm who uses Wuber2.0.]], [[A driver's price comes only from that driver's own character.]] } },
+	{ "Wuber2/UI/Coach.lua",
 		{ [[Cheaper drivers glow brighter. ]], [[then Request.]], [[Settings > Replay tips shows them again]] },
 		{ [[Click a driver to see the price.]], [[Settings > Help > Replay shows them again]] } },
-	{ "WarlockExpress/UI/TipTexts.lua",
+	{ "Wuber2/UI/TipTexts.lua",
 		{ [[look for the \"Skip the bird\" card]], [[in Drive setup.]] },
 		{ [[look for the card that says \"Summon]], [[in Set up driving.]] } },
-	{ "WarlockExpress/UI/Settings/Rows.lua",
+	{ "Wuber2/UI/Settings/Rows.lua",
 		{ [["Right-click a driver's card to hide them.]] },
 		{ [[or right-click a driver in the list.]] } },
-	{ "WarlockExpress/UI/Commands.lua",
+	{ "Wuber2/UI/Commands.lua",
 		{ [[Asked drivers to check in.]], [[You're not on the network yet, so riders can't see you.]] },
-		{ [[Drivers have been asked to check in.]], [[WarlockExpress can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
-	{ "WarlockExpress/UI/Settings/Pages.lua",
+		{ [[Drivers have been asked to check in.]], [[Wuber2.0 can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
+	{ "Wuber2/UI/Settings/Pages.lua",
 		{ [[falls back to the chat box if the game refuses]], [[Fit window sizes it for small multibox windows.]], [[good for small multibox windows]], [[nobody is in your list]] },
 		{ [[falls back to the chat box if your whispers do not go through]], [[Fit window sizes it for small screens.]], [[good for small screens]], [[whether or not anyone is in your list]] } },
-	{ "WarlockExpress/UI/Settings/Find.lua",
+	{ "Wuber2/UI/Settings/Find.lua",
 		{ [[Other players' names are left out]] },
 		{ [[Opens a short report to copy. Nothing is sent.]] } }, -- (3.0.0: the row says no more; names become crew1, driver2, rider3)
-	{ "WarlockExpress/UI/Driver/Wizard.lua",
+	{ "Wuber2/UI/Driver/Wizard.lua",
 		{ [[They tap Yes or No.]] },
 		{} }, -- (3.0.0: the setup has no such tip any more; the offer's own card says it)
-	{ "WarlockExpress/UI/Driver/Mini.lua",
+	{ "Wuber2/UI/Driver/Mini.lua",
 		{ [[Yes or No: nothing changes]] },
 		{ [[Yes or No thanks: nothing changes without your click.]] } },
 }
@@ -58,7 +58,7 @@ test("help text claims: the Help cards and tip texts carry the corrected claims"
 	w:advance(15)
 	local UI = r.W.UI
 	eq(UI.HELP[1].text, "Nobody there? Click Ping drivers, or Tell me when a driver opens.", "card 1: what to do comes first")
-	eq(UI.HELP[2].text, "You see every open driver on your realm who uses WarlockExpress.", "card 2")
+	eq(UI.HELP[2].text, "You see every open driver on your realm who uses Wuber2.0.", "card 2")
 	ok(UI.HELP[3].text:find("A driver's price comes only from that driver's own character.", 1, true), "card 3")
 	for _, t in ipairs(r.W.Mod("UI.TipTexts").list) do
 		ok(not t.text:find("Drive setup", 1, true), "no Drive setup in " .. t.id)

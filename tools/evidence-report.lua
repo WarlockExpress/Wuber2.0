@@ -14,7 +14,7 @@ rule, and "N tests lean on guessed rules". "measured" needs a probe fixture with
   --rules <file>      the rules table (default tests/fixtures/client/rules.lua)
   --fixtures <dir>    probe fixtures to learn from (default tests/fixtures/probe; every .lua in it is loaded, only source = "game" counts)
   --tests <n>         show at most n tests per rule (default 6; 0 = none, all = every one)
-  --check-build       compare the newest game fixture's build with the client build in the newest WExpressProbe.lua under --wtf; prints STALE or OK
+  --check-build       compare the newest game fixture's build with the client build in the newest Wuber2Probe.lua under --wtf; prints STALE or OK
   --wtf <dir>         WTF folder for --check-build (default C:\Program Files (x86)\World of Warcraft\_forever_\WTF; only read)
   --build <n>         use this as the installed client build (instead of reading --wtf); rules measured on another build print "measured, old"
   --lua <exe>         the lua 5.1 to run tests with (default: the one running this tool)
@@ -75,12 +75,12 @@ if o.build then installed = o.build end
 if o.check and not installed then
 	local cmd
 	if WIN then
-		cmd = 'powershell -NoProfile -Command "Get-ChildItem -Recurse -Filter WExpressProbe.lua -LiteralPath \'' .. o.wtf:gsub("'", "''") .. '\' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName"'
+		cmd = 'powershell -NoProfile -Command "Get-ChildItem -Recurse -Filter Wuber2Probe.lua -LiteralPath \'' .. o.wtf:gsub("'", "''") .. '\' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName"'
 	else
-		cmd = 'find "' .. o.wtf .. '" -name WExpressProbe.lua -printf "%T@ %p\\n" 2>/dev/null | sort -rn | head -1 | cut -d" " -f2-'
+		cmd = 'find "' .. o.wtf .. '" -name Wuber2Probe.lua -printf "%T@ %p\\n" 2>/dev/null | sort -rn | head -1 | cut -d" " -f2-'
 	end
 	installedFile = popen(cmd):gsub("[\r\n]+$", "")
-	if installedFile == "" then installedFile = nil installedWhy = "no WExpressProbe.lua found under " .. o.wtf
+	if installedFile == "" then installedFile = nil installedWhy = "no Wuber2Probe.lua found under " .. o.wtf
 	else
 		local f = io.open(installedFile, "rb")
 		if not f then installedWhy = "cannot read " .. installedFile else

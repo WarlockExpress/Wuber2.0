@@ -1,4 +1,4 @@
--- Design round 3, group A: WarlockExpress's text is drawn in Inter (three Latin-only files with equal-width digits, made by
+-- Design round 3, group A: Wuber2.0's text is drawn in Inter (three Latin-only files with equal-width digits, made by
 -- tools/fonts/make_inter.py). The shipped files are read here (a small cmap and hmtx reader): what they hold, that the
 -- width table in Theme/Tokens.lua is the files' own, and that the late-font probe still tells Inter from Arial Narrow.
 -- Loaded by tests/run.lua with its helper table T.
@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local ROOT = T.dir .. "/../"
-local FONT_DIR = ROOT .. "WarlockExpress/Media/fonts/"
+local FONT_DIR = ROOT .. "Wuber2/Media/fonts/"
 local WEIGHTS = { regular = "Inter-Regular.ttf", medium = "Inter-Medium.ttf", bold = "Inter-Bold.ttf" }
 
 local function rider()
@@ -112,8 +112,8 @@ end
 test("d3 a: T.FONTS names three Inter files; they are the only fonts shipped, and the licence is Inter's", function()
 	local w, _, Th = rider()
 	for weight, name in pairs(WEIGHTS) do
-		eq(Th.FONTS[weight], "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\" .. name, weight)
-		ok(slurp(FONT_DIR .. name), name .. " is in WarlockExpress/Media/fonts")
+		eq(Th.FONTS[weight], "Interface\\AddOns\\Wuber2\\Media\\fonts\\" .. name, weight)
+		ok(slurp(FONT_DIR .. name), name .. " is in Wuber2/Media/fonts")
 	end
 	local n = 0
 	for _ in pairs(Th.FONTS) do n = n + 1 end
@@ -185,8 +185,8 @@ test("d3 a: each shipped file is Latin only, holds every ASCII and Latin-1 chara
 	end
 end)
 
-test("d3 a: every character that isn't plain ASCII in WarlockExpress's code is in all three files", function()
-	local toc = slurp(ROOT .. "WarlockExpress/WarlockExpress.toc")
+test("d3 a: every character that isn't plain ASCII in Wuber2.0's code is in all three files", function()
+	local toc = slurp(ROOT .. "Wuber2/Wuber2.toc")
 	ok(toc, "the TOC")
 	local files, found, marked = 0, {}, {}
 	for line in (toc or ""):gmatch("[^\r\n]+") do
@@ -197,11 +197,11 @@ test("d3 a: every character that isn't plain ASCII in WarlockExpress's code is i
 			local loc = rel:gsub("\\", "/"):match("^Locales/(%a%a%u%u)%.lua$")
 			if loc == "ruRU" or loc == "koKR" or loc == "zhCN" or loc == "zhTW" then rel = nil end
 		end
-		local src = rel and slurp(ROOT .. "WarlockExpress/" .. rel:gsub("\\", "/"))
+		local src = rel and slurp(ROOT .. "Wuber2/" .. rel:gsub("\\", "/"))
 		if src then
 			files = files + 1
 			for code in src:gmatch("[^\r\n]+") do
-				-- a comment line is never drawn, nor a line of names WarlockExpress only matches against the game's own (it ends
+				-- a comment line is never drawn, nor a line of names Wuber2.0 only matches against the game's own (it ends
 				-- with the comment "(matched, never drawn)": the client's channel names in Net/Outreach.lua)
 				if code:find("%-%- %(matched, never drawn%)%s*$") then marked[#marked + 1] = rel end
 				if not code:match("^%s*%-%-") and not code:find("%-%- %(matched, never drawn%)%s*$") then
@@ -275,7 +275,7 @@ test("d3 a: the late-font probe knows Inter from Arial Narrow: at once when the 
 	local on = false
 	for _, px in ipairs(Th.SCALE) do on = on or px == wt.size end
 	ok(on, "the probe's size is one of the seven, got " .. tostring(wt.size))
-	-- what WarlockExpress expects for the probe is Inter Regular's real width...
+	-- what Wuber2.0 expects for the probe is Inter Regular's real width...
 	local want = Th.MeasureText(wt.probe, wt.size, "regular") / 1.03
 	local f = shipped().regular
 	local real = 0

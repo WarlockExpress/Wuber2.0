@@ -1,7 +1,7 @@
 -- fixture acct1: see the facts below
--- Made by tools/hunt/anonymise.lua from a real WarlockExpress saved-data file; other players' names are Tester01.. , free text blanked.
+-- Made by tools/hunt/anonymise.lua from a real Wuber2.0 saved-data file; other players' names are Tester01.. , free text blanked.
 -- Top-level switches and values: advertOnline=true, autoAccept=true, autoLeave=true, coach=true, fx=full, holdTip=true, mapPins=true, minimapAngle=215, minimapHidden=false, openMapHint=false, plates=true, progressReady=true, scaleV=2, sound=true, timeValue=100000, tipsOn=true
--- tips seen: 0 of 14; coach: true; last tab: not saved by WarlockExpress (the phone opens on its own default)
+-- tips seen: 0 of 14; coach: true; last tab: not saved by Wuber2.0 (the phone opens on its own default)
 -- characters: 1; trips (rides): 0; totals.rides: 0; drive log rows: rides 0, team 11, asks 10; blocked builds: 0; peers: 4; seen drivers: 2
 -- earnings rows (paid queue entries over all characters): 4; flights learned: 6; map calibration sets: 0; milestones: 0
 return {
@@ -97,7 +97,7 @@ return {
 			["raidRun"] = false,
 			["rrChar"] = true,
 			["runner"] = false,
-			["service"] = "WarlockExpress",
+			["service"] = "Wuber2",
 			["starter"] = true,
 			["stations"] = {},
 			["summoners"] = {},
@@ -164,7 +164,7 @@ return {
 				["destWords"] = "",
 				["paused"] = false,
 				["price"] = 5000,
-				["service"] = "WarlockExpress",
+				["service"] = "Wuber2",
 				["team"] = {},
 			},
 			["from"] = "1.4.1",
@@ -352,15 +352,15 @@ return {
 		},
 		["templates"] = {
 			["advert"] = "Summons to {dest}, {price}. Pay after you land. /w me",
-			["busy"] = "<WarlockExpress> You're already in a group - leave it and whisper \"{keyword}\" again to book your ride.",
-			["greet"] = "<WarlockExpress> Your driver has arrived! Accept the summon to ride to {dest}. Fare: {price} - pay on drop-off by opening trade.",
-			["offer"] = "<WarlockExpress> Ride request received! WarlockExpress to {dest}: {price}. Accept the invite - your driver is on the way.",
-			["pay"] = "You've arrived at {dest}, {name}! Your fare is {price} - open trade with any driver to pay. Thanks for riding WarlockExpress!",
-			["price"] = "<WarlockExpress> Fare to {dest} is {price}, no surge pricing. Whisper \"{keyword}\" and your driver is on the way!",
-			["refuse"] = "Sorry {name}, your WarlockExpress account is suspended: {reason}.",
+			["busy"] = "<Wuber2.0> You're already in a group - leave it and whisper \"{keyword}\" again to book your ride.",
+			["greet"] = "<Wuber2.0> Your driver has arrived! Accept the summon to ride to {dest}. Fare: {price} - pay on drop-off by opening trade.",
+			["offer"] = "<Wuber2.0> Ride request received! Wuber2.0 to {dest}: {price}. Accept the invite - your driver is on the way.",
+			["pay"] = "You've arrived at {dest}, {name}! Your fare is {price} - open trade with any driver to pay. Thanks for riding Wuber2.0!",
+			["price"] = "<Wuber2.0> Fare to {dest} is {price}, no surge pricing. Whisper \"{keyword}\" and your driver is on the way!",
+			["refuse"] = "Sorry {name}, your Wuber2.0 account is suspended: {reason}.",
 			["short"] = "Thanks {name}! The fare was {price} and we got {paid} - please trade the other {due} to complete your ride.",
-			["thanks"] = "Thanks for riding WarlockExpress, {name}! We rated you 5 stars - see you on your next trip.",
-			["tip"] = "Thanks for the tip, {name}! Your driver gives you 5 stars. Ride WarlockExpress again soon!",
+			["thanks"] = "Thanks for riding Wuber2.0, {name}! We rated you 5 stars - see you on your next trip.",
+			["tip"] = "Thanks for the tip, {name}! Your driver gives you 5 stars. Ride Wuber2.0 again soon!",
 		},
 		["v"] = 1,
 	},

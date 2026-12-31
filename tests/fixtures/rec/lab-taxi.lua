@@ -3,12 +3,12 @@
 --   * how many nodes: the test addon's probe lines "flight map: N of M nodes reachable" (20 opens):
 --       Wuber Rocks at Thunder Bluff 21 Nov 00:05:56 "0 of 22", 00:08:28 to 00:10:51 "1 of 22" (11 opens),
 --       Anita Lift at Orgrimmar 21 Nov 00:02:36 "3 of 22", Wuber Rocks at Undercity 19 Nov 21:27:31 "0 of 14"
---   * positions: WExpressDB.mapCal[1].pts (Kalimdor, 21 nodes, written 21 Nov 00:12) and mapCal[0].pts
+--   * positions: Wuber2DB.mapCal[1].pts (Kalimdor, 21 nodes, written 21 Nov 00:12) and mapCal[0].pts
 --       (Eastern Kingdoms, 13 nodes), TaxiNodePosition rounded to 5 places, keyed by node id
---   * node ids: WExpressDB.flightNodes.H (27 ids, from C_TaxiMap on the real client) and the mapCal keys
+--   * node ids: Wuber2DB.flightNodes.H (27 ids, from C_TaxiMap on the real client) and the mapCal keys
 --   * names: as the game spells them, from the client's own TaxiNodes table (ref/flightdata/TaxiNodes.csv,
---       Name_lang; the recording keeps only WarlockExpress's lower-case place keys, e.g. 69 -> "nighthaven")
---   * costs: WExpressDB.flights (copper, own: read with TaxiNodeCost at a flight master on that account):
+--       Name_lang; the recording keeps only Wuber2.0's lower-case place keys, e.g. 69 -> "nighthaven")
+--   * costs: Wuber2DB.flights (copper, own: read with TaxiNodeCost at a flight master on that account):
 --       H|thunder bluff|orgrimmar 50, H|orgrimmar|crossroads 99, H|orgrimmar|ratchet 0,
 --       H|orgrimmar|camp taurajo 0, H|camp taurajo|crossroads 110, H|camp taurajo|ratchet 0,
 --       H|camp taurajo|orgrimmar 0

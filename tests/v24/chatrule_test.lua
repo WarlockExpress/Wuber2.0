@@ -1,11 +1,11 @@
--- WarlockExpress 2.4, the chat rule: addon code sends no chat line by itself, except the one auto-reply whisper from
--- WarlockExpress/Drive/AutoReply.lua inside its limits (CLAUDE.md "Secure and hardware-click rules"; the author, 21 Nov 2026).
+-- Wuber2.0 2.4, the chat rule: addon code sends no chat line by itself, except the one auto-reply whisper from
+-- Wuber2/Drive/AutoReply.lua inside its limits (CLAUDE.md "Secure and hardware-click rules"; the author, 21 Nov 2026).
 -- These tests hold the two guards to that rule: the fake game (H.replyRule) and tools/check.lua (check 8).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local SITE = "/x/WarlockExpress/Drive/AutoReply.lua"
+local SITE = "/x/Wuber2/Drive/AutoReply.lua"
 
 test("v24 chatrule: addon code outside the auto-reply call site still cannot whisper", function()
 	local w = T.newWorld()
@@ -17,9 +17,9 @@ test("v24 chatrule: addon code outside the auto-reply call site still cannot whi
 	eq(#w:whispersTo("Dan Miller"), 0, "nothing was whispered")
 	eq(#w.violations, 1, "a violation is recorded")
 	ok(tostring(w.violations[1]):find("not sent from the auto-reply call site", 1, true), tostring(w.violations[1]))
-	-- called under WarlockExpress's own code (W.Safe lives in Core/Runtime.lua): still not the call site
+	-- called under Wuber2.0's own code (W.Safe lives in Core/Runtime.lua): still not the call site
 	a.W.Safe("chatrule", function() a.env.SendChatMessage("hello", "WHISPER", nil, "Dan-Miller") end)
-	eq(#w:whispersTo("Dan Miller"), 0, "nothing was whispered from another WarlockExpress file")
+	eq(#w:whispersTo("Dan Miller"), 0, "nothing was whispered from another Wuber2.0 file")
 	eq(#w.violations, 2, "a second violation")
 	-- any other kind of chat line is refused whatever the file
 	a.env.SendChatMessage("WTS summons", "CHANNEL", nil, 2)
@@ -37,10 +37,10 @@ test("v24 chatrule: the fake game holds the auto-reply whisper to its limits", f
 	T.settle(w)
 	local rule = H.replyRule
 	eq(rule(w, a, "WHISPER", "Dan-Miller", SITE), nil, "allowed: a whisper from the call site to a full name")
-	eq(rule(w, a, "WHISPER", "Dan Miller", "\\x\\WarlockExpress\\Drive\\AutoReply.lua"), nil, "allowed: Windows separators, a space in the name")
+	eq(rule(w, a, "WHISPER", "Dan Miller", "\\x\\Wuber2\\Drive\\AutoReply.lua"), nil, "allowed: Windows separators, a space in the name")
 	ok(rule(w, a, "SAY", "Dan-Miller", SITE), "never a say line")
 	ok(rule(w, a, "CHANNEL", "2", SITE), "never a channel line")
-	ok(rule(w, a, "WHISPER", "Dan-Miller", "/x/WarlockExpress/Drive/Queue.lua"), "never from another file")
+	ok(rule(w, a, "WHISPER", "Dan-Miller", "/x/Wuber2/Drive/Queue.lua"), "never from another file")
 	ok(rule(w, a, "WHISPER", "Dan-Miller", "/x/Other/Drive/AutoReply.lua"), "never from another addon's file of that name")
 	eq(rule(w, a, "WHISPER", "Dan", SITE), "not a full two-part name", "a short name")
 	eq(rule(w, a, "WHISPER", T.ANITA, SITE), "a whisper to yourself", "never to yourself")

@@ -1,9 +1,9 @@
 -- Promises about booking a ride (owner HOME): the Confirm screen, the Fly-versus-Summon dial, the Request click, Finding,
 -- cancelling, a driver declining or not answering, the Sorry screen, the paid screen and rating. Written from what the
--- player was told: the GitHub page ("Hit Request. WarlockExpress accepts the group invite for you", "what flying there would
+-- player was told: the GitHub page ("Hit Request. Wuber2.0 accepts the group invite for you", "what flying there would
 -- cost, boats and zeppelins included"), the 2.3.2 changelog (bounties end when you book, the Done screen), tooltips (the
 -- bounty chip: "It ends when you book a ride"; the stars: "Only you see your ratings, in Trips") and the screens' own words.
--- The checks reach things the way a player does: /wx, a click on a driver card, a click on Summon me (a real
+-- The checks reach things the way a player does: /w2, a click on a driver card, a click on Summon me (a real
 -- click on the secure button), Cancel, Try another driver, other players' windows. An unanswered request is made the way a
 -- player can make one: the click is made in combat (no chat whisper goes) and the request message is lost on the way.
 return function(Hunt)
@@ -132,9 +132,9 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("press Escape over what is open")
 			if not UI.IsShown() then
-				ctx.me:slash("/wx")
+				ctx.me:slash("/w2")
 				ctx:advance(2.5)
-				ctx:note("/wx again")
+				ctx:note("/w2 again")
 			end
 		end
 	end
@@ -142,9 +142,9 @@ return function(Hunt)
 	local function openPhone(ctx)
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wx")
+			ctx.me:slash("/w2")
 			ctx:advance(0.3)
-			ctx:note("/wx")
+			ctx:note("/w2")
 		end
 		ctx:advance(2.5)
 		clearOverlays(ctx)
@@ -247,7 +247,7 @@ return function(Hunt)
 	end
 
 	-- the driver the net dial set up first; its fare is what a driver can really charge (the net dial's cheapest 20s and 30s
-	-- are below WarlockExpress's minimum fare, 50s, which every beacon is raised to)
+	-- are below Wuber2.0's minimum fare, 50s, which every beacon is raised to)
 	local function firstDriver(ctx)
 		local d = ctx.facts.drivers and ctx.facts.drivers[1]
 		if not (d and ctx.W.drivers and ctx.W.drivers[key(d.name)]) then ctx:na("the driver was not heard") end
@@ -422,7 +422,7 @@ return function(Hunt)
 			if not ctx.facts.phoneOpened then ctx:cannot("the phone did not open") end
 			ctx:advance(3)
 			if kit(ctx).screen ~= "confirm" then
-				ctx:fail(("You open a driver's booking screen from the map and a moment later WarlockExpress has taken you to %s instead."):format(tostring(kit(ctx).screen)), joined(ctx))
+				ctx:fail(("You open a driver's booking screen from the map and a moment later Wuber2.0 has taken you to %s instead."):format(tostring(kit(ctx).screen)), joined(ctx))
 			end
 		end,
 	}
@@ -434,7 +434,7 @@ return function(Hunt)
 		id = "booking.request_reaches_driver",
 		area = "Booking",
 		text = "Click Summon me and your request is with the driver, and the phone moves on to your ride with the fare and the driver's name.",
-		source = "GitHub page: Hit Request. WarlockExpress accepts the group invite for you",
+		source = "GitHub page: Hit Request. Wuber2.0 accepts the group invite for you",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] and is(sit, "group", "solo") end,
 		check = function(ctx)
@@ -464,8 +464,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "booking.group_invite_taken",
 		area = "Booking",
-		text = "After Request, when the driver invites you, WarlockExpress accepts the group invite for you.",
-		source = "GitHub page: Hit Request. WarlockExpress accepts the group invite for you",
+		text = "After Request, when the driver invites you, Wuber2.0 accepts the group invite for you.",
+		source = "GitHub page: Hit Request. Wuber2.0 accepts the group invite for you",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] and is(sit, "autoAccept", { default = true, on = true }) and is(sit, "group", "solo") end,
 		check = function(ctx)
@@ -506,7 +506,7 @@ return function(Hunt)
 				ctx:fail(("You cancel your ride and %s still has you in their queue (%s)."):format(d.name, tostring(c.state)), joined(ctx))
 			end
 			if ctx.W.RideActive and ctx.W.RideActive() then
-				ctx:fail("You cancel your ride and WarlockExpress still counts it as under way.", joined(ctx))
+				ctx:fail("You cancel your ride and Wuber2.0 still counts it as under way.", joined(ctx))
 			end
 			-- back on a screen where you can book again
 			local scr = kit(ctx).screen
@@ -553,7 +553,7 @@ return function(Hunt)
 			if kit(ctx).screen ~= want then
 				ctx:fail("You tap Try another driver and you are not on the page of the driver it named, or back on the driver list.", joined(ctx))
 			end
-			if ctx.W.RideActive and ctx.W.RideActive() then ctx:fail("You tap Try another driver and WarlockExpress still counts the declined ride as under way.", joined(ctx)) end
+			if ctx.W.RideActive and ctx.W.RideActive() then ctx:fail("You tap Try another driver and Wuber2.0 still counts the declined ride as under way.", joined(ctx)) end
 		end,
 	}
 
@@ -641,7 +641,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "booking.bounty_ends_on_booking",
 		area = "Booking",
-		text = "Your bounty ends when you book a ride: the chip goes and WarlockExpress no longer shows the bounty as yours.",
+		text = "Your bounty ends when you book a ride: the chip goes and Wuber2.0 no longer shows the bounty as yours.",
 		source = "bounty chip tooltip: It ends when you book a ride, a driver starts serving it, you take it down...; Net.Bounty header",
 		kind = "scenario",
 		when = function(sit) return riderOnly(sit) and LIST_NETS[sit.net or "one"] and is(sit, "group", "solo") end,
@@ -664,7 +664,7 @@ return function(Hunt)
 			requestClick(ctx)
 			ctx:advance(4)
 			if ctx.W.db.bounty then
-				ctx:fail("You pin a bounty, then book a ride, and WarlockExpress still holds your bounty.", joined(ctx))
+				ctx:fail("You pin a bounty, then book a ride, and Wuber2.0 still holds your bounty.", joined(ctx))
 			end
 		end,
 	}
@@ -675,7 +675,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "booking.paid_screen",
 		area = "Booking",
-		text = "After a paid ride WarlockExpress shows where you went, what you paid and to whom, and lets you rate the ride.",
+		text = "After a paid ride Wuber2.0 shows where you went, what you paid and to whom, and lets you rate the ride.",
 		source = "CHANGELOG 2.3.2 / Done screen (destination, amount paid and who you paid, five stars)",
 		kind = "scenario",
 		needs = { ride = "ended" },
@@ -701,7 +701,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "booking.rate_stars",
 		area = "Booking",
-		text = "Tap four stars after a paid ride and WarlockExpress says you gave four stars, and your Trips list keeps them.",
+		text = "Tap four stars after a paid ride and Wuber2.0 says you gave four stars, and your Trips list keeps them.",
 		source = "star tooltip: Rate your ride. Only you see your ratings, in Trips",
 		kind = "scenario",
 		needs = { ride = "ended" },
@@ -715,7 +715,7 @@ return function(Hunt)
 			ctx.me:clickOn(s.stars[4])
 			ctx:advance(1)
 			ctx:note("tap the fourth star")
-			if not has(ctx, "4 stars") then ctx:fail("You tap the fourth star and WarlockExpress does not say you gave four stars.", joined(ctx)) end
+			if not has(ctx, "4 stars") then ctx:fail("You tap the fourth star and Wuber2.0 does not say you gave four stars.", joined(ctx)) end
 			local rides = ctx.W.db.rides or {}
 			local last = rides[#rides]
 			if not (last and last.stars == 4) then
@@ -764,7 +764,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "booking.ride_shown_when_opened",
 		area = "Booking",
-		text = "While a ride is under way, opening WarlockExpress shows that ride (not the list), with the driver and, until the summon, a way to cancel.",
+		text = "While a ride is under way, opening Wuber2.0 shows that ride (not the list), with the driver and, until the summon, a way to cancel.",
 		source = "Finding / ride screens (Confirm.lua, Window.lua)",
 		kind = "scenario",
 		needs = { role = "rider" },
@@ -774,7 +774,7 @@ return function(Hunt)
 			openPhone(ctx)
 			local scr = kit(ctx).screen
 			if scr ~= "found" and scr ~= "finding" then
-				ctx:fail(("You have a ride under way, open WarlockExpress and it shows %s instead of your ride."):format(tostring(scr)), joined(ctx))
+				ctx:fail(("You have a ride under way, open Wuber2.0 and it shows %s instead of your ride."):format(tostring(scr)), joined(ctx))
 			end
 			local short = tostring(ctx.facts.driverName or ""):match("^(%S+)")
 			if short and not has(ctx, short) then ctx:fail("Your ride screen does not say who your driver is.", joined(ctx)) end

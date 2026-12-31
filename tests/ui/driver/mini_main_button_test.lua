@@ -17,15 +17,15 @@ end
 -- Lib.newWorld installs the layout checker's widget tagger (E.tag) for the rest of the process and sets the Lab's folder;
 -- these tests need neither, and they run in the main suite's process: a tagger left in place stacked under the layout
 -- probe's own (tests/layout/probe.lua, another folder string) broke the Lab's load in later layout tests of the same
--- shard ("WarlockExpress Lab has no photo tour"). So each world puts them back as they were.
+-- shard ("Wuber2.0 Lab has no photo tour"). So each world puts them back as they were.
 local function world()
-	local saved = { newWidget = H.newWidget, tagActive = H.tagActive, tagged = H._buttonsTagged, lab = H.ADDONS.WExpressLab }
+	local saved = { newWidget = H.newWidget, tagActive = H.tagActive, tagged = H._buttonsTagged, lab = H.ADDONS.Wuber2Lab }
 	local ctx = Lib.newWorld()
-	H.newWidget, H.tagActive, H._buttonsTagged, H.ADDONS.WExpressLab = saved.newWidget, saved.tagActive, saved.tagged, saved.lab
+	H.newWidget, H.tagActive, H._buttonsTagged, H.ADDONS.Wuber2Lab = saved.newWidget, saved.tagActive, saved.tagged, saved.lab
 	local W = ctx.W
 	W.Drive.SetOpen(true)
 	ctx.w:advance(0.5)
-	local mini = ctx.c.env.WExpressDriveMini
+	local mini = ctx.c.env.Wuber2DriveMini
 	ok(mini ~= nil and mini:IsShown(), "the console is up")
 	return ctx, mini
 end

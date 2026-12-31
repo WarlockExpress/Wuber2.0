@@ -3,13 +3,13 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards WarlockExpress/UI/Settings/Rows.lua:350 (and->or: C_CVar.GetCVar result overwritten by GetCVar)
--- guards WarlockExpress/UI/Settings/Rows.lua:352 (r ~= nil -> r == nil: GetCVar fallback ignored)
--- guards WarlockExpress/UI/Settings/Rows.lua:357 (s == "0" -> s ~= "0": "1" treated as off)
--- guards WarlockExpress/UI/Settings/Rows.lua:359 (n == 1 -> n ~= 1: non-1 numeric CVar treated as on)
--- guards WarlockExpress/UI/Settings/Rows.lua:361 (p == true -> p ~= true: non-boolean/non-1 string treated as on)
--- guards WarlockExpress/UI/Settings/Rows.lua:367 (ok -> not ok: GetCVarBool fallback ignored)
--- guards WarlockExpress/UI/Settings/Rows.lua:369 (p == true -> p ~= true: GetCVarBool inverted)
+-- guards Wuber2/UI/Settings/Rows.lua:350 (and->or: C_CVar.GetCVar result overwritten by GetCVar)
+-- guards Wuber2/UI/Settings/Rows.lua:352 (r ~= nil -> r == nil: GetCVar fallback ignored)
+-- guards Wuber2/UI/Settings/Rows.lua:357 (s == "0" -> s ~= "0": "1" treated as off)
+-- guards Wuber2/UI/Settings/Rows.lua:359 (n == 1 -> n ~= 1: non-1 numeric CVar treated as on)
+-- guards Wuber2/UI/Settings/Rows.lua:361 (p == true -> p ~= true: non-boolean/non-1 string treated as on)
+-- guards Wuber2/UI/Settings/Rows.lua:367 (ok -> not ok: GetCVarBool fallback ignored)
+-- guards Wuber2/UI/Settings/Rows.lua:369 (p == true -> p ~= true: GetCVarBool inverted)
 test("mutation b5 settings rows: friendlyPlatesOn handles C_CVar, GetCVar, numeric, string and GetCVarBool fallbacks", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -53,7 +53,7 @@ test("mutation b5 settings rows: friendlyPlatesOn handles C_CVar, GetCVar, numer
 	T.clean(w)
 end)
 
--- guards WarlockExpress/UI/Settings/Rows.lua:1206 (newerVersion shown in aboutText on NEWER_VERSION)
+-- guards Wuber2/UI/Settings/Rows.lua:1206 (newerVersion shown in aboutText on NEWER_VERSION)
 test("mutation b5 settings rows: about footer updates when NEWER_VERSION fires", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -67,8 +67,8 @@ test("mutation b5 settings rows: about footer updates when NEWER_VERSION fires",
 	d.W.NewerVersion = function() return "9.9.9" end
 	d.W.Fire("NEWER_VERSION")
 	local txt = d.W.UI.settings.about and d.W.UI.settings.about:GetText() or ""
-	ok(txt:find("WarlockExpress " .. tostring(d.W.VERSION), 1, true) ~= nil, "about footer shows current version")
-	ok(txt:find("WarlockExpress 9.9.9 is out", 1, true) ~= nil, "about footer shows newer version")
+	ok(txt:find("Wuber2.0 " .. tostring(d.W.VERSION), 1, true) ~= nil, "about footer shows current version")
+	ok(txt:find("Wuber2.0 9.9.9 is out", 1, true) ~= nil, "about footer shows newer version")
 	d.W.NewerVersion = origNewer
 	T.clean(w)
 end)

@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, part 5a: the turning ring round map pins and flight map markers (3.0.0: a fine line in the theme's colour with a light that
+-- Wuber2.0 2.4, part 5a: the turning ring round map pins and flight map markers (3.0.0: a fine line in the theme's colour with a light that
 -- runs round it, UI.Map.Pins Mod.Ring). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

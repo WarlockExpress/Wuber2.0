@@ -28,7 +28,7 @@ return {
 	frame = function(g) return g.UI.settings.riding end,
 	data = data,
 	states = {
-		{ id = "eats", title = "Eats for a Mage", after = to("eatsOff"), shows = { "Express Eats: on/off", "Deliver as a Mage" } },
+		{ id = "eats", title = "Eats for a Mage", after = to("eatsOff"), shows = { "Wuber2.0 Eats: on/off", "Deliver as a Mage" } },
 	},
 	allow = {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)

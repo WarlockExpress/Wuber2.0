@@ -7,14 +7,14 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") or not H.exists(BAR_DIR .. "/Bar.lua") then
-	test("lab side effects: WExpressLab or WExpressLabBar not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") or not H.exists(BAR_DIR .. "/Bar.lua") then
+	test("lab side effects: Wuber2Lab or Wuber2LabBar not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
-H.ADDONS.WExpressLabBar = BAR_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
+H.ADDONS.Wuber2LabBar = BAR_DIR
 
 ---------------------------------------------------------------------------
 -- 1. Send matrix
@@ -23,7 +23,7 @@ H.ADDONS.WExpressLabBar = BAR_DIR
 local function matrixClient()
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "WarlockExpress", "WExpressLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber2", "Wuber2Lab" } })
 	settle(w)
 	local sent = { chat = {}, addon = {} }
 	local orig = c.env.C_ChatInfo
@@ -50,7 +50,7 @@ end
 
 test("lab side effects: Send matrix sends no public chat line by default", function()
 	local w, c, sent = matrixClient()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G) == "table" and type(G.SendMatrixPress) == "function", "Send matrix loaded")
 	G.SendMatrixPress()
 	w:advance(80)
@@ -61,7 +61,7 @@ test("lab side effects: Send matrix sends no public chat line by default", funct
 	end
 	ok(count(sent.chat, "WHISPER") >= 1 and count(sent.chat, "PARTY") >= 1, "the second-account lines still went")
 	local skipped = 0
-	for _, s in ipairs(c.env.WExpressLabDB.facts.SENDM and c.env.WExpressLabDB.facts.SENDM.a and c.env.WExpressLabDB.facts.SENDM.a.steps or {}) do
+	for _, s in ipairs(c.env.Wuber2LabDB.facts.SENDM and c.env.Wuber2LabDB.facts.SENDM.a and c.env.Wuber2LabDB.facts.SENDM.a.steps or {}) do
 		if type(s.skipped) == "string" and s.skipped:find("public", 1, true) then skipped = skipped + 1 end
 	end
 	ok(skipped == 0 or skipped == 8, "skipped public lines are recorded as such (" .. skipped .. ")")
@@ -69,7 +69,7 @@ end)
 
 test("lab side effects: Send matrix sends the public lines only when asked", function()
 	local w, c, sent = matrixClient()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	G.SendMatrixPress({ public = true })
 	w:advance(80)
 	for _, kind in ipairs({ "SAY", "YELL", "EMOTE", "CHANNEL" }) do
@@ -84,7 +84,7 @@ end)
 local function barClient(cvar, saved)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	local store = { taintLog = cvar or "0" }
 	c.env.C_CVar = { GetCVar = function(k) return store[k] end, SetCVar = function(k, v) store[k] = tostring(v); return true end }
@@ -100,13 +100,13 @@ local function barClient(cvar, saved)
 		end
 		return origHook(a, b, fn)
 	end
-	c.env.WExpressLabBarDB = saved
+	c.env.Wuber2LabBarDB = saved
 	local fn1 = assert(loadfile(BAR_DIR .. "/StepsData.lua"))
 	setfenv(fn1, c.env)
-	fn1("WExpressLabBar", {})
+	fn1("Wuber2LabBar", {})
 	local fn2 = assert(loadfile(BAR_DIR .. "/Bar.lua"))
 	setfenv(fn2, c.env)
-	fn2("WExpressLabBar", {})
+	fn2("Wuber2LabBar", {})
 	c:fire("PLAYER_LOGIN")
 	settle(w)
 	return w, c, store
@@ -121,7 +121,7 @@ local function findButton(parent, label)
 end
 
 local function click(c, label)
-	local b = findButton(c.env.WExpressLabBarFrame, label)
+	local b = findButton(c.env.Wuber2LabBarFrame, label)
 	ok(b, "button " .. label .. " found")
 	if b then c:clickOn(b, "LeftButton") end
 end
@@ -131,12 +131,12 @@ test("lab side effects: End test puts back the taint log Start test switched on"
 	click(c, "Start test")
 	w:advance(1)
 	eq(store.taintLog, "1", "Start test switched the taint log on")
-	ok(c.env.WExpressLabBarDB.taintByLab ~= nil, "the bar remembers it switched it on")
+	ok(c.env.Wuber2LabBarDB.taintByLab ~= nil, "the bar remembers it switched it on")
 	w:advance(30)
 	click(c, "End test")
 	w:advance(1)
 	eq(store.taintLog, "0", "End test put the taint log back to off")
-	eq(c.env.WExpressLabBarDB.taintByLab, nil, "the mark is gone")
+	eq(c.env.Wuber2LabBarDB.taintByLab, nil, "the mark is gone")
 end)
 
 test("lab side effects: a taint log the player had on is left on", function()

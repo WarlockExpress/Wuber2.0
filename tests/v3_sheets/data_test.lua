@@ -74,7 +74,7 @@ test("v3 sheets data: the price sheet says what is wrong with a price or a name,
 	local W = g.W
 	W.Char().price = 10000
 	local d = g.data("price", { form = form({ price = "1g" }) })
-	eq(d.lessOff, W.Lf("WarlockExpress's lowest fare is %s", W.Money(W.MIN_PRICE)), "the - says it, at the lowest fare") eq(d.priceNote, nil, "nothing is wrong: no words")
+	eq(d.lessOff, W.Lf("Wuber2.0's lowest fare is %s", W.Money(W.MIN_PRICE)), "the - says it, at the lowest fare") eq(d.priceNote, nil, "nothing is wrong: no words")
 	eq(d.ok, true) eq(d.save.off, nil)
 	d = g.data("price", { form = form({ price = "nonsense" }) })
 	eq(d.priceNote, "Type it like 1g, 1g 50s or 2g") eq(d.noteTone, "warn") eq(d.ok, false) eq(d.save.off, d.priceNote)
@@ -86,7 +86,7 @@ test("v3 sheets data: the price sheet says what is wrong with a price or a name,
 	T.clean(g.w)
 end)
 
-test("v3 sheets data: the lowest fare of version 3 is 1g, and EXPRESS HOUR is said beside the price that comes back", function()
+test("v3 sheets data: the lowest fare of version 3 is 1g, and WUBER2.0 HOUR is said beside the price that comes back", function()
 	local g = driver()
 	local W, DR = g.W, g.DR
 	W.MIN_PRICE = 10000
@@ -96,12 +96,12 @@ test("v3 sheets data: the lowest fare of version 3 is 1g, and EXPRESS HOUR is sa
 	ok(d.priceNote:find(W.Money(10000), 1, true) and d.priceNote:find("it'll be", 1, true), d.priceNote)
 	g.act("savePrice", form({ price = "70s" }))
 	eq(W.Char().price, 10000, "saved as 1g")
-	eq(d.hour, nil, "no EXPRESS HOUR now")
+	eq(d.hour, nil, "no WUBER2.0 HOUR now")
 	W.Char().price = 15000
-	DR.WExpressHourActive = function() return true end
+	DR.Wuber2HourActive = function() return true end
 	DR.EffectivePrice = function() return 6700 end
 	d = g.data("price", { form = form({ price = "1g 50s" }) })
-	eq(d.hour, "EXPRESS HOUR · " .. W.Money(6700))
+	eq(d.hour, "WUBER2.0 HOUR · " .. W.Money(6700))
 	eq(g.data("form").price, W.Money(15000), "the box keeps the own price")
 	g.act("savePrice", form({ price = W.Money(15000) }))
 	eq(W.Char().price, 15000, "the hour's fare is never saved as the own price")
@@ -110,7 +110,7 @@ end)
 
 test("v3 sheets data: a saved price under today's lowest stays when nobody changed the box", function()
 	local g = driver()
-	-- (a crew member's price is the captain's, who may drive with an older WarlockExpress: the engine leaves it at 50s then)
+	-- (a crew member's price is the captain's, who may drive with an older Wuber2.0: the engine leaves it at 50s then)
 	local c = g.W.Char()
 	g.DR.char = function() return c end
 	c.price = 5000
@@ -188,7 +188,7 @@ local function raid(g, locks)
 end
 local function lock(d, key) for _, r in ipairs(d.rows) do if r.key == key then return r end end end
 
-test("v3 sheets data: a Warlock's order, answer, shards and whether they have WarlockExpress", function()
+test("v3 sheets data: a Warlock's order, answer, shards and whether they have Wuber2.0", function()
 	local g = driver()
 	raid(g, { { key = "vex shade", name = "Vex Shade", app = true, shards = 3 }, { key = "nyla dusk", name = "Nyla Dusk", app = false, shards = 0 } })
 	g.order = { "nyla dusk" }
@@ -196,7 +196,7 @@ test("v3 sheets data: a Warlock's order, answer, shards and whether they have Wa
 	eq(d.rows[1].me, true, "me first") eq(d.rows[1].switch.on, false) eq(d.rows[1].switch.arg.on, true)
 	local vex, nyla = lock(d, "vex shade"), lock(d, "nyla dusk")
 	eq(vex.sub, "3 shards") eq(vex.without, nil) eq(vex.switch.on, false)
-	eq(nyla.sub, "summons first · 0 shards") eq(nyla.subTone, "warn") eq(nyla.without, "no WarlockExpress") eq(nyla.n, 1) eq(nyla.switch.on, true) eq(nyla.switch.arg.on, false)
+	eq(nyla.sub, "summons first · 0 shards") eq(nyla.subTone, "warn") eq(nyla.without, "no Wuber2.0") eq(nyla.n, 1) eq(nyla.switch.on, true) eq(nyla.switch.arg.on, false)
 	g.DR.offers = { ["vex shade"] = { state = "waiting" } }
 	vex = lock(g.data("summoners"), "vex shade")
 	eq(vex.sub, "waiting for a yes · 3 shards") eq(vex.switch.on, true)
@@ -205,7 +205,7 @@ test("v3 sheets data: a Warlock's order, answer, shards and whether they have Wa
 	T.clean(g.w)
 end)
 
-test("v3 sheets acts: a tick asks a Warlock with WarlockExpress, adds one without, and does nothing when the row had changed", function()
+test("v3 sheets acts: a tick asks a Warlock with Wuber2.0, adds one without, and does nothing when the row had changed", function()
 	local g = driver()
 	local locks = { { key = "vex shade", name = "Vex Shade", app = true, shards = 3 }, { key = "nyla dusk", name = "Nyla Dusk", app = false } }
 	raid(g, locks)
@@ -215,7 +215,7 @@ test("v3 sheets acts: a tick asks a Warlock with WarlockExpress, adds one withou
 	eq(g.act("summoner", { key = "nyla dusk", app = false, on = true }), true)
 	eq(calls.AddPlainSummoner[1], "Nyla Dusk")
 	calls = watch(g, { OfferCrew = true, AddPlainSummoner = true, RemoveCrew = true })
-	-- the switch said "no WarlockExpress: you call them in raid chat"; WarlockExpress has heard theirs since
+	-- the switch said "no Wuber2.0: you call them in raid chat"; Wuber2.0 has heard theirs since
 	locks[2].app = true
 	local done, why = g.act("summoner", { key = "nyla dusk", app = false, on = true })
 	eq(done, nil) eq(why, "changed")

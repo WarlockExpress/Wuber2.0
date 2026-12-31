@@ -18,14 +18,14 @@ for _, size in ipairs({ { 1280, 720 }, { 1366, 768 }, { 1280, 800 } }) do
 		eq(W.db.scale, nil, "control: no window size chosen")
 		local toasts, orig = {}, UI.Toast
 		UI.Toast = function(msg, ...) toasts[#toasts + 1] = tostring(msg); return orig(msg, ...) end
-		local scale = r.env.WExpressFrame:GetScale()
+		local scale = r.env.Wuber2Frame:GetScale()
 		W.db.winHeight = "tall"
 		UI.ApplyHeight(true) -- what the Window height control does
 		w:advance(1)
 		UI.Toast = orig
 		ok(K.WinH() > 600, ("the window grows (height %s, scale %.2f, said %q)"):format(tostring(K.WinH()), scale, table.concat(toasts, " | ")))
 		UI.ApplyScale()
-		ok(math.abs(r.env.WExpressFrame:GetScale() - scale) < 0.001, "Tall keeps the window's size")
+		ok(math.abs(r.env.Wuber2Frame:GetScale() - scale) < 0.001, "Tall keeps the window's size")
 		ok(K.PhoneH() * scale <= sh, ("the Tall window is on the screen: %.0f of %d"):format(K.PhoneH() * scale, sh))
 		T.clean(w)
 	end)

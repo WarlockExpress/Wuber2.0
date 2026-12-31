@@ -4,9 +4,9 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# WarlockExpress 2.4.9
+# Wuber2.0 2.4.9
 
-This update fixes things that went wrong in WarlockExpress 2.4.8. Nothing new is added.
+This update fixes things that went wrong in Wuber2.0 2.4.8. Nothing new is added.
 
 ### Important
 
@@ -25,7 +25,7 @@ This update fixes things that went wrong in WarlockExpress 2.4.8. Nothing new is
 
 ### Good to know
 
-* The update notice learns about a new version from other WarlockExpress users you meet, and shows once.
+* The update notice learns about a new version from other Wuber2.0 users you meet, and shows once.
 
 ### Behind the scenes
 

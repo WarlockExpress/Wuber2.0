@@ -51,10 +51,10 @@ test("bs2 item03: flight price tag stays aligned with Daylight-resized TaxiFrame
 
 	local pins = Mod.Pins()
 	eq(#pins, 1, "one price pin shown")
-	local holder = r.env.WExpressFlightPins
-	ok(holder and H.visible(holder), "WExpressFlightPins holder is visible")
-	eq(math.floor(holder:GetWidth() + 0.5), math.floor(tf:GetWidth() + 0.5), "WExpressFlightPins width matches resized TaxiFrame")
-	eq(math.floor(holder:GetHeight() + 0.5), math.floor(tf:GetHeight() + 0.5), "WExpressFlightPins height matches resized TaxiFrame")
+	local holder = r.env.Wuber2FlightPins
+	ok(holder and H.visible(holder), "Wuber2FlightPins holder is visible")
+	eq(math.floor(holder:GetWidth() + 0.5), math.floor(tf:GetWidth() + 0.5), "Wuber2FlightPins width matches resized TaxiFrame")
+	eq(math.floor(holder:GetHeight() + 0.5), math.floor(tf:GetHeight() + 0.5), "Wuber2FlightPins height matches resized TaxiFrame")
 
 	local tag = pins[1].tag
 	ok(tag and H.visible(tag), "price tag is visible")

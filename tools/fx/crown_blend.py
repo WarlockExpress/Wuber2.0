@@ -1,4 +1,4 @@
-"""WarlockExpress founder crown: a real 3D gold crown with violet gems, a velvet cap, five arches and a
+"""Wuber2.0 founder crown: a real 3D gold crown with violet gems, a velvet cap, five arches and a
 glowing violet orb, rendered in Cycles as a seamless spinning loop.
 
 The crown has five-fold symmetry, so turning it 72 degrees brings it back to the start:

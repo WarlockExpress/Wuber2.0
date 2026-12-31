@@ -198,8 +198,8 @@ test("glow count: a crew of two: the runner's window counts a tip the member too
 		return { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true } } }
 	end
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { WarlockExpress = saved(ANA) } })
-	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { WarlockExpress = saved(BEA) } })
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber2 = saved(ANA) } })
+	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber2 = saved(BEA) } })
 	w:addBot(DAN, { spot = "Orgrimmar" })
 	w:group({ ANA, BEA, DAN })
 	w:advance(1)
@@ -261,6 +261,6 @@ test("glow count: an old rider (2.8.1 code path) tipping a new driver in a real 
 	w:tradeAccept(d.player)
 	w:advance(2)
 	local g = d.W.Char().glow
-	eq(g and g.bars, 1, "the driver's own WarlockExpress read the tip from the trade: one bar")
+	eq(g and g.bars, 1, "the driver's own Wuber2.0 read the tip from the trade: one bar")
 	T.clean(w)
 end)

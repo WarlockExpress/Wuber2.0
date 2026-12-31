@@ -32,7 +32,7 @@ local Fit = {}
 local cachedDefaultScale = nil
 local function readDefaultScale()
 	if cachedDefaultScale then return cachedDefaultScale end
-	local path = H.ADDONS.WarlockExpress .. "/UI/Kit.lua"
+	local path = H.ADDONS.Wuber2 .. "/UI/Kit.lua"
 	local f = assert(io.open(path, "rb"), "Fit.defaultScale: cannot open " .. path)
 	local src = f:read("*a")
 	f:close()
@@ -219,7 +219,7 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 	local function tempTag(f)
 		if f and S[f] and E.tagOf(f) == nil then
 			restored[#restored + 1] = { f = f, prev = S[f].lcTag }
-			S[f].lcTag = "WarlockExpress"
+			S[f].lcTag = "Wuber2"
 		end
 	end
 	if root then
@@ -229,10 +229,10 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 		local ui = c and c.W and c.W.UI and c.W.UI.state
 		if ui and ui.phone then tempTag(ui.phone) end
 		if env then
-			tempTag(env.WExpressFrame)
-			tempTag(env.WExpressDriveButton)
-			tempTag(env.WExpressDriveMini)
-			tempTag(env.WExpressTip)
+			tempTag(env.Wuber2Frame)
+			tempTag(env.Wuber2DriveButton)
+			tempTag(env.Wuber2DriveMini)
+			tempTag(env.Wuber2Tip)
 		end
 	end
 

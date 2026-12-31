@@ -1,26 +1,26 @@
--- Version 3 has no What's new: no card comes after an update, no way leads to one, and what an older WarlockExpress saved about it does no harm.
+-- Version 3 has no What's new: no card comes after an update, no way leads to one, and what an older Wuber2.0 saved about it does no harm.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-test("no news: a player who updated gets no card, with any value an older WarlockExpress saved, and keeps what they saved", function()
+test("no news: a player who updated gets no card, with any value an older Wuber2.0 saved, and keeps what they saved", function()
 	for _, old in ipairs({ {}, { newsSeen = "2.9.9", newsCard = true }, { newsSeen = "2.3.2", newsCard = false }, { newsSeen = 7, newsCard = "yes" } }) do
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true, sizeAsked = true, tipsOn = false, newsSeen = old.newsSeen, newsCard = old.newsCard, scale = 1.1 } } })
+		local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true, sizeAsked = true, tipsOn = false, newsSeen = old.newsSeen, newsCard = old.newsCard, scale = 1.1 } } })
 		w:advance(30)
 		eq(r.W.UI.OtherCardUp(), nil, "no card by itself")
 		r.W.UI.Toggle(true)
 		w:advance(20)
 		eq(r.W.UI.OtherCardUp(), nil, "nor with the window open")
-		eq(rawget(r.env, "WExpressNewsCard"), nil, "the card is not there")
+		eq(rawget(r.env, "Wuber2NewsCard"), nil, "the card is not there")
 		eq(r.W.db.scale, 1.1, "the rest of the settings stands")
 		eq(#w.errors, 0, table.concat(w.errors, "; "))
 		T.clean(w)
 	end
 end)
 
-test("no news: a typed /wx news is answered like any unknown word, and /wx why goes through", function()
+test("no news: a typed /w2 news is answered like any unknown word, and /w2 why goes through", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true } } })
 	T.settle(w)
 	local function said(words)
 		local n = #r.chatLines
@@ -32,16 +32,16 @@ test("no news: a typed /wx news is answered like any unknown word, and /wx why g
 		if r.W.UI.IsShown() ~= shown then out[#out + 1] = "window" r.W.UI.Toggle(shown) w:advance(1) end
 		return table.concat(out, "\n")
 	end
-	local other = said("/wx qwertz")
-	for _, word in ipairs({ "news", "whatsnew", "new" }) do eq(said("/wx " .. word), other, "/wx " .. word) end
-	ok(#said("/wx why") > 0, "/wx why answers")
+	local other = said("/w2 qwertz")
+	for _, word in ipairs({ "news", "whatsnew", "new" }) do eq(said("/w2 " .. word), other, "/w2 " .. word) end
+	ok(#said("/w2 why") > 0, "/w2 why answers")
 	eq(#w.errors, 0, table.concat(w.errors, "; "))
 	T.clean(w)
 end)
 
 test("no news: Settings, Riding has no Update card, the search does not find it, and its rows stand without a hole", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = true, newsCard = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = true, newsCard = true } } })
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	r.W.UI.OpenSettings("riding")

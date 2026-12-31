@@ -17,8 +17,8 @@ test("alert character: the alert counter sits under a tall banner and returns to
 	wub.env.UIParent:SetSize(1024, 768)
 	wub.W.Drive.BellAlert(LONG)
 	w:advance(1)
-	local b = wub.env.WExpressBell
-	local c = wub.env.WExpressBellCount
+	local b = wub.env.Wuber2Bell
+	local c = wub.env.Wuber2BellCount
 	ok(b:GetHeight() > 120, "control: the banner grew (" .. b:GetHeight() .. ")")
 	ok(c and c:IsShown(), "control: the counter is shown")
 	eq(counterY(c), -126 - (b:GetHeight() - 120), "the counter is under the tall banner while it is up")

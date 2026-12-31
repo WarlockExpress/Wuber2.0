@@ -475,7 +475,7 @@ function M.main(args)
 			elseif not name:find(".", 1, true) then walk(dir .. "/" .. name, fn) end
 		end
 	end
-	walk(root .. "/WarlockExpress", function(t) M.scanCalls(t, calls) M.scanRegistered(t, registered) end)
+	walk(root .. "/Wuber2", function(t) M.scanCalls(t, calls) M.scanRegistered(t, registered) end)
 	-- the fake, as text
 	local fires = {}
 	local harness = readFile(root .. "/tests/harness.lua") or ""

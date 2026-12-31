@@ -50,7 +50,7 @@ test("v3 page data: raid summons hide the driver's own facts", function()
 end)
 
 test("v3 page data: the channel note waits while the page tells who can see you", function()
-	local note = "WarlockExpress isn't on its channel. It keeps trying; whispers still work."
+	local note = "Wuber2.0 isn't on its channel. It keeps trying; whispers still work."
 	local _, closed = driver({ closed = true, note = note })
 	eq(closed("channel").text, note)
 	local _, open = driver({ note = note })
@@ -143,15 +143,15 @@ test("v3 page data: who left, what they owe and who may go on the block list", f
 	eq(none("left"), nil)
 end)
 
-test("v3 page data: the raid card and EXPRESS HOUR", function()
+test("v3 page data: the raid card and WUBER2.0 HOUR", function()
 	local W, look, Mod = driver({ raidCard = true, hour = true })
 	local d, h, did = look("raidcard"), look("hour"), {}
 	eq(d.yes.label, "Open for 15 minutes")
-	eq(h.title, "EXPRESS HOUR at 4:20")
+	eq(h.title, "WUBER2.0 HOUR at 4:20")
 	W.Driver.OpenFromRaidCard = function() did[#did + 1] = "open" end
 	W.Driver.DismissRaidCard = function() did[#did + 1] = "skip" end
-	W.Drive.WExpressHourJoinToday = function() did[#did + 1] = "join" end
-	W.Drive.WExpressHourSkipToday = function() did[#did + 1] = "not today" end
+	W.Drive.Wuber2HourJoinToday = function() did[#did + 1] = "join" end
+	W.Drive.Wuber2HourSkipToday = function() did[#did + 1] = "not today" end
 	for _, o in ipairs({ d.yes, d.no, h.yes, h.no }) do W.UI.Act(Mod, o.act, o.arg) end
 	eq(table.concat(did, ", "), "open, skip, join, not today")
 	local W2, off = driver({ hour = true })

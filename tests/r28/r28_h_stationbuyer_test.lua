@@ -22,12 +22,12 @@ local function crew(spots)
 		crewList[#crewList + 1] = { name = names[i], role = "lock", app = true }
 	end
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK",
-		saved = { WarlockExpress = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = summoners,
+		saved = { Wuber2 = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = summoners,
 			crew = crewList } } } } })
 	local group = { ANA }
 	for i = 1, #spots do
 		w:addClient(names[i], { spot = spots[i], class = "WARLOCK",
-			saved = { WarlockExpress = { chars = { [key(names[i])] = { wizard = true, captain = ANA,
+			saved = { Wuber2 = { chars = { [key(names[i])] = { wizard = true, captain = ANA,
 				crew = { { name = ANA, role = "lock", app = true } } } } } } })
 		group[#group + 1] = names[i]
 	end

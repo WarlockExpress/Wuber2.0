@@ -3,7 +3,7 @@
 --   (a) driver pauses (manual Pause/Resume, crew Warlock pause, AFK, flight, instance)
 --   (b) crew leaves and returns (leaving the group, disconnecting offline in the group, rejoining, reconnecting, closed short)
 --   (c) group full (party capped at MaxGroup=5 with 0 seats, 5-player party converting to a 10-player raid)
---   (d) rider booked while paused (whisper, public chat, WarlockExpress app request)
+--   (d) rider booked while paused (whisper, public chat, Wuber2.0 app request)
 --   (e) /reload mid-state (after reaching the crew/pause/full/booked state)
 -- When crew_setup = "off" (the default), nothing in the world is altered so upstream promises behave unchanged.
 
@@ -200,10 +200,10 @@ return function(Hunt)
 	local function closeShopCleanly(ctx, shop)
 		local env = shop.env
 		shop.W.Driver.SetOnline(false)
-		local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WEXPRESS_CLOSE_RIDERS")
-		local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WEXPRESS_CLOSE_RIDERS
+		local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER2_CLOSE_RIDERS")
+		local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER2_CLOSE_RIDERS
 		if shown and dlg and (dlg.OnAlt or dlg.OnAccept) then
-			env.StaticPopup_Hide("WEXPRESS_CLOSE_RIDERS")
+			env.StaticPopup_Hide("WUBER2_CLOSE_RIDERS")
 			;(dlg.OnAlt or dlg.OnAccept)()
 		end
 		ctx:advance(1)
@@ -229,7 +229,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	Hunt.dial{
 		name = "crew_setup",
-		about = "whether the three-person crew rule is active, with plain helpers or WarlockExpress crew mates",
+		about = "whether the three-person crew rule is active, with plain helpers or Wuber2.0 crew mates",
 		phase = 62,
 		default = "off",
 		excludes = {},
@@ -264,10 +264,10 @@ return function(Hunt)
 		end,
 		values = {
 			{ id = "off", about = "crew rule off (upstream solo-capable test mode)" },
-			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no WarlockExpress) in the driver's group",
+			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no Wuber2.0) in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, false) end },
-			{ id = "wuber_crew", about = "crew rule on: crew mates run WarlockExpress in the driver's group",
+			{ id = "wuber_crew", about = "crew rule on: crew mates run Wuber2.0 in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, true) end },
 		},
@@ -455,7 +455,7 @@ return function(Hunt)
 			spot = away,
 			class = "MAGE",
 			money = 1000000,
-			saved = { WarlockExpress = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
+			saved = { Wuber2 = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
 		})
 		r.player.acceptsInvites = false
 		ctx.peers.extraRider = r
@@ -506,7 +506,7 @@ return function(Hunt)
 		end
 		ctx:advance(2.5)
 		ctx.facts.appAsk = { ride = ride, why = why, staleCache = sentDirect, stateAfter = r.W.ride and r.W.ride.state or nil }
-		ctx:note(BOOKER_NAME .. " requests via WarlockExpress (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
+		ctx:note(BOOKER_NAME .. " requests via Wuber2.0 (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
 	end
 
 	Hunt.dial{
@@ -520,7 +520,7 @@ return function(Hunt)
 				apply = doWhisperAsk },
 			{ id = "public_asked", about = "a buyer asks 'lf summon <dest>' in Trade chat in this state",
 				apply = doPublicAsk },
-			{ id = "app_asked", about = "a WarlockExpress rider clicks Request for this driver in this state",
+			{ id = "app_asked", about = "a Wuber2.0 rider clicks Request for this driver in this state",
 				apply = doAppAsk },
 			{ id = "reload_mid", about = "the player runs /reload right in the middle of this state",
 				apply = function(ctx)

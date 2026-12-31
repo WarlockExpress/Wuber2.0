@@ -1,6 +1,6 @@
 # Localisation (target release 2.5.0)
 
-WarlockExpress follows the game client's language: a German client reads WarlockExpress in German, and any text without a
+Wuber2.0 follows the game client's language: a German client reads Wuber2.0 in German, and any text without a
 translation in English. The approach and much of the code come from Polestar (GPL-3.0, "Copyright (c) 2026 The
 Polestar authors"; see docs/THIRD-PARTY.md): the key is the English text, a missing key shows itself, one file per
 language, a sync tool and a check.
@@ -11,8 +11,8 @@ Traditional Chinese (zhTW). English clients (enUS, enGB) read the English. Anoth
 
 All nine are switched on for players in `W.Locale.ON` (Core/Locale.lua), one line per language: deleting a line
 takes that one language off (its clients read English again, with no Settings row). A player who prefers English
-turns on "Show WarlockExpress in English" in Settings (This window) or types `/wx language off`, then reloads; it is saved
-as `WExpressDB.showEnglish` and read at ADDON_LOADED. On a Russian, Korean or Chinese client that English is drawn in
+turns on "Show Wuber2.0 in English" in Settings (This window) or types `/w2 language off`, then reloads; it is saved
+as `Wuber2DB.showEnglish` and read at ADDON_LOADED. On a Russian, Korean or Chinese client that English is drawn in
 the client's own font, chosen while the files load, not in Inter.
 
 Every language is **machine translated, corrections welcome**: the translations were written by Claude (an AI)
@@ -37,14 +37,14 @@ player of that language: see "Translations" in CONTRIBUTING.md.
 - Game terms the client names itself are taken from the client, never translated by hand: class names
   (`LOCALIZED_CLASS_NAMES_MALE`), spell names by spell id (`C_Spell.GetSpellName`), item names by item id, zone
   and subzone names (`C_Map.GetMapInfo`, `GetRealZoneText`), money symbols (`GOLD_AMOUNT_SYMBOL` ...), faction names.
-- Fonts: WarlockExpress's Inter is Latin-only. On a Russian, Korean or Chinese client Core/Locale.lua names the client's own
+- Fonts: Wuber2.0's Inter is Latin-only. On a Russian, Korean or Chinese client Core/Locale.lua names the client's own
   font (`W.Locale.font`) and Theme/Tokens.lua draws with it, Inter off. Chinese or Korean text on a Latin client
   (a player's name) can take `W.Locale.ScriptFont(text)`.
-- New files in WarlockExpress.toc (the language files, Core/Locale.lua) need a full game restart, not a /reload.
+- New files in Wuber2.toc (the language files, Core/Locale.lua) need a full game restart, not a /reload.
 
 ## The files
 
-`WarlockExpress/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
+`Wuber2/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
 
     local _, W = ...
     local Mod = W.Module("Locales.deDE", {})
@@ -90,7 +90,7 @@ English. What the fake game cannot prove (glyphs drawn with the client font) is 
 1. On a Russian client: Cyrillic draws in FontsARIALN.TTF (no boxes) on the driver console, the rider list and
    chat lines; the middle dot " · " and the arrow draw.
 2. On a Korean, a Simplified and a Traditional Chinese client: the text draws (no boxes) in the client's font, and
-   line heights and wrapping look right at WarlockExpress sizes 1.0, 1.5 and 2.2, narrow and wide window.
+   line heights and wrapping look right at Wuber2.0 sizes 1.0, 1.5 and 2.2, narrow and wide window.
 3. On a German client: the summon macro casts Ritual of Summoning (the spell is named by id, not by English name),
    the place under the player is found (zone names come in German), adverts post and are seen by an English
-   client's WarlockExpress.
+   client's Wuber2.0.

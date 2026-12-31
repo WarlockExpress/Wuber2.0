@@ -95,7 +95,7 @@ test("300 place names: the names other languages send are those of the locale da
 		end
 	end
 	ok(n > 350, "all of them: " .. n)
-	-- what German and French players type for the towns: the names of the later game too, and what WarlockExpress's own hint tells them to
+	-- what German and French players type for the towns: the names of the later game too, and what Wuber2.0's own hint tells them to
 	for text, place in pairs({ Unterstadt = "Undercity", Sturmwind = "Stormwind", Eisenschmiede = "Ironforge", Beutebucht = "Booty Bay", Ratschet = "Ratchet",
 		Wegekreuz = "Crossroads", Cabestan = "Ratchet" }) do
 		eq((W.PlaceFromWords(text, true) or {}).name, place ~= "Stormwind" and place ~= "Ironforge" and place or nil, text)
@@ -105,7 +105,7 @@ test("300 place names: the names other languages send are those of the locale da
 	-- that client, they are those places
 	for _, lang in ipairs(G.L.OTHER) do
 		local pack, L = { Module = function() return {} end }, {}
-		assert(loadfile(T.dir .. "/../WarlockExpress/Locales/" .. lang .. ".lua"))("WarlockExpress", pack)
+		assert(loadfile(T.dir .. "/../Wuber2/Locales/" .. lang .. ".lua"))("Wuber2", pack)
 		pack.LocalePacks[lang](L)
 		local C = G.world({ lang }, { side = "H" }).H[lang].W
 		local one, two = L["Search places (Undercity, Ratchet...)"]:gsub("（", "("):gsub("、", ","):gsub("…", "."):match("%((.-),%s*([^.]+)")
@@ -117,7 +117,7 @@ end)
 
 test("300 place names: the game's area numbers in Core.Places are areas of that place's own names", function()
 	local W = G.world({ "enUS" }, { side = "H" }).H.enUS.W
-	local f = assert(io.open(T.dir .. "/../WarlockExpress/Core/Places.lua", "rb"))
+	local f = assert(io.open(T.dir .. "/../Wuber2/Core/Places.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local n = 0
@@ -143,7 +143,7 @@ test("300 place names: what riders ask for is counted for its place, in whatever
 	eq(W.BusyZones.ZoneOf("cheap gold here"), nil, "words of no place")
 end)
 
-test("300 place names: a zone in the player's own language is told in English to the rest of WarlockExpress, never by its broken letters", function()
+test("300 place names: a zone in the player's own language is told in English to the rest of Wuber2.0, never by its broken letters", function()
 	G.with(function()
 		local g = G.world(G.LANGS, { side = "H" })
 		for _, lang in ipairs(G.LANGS) do

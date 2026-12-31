@@ -74,7 +74,7 @@ local function openWorld(opts)
 	T.settle(w)
 	W.db = W.db or {}
 	for k, v in pairs(opts or {}) do W.db[k] = v end
-	r:slash("/wx settings")
+	r:slash("/w2 settings")
 	T.settle(w)
 	if W.UI.OpenSettings then W.UI.OpenSettings("window") end
 	T.settle(w)
@@ -85,7 +85,7 @@ local function roots(r, W)
 	local rt = {}
 	local win = W.UI.state and W.UI.state.win
 	if win then rt[win] = true end
-	for _, nm in ipairs({ "WExpressThemeTestFrame", "WExpressQuickSetupFrame" }) do
+	for _, nm in ipairs({ "Wuber2ThemeTestFrame", "Wuber2QuickSetupFrame" }) do
 		if r.env[nm] then rt[r.env[nm]] = true end
 	end
 	return rt
@@ -177,7 +177,7 @@ end)
 ---------------------------------------------------------------------------
 
 local function hideEverything(w, r, W)
-	local f = r.env.WExpressThemeTestFrame
+	local f = r.env.Wuber2ThemeTestFrame
 	if f then f:Hide() end
 	W.UI.QuickSetup.Close()
 	if W.UI.CloseSettings then W.UI.CloseSettings(true) end

@@ -19,7 +19,7 @@ local QUIET = 1
 -- yesterday's crew, as both characters saved it: Ana the captain (open, both summon), Bea hers
 local function savedCrew(me)
 	local captain = me == ANA
-	return { WarlockExpress = {
+	return { Wuber2 = {
 		chars = { [key(me)] = {
 			crew = {
 				{ name = captain and BEA or ANA, role = "lock", app = true },
@@ -88,7 +88,7 @@ test("crew settings: the captain logs in after the crew Warlock and joins: she t
 	end
 	w:advance(5)
 	ana.W.Drive.Button.Refresh()
-	ana:clickOn(ana.env.WExpressDriveButton)
+	ana:clickOn(ana.env.Wuber2DriveButton)
 	w:advance(2)
 	eq(ana.W.Drive.Plan().title, "Summoning Dan")
 	eq(bea.W.Drive.Plan().title, "Summon Eve")
@@ -119,7 +119,7 @@ test("crew settings: the captain disconnects and comes back; she has what the ca
 	w:advance(20)
 	local saved = w:logout(ana)
 	w:advance(40)
-	saved.WarlockExpress.chars[key(ANA)].price = 70000
+	saved.Wuber2.chars[key(ANA)].price = 70000
 	local before = heard.CFG
 	ana = login(w, ANA, saved)
 	w:advance(20)
@@ -136,7 +136,7 @@ test("crew settings: the captain is kicked and back within two minutes: what cha
 	w:advance(20)
 	w:leave(ANA, "removed")
 	w:advance(5)
-	ana.W.Drive.TakesNext = function() return false end -- stub: her WarlockExpress is older than 3.0.0 and she switched it off (alone: nobody hears it)
+	ana.W.Drive.TakesNext = function() return false end -- stub: her Wuber2.0 is older than 3.0.0 and she switched it off (alone: nobody hears it)
 	w:advance(60)
 	eq(bea.W.Drive.TakesNext(), true, "she cannot know yet")
 	local cfg, svc = heard.CFG, heard.SVC

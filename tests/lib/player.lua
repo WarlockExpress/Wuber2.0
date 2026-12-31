@@ -1,7 +1,7 @@
 -- tests/lib/player.lua: what a player sees and presses, for tests that keep a promise while the screens are drawn anew.
 --   local P = dofile(T.dir .. "/lib/player.lua")(T)
 -- c is a client of the fake game. No name of a screen's own part is read here, except in TODAY below.
---   P.slot(c, name)        the drawn button under an invisible one ("WExpressRequestButton"): UI.SlotButtons() tells it
+--   P.slot(c, name)        the drawn button under an invisible one ("Wuber2RequestButton"): UI.SlotButtons() tells it
 --   P.request(c) P.cancel(c) P.go(c) P.advert(c)   the ones most tests press; an error when the page draws none
 --   P.words(c, frame)      every word on show in a frame, joined by " | "; without a frame: in the whole game
 --   P.sees(c, words)       true when these words are on show anywhere, also inside a longer line, a toast or a tip. Good for "these words
@@ -26,23 +26,23 @@ return function(T)
 
 	-- The fields of version 2 pages, read while UI.SlotButtons does not exist, and for a greyed button. A new page needs no line here.
 	local TODAY = {
-		WExpressRequestButton = function(ui)
+		Wuber2RequestButton = function(ui)
 			if ui.screen == "home" then return ui.screens.home.where.go end
 			return ui.screens.confirm.request
 		end,
-		WExpressCancelButton = function(ui)
+		Wuber2CancelButton = function(ui)
 			local page = rawget(ui.screens, ui.screen)
 			return page and page.cancel
 		end,
-		WExpressGoButton = function(_, W) return W.Driver.ui and W.Driver.ui.console and W.Driver.ui.console.open end,
-		WExpressAdvertButton = function(_, W) return W.Driver.ui and W.Driver.ui.console and W.Driver.ui.console.advert end,
+		Wuber2GoButton = function(_, W) return W.Driver.ui and W.Driver.ui.console and W.Driver.ui.console.open end,
+		Wuber2AdvertButton = function(_, W) return W.Driver.ui and W.Driver.ui.console and W.Driver.ui.console.advert end,
 	}
 
 	-- the invisible button's name in the game -> its slot's name, the key of UI.SlotButtons()
 	local SLOT = {
-		WExpressRequestButton = "request", WExpressCancelButton = "cancel", WExpressGoButton = "go", WExpressAdvertButton = "advert",
-		WExpressEatsAdvertButton = "eats", WExpressEatsTargetButton = "eatsTarget", WExpressShareButton = "share", WExpressHeardButton = "heard",
-		WExpressScrollHopButton = "scroll", WExpressScrollKickButton = "kick",
+		Wuber2RequestButton = "request", Wuber2CancelButton = "cancel", Wuber2GoButton = "go", Wuber2AdvertButton = "advert",
+		Wuber2EatsAdvertButton = "eats", Wuber2EatsTargetButton = "eatsTarget", Wuber2ShareButton = "share", Wuber2HeardButton = "heard",
+		Wuber2ScrollHopButton = "scroll", Wuber2ScrollKickButton = "kick",
 	}
 
 	function P.slot(c, name)
@@ -65,8 +65,8 @@ return function(T)
 			return P.slot(c, name) or error("no button is drawn for " .. name .. " (" .. tostring(c.W.UI.state.screen) .. ")", 2)
 		end
 	end
-	P.request, P.cancel = must("WExpressRequestButton"), must("WExpressCancelButton")
-	P.go, P.advert = must("WExpressGoButton"), must("WExpressAdvertButton")
+	P.request, P.cancel = must("Wuber2RequestButton"), must("Wuber2CancelButton")
+	P.go, P.advert = must("Wuber2GoButton"), must("Wuber2AdvertButton")
 
 	local function inside(obj, frame)
 		while obj do

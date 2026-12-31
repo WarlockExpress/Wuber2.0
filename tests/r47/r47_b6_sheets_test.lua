@@ -89,9 +89,9 @@ local function setup(crewN)
 	local crew = {}
 	for i = 1, crewN do crew[i] = { name = "Helper H" .. string.char(96 + i), role = "helper", app = true } end
 	w:addBot(LEA, { spot = "Blackrock Mountain", class = "WARRIOR" })
-	w:addBot(WAR, { spot = "Blackrock Mountain", class = "WARLOCK" }) -- a Warlock with no WarlockExpress
+	w:addBot(WAR, { spot = "Blackrock Mountain", class = "WARLOCK" }) -- a Warlock with no Wuber2.0
 	local dru = w:addClient(DRU, { spot = "Blackrock Mountain", class = "DRUID",
-		saved = { WarlockExpress = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
+		saved = { Wuber2 = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
 	local names = { LEA, DRU, WAR }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -107,11 +107,11 @@ local function setup(crewN)
 	local s = dru.W.UI.drive.screens.raidpick
 	local row
 	for _, r in ipairs(s.rows.list) do if r:IsShown() and r.p and r.p.key == key(WAR) then row = r end end
-	ok(row, "control: the Warlock without WarlockExpress is listed")
+	ok(row, "control: the Warlock without Wuber2.0 is listed")
 	return w, dru, row
 end
 
-test("r47 b6: C59r-6: control: ticking a Warlock without WarlockExpress with room in the crew adds him and says so", function()
+test("r47 b6: C59r-6: control: ticking a Warlock without Wuber2.0 with room in the crew adds him and says so", function()
 	local w, dru, row = setup(0)
 	dru:clickOn(row.toggle) w:advance(1)
 	ok(dru.W.Drive.CrewEntry(key(WAR)), "control: he is in the crew")
@@ -119,13 +119,13 @@ test("r47 b6: C59r-6: control: ticking a Warlock without WarlockExpress with roo
 	T.clean(w)
 end)
 
-test("r47 b6: C59r-6: the crew is full (8): ticking a Warlock without WarlockExpress toasts that he summons but he is not added", function()
+test("r47 b6: C59r-6: the crew is full (8): ticking a Warlock without Wuber2.0 toasts that he summons but he is not added", function()
 	local w, dru, row = setup(8)
 	eq(#dru.W.Char().crew, 8, "control: the crew is full")
 	dru:clickOn(row.toggle) w:advance(1)
 	local added = dru.W.Drive.CrewEntry(key(WAR)) ~= nil
 	local toast = #dru:findText("Wick Lock summons", false, true) > 0
-	ok(not (toast and not added), "the toast reads 'Wick summons (no WarlockExpress...)' but he was not added (crew full): the switch flipped back off: " ..
+	ok(not (toast and not added), "the toast reads 'Wick summons (no Wuber2.0...)' but he was not added (crew full): the switch flipped back off: " ..
 		T.list(dru:visibleTexts()):sub(1, 400))
 	T.clean(w)
 end)

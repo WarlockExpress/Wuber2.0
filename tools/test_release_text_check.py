@@ -44,12 +44,12 @@ class Prose(unittest.TestCase):
 
     def test_hype_and_comparisons(self):
         self.assertEqual(kinds("A game-changing way to ride"), ["prose-hype"])
-        self.assertEqual(kinds("WarlockExpress is better than other addons"), ["prose-compare"])
+        self.assertEqual(kinds("Wuber2.0 is better than other addons"), ["prose-compare"])
         self.assertEqual(kinds("the only summon addon that pays"), ["prose-compare"])
 
     def test_price_wording(self):
-        self.assertEqual(kinds("WarlockExpress is free of charge"), ["price"])
-        self.assertEqual(kinds("WarlockExpress stays completely free"), ["price"])
+        self.assertEqual(kinds("Wuber2.0 is free of charge"), ["price"])
+        self.assertEqual(kinds("Wuber2.0 stays completely free"), ["price"])
         self.assertEqual(kinds("A free seat on the zeppelin"), [])
 
     def test_names_only_in_release_text_and_pull_requests(self):

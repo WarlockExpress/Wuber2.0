@@ -34,7 +34,7 @@ local function asks(w, a, DR, name)
 end
 
 local function lands(w, a, DR, name)
-	local b = a.env.WExpressDriveButton
+	local b = a.env.Wuber2DriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	a:clickOn(b)
 	w:advance(3)

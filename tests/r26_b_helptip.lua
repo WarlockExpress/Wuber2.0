@@ -1,4 +1,4 @@
--- Round 26 B: /wx tips calls UI.Tips.ShowAgain; Help's Replay starts the guide.
+-- Round 26 B: /w2 tips calls UI.Tips.ShowAgain; Help's Replay starts the guide.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -9,7 +9,7 @@ local function open()
 	return w, r, r.W
 end
 
-test("r26 B: Help has no Show a tip row (3.0.0): /wx tips calls UI.Tips.ShowAgain once", function()
+test("r26 B: Help has no Show a tip row (3.0.0): /w2 tips calls UI.Tips.ShowAgain once", function()
 	local w, r, W = open()
 	local n, s = 0, 0
 	local m = W.Mod("UI.Tips")
@@ -19,7 +19,7 @@ test("r26 B: Help has no Show a tip row (3.0.0): /wx tips calls UI.Tips.ShowAgai
 	w:advance(1)
 	eq(W.UI.settings.help.tip, nil, "no such button")
 	eq(#r:findText("Show a tip", false, true), 0, "nor the words")
-	r.env.SlashCmdList.WEXPRESS("tips")
+	r.env.SlashCmdList.WUBER2("tips")
 	eq(n, 1, "ShowAgain called once"); eq(s, 0, "ShowNow not used")
 end)
 
@@ -28,7 +28,7 @@ test("r26 B: a tip that cannot come is said in chat", function()
 	local m = W.Mod("UI.Tips")
 	m.ShowAgain = function() return false, "combat" end
 	local said = #r.chatLines
-	r.env.SlashCmdList.WEXPRESS("tips")
+	r.env.SlashCmdList.WUBER2("tips")
 	eq(#r.chatLines, said + 1, "one line")
 	ok(r.chatLines[#r.chatLines]:find("No tip now: try again out of combat.", 1, true), tostring(r.chatLines[#r.chatLines]))
 end)

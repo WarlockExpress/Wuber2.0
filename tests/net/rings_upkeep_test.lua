@@ -491,7 +491,7 @@ test("rings upkeep: W.ExpireDrivers in Net/Beacons.lua is still the text the rin
 		for l in (was .. "\n"):gmatch("([^\n]*)\n") do b[#b + 1] = l end
 		for i = 1, math.max(#a, #b) do if a[i] ~= b[i] then at = i break end end
 	end
-	ok(now == was, "W.ExpireDrivers changed (first difference at line " .. at .. " of the function): copy the change into Rings.expire (WarlockExpress/Net/Rings.lua), then update EXPIRE_COPY in this test")
+	ok(now == was, "W.ExpireDrivers changed (first difference at line " .. at .. " of the function): copy the change into Rings.expire (Wuber2/Net/Rings.lua), then update EXPIRE_COPY in this test")
 end)
 
 test("rings upkeep: the ring is my place when 40 or more updated drivers are known, everybody below that; an old-version driver is told but is no member; never more than 40 targets", function()
@@ -677,7 +677,7 @@ test("rings upkeep: nothing printed, no Lua error and no new saved value: the ch
 		for i, c in ipairs(cs) do
 			out.chat[i] = table.concat(c.chatLines or {}, "\n")
 			local p = {}
-			if c.alive and c.env.WExpressDB then paths(c.env.WExpressDB, "", 3, p) end
+			if c.alive and c.env.Wuber2DB then paths(c.env.Wuber2DB, "", 3, p) end
 			table.sort(p)
 			out.keys[i] = table.concat(p, ",")
 		end
@@ -688,7 +688,7 @@ test("rings upkeep: nothing printed, no Lua error and no new saved value: the ch
 	eq(on.errors, 0, "no Lua error")
 	for i = 1, 3 do
 		eq(on.chat[i], off.chat[i], "client " .. i .. ": the same chat lines as with the switch off (nothing printed by the build)")
-		eq(on.keys[i], off.keys[i], "client " .. i .. ": the same saved keys (top level of WExpressDB) as with the switch off")
+		eq(on.keys[i], off.keys[i], "client " .. i .. ": the same saved keys (top level of Wuber2DB) as with the switch off")
 	end
 end)
 

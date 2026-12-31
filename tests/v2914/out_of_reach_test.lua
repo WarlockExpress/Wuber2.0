@@ -59,7 +59,7 @@ local function offered(r)
 	for _, d in ipairs(r.W.DriverList.Sorted("offer")) do if d.state == "open" then return d end end
 end
 
--- The rider asks the driver WarlockExpress puts first, and the next one after a no, `clicks` times; every driver speaks once a minute.
+-- The rider asks the driver Wuber2.0 puts first, and the next one after a no, `clicks` times; every driver speaks once a minute.
 -- (Fares within 1g of each other share the riders, so the prices lie further apart.)
 -- far: nobody any whisper gets to; near: on, and a whisper gets there. Returns how many requests went to somebody out of reach.
 local function play(w, r, far, near, clicks)
@@ -160,8 +160,8 @@ test("out of reach 2914: after a /reload whoever was out of reach stays out unti
 	end
 end)
 
--- (My WarlockExpress goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
-test("out of reach 2914: a driver who was offline while my WarlockExpress whispered them again and again is listed at once when they are back, also after a /reload", function()
+-- (My Wuber2.0 goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
+test("out of reach 2914: a driver who was offline while my Wuber2.0 whispered them again and again is listed at once when they are back, also after a /reload", function()
 	for _, c in ipairs({ { nil, false }, { nil, true }, { "EU-RPPvP", true }, { "EU-RPPvP", false, 65 } }) do
 		local w, r = rider("EU-RPPvP")
 		local n, key = NEAR[1], r.W.Key(NEAR[1])
@@ -400,7 +400,7 @@ end)
 
 test("out of reach 2914: the new words are in all nine languages", function()
 	for _, code in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(T.dir .. "/../WarlockExpress/Locales/" .. code .. ".lua", "rb"))
+		local f = assert(io.open(T.dir .. "/../Wuber2/Locales/" .. code .. ".lua", "rb"))
 		local s = f:read("*a")
 		f:close()
 		local at = s:find("\nL[\"They can't be reached from here right now.\"] = \"", 1, true)

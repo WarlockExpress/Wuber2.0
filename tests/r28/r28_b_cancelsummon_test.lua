@@ -1,4 +1,4 @@
--- r28 group B: REC-04, CANCEL_SUMMON while out of the group (WarlockExpress/Net/Rides.lua).
+-- r28 group B: REC-04, CANCEL_SUMMON while out of the group (Wuber2/Net/Rides.lua).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

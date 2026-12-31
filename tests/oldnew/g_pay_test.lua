@@ -90,7 +90,7 @@ X.same("paid early to a crew member in town, the summon never came, the rider ga
 	eq(d.player.money, 1010000, "and the second")
 end, "R 2, C, S:paid, WUBERT.PAID 2")
 
-X.same("a rider who shuts the trade window without paying: the driver's WarlockExpress opens it again by itself, then the fare", function(w)
+X.same("a rider who shuts the trade window without paying: the driver's Wuber2.0 opens it again by itself, then the fare", function(w)
 	local d, r = P.driver(w), P.rider(w)
 	T.settle(w)
 	P.open(w, d)
@@ -100,7 +100,7 @@ X.same("a rider who shuts the trade window without paying: the driver's WarlockE
 	ok(w:openTrade(r, d), "the rider opens a trade")
 	w:advance(2)
 	w:tradeCancel(r)
-	P.wait(w, 40, "the driver's WarlockExpress opens the trade", function() return r.player.trade end)
+	P.wait(w, 40, "the driver's Wuber2.0 opens the trade", function() return r.player.trade end)
 	eq(w.tradeSteps[#w.tradeSteps].by, P.DRIVER, "the driver's side opened it")
 	w:advance(1)
 	P.pay(w, d, r, 10000)

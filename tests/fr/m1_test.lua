@@ -1,5 +1,5 @@
 -- Fix round 2.4, group m1: HUNT-127 (the Skip the bird card stays above
--- the WarlockExpress window). Loaded by tests/run.lua with its helper table T.
+-- the Wuber2.0 window). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, ok = T.H, T.test, T.ok
 

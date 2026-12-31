@@ -2,7 +2,7 @@
 -- The photo tour shows each screen on its own; the bugs of in-game run 1 (items 1, 2, 12.1, 12.2) were in the MOVES
 -- between pages: Settings drawn over a leftover Trips page, the back chevron covered, Settings clipped when the window
 -- folds. A route walk drives the fake game through the real buttons (tab bar tabs, the cog, the Settings back chevron,
--- Options > AddOns > "Open WarlockExpress settings" through the fake Options window, the fold button, the ride page's back chevron
+-- Options > AddOns > "Open Wuber2.0 settings" through the fake Options window, the fold button, the ride page's back chevron
 -- and black pill, the driver's button and console) and after EVERY step checks:
 --   pages    exactly one page shown (a tab body, Settings, or one screen of the Ride tab): none left showing under another
 --   head     the page's back control and title are visible, inside the window and the screen, and nothing is drawn over the
@@ -57,7 +57,7 @@ function Routes.walk(H, E, root, cfg)
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = w:addClient(spec.name or "Wuber TestCharacter", { spot = spec.spot or "Orgrimmar", class = spec.class or "MAGE", money = 100000,
 			screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h, simple = true, saved = spec.saved, prepare = spec.prepare,
-			addons = { "WarlockExpress" } })
+			addons = { "Wuber2" } })
 		w:advance(15)
 		c.W.db.scale = cfg.scale
 		pcall(c.W.UI.ApplyScale)
@@ -234,7 +234,7 @@ function Routes.walk(H, E, root, cfg)
 		R.step("Ride tab", "tab:Ride/home", "home")
 	end)
 
-	-- run 1 item 1: Options > AddOns > WarlockExpress > "Open WarlockExpress settings" (the game's Options window up, WarlockExpress left on Trips)
+	-- run 1 item 1: Options > AddOns > Wuber2.0 > "Open Wuber2.0 settings" (the game's Options window up, Wuber2.0 left on Trips)
 	walkRoute("options-open", { prepare = function(env, client)
 		H.fakeOptionsList(env, client, "new")
 		local p = env.CreateFrame("Frame", "SettingsPanel", env.UIParent)
@@ -250,13 +250,13 @@ function Routes.walk(H, E, root, cfg)
 		R.UI.Toggle(false)
 		w:advance(1)
 		local cat = c.settingsCats and c.settingsCats[1]
-		if not (cat and cat.frame) then error("the WarlockExpress Options category is not registered") end
+		if not (cat and cat.frame) then error("the Wuber2.0 Options category is not registered") end
 		c.env.SettingsPanel:Show()
 		cat.frame:Show()
 		cat.frame.openBtn:Click()
-		R.step("Options > AddOns > WarlockExpress > Open WarlockExpress settings", "settings", "settings")
+		R.step("Options > AddOns > Wuber2.0 > Open Wuber2.0 settings", "settings", "settings")
 		R.click("the Settings back chevron (over the game's Options window)", c.W.Mod("UI.Settings.Rows").st.back)
-		R.step("back chevron: WarlockExpress stays on Trips", "tab:Trips", "trips")
+		R.step("back chevron: Wuber2.0 stays on Trips", "tab:Trips", "trips")
 		R.click("the cog", R.ui.gear)
 		R.step("the cog: Settings again", "settings", "settings")
 	end)
@@ -309,7 +309,7 @@ function Routes.walk(H, E, root, cfg)
 	end)
 
 	-- the first-open coach mark and the login tip are up when Settings opens (their cards sit above the window)
-	walkRoute("coach-settings", { saved = { WarlockExpress = { coach = true } } }, function(R)
+	walkRoute("coach-settings", { saved = { Wuber2 = { coach = true } } }, function(R)
 		local c, w = R.c, R.w
 		R.UI.Toggle(true)
 		for _ = 1, 400 do
@@ -358,10 +358,10 @@ end
 function Routes.child(ctx)
 	arg = { [0] = ctx.root .. "/tests/run.lua" }
 	local H = require("harness")
-	if ctx.wuber then H.ADDONS.WarlockExpress = ctx.wuber:gsub("\\", "/") end
+	if ctx.wuber then H.ADDONS.Wuber2 = ctx.wuber:gsub("\\", "/") end
 	local E = assert(loadfile(ctx.root .. "/tests/layout/engine.lua"))(H)
-	-- (every widget knows which addon's code made it: the engine only checks WarlockExpress's)
-	E.tag({ WarlockExpress = H.ADDONS.WarlockExpress })
+	-- (every widget knows which addon's code made it: the engine only checks Wuber2.0's)
+	E.tag({ Wuber2 = H.ADDONS.Wuber2 })
 	local lines = {}
 	for _, text in ipairs(ctx.configs or CONFIGS) do
 		local cfg = parseConfig(text)

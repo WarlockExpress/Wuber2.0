@@ -1,4 +1,4 @@
--- tests/lib/oldcommit.lua: a commit or a release tag of this repository, for a test that plays an old WarlockExpress.
+-- tests/lib/oldcommit.lua: a commit or a release tag of this repository, for a test that plays an old Wuber2.0.
 --
 --   local rev = dofile(T.dir .. "/lib/oldcommit.lua")(repo, "v2.6.3")      a tag, or a commit's full 40 characters
 --
@@ -19,7 +19,7 @@ return function(repo, name)
 	local function have()
 		local rev = git('rev-parse --verify --quiet "' .. (isTag and "refs/tags/" .. name or name) .. '^{commit}"')
 		-- (a full id is echoed whether the commit is there or not: ask for its files)
-		return #rev == 40 and rev:match("^%x+$") and git('cat-file -t "' .. rev .. ':WarlockExpress"') == "tree" and rev or nil
+		return #rev == 40 and rev:match("^%x+$") and git('cat-file -t "' .. rev .. ':Wuber2.0"') == "tree" and rev or nil
 	end
 	local rev = have()
 	if rev then return rev end
@@ -35,5 +35,5 @@ return function(repo, name)
 		if other >= 3 then break end
 		os.execute(package.config:sub(1, 1) == "\\" and "ping -n 2 127.0.0.1 >nul" or "sleep 1")
 	end
-	error("the old WarlockExpress " .. name .. " is not in this clone and could not be fetched from origin: " .. said, 0)
+	error("the old Wuber2.0 " .. name .. " is not in this clone and could not be fetched from origin: " .. said, 0)
 end

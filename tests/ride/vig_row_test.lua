@@ -1,8 +1,8 @@
 -- (2.9.1 Part G) VIG driver rows stand out in gold:
 --   - Ride tab list, search results, and Confirm card header give VIG drivers a rounded gold frame,
 --     a subtle gold-tinted fill, and gold-family name/place/time text (classy, static, fully still in Reduce motion).
---   - Coexists cleanly with the EXPRESS HOUR chip/banner and Favourite heart.
---   - Every text on VIG rows, VIG + EXPRESS HOUR rows, normal rows, and Confirm card headers meets the
+--   - Coexists cleanly with the WUBER2.0 HOUR chip/banner and Favourite heart.
+--   - Every text on VIG rows, VIG + WUBER2.0 HOUR rows, normal rows, and Confirm card headers meets the
 --     4.5:1 contrast rule across Classic, all 9 living skins at Glass 0/20/40, Daylight Deluxe, and Colorblind.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -66,9 +66,9 @@ end
 
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/warlockexpress/", 1, true)
+	local i = p:lower():find("addons/wuber2/", 1, true)
 	if not i then return nil end
-	local rel = "WarlockExpress/" .. p:sub(i + 13)
+	local rel = "Wuber2/" .. p:sub(i + 13)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -87,8 +87,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/warlockexpress/", 1, true)
-	local img = i and (readTga("WarlockExpress/" .. p:sub(i + 13)) or readTga("WarlockExpress/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/wuber2/", 1, true)
+	local img = i and (readTga("Wuber2/" .. p:sub(i + 13)) or readTga("Wuber2/" .. p:sub(i + 13) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba
@@ -422,7 +422,7 @@ test("vig row: Ride tab list gives VIG row its gold card and gold name; normal r
 	T.clean(w)
 end)
 
-test("vig row: search results keep the gold card; VIG + EXPRESS HOUR + Favourite coexist cleanly", function()
+test("vig row: search results keep the gold card; VIG + WUBER2.0 HOUR + Favourite coexist cleanly", function()
 	local w, c, W = setupHome()
 	local CM = W.Mod("UI.Rider.Cards")
 	for _, search in ipairs({ "", "Booty Bay" }) do
@@ -430,10 +430,10 @@ test("vig row: search results keep the gold card; VIG + EXPRESS HOUR + Favourite
 		if W.UI.RefreshNow then W.UI.RefreshNow() end
 		w:advance(0.5)
 		local row = W.UI.state.cards["vig rush"]
-		ok(row ~= nil and shown(row), "VIG + EXPRESS HOUR row is shown")
+		ok(row ~= nil and shown(row), "VIG + WUBER2.0 HOUR row is shown")
 		ok(onVig(row), "on the gold card")
 		ok(isWarmGold(row.title:GetTextColor()), "its name is gold")
-		ok(row.subText:find("EXPRESS HOUR", 1, true), "EXPRESS HOUR is said: " .. row.subText)
+		ok(row.subText:find("WUBER2.0 HOUR", 1, true), "WUBER2.0 HOUR is said: " .. row.subText)
 		ok(shown(row.tag) and shown(row.heart.fill), "the VIG word and the heart")
 		ok(not boxesOverlap(H.rect(row.tag), H.rect(row.heart)), "VIG and the heart do not overlap")
 	end
@@ -442,7 +442,7 @@ test("vig row: search results keep the gold card; VIG + EXPRESS HOUR + Favourite
 	T.clean(w)
 end)
 
-test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with EXPRESS HOUR banner + Favourite, and resets for normal drivers", function()
+test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with WUBER2.0 HOUR banner + Favourite, and resets for normal drivers", function()
 	local w, c, W = setupHome()
 	W.UI.Show("confirm", "vig rush")
 	if W.UI.RefreshNow then W.UI.RefreshNow() end
@@ -458,8 +458,8 @@ test("vig row: Confirm card header gets gold frame, fill, and gold text, coexist
 	local dr, dg, db = card.service:GetTextColor()
 	ok(isWarmGold(sr, sg, sb), ("Confirm VIG driver name is gold (%.2f, %.2f, %.2f)"):format(sr, sg, sb))
 	ok(isWarmGold(dr, dg, db), ("Confirm VIG service line is gold (%.2f, %.2f, %.2f)"):format(dr, dg, db))
-	ok(shown(s.hour), "Confirm EXPRESS HOUR banner is shown")
-	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "EXPRESS HOUR banner does not overlap VIG Confirm header")
+	ok(shown(s.hour), "Confirm WUBER2.0 HOUR banner is shown")
+	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "WUBER2.0 HOUR banner does not overlap VIG Confirm header")
 	ok(shown(s.fav.heart.fill) and not boxesOverlap(H.rect(s.fav), H.rect(card)), "Favourite heart is shown, clear of the header")
 
 	-- Switch Confirm to normal driver: the gold ground goes away, text returns to neutral

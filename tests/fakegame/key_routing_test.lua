@@ -73,8 +73,8 @@ test("key routing: propagate on lets the key through to the binding; keyboard of
 	T.clean(w)
 end)
 
--- WarlockExpress on top of the rules: the Settings key capture (UI/Settings/Rows.lua) takes keys only while it waits for one
-test("WarlockExpress: the big-button key still clicks the button while Settings is open and no capture is running", function()
+-- Wuber2.0 on top of the rules: the Settings key capture (UI/Settings/Rows.lua) takes keys only while it waits for one
+test("Wuber2.0: the big-button key still clicks the button while Settings is open and no capture is running", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANA)
 	T.settle(w)

@@ -82,7 +82,7 @@ test("marks: [draw] may use T, FX, UI and its data, not the engine", function()
 	fails("draw", "s.on = D.HeatGrid(7)", "calls D.HeatGrid")
 	fails("draw", "local b = W.Booking s.on = b.State()", "calls b.State")
 	fails("draw", "local c = W.Mod('Net.Comm')", "asks for the engine's Net.Comm")
-	fails("draw", "s.on = WExpressDB.x", "uses WExpressDB")
+	fails("draw", "s.on = Wuber2DB.x", "uses Wuber2DB")
 	fails("draw", 'SendChatMessage("hi", "SAY")', "calls SendChatMessage")
 end)
 

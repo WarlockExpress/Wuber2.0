@@ -36,7 +36,7 @@ local function statusLine(grow, swap, first)
 	local S = C.booked(SCREENS.confirm)
 	C.accepted(S)
 	if first then first(S) end
-	C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WExpressCancelButton, "stuck", grow, function()
+	C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.Wuber2CancelButton, "stuck", grow, function()
 		return #C.sent(S).cancels == 1 and not S.r.W.RideActive()
 	end, swap)
 end
@@ -60,7 +60,7 @@ local OVER = {
 		return sheet, function() sheet:Open() end, function() sheet:Close() end
 	end,
 	card = function(d, at)
-		local card = d.W.UI.Float("WExpressTestCard", { near = "top", title = "Tip", width = 240, at = function(self)
+		local card = d.W.UI.Float("Wuber2TestCard", { near = "top", title = "Tip", width = 240, at = function(self)
 			return at.l + at.w / 2 - self.wide / 2, at.b + at.h / 2 - self.tall / 2
 		end })
 		return card, function() ok(card:Open(true), "control: the card opens") end, function() card:Close() end
@@ -72,7 +72,7 @@ for _, what in ipairs({ "sheet", "card" }) do
 			local w = T.newWorld()
 			local d = T.driver(w, T.ANITA)
 			T.settle(w)
-			local W, b = d.W, d.env.WExpressDriveButton
+			local W, b = d.W, d.env.Wuber2DriveButton
 			W.db.coach, W.Char().wizard = true, true
 			W.Driver.SetOnline(true)
 			w:advance(2)
@@ -107,7 +107,7 @@ for _, map in ipairs({ "shut", "open" }) do
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANITA)
 		T.settle(w)
-		local W, b = d.W, d.env.WExpressDriveButton
+		local W, b = d.W, d.env.Wuber2DriveButton
 		W.db.coach, W.Char().wizard = true, true
 		W.Driver.SetOnline(true)
 		w:advance(2)

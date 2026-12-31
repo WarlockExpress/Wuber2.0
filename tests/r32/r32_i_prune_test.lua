@@ -8,11 +8,11 @@ end
 
 test("r32 i: after the captain removes a Warlock, the other crew windows still add her shards", function()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { WarlockExpress = crewSaved(ANA, {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber2 = crewSaved(ANA, {
 		{ name = BEA, role = "lock", app = true }, { name = CAL, role = "lock", app = true } }) } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", shards = 7, saved = { WarlockExpress = crewSaved(BEA, {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", shards = 7, saved = { Wuber2 = crewSaved(BEA, {
 		{ name = CAL, role = "lock", app = true } }, ANA) } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "WARLOCK", shards = 3, saved = { WarlockExpress = crewSaved(CAL, {
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "WARLOCK", shards = 3, saved = { Wuber2 = crewSaved(CAL, {
 		{ name = BEA, role = "lock", app = true } }, ANA) } })
 	w:group({ ANA, BEA, CAL })
 	w:advance(10)

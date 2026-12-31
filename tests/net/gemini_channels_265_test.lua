@@ -413,9 +413,9 @@ test("gemini 265 #12: the password dialog of a name of ours is not touched in a 
 	T.clean(w)
 end)
 
--- (the second PC's review of #847) #5's "solicited only" is about WHISPERED D: a D over the WarlockExpress community names its
+-- (the second PC's review of #847) #5's "solicited only" is about WHISPERED D: a D over the Wuber2.0 community names its
 -- place as before, also from a driver this client never asked.
-test("gemini 265 #5: a D heard over the WarlockExpress community still names its place without a question of ours", function()
+test("gemini 265 #5: a D heard over the Wuber2.0 community still names its place without a question of ours", function()
 	local w = slotWorld(1)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)

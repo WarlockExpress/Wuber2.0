@@ -1,6 +1,6 @@
 -- 2.9.0 Christmas hat: 24 & 25 Dec (realm/server time with local date fallback), repeats every year,
 -- turns off on 26 Dec, replaces all other over-head emblems/badges/crowns/Pioneer/GLOW UP except
--- BALLER shades (shown together with hat above shades), Settings toggle ("Christmas hat"), and /wx xmas.
+-- BALLER shades (shown together with hat above shades), Settings toggle ("Christmas hat"), and /w2 xmas.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB = T.TESTCHAR, T.BOB
@@ -52,7 +52,7 @@ test("xmas hat: date rule 23/24/25/26 Dec, repeats every year, and missing serve
 	-- Default saved setting is true; sanitise resets non-booleans to true
 	eq(W.DEFAULTS.xmasHat, true, "default xmasHat is true")
 	eq(W.db.xmasHat, true, "db.xmasHat starts true")
-	c.env.WExpressDB.xmasHat = "bad"
+	c.env.Wuber2DB.xmasHat = "bad"
 	W.InitDB()
 	eq(W.db.xmasHat, true, "InitDB sanitises non-boolean xmasHat to true")
 
@@ -169,7 +169,7 @@ test("xmas hat: overrides crown, VIG, badge, Pioneer emblem, GLOW UP; keeps BALL
 	RW.Fire("SETTINGS", "xmasHat")
 	w:advance(0.5)
 
-	-- Other WarlockExpress player (TESTCHAR): crown & Pioneer suppressed, BALLER shades KEPT, Santa hat ABOVE shades
+	-- Other Wuber2.0 player (TESTCHAR): crown & Pioneer suppressed, BALLER shades KEPT, Santa hat ABOVE shades
 	eq(markOn(driver, TESTCHAR), nil, "their usual mark is suppressed on 24 Dec")
 	eq(DW.Emblem.Kind(rKey), nil, "Pioneer emblem suppressed on 24 Dec")
 	local sh = shadesOn(driver, TESTCHAR)
@@ -178,8 +178,8 @@ test("xmas hat: overrides crown, VIG, badge, Pioneer emblem, GLOW UP; keeps BALL
 	ok(ht and ht:IsShown(), "Santa hat shown on 24 Dec")
 	ok(lift(ht, ht.plate) > lift(sh, sh.plate), "Santa hat sits above BALLER shades (" .. tostring(lift(ht, ht.plate)) .. " > " .. tostring(lift(sh, sh.plate)) .. ")")
 
-	-- Non-WarlockExpress stranger gets NO Santa hat
-	eq(hatOn(driver, "Stranger"), nil, "non-WarlockExpress player does not get Santa hat")
+	-- Non-Wuber2.0 stranger gets NO Santa hat
+	eq(hatOn(driver, "Stranger"), nil, "non-Wuber2.0 player does not get Santa hat")
 
 	-- Driver's own head: no hat (the game gives it no plate), so crown, GLOW UP, emblem and BALLER shades stay
 	eq(DP.SelfCrown(), nil, "nor on 24 Dec")
@@ -212,7 +212,7 @@ test("xmas hat: overrides crown, VIG, badge, Pioneer emblem, GLOW UP; keeps BALL
 	T.clean(w)
 end)
 
-test("xmas hat: /wx xmas (on/off/toggle), Settings toggle, and combat safety", function()
+test("xmas hat: /w2 xmas (on/off/toggle), Settings toggle, and combat safety", function()
 	local w = T.newWorld()
 	local c = T.rider(w, TESTCHAR)
 	T.settle(w)
@@ -222,7 +222,7 @@ test("xmas hat: /wx xmas (on/off/toggle), Settings toggle, and combat safety", f
 	setDate(c, 2026, 6, 15)
 	eq(W.XmasHatOn(), false, "off on 15 Jun")
 
-	-- /wx xmas on
+	-- /w2 xmas on
 	W.SlashCommand("xmas on")
 	eq(W.XmasPreview(), true, "xmas on sets preview override")
 	eq(W.XmasHatOn(), true, "XmasHatOn is true under preview override")
@@ -232,7 +232,7 @@ test("xmas hat: /wx xmas (on/off/toggle), Settings toggle, and combat safety", f
 	c:showPlate("Snow Friend", { force = true })
 	P.XmasSweep()
 	local hat = hatOn(c, "Snow Friend")
-	ok(hat and hat:IsShown(), "another WarlockExpress player has one under preview override")
+	ok(hat and hat:IsShown(), "another Wuber2.0 player has one under preview override")
 	eq(looseHat(c), nil, "the player's own screen has none by itself")
 
 	-- Combat hides self hat, leaving combat brings it back
@@ -261,12 +261,12 @@ test("xmas hat: /wx xmas (on/off/toggle), Settings toggle, and combat safety", f
 	if ctl.put then ctl.put(true, ctl) end
 	eq(W.XmasHatOn(), true, "XmasHatOn true when setting back on")
 
-	-- /wx xmas toggle -> off, then toggle -> on, then off
+	-- /w2 xmas toggle -> off, then toggle -> on, then off
 	W.SlashCommand("xmas toggle")
 	eq(W.XmasPreview(), false, "xmas toggle turns off")
 	eq(hatOn(c, "Snow Friend"), nil, "gone when the preview is off")
 	W.SlashCommand("xmas")
-	eq(W.XmasPreview(), true, "bare /wx xmas toggles on")
+	eq(W.XmasPreview(), true, "bare /w2 xmas toggles on")
 	W.SlashCommand("xmas off")
 	eq(W.XmasPreview(), false, "xmas off turns off")
 

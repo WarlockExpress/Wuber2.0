@@ -11,9 +11,9 @@
 -- Nothing is skipped: the body runs every time, and the runner counts the known reds in its last line. WUBER_KNOWN_RED=1 shows every known red as the
 -- failure it is. The summon attacks have a list of their own with the same rules (tests/attacks/known_red.lua).
 return function(T)
-	local toc = T.readFile(T.H.ADDONS.WarlockExpress .. "/WarlockExpress.toc") or ""
+	local toc = T.readFile(T.H.ADDONS.Wuber2 .. "/Wuber2.toc") or ""
 	local major, rest = toc:match("## Version:%s*(%d+)%.([^\r\n]*)")
-	assert(major, "the version in WarlockExpress.toc")
+	assert(major, "the version in Wuber2.toc")
 	local released = tonumber(major) >= 3 and not rest:find("%a")
 
 	return function(name, mark, body)

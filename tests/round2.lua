@@ -1,4 +1,4 @@
--- WarlockExpress 1.1 (round two, SPEC2.md and its "Advisor fixes, round two") tests.
+-- Wuber2.0 1.1 (round two, SPEC2.md and its "Advisor fixes, round two") tests.
 -- Loaded by run.lua with its helpers in one table; run as part of `lua5.1 tests/run.lua`.
 
 local T = ...local H, S, test, eq, ok, count, list = T.H, T.S, T.test, T.eq, T.ok, T.count, T.list
@@ -8,8 +8,8 @@ local pins = T.pins
 local ANITA, TESTCHAR, BOB, ANA, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.ANA, T.BEA, T.CAL
 local HAVE_UI = T.HAVE_UI
 
-local WDIR = H.ADDONS.WarlockExpress
-local ROUND1 = { WarlockExpress = H.ADDONS.WExpress1 }
+local WDIR = H.ADDONS.Wuber2
+local ROUND1 = { Wuber2 = H.ADDONS.Wuber21 }
 local F = H.F -- where an old file's code lives now (tests/lib/files.lua)
 local HAVE_FX = F.has("FX")
 local HAVE_PLATES = F.has("Nameplates")
@@ -20,7 +20,7 @@ local function need(v, what)
 	return v
 end
 
--- Lua code run as if it were a file of the WarlockExpress addon (so the harness applies addon rules to it)
+-- Lua code run as if it were a file of the Wuber2.0 addon (so the harness applies addon rules to it)
 local function probe(c, code, ...)
 	local fn = assert(loadstring(code, "@" .. WDIR .. "/Probe.lua"))
 	setfenv(fn, c.env)
@@ -238,11 +238,11 @@ end)
 -- 12. Files: TOC order, media, no Ritual Rides
 ---------------------------------------------------------------------------
 
--- (SPEC3 5: WarlockExpress 2.0 adds the Drive_* files and UI_Drive; the order is the spec's, exactly)
+-- (SPEC3 5: Wuber2.0 2.0 adds the Drive_* files and UI_Drive; the order is the spec's, exactly)
 -- (REFACTOR: the expected order is tests/fixtures/toc-order.txt, one TOC line per line, updated
 -- in the same commit as every TOC change)
 test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplates, Commands); version 2.2.1", function()
-	local files = H.tocFiles("WarlockExpress")
+	local files = H.tocFiles("Wuber2")
 	local want = {}
 	for line in (readFile(T.dir .. "/fixtures/toc-order.txt") or ""):gmatch("[^\r\n]+") do
 		line = line:gsub("^%s+", ""):gsub("%s+$", "")
@@ -260,14 +260,14 @@ test("TOC order: SPEC3's list (Core ... Map, Drive_*, Driver, UI_Drive, Nameplat
 	end
 	ok(features, "the TOC lists the features")
 	eq(table.concat(files, ","), table.concat(want, ","), "TOC order")
-	local toc = readFile(WDIR .. "/WarlockExpress.toc")
+	local toc = readFile(WDIR .. "/Wuber2.toc")
 	-- (the test's name keeps "2.2.1": the behaviour transcript keys on test names)
 	-- PLAN-2.3.2 release rule: internal builds say "2.3.3-dev", the GitHub build "2.3.3"
 	-- the version is read, not typed in: the TOC line must be digits.digits.digits (optional -suffix) and match W.VERSION
 	local tocVer = toc:match("## Version: (%S+)")
 	ok(tocVer and tocVer:match("^%d+%.%d+%.%d+$") or (tocVer and tocVer:match("^%d+%.%d+%.%d+%-%a+%d*$")), "TOC version format: " .. tostring(tocVer))
 	-- what the addon reports (W.VERSION in Core/Base.lua), read from the file: no world, so this test's transcript is unchanged
-	-- (WarlockExpress) the TOC says WarlockExpress's own number, W.APP_VERSION; W.VERSION is the Wuber protocol level on the wire
+	-- (Wuber2.0) the TOC says Wuber2.0's own number, W.APP_VERSION; W.VERSION is the Wuber protocol level on the wire
 	local addonVer = (readFile(WDIR .. "/Core/Base.lua") or ""):match('\nW%.APP_VERSION = "([^"]+)"')
 	eq(addonVer, tocVer, "the addon's W.APP_VERSION (Core/Base.lua) equals the TOC version")
 	-- no load-order tie to the old summoning addon (its data is read at login)
@@ -278,7 +278,7 @@ end)
 
 test("every Media file the Lua names exists (Media/fx too); every TGA 32-bit (uncompressed or RLE), power of two, at most 1024", function()
 	local missing = {}
-	for _, file in ipairs((H.tocFiles("WarlockExpress"))) do
+	for _, file in ipairs((H.tocFiles("Wuber2"))) do
 		local t = readFile(WDIR .. "/" .. file) or ""
 		for name in t:gmatch("Media\\\\([%w_\\]+)[\"']") do
 			local path = name:gsub("\\\\", "/")
@@ -438,7 +438,7 @@ test("P: queue position from the driver, coalesced, only from the ride's driver 
 	d.W.AcceptRequest(d.W.incoming[1].id, 5)
 	w:advance(1)
 	local p0 = #msgs(w, "P", ANITA)
-	local Q = need(d.env.WExpressAPI.Queue, "WExpressAPI.Queue")
+	local Q = need(d.env.Wuber2API.Queue, "Wuber2API.Queue")
 	Q(ride.id, TESTCHAR, 2, 60)
 	Q(ride.id, TESTCHAR, 2, 60) -- the same place again: not sent again
 	w:advance(2)
@@ -466,8 +466,8 @@ test("P: queue position from the driver, coalesced, only from the ride's driver 
 	clean(w)
 end)
 
--- () deleted, superseded by the 2.0 engine: "Driver.lua tells a waiting rider its place with P (the same path as WExpressAPI.Queue)"
---   covered by round4 "drive: WarlockExpress: riders waiting are told their place and the wait, by one window, as it changes"
+-- () deleted, superseded by the 2.0 engine: "Driver.lua tells a waiting rider its place with P (the same path as Wuber2API.Queue)"
+--   covered by round4 "drive: Wuber2.0: riders waiting are told their place and the wait, by one window, as it changes"
 
 ---------------------------------------------------------------------------
 -- 14. Old peers (round one, as installed) work both ways
@@ -567,7 +567,7 @@ end)
 
 local SPAM = { "WTS GOLD 1000", "cheap boost", "g o l d", "www goldshop", "http summons", "buy now", "Lock 12345", "Summons dot com",
 	"wtb portal", "gold", "usd rates", "best eur price", "sell sell", "Discount Ports", "Port net", "abc org", "x y Lock", "Summon com" }
-local CLEAN = { "Orgrimmar Express", "Goldshire Cabs", "WarlockExpress Network", "Anita's Rides", "Fast Lock-Taxi", "Ritual 24", "WarlockExpress" }
+local CLEAN = { "Orgrimmar Express", "Goldshire Cabs", "Wuber2.0 Network", "Anita's Rides", "Fast Lock-Taxi", "Ritual 24", "Wuber2" }
 
 test("spam filter: W.SPAM_WORDS, and gold-sellers' services become the driver's name", function()
 	local w = newWorld()
@@ -635,7 +635,7 @@ test("Hide this driver: W.HideDriver keeps them off cards, pins and the list (W.
 	goOnline(d)
 	need(r.W.HideDriver, "W.HideDriver")("anita lift")
 	eq(r.W.db.hidden["anita lift"], true, "W.db.hidden by key")
-	d.env.WExpressAPI.Beacon()
+	d.env.Wuber2API.Beacon()
 	w:advance(70)
 	for _, x in ipairs(r.W.DriversSorted()) do ok(x.key ~= "anita lift", "hidden from W.DriversSorted") end
 	w:openMap(r, 1413)
@@ -661,7 +661,7 @@ test("creator: only W.CREATOR names, never claimable; W.Prominence and the tie-b
 	local prom = need(r.W.Prominence, "W.Prominence")
 	for _, n in ipairs({ "Aaron Ash", ANITA, BOB, "Cal Brown", "Evil Guy" }) do w:addBot(n) end
 	w:inject("Aaron Ash", D({ price = 15000, service = "Anita Lift" }), "CHANNEL")
-	w:inject(ANITA, D({ price = 15000, service = "WarlockExpress" }), "CHANNEL")
+	w:inject(ANITA, D({ price = 15000, service = "Wuber2" }), "CHANNEL")
 	w:inject(BOB, D({ price = 19000 }), "CHANNEL")
 	w:inject("Cal Brown", D({ price = 16000, state = "busy" }), "CHANNEL")
 	w:inject("Evil Guy", D({ price = 15000, badge = "crown", service = "Anita Lift" }), "CHANNEL")
@@ -740,7 +740,7 @@ test("travel saved is worked out at request time and kept with the ride and the 
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
-	r.W.db.autoAccept = false -- this test clicks WarlockExpress's Accept invite button
+	r.W.db.autoAccept = false -- this test clicks Wuber2.0's Accept invite button
 	goOnline(d)
 	local ride = r.W.RequestRide("anita lift")
 	ok(type(ride.saved) == "number" and ride.saved > 60, "ride.saved: " .. tostring(ride.saved))
@@ -851,7 +851,7 @@ test("milestones: first load with old trips backfills silently (no MILESTONE, no
 	local w = newWorld()
 	local rides = {}
 	for i = 1, 30 do rides[i] = { at = H.EPOCH - i * 3600, driver = ANITA, dest = (i % 3 == 0) and "Undercity" or "Ratchet", price = 5000, stars = 5 } end
-	local r = rider(w, TESTCHAR, { saved = { WarlockExpress = { rides = rides } } })
+	local r = rider(w, TESTCHAR, { saved = { Wuber2 = { rides = rides } } })
 	settle(w)
 	if HAVE_UI then r.W.UI.Toggle(true) w:advance(3) end
 	ok(count(r.W.db.milestones or {}) >= 4, "earned ones stored: " .. count(r.W.db.milestones or {}))
@@ -917,7 +917,7 @@ test("favourites: three online at login make one merged toast (\"3 favourites on
 	settle(w)
 	for _, d in ipairs(ds) do goOnline(d, { wait = 0 }) end
 	w:advance(5)
-	local r = rider(w, TESTCHAR, { saved = { WarlockExpress = { favs = { ["anita lift"] = true, ["bob stone"] = true, ["cal brown"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Wuber2 = { favs = { ["anita lift"] = true, ["bob stone"] = true, ["cal brown"] = true } } } })
 	local seen, events = false, 0
 	for _ = 1, 60 do
 		w:advance(0.5)
@@ -955,7 +955,7 @@ test("watch: \"tell me when a driver to X comes online\" (W.db.watch) -> WATCH_H
 	goOnline(d)
 	w:advance(TOAST_WAIT)
 	eq(fired(r, "WATCH_HIT"), 1, "WATCH_HIT")
-	d.env.WExpressAPI.Beacon()
+	d.env.Wuber2API.Beacon()
 	w:advance(70)
 	eq(fired(r, "WATCH_HIT"), 1, "once")
 	clean(w)
@@ -1021,13 +1021,13 @@ test("E1: the public-chat warning opens centred on the open phone, inside it, in
 	if not HAVE_UI then clean(w) return end
 	d.W.UI.Show("home")
 	w:advance(1)
-	local phone = d.env.WExpressFrame
+	local phone = d.env.Wuber2Frame
 	ok(phone and phone:IsShown(), "the phone is open")
 	local DR = d.W.Drive
 	eq(DR.SetAutoPublic(true, function() end), "asked")
 	local dlg = d.env.StaticPopupDialogs[DR.PUBLIC_POPUP]
 	ok(type(dlg.OnShow) == "function", "the popup places itself when shown")
-	local pop = d.env.CreateFrame("Frame", "WExpressTestPopup", d.env.UIParent)
+	local pop = d.env.CreateFrame("Frame", "Wuber2TestPopup", d.env.UIParent)
 	pop:SetSize(320, 120)
 	pop:SetPoint("TOP", d.env.UIParent, "TOP", 0, -100)
 	pop.text = pop:CreateFontString(nil, "ARTWORK", "GameFontNormal")
@@ -1066,29 +1066,29 @@ test("W.SelfTest runs clean and returns results", function()
 	clean(w)
 end)
 
-test("/wx and /ride only open and close; /wx help opens Settings; old subcommands print nothing new", function()
+test("/w2 and /ride only open and close; /w2 help opens Settings; old subcommands print nothing new", function()
 	local w = newWorld()
 	local d = driver(w)
 	local old = driver(w, BOB, { addonDirs = ROUND1, spot = "Crossroads" })
 	settle(w)
-	for _, line in ipairs({ "/wx", "/wx", "/wexpress", "/wexpress" }) do
+	for _, line in ipairs({ "/w2", "/w2", "/wuber2", "/wuber2" }) do
 		local n = #d.chatLines
 		d:slash(line)
 		w:advance(1)
 		eq(#d.chatLines, n, line .. " printed: " .. list(d.chatLines, " / "))
 	end
 	local n = #d.chatLines
-	d:slash("/wx help")
+	d:slash("/w2 help")
 	w:advance(1)
-	eq(#d.chatLines, n, "/wx help printed: " .. list(d.chatLines, " / "))
-	if HAVE_UI then ok(#d:findText("Settings") > 0, "/wx help opens Settings (" .. texts(d) .. ")") end
-	for _, line in ipairs({ "/wx ping", "/wx map", "/wx map", "/wx minimap", "/wx minimap", "/wx status", "/wx price 1g",
-		"/wx drive", "/wx drive off", "/wx nonsense" }) do
+	eq(#d.chatLines, n, "/w2 help printed: " .. list(d.chatLines, " / "))
+	if HAVE_UI then ok(#d:findText("Settings") > 0, "/w2 help opens Settings (" .. texts(d) .. ")") end
+	for _, line in ipairs({ "/w2 ping", "/w2 map", "/w2 map", "/w2 minimap", "/w2 minimap", "/w2 status", "/w2 price 1g",
+		"/w2 drive", "/w2 drive off", "/w2 nonsense" }) do
 		local a, b = #d.chatLines, #old.chatLines
 		d:slash(line) old:slash(line)
 		w:advance(1)
 		ok(#d.chatLines - a <= #old.chatLines - b, line .. " prints more than 1.0 did: " .. list({ unpack(d.chatLines, a + 1) }, " / "))
-		for i = a + 1, #d.chatLines do ok(not d.chatLines[i]:find("/wx %a"), "no command list: " .. d.chatLines[i]) end
+		for i = a + 1, #d.chatLines do ok(not d.chatLines[i]:find("/w2 %a"), "no command list: " .. d.chatLines[i]) end
 	end
 	clean(w)
 end)
@@ -1098,7 +1098,7 @@ end)
 ---------------------------------------------------------------------------
 
 local function needFX(c)
-	ok(HAVE_FX, "WarlockExpress's FX code (FX.lua or FX/*.lua) is not in the TOC")
+	ok(HAVE_FX, "Wuber2.0's FX code (FX.lua or FX/*.lua) is not in the TOC")
 	local FX = need(c.W.FX, "W.FX")
 	for _, f in ipairs({ "Play", "Fullscreen", "Flipbook", "Crown", "Badge" }) do need(FX[f], "W.FX." .. f) end
 	return FX
@@ -1130,7 +1130,7 @@ local function topFrame(c, obj)
 end
 
 local function underWindow(c, obj)
-	local win = c.env.WExpressFrame
+	local win = c.env.Wuber2Frame
 	local f = obj
 	while f do
 		if f == win then return true end
@@ -1139,7 +1139,7 @@ local function underWindow(c, obj)
 	return false
 end
 
--- textures showing a sheet outside the WarlockExpress window (screen effects)
+-- textures showing a sheet outside the Wuber2.0 window (screen effects)
 local function screenFx(c, part)
 	local out = {}
 	for _, t in ipairs(fxShown(c, part)) do if not underWindow(c, t) and (part or not isToken(t)) then out[#out + 1] = t end end
@@ -1267,8 +1267,8 @@ test("FX: Fullscreen is click-through, below the window, at most 0.7 alpha, shor
 		local st = STR[top:GetFrameStrata()]
 		ok(st <= 3, "strata LOW/MEDIUM: " .. top:GetFrameStrata())
 		if HAVE_UI then
-			local ws = STR[r.env.WExpressFrame:GetFrameStrata()]
-			ok(st < ws or (st == ws and top:GetFrameLevel() < r.env.WExpressFrame:GetFrameLevel()), "below WExpressFrame")
+			local ws = STR[r.env.Wuber2Frame:GetFrameStrata()]
+			ok(st < ws or (st == ws and top:GetFrameLevel() < r.env.Wuber2Frame:GetFrameLevel()), "below Wuber2Frame")
 		end
 		ok(t:GetEffectiveAlpha() <= 0.71, "alpha at most 0.7: " .. t:GetEffectiveAlpha())
 	end
@@ -1311,7 +1311,7 @@ test("FX: effects Off and Light (W.db.fx)", function()
 end)
 
 test("FX plays the ride's screen moments itself: portal_open once at portal, arrival once at arrived; UI never does", function()
-	for _, file in ipairs((H.tocFiles("WarlockExpress"))) do
+	for _, file in ipairs((H.tocFiles("Wuber2"))) do
 		if file:match("^UI") then
 			local t = readFile(WDIR .. "/" .. file) or ""
 			ok(not t:find("portal_open", 1, true), file .. " plays portal_open (FX owns it)")
@@ -1322,7 +1322,7 @@ test("FX plays the ride's screen moments itself: portal_open once at portal, arr
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
-	r.W.db.autoAccept = false -- this test clicks WarlockExpress's Accept invite button
+	r.W.db.autoAccept = false -- this test clicks Wuber2.0's Accept invite button
 	needFX(r)
 	goOnline(d)
 	r.W.RequestRide("anita lift")
@@ -1403,10 +1403,10 @@ end)
 ---------------------------------------------------------------------------
 
 local function needPlates(c)
-	ok(HAVE_PLATES, "WarlockExpress's Nameplates code is not in the TOC")
+	ok(HAVE_PLATES, "Wuber2.0's Nameplates code is not in the TOC")
 end
 
--- a rider who can see friendly plates (the CVar set by the player, not by WarlockExpress)
+-- a rider who can see friendly plates (the CVar set by the player, not by Wuber2.0)
 local function plateRider(w, opts)
 	local r = rider(w, TESTCHAR, opts)
 	r.cvars.nameplateShowFriends = "1"
@@ -1541,7 +1541,7 @@ test("nameplates: \"Crowns and badges over heads\" off hides them (W.db.plates);
 end)
 
 for _, style in ipairs({ "processor", "legacy" }) do
-	test("tooltip lines: \"WarlockExpress founder\" and \"WarlockExpress driver · 1g to ...\" (" .. style .. ")", function()
+	test("tooltip lines: \"Wuber2.0 founder\" and \"Wuber2.0 driver · 1g to ...\" (" .. style .. ")", function()
 		local w = newWorld({ tooltipStyle = style, realm = T.H.FOUNDER_REALM })
 		w:addBot(ANITA, { spot = "Orgrimmar" })
 		local d = driver(w, BOB, { spot = "Ratchet" })
@@ -1551,17 +1551,17 @@ for _, style in ipairs({ "processor", "legacy" }) do
 		needPlates(r)
 		goOnline(d)
 		local function has(lines, pat) for _, l in ipairs(lines) do if l:find(pat) then return l end end end
-		ok(has(r:hover(ANITA), "WarlockExpress founder"), "founder line: " .. list(r:hover(ANITA)))
-		local l = has(r:hover(BOB), "WarlockExpress driver")
+		ok(has(r:hover(ANITA), "Wuber2.0 founder"), "founder line: " .. list(r:hover(ANITA)))
+		local l = has(r:hover(BOB), "Wuber2.0 driver")
 		ok(l and l:find("1g") and l:find("Ratchet"), "driver line: " .. tostring(l))
-		eq(has(r:hover("Zed Ox"), "WarlockExpress"), nil, "nothing for others")
+		eq(has(r:hover("Zed Ox"), "Wuber2"), nil, "nothing for others")
 		-- other tooltips and combat
 		r.mouseoverPlayer = w:player(ANITA)
 		r.env.ItemRefTooltip:SetOwner(r.env.UIParent, "ANCHOR_NONE")
 		r.env.ItemRefTooltip:SetUnit("mouseover")
-		eq(has(S[r.env.ItemRefTooltip].tipLines, "WarlockExpress"), nil, "only GameTooltip")
+		eq(has(S[r.env.ItemRefTooltip].tipLines, "Wuber2"), nil, "only GameTooltip")
 		w:enterCombat(r)
-		eq(has(r:hover(ANITA), "WarlockExpress"), nil, "skipped in combat")
+		eq(has(r:hover(ANITA), "Wuber2"), nil, "skipped in combat")
 		w:leaveCombat(r)
 		clean(w)
 	end)
@@ -1574,9 +1574,9 @@ test("nameplates: the friendly nameplates button sets the CVar once, out of comb
 	needPlates(r)
 	needUI(r)
 	eq(#r.cvarSets, 0, "nothing at login")
-	r:slash("/wx help")
+	r:slash("/w2 help")
 	w:advance(2.5)
-	ok(r.W.UI.SettingsShown(), "/wx help opens Settings")
+	ok(r.W.UI.SettingsShown(), "/w2 help opens Settings")
 	r.W.UI.OpenSettings("sound") -- (round 9, G1: the button is in the Sound section)
 	w:advance(1)
 	local b = r:button("Turn on friendly nameplates", { pattern = true })
@@ -1604,7 +1604,7 @@ end)
 local function openSettings(c)
 	needUI(c)
 	local UI = c.W.UI
-	if not (c.env.WExpressFrame and H.visible(c.env.WExpressFrame)) then UI.Toggle(true) c.world:advance(2.5) end
+	if not (c.env.Wuber2Frame and H.visible(c.env.Wuber2Frame)) then UI.Toggle(true) c.world:advance(2.5) end
 	need(UI.OpenSettings, "W.UI.OpenSettings")()
 	c.world:advance(1)
 	ok(#c:findText("Settings") > 0, "Settings shown (" .. texts(c) .. ")")
@@ -1736,7 +1736,7 @@ test("Settings: every toggle and slider changes what it says", function()
 	-- minimap button
 	r:click(control(r, "^Minimap button$", "Button"))
 	w:advance(0.5)
-	ok(not H.visible(r.env.WExpressMinimapButton), "minimap button hidden")
+	ok(not H.visible(r.env.Wuber2MinimapButton), "minimap button hidden")
 	-- effects: Full / Light / Off
 	showSettingsRow(r, "^Effects$")
 	r:clickOn(r.W.UI.settings.controls.fx.buttons[3])
@@ -1745,13 +1745,13 @@ test("Settings: every toggle and slider changes what it says", function()
 	-- the window's size (3.0.0: by name; the slider is gone)
 	r.W.UI.OpenSettings("window")
 	w:advance(0.5)
-	local scale0 = H.effScale(r.env.WExpressFrame)
+	local scale0 = H.effScale(r.env.Wuber2Frame)
 	local small = r.W.UI.settings.controls.sizeChoice.buttons[1]
 	r:scrollIntoView(small)
 	r:clickOn(small)
 	w:advance(0.5)
 	eq(r.W.db.scale, r.W.UI.SIZES.small, "Small wrote the scale")
-	ok(H.effScale(r.env.WExpressFrame) < scale0, "window smaller: " .. scale0 .. " -> " .. H.effScale(r.env.WExpressFrame))
+	ok(H.effScale(r.env.Wuber2Frame) < scale0, "window smaller: " .. scale0 .. " -> " .. H.effScale(r.env.Wuber2Frame))
 	ok(fired(r, "SETTINGS") - fired0 >= 6, "SETTINGS fired for each change")
 	-- behaviour: no sound on a toast, no pins
 	local s0 = #r.sounds
@@ -1775,7 +1775,7 @@ test("every interactive element has a tooltip (Home, Confirm, Trips, Drive, Sett
 	needUI(r)
 	local missing, checked = {}, 0
 	local function sweep(c, where)
-		for _, f in ipairs(descendants(c.env.WExpressFrame)) do
+		for _, f in ipairs(descendants(c.env.Wuber2Frame)) do
 			local s = S[f]
 			if s.kind == "frame" and H.visible(f) and (s.otype == "Button" or s.otype == "CheckButton" or s.otype == "Slider" or s.otype == "EditBox") then
 				checked = checked + 1
@@ -1834,7 +1834,7 @@ test("Trips tab (Ride · Trips · Drive): level and progress, stats tiles, miles
 		for y = 0, view.max + 60, 60 do
 			view:ScrollTo(y, true)
 			w:advance(0.1)
-			for _, f in ipairs(descendants(r.env.WExpressFrame)) do
+			for _, f in ipairs(descendants(r.env.Wuber2Frame)) do
 				if not tipped and S[f].kind == "frame" and H.visible(f) and S[f].scripts.OnEnter then
 					S[r.env.GameTooltip].tipLines = {}
 					H.runScript(f, "OnEnter")
@@ -2035,7 +2035,7 @@ test("route line: a small one on Home's mini map too", function()
 	w:advance(2.5)
 	local function count_()
 		local n = 0
-		for _, x in ipairs(descendants(r.env.WExpressFrame)) do
+		for _, x in ipairs(descendants(r.env.Wuber2Frame)) do
 			if S[x].otype == "Texture" and H.visible(x) then n = n + 1 end
 		end
 		return n
@@ -2088,7 +2088,7 @@ test("badge picker (Settings, Driving): the chosen badge is beaconed", function(
 	if #hits > 0 then d:clickOn(hits[1]) else
 		-- icons only: the picker's buttons carry tooltips with the badge names
 		local picked = false
-		for _, f in ipairs(descendants(d.env.WExpressFrame)) do
+		for _, f in ipairs(descendants(d.env.Wuber2Frame)) do
 			if not picked and S[f].kind == "frame" and H.visible(f) and S[f].scripts.OnEnter and S[f].scripts.OnClick then
 				S[d.env.GameTooltip].tipLines = {}
 				H.runScript(f, "OnEnter")
@@ -2308,7 +2308,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("every effect sheet FX.lua names exists in Media/fx", function()
-	ok(HAVE_FX, "WarlockExpress's FX code (FX.lua or FX/*.lua) is not in the TOC")
+	ok(HAVE_FX, "Wuber2.0's FX code (FX.lua or FX/*.lua) is not in the TOC")
 	local t = F.read("FX")
 	local names, missing = {}, {}
 	for n in t:gmatch("file%s*=%s*\"([%w_]+)\"") do names[n] = true end
@@ -2323,15 +2323,15 @@ end)
 
 local function checkGlobals(c)
 	for k in pairs(c.env) do
-		local allowed = k == "_G" or k == "WarlockExpress" or k == "WExpressDB" or k == "WExpressAPI"
-			or k == "BINDING_HEADER_WEXPRESS" or k == "BINDING_NAME_WEXPRESS_TOGGLE" or k == "BINDING_NAME_CLICK WExpressDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: WarlockExpress/Bindings.xml
-			or (type(k) == "string" and (k:match("^SLASH_WEXPRESS%d+$") or (k:match("^WarlockExpress") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
+		local allowed = k == "_G" or k == "Wuber2" or k == "Wuber2DB" or k == "Wuber2API"
+			or k == "BINDING_HEADER_WUBER2" or k == "BINDING_NAME_WUBER2_TOGGLE" or k == "BINDING_NAME_CLICK Wuber2DriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber2/Bindings.xml
+			or (type(k) == "string" and (k:match("^SLASH_WUBER2%d+$") or (k:match("^Wuber2") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 			or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 		ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 	end
 	for k, at in pairs(c.globalWrites) do
-		ok(k == "WarlockExpress" or k == "WExpressDB" or k == "WExpressAPI" or k == "_G" or tostring(k):match("^SLASH_WEXPRESS%d+$") or k == "BINDING_HEADER_WEXPRESS" or k == "BINDING_NAME_WEXPRESS_TOGGLE" or k == "BINDING_NAME_CLICK WExpressDriveButton:LeftButton"
-			or (tostring(k):match("^WarlockExpress") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]])) or at == "harness", "global write " .. tostring(k) .. " at " .. tostring(at))
+		ok(k == "Wuber2" or k == "Wuber2DB" or k == "Wuber2API" or k == "_G" or tostring(k):match("^SLASH_WUBER2%d+$") or k == "BINDING_HEADER_WUBER2" or k == "BINDING_NAME_WUBER2_TOGGLE" or k == "BINDING_NAME_CLICK Wuber2DriveButton:LeftButton"
+			or (tostring(k):match("^Wuber2") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]])) or at == "harness", "global write " .. tostring(k) .. " at " .. tostring(at))
 	end
 end
 
@@ -2394,7 +2394,7 @@ test("a queue change alone does not beat the 5 s beacon coalesce", function()
 end)
 
 -- () deleted, superseded by the 2.0 engine: "the driver sees the rider's level: 'Silver rider · 12 rides' on the request card"
---   covered by round6_engine "r6 engine: pending (#30): a WarlockExpress rider's level reaches the driver's queue row (c.wuberLabel)"
+--   covered by round6_engine "r6 engine: pending (#30): a Wuber2.0 rider's level reaches the driver's queue row (c.wuberLabel)"
 
 test("hidden drivers get no favourite toast and no nameplate badge", function()
 	local w = newWorld()

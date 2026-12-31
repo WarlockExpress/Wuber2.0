@@ -9,8 +9,8 @@ local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local S = H.state
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
-local RIDER_TIP = "Pioneer: one of WarlockExpress's first riders"
-local DRIVER_TIP = "Pioneer Driver: one of WarlockExpress's first drivers"
+local RIDER_TIP = "Pioneer: one of Wuber2.0's first riders"
+local DRIVER_TIP = "Pioneer Driver: one of Wuber2.0's first drivers"
 local DAN, EVE, FARRA = "Dan Rider", "Eve Night", "Farra Way"
 
 -- this client's fake lists (EU-PvE, the harness's ruleset); returns the restorer
@@ -152,7 +152,7 @@ test("r15 a: driver side - a Pioneer rider's queue row has the badge, its toolti
 	T.clean(w)
 end)
 
--- a rider (WarlockExpress) with Bob driving (Net-only), the app open on Home; lists set before the window opens
+-- a rider (Wuber2.0) with Bob driving (Net-only), the app open on Home; lists set before the window opens
 local function riderWorld(riders, drivers, spot)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = T.driver(w, BOB, { netOnly = true })

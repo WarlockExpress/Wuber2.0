@@ -1,7 +1,7 @@
 -- 2.6.5: a fresh rider with no names to whisper lists the open driver within the Lab bar's 60 s (its Auto test case
 -- "A fresh rider with no names to whisper lists the driver"). As the Lab case does it: the rider has just found the
 -- driver (the case before it), then forgets everything (saved drivers, channel names, the built-in names, founders,
--- community and Helper hints), her channel modules are reset, she leaves her WarlockExpress names and opens the window.
+-- community and Helper hints), her channel modules are reset, she leaves her Wuber2.0 names and opens the window.
 -- 14 Dec 2026: after the faction-first network this took about 130 s: the driver had answered her cold ask a few seconds
 -- before, so her new cold Qs fell inside K.COLD_RIDER_GAP and were dropped, and her next ask was K.COLD_COOL (120 s)
 -- away. The driver now looks at such a Q again when the gap ends.

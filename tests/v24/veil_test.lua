@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, part 5bc: aura colour contrast and "WarlockExpress only" map veil. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, part 5bc: aura colour contrast and "Wuber2.0 only" map veil. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -69,7 +69,7 @@ test("v24 veil: the aura's colours show on a light and on a dark map", function(
 	T.clean(w)
 end)
 
-test("v24 veil: clicking 'WarlockExpress only' shows the veil below the pin with mouse off, saves mapOnly and toggles off", function()
+test("v24 veil: clicking 'Wuber2.0 only' shows the veil below the pin with mouse off, saves mapOnly and toggles off", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	local r = T.rider(w, T.TESTCHAR)
@@ -88,10 +88,10 @@ test("v24 veil: clicking 'WarlockExpress only' shows the veil below the pin with
 	ok(pin, "open driver's pin is showing on the world map")
 
 	local pill = r.W.Map.OnlyPill()
-	ok(pill and H.visible(pill), "WarlockExpress only pill is shown")
+	ok(pill and H.visible(pill), "Wuber2.0 only pill is shown")
 	local tip = tipOf(r, pill)
-	ok(tip:find("WarlockExpress only", 1, true), "tooltip title says WarlockExpress only")
-	ok(tip:find("Dims the rest of the map so WarlockExpress's pins stand out.", 1, true), "tooltip text matches")
+	ok(tip:find("Wuber2.0 only", 1, true), "tooltip title says Wuber2.0 only")
+	ok(tip:find("Dims the rest of the map so Wuber2.0's pins stand out.", 1, true), "tooltip text matches")
 
 	local veilBefore = r.W.Map.Veil()
 	ok(not (veilBefore and H.visible(veilBefore)), "veil is not shown before toggling on")
@@ -140,7 +140,7 @@ test("v24 veil: saved mapOnly applies on fresh map open and reload, hides on clo
 	w:advance(0.1)
 	r:clickOn(r.W.Map.OnlyPill())
 	eq(r.W.db.mapOnly, true, "mapOnly saved true before reload")
-	local saved = { WarlockExpress = copyTable(r.env.WExpressDB) }
+	local saved = { Wuber2 = copyTable(r.env.Wuber2DB) }
 	T.clean(w)
 
 	local w2 = T.newWorld()

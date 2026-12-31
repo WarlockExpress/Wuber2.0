@@ -124,7 +124,7 @@ test("v3 maps: the card by the cursor names the place, stays on the map at its e
 	T.clean(w)
 end)
 
-test("v3 maps: Ride here and WarlockExpress only stand side by side, the same height, and their words fit in every language", function()
+test("v3 maps: Ride here and Wuber2.0 only stand side by side, the same height, and their words fit in every language", function()
 	for _, locale in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w = T.newWorld()
 		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", locale = locale })
@@ -159,7 +159,7 @@ test("v3 maps: Ride here says the player picked the place, and opens its page", 
 	r:clickOn(r.W.Mod("UI.Map.Map").hover.button)
 	w:advance(3)
 	eq(said[1], "request", "picked")
-	ok(r.env.WExpressFrame and r.env.WExpressFrame:IsShown(), "and WarlockExpress is up")
+	ok(r.env.Wuber2Frame and r.env.Wuber2Frame:IsShown(), "and Wuber2.0 is up")
 	T.clean(w)
 end)
 

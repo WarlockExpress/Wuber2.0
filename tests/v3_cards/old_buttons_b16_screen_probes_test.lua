@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 6. WarlockExpress/UI/Coach.lua
+-- 6. Wuber2/UI/Coach.lua
 ---------------------------------------------------------------------------
 
 local function startCoach(ctx)

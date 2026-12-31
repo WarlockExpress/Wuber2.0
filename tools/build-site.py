@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the WarlockExpress website (site/) into a folder of static files for GitHub Pages.
+"""Builds the Wuber2.0 website (site/) into a folder of static files for GitHub Pages.
 
   python tools/build-site.py [--out _site] [--check] [--base-url URL]
 
@@ -115,7 +115,7 @@ def tidy(md):
         if skip:
             continue
         line = re.sub(r"\s*\((?:#\d+[,\s]*)+\)", "", line)            # (#277), (#393, #416)
-        line = re.sub(r"\s*\([^()]*\.(?:lua|md|py|xml)\b[^()]*\)", "", line)  # (`WarlockExpress/Net/Notes.lua`, ...)
+        line = re.sub(r"\s*\([^()]*\.(?:lua|md|py|xml)\b[^()]*\)", "", line)  # (`Wuber2/Net/Notes.lua`, ...)
         out.append(line)
     return "\n".join(out)
 
@@ -146,11 +146,11 @@ def git(*args):
         return ""
 
 
-WUBER_TAG = re.compile(r"^v?(\d+\.\d+\.\d+)$")   # the addon's own releases; other tags (streamer-kit-v1.0.0) are not WarlockExpress versions
+WUBER_TAG = re.compile(r"^v?(\d+\.\d+\.\d+)$")   # the addon's own releases; other tags (streamer-kit-v1.0.0) are not Wuber2.0 versions
 
 
 def addon_notes(releases):
-    """{version: body} of the published WarlockExpress releases in a GitHub releases list."""
+    """{version: body} of the published Wuber2.0 releases in a GitHub releases list."""
     out = {}
     for x in releases:
         m = WUBER_TAG.match(x.get("tag_name", ""))
@@ -194,7 +194,7 @@ def release_notes():
             src, md = notes[v]
             if "\n---\n" in md:  # drop the "paste this into CurseForge" preface
                 md = md.split("\n---\n", 1)[1]
-            md = re.sub(r"^#\s+WarlockExpress\s+" + re.escape(v) + r"\s*$", "", md, flags=re.M)
+            md = re.sub(r"^#\s+Wuber2\s+" + re.escape(v) + r"\s*$", "", md, flags=re.M)
             md = re.sub(r"^#\s+.*$", "", md, count=1, flags=re.M) if md.lstrip().startswith("# ") else md
             out.append((v, markdown(tidy(md), top=3), src))
         elif gh.get(v, "").strip():
@@ -303,7 +303,7 @@ def jsonld(meta, cfg, url):
     blocks = []
     if "software" in meta.get("schema", []):
         blocks.append({
-            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WarlockExpress",
+            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Wuber2",
             "applicationCategory": "GameApplication", "applicationSubCategory": "World of Warcraft addon",
             "operatingSystem": "Windows, macOS (World of Warcraft: Forever)",
             "softwareVersion": cfg["version"], "url": base, "downloadUrl": cfg["curseforge"],
@@ -325,8 +325,8 @@ def jsonld(meta, cfg, url):
         blocks.append({"@context": "https://schema.org", "@type": "Article", "headline": meta["h1"],
                        "description": meta["description"], "inLanguage": "en-GB", "mainEntityOfPage": url,
                        "image": base + meta.get("og_image", cfg["og_image"]), "dateModified": meta.get("modified", str(date.today())),
-                       "author": {"@type": "Organization", "name": "The WarlockExpress maintainers", "url": base},
-                       "publisher": {"@type": "Organization", "name": "WarlockExpress", "url": base,
+                       "author": {"@type": "Organization", "name": "The Wuber2.0 maintainers", "url": base},
+                       "publisher": {"@type": "Organization", "name": "Wuber2", "url": base,
                                      "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.webp"}}})
     found = video_of(meta, cfg)
     if found and found[2]:  # search engines need the real upload date: without it the card is there, this block is not
@@ -377,7 +377,7 @@ CF_PROJECT_ID = 1813140
 
 
 def curseforge_downloads():
-    """CurseForge's total for the WarlockExpress project: the official API first (key from CF_API_KEY, never printed), then cfwidget.
+    """CurseForge's total for the Wuber2.0 project: the official API first (key from CF_API_KEY, never printed), then cfwidget.
     Returns 0 when neither answers. Logs which source answered."""
     key = (os.environ.get("CF_API_KEY") or "").strip()
     if key:
@@ -427,7 +427,7 @@ def _norm_repo(url):
 
 
 def wowup_addon_url(addons):
-    """Return the WowUp addon page URL for the exact WarlockExpress repository entry, or None."""
+    """Return the WowUp addon page URL for the exact Wuber2.0 repository entry, or None."""
     for item in addons or []:
         if not isinstance(item, dict):
             continue
@@ -479,7 +479,7 @@ def fetch_downloads(cfg):
     except Exception as e:
         print("build-site: GitHub count skipped (%s)" % e)
     try:
-        wu = json.loads(_http_text("https://hub.wowup.io/addons/search?query=WarlockExpress"))
+        wu = json.loads(_http_text("https://hub.wowup.io/addons/search?query=Wuber2.0"))
         wu_url = wowup_addon_url(wu.get("addons"))
         if wu_url:
             cfg["wowup"] = wu_url
@@ -511,7 +511,7 @@ def addon_cards(cfg, root):
 
 
 def addon_footer(cfg):
-    """The footer's "More from the creator of WarlockExpress" list, from the same site.json "addons" list."""
+    """The footer's "More from the creator of Wuber2.0" list, from the same site.json "addons" list."""
     return "\n".join('      <li><a href="%s" rel="noopener"><b>%s</b><span>%s</span></a></li>'
                      % (html.escape(a["url"]), html.escape(a["name"]), html.escape(a["line"])) for a in cfg.get("addons", []))
 
@@ -543,7 +543,7 @@ def render(meta, cfg, tpl, root=None):
         "root": esc(root), "title": esc(meta["title"]), "description": esc(meta["description"]),
         "canonical": esc(url), "og_image": esc(base + meta.get("og_image", cfg["og_image"])), "og_type": esc(meta.get("og_type", "website")),
         "og_image_width": esc(meta.get("og_image_width", 1200)), "og_image_height": esc(meta.get("og_image_height", 630)),
-        "og_image_alt": esc(meta.get("og_image_alt", "The WarlockExpress Summons crest: a purple portal in a gold shield")),
+        "og_image_alt": esc(meta.get("og_image_alt", "The Wuber2.0 Summons crest: a purple portal in a gold shield")),
         "theme_color": esc(cfg["theme_color"]), "jsonld": jsonld(meta, cfg, url),
         "crumbs": breadcrumbs_html(meta, root), "version": esc(cfg["version"]), "curseforge": esc(cfg["curseforge"]),
         "curseforge_title": esc(cfg["curseforge_title"]), "potato_mode": esc(cfg["potato_mode"]),
@@ -588,15 +588,15 @@ def changelog_page(cfg):
         toc.append('<a href="#%s">%s</a>' % (anchor, v))
         if not h:
             h = '<p>The notes for this version are on <a href="%s/releases/tag/v%s" rel="noopener">its GitHub Release</a>.</p>' % (html.escape(cfg["github"], quote=True), html.escape(v, quote=True))
-        rows.append('<section class="release reveal" id="%s"><h2>WarlockExpress %s%s</h2>%s</section>' % (
+        rows.append('<section class="release reveal" id="%s"><h2>Wuber2.0 %s%s</h2>%s</section>' % (
             anchor, v, ' <span class="chip">current</span>' if v == cfg["version"] else "", h))
-    body = ("<!--meta {}-->" + '<header class="page-head"><div class="wrap narrow">{{crumbs}}<p class="eyebrow">Changelog · every release</p><h1>WarlockExpress changelog</h1>'
-            '<p class="lede">Every released version of WarlockExpress, newest first, in the words of its release notes. '
+    body = ("<!--meta {}-->" + '<header class="page-head"><div class="wrap narrow">{{crumbs}}<p class="eyebrow">Changelog · every release</p><h1>Wuber2.0 changelog</h1>'
+            '<p class="lede">Every released version of Wuber2.0, newest first, in the words of its release notes. '
             'Built from the notes in the source repository each time the site is published.</p>'
             '<nav class="toc-row" aria-label="Versions">%s</nav></div></header>'
             '<div class="wrap narrow prose changelog">%s{{install}}</div>') % (" ".join(toc), "".join(rows))
-    meta = {"path": "changelog/", "title": "WarlockExpress changelog: every release of the WoW Forever summon addon",
-            "description": "What changed in each WarlockExpress release, from %s back to %s: new features, fixes and the notes for upgrading." % (cfg["version"], oldest),
+    meta = {"path": "changelog/", "title": "Wuber2.0 changelog: every release of the WoW Forever summon addon",
+            "description": "What changed in each Wuber2.0 release, from %s back to %s: new features, fixes and the notes for upgrading." % (cfg["version"], oldest),
             "crumb": "Changelog", "crumbs": [], "schema": [], "src": "docs", "modified": str(date.today())}
     meta["body"] = body[len("<!--meta {}-->"):]
     return meta
@@ -702,7 +702,7 @@ def main(argv):
         cfg["base_url"] = argv[argv.index("--base-url") + 1]
     if not cfg["base_url"].endswith("/"):
         cfg["base_url"] += "/"
-    m = re.search(r"^## Version:\s*(\S+)", read(os.path.join(ROOT, "WarlockExpress", "WarlockExpress.toc")), re.M)
+    m = re.search(r"^## Version:\s*(\S+)", read(os.path.join(ROOT, "Wuber2", "Wuber2.toc")), re.M)
     cfg["version"] = m.group(1) if m else "?"
     if "--offline" in argv:
         cfg["downloads_count"] = f"{int(cfg.get('downloads_fallback') or 0):,}"

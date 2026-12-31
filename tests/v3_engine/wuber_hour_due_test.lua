@@ -1,5 +1,5 @@
--- tests/v3_engine/wuber_hour_due_test.lua: from 4:15 realm time a driver who has not answered yet is asked whether they join EXPRESS HOUR
--- today. The engine says so by an event (WEXPRESS_HOUR_DUE, Drive/Net.lua) and names no screen. (3.0.0) No screen opens on it: the question is a
+-- tests/v3_engine/wuber_hour_due_test.lua: from 4:15 realm time a driver who has not answered yet is asked whether they join WUBER2.0 HOUR
+-- today. The engine says so by an event (WUBER2_HOUR_DUE, Drive/Net.lua) and names no screen. (3.0.0) No screen opens on it: the question is a
 -- row on the Drive page (D.ShowWuberHourCard).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,14 +26,14 @@ local function driver(w, name)
 	return d
 end
 
--- WEXPRESS_HOUR_DUE as it is fired from now on: "true" or "false" each
+-- WUBER2_HOUR_DUE as it is fired from now on: "true" or "false" each
 local function heard(W)
 	local out = {}
-	W.Listen("WEXPRESS_HOUR_DUE", function(due) out[#out + 1] = tostring(due) end)
+	W.Listen("WUBER2_HOUR_DUE", function(due) out[#out + 1] = tostring(due) end)
 	return out
 end
 
-test("v3 engine: EXPRESS HOUR asks by an event: from 4:15 at every tick until the driver has answered, then once more", function()
+test("v3 engine: WUBER2.0 HOUR asks by an event: from 4:15 at every tick until the driver has answered, then once more", function()
 	local w = T.newWorld()
 	local d = driver(w)
 	local W = d.W
@@ -46,7 +46,7 @@ test("v3 engine: EXPRESS HOUR asks by an event: from 4:15 at every tick until th
 	eq(W.Driver.ShowWuberHourCard(), true, "and the row waits on the Drive page")
 	eq(W.UI.IsShown(), false, "the window stays shut") eq(W.UI.OtherCardUp(), nil, "and nothing came up")
 	local before = #said
-	W.Drive.WExpressHourSkipToday()
+	W.Drive.Wuber2HourSkipToday()
 	w:advance(20)
 	eq(#said, before + 1, "answered: one more")
 	eq(said[#said], "false", "which says that it is over")
@@ -54,22 +54,22 @@ test("v3 engine: EXPRESS HOUR asks by an event: from 4:15 at every tick until th
 	T.clean(w)
 end)
 
-test("v3 engine: the engine names no screen of EXPRESS HOUR", function()
-	local files, root = T.H.tocFiles("WarlockExpress")
+test("v3 engine: the engine names no screen of WUBER2.0 HOUR", function()
+	local files, root = T.H.tocFiles("Wuber2")
 	for _, file in ipairs(files) do
 		file = file:gsub("\\", "/")
 		if not file:find("^UI/") then
 			local f = assert(io.open(root .. "/" .. file, "rb"))
 			local text = f:read("*a")
 			f:close()
-			ok(not text:find("WExpressHourPop") and not text:find("WExpressHourCard"), file .. " calls the screen")
+			ok(not text:find("Wuber2HourPop") and not text:find("Wuber2HourCard"), file .. " calls the screen")
 		end
 	end
 end)
 
 -- A bug report prints the last 20 events (W.eventLog). The question comes back every five seconds for up to an hour, with other
 -- events in between: it is no event a report needs, and it may not push out the ones that are.
-test("v3 engine: a EXPRESS HOUR question that waits for an answer takes no room in the bug report's events", function()
+test("v3 engine: a WUBER2.0 HOUR question that waits for an answer takes no room in the bug report's events", function()
 	local w = T.newWorld()
 	local d = driver(w)
 	local W = d.W
@@ -84,12 +84,12 @@ test("v3 engine: a EXPRESS HOUR question that waits for an answer takes no room 
 	local kept, asked = false, 0
 	for _, e in ipairs(W.eventLog) do
 		if e.name == "SOMETHING_HAPPENED" then kept = true end
-		if e.name == "WEXPRESS_HOUR_DUE" then asked = asked + 1 end
+		if e.name == "WUBER2_HOUR_DUE" then asked = asked + 1 end
 	end
 	eq(asked, 0, "the question is not in the list")
 	eq(kept, true, "what happened a minute ago still is")
 	local report = W.UI.Bug.Report("")
-	eq(report:find("WEXPRESS_HOUR_DUE", 1, true), nil, "nor in the report")
+	eq(report:find("WUBER2_HOUR_DUE", 1, true), nil, "nor in the report")
 	T.clean(w)
 end)
 
@@ -99,27 +99,27 @@ local STATES = {
 	{ "the last minute", function(d) clock(d, 17, 19) end, true },
 	{ "over", function(d) clock(d, 17, 20) end, false },
 	{ "before 4:15", function(d) clock(d, 16, 14) end, false },
-	{ "joined today", function(d) d.W.Drive.WExpressHourJoinToday() end, false },
-	{ "not today", function(d) d.W.Drive.WExpressHourSkipToday() end, false },
-	{ "every day", function(d) d.W.Drive.WExpressHourSetAuto(true) end, false },
+	{ "joined today", function(d) d.W.Drive.Wuber2HourJoinToday() end, false },
+	{ "not today", function(d) d.W.Drive.Wuber2HourSkipToday() end, false },
+	{ "every day", function(d) d.W.Drive.Wuber2HourSetAuto(true) end, false },
 	{ "a raid", function(d) d.W.Drive.SetMode("raid") end, false },
 	{ "in another driver's crew", function(d) d.W.Char().captain = "Other Captain" end, false },
 	{ "another addon drives", function(d) d.W.provider = { name = "Other" } end, false },
 }
 for _, s in ipairs(STATES) do
-	test("v3 engine: EXPRESS HOUR due, engine and screen say the same: " .. s[1], function()
+	test("v3 engine: WUBER2.0 HOUR due, engine and screen say the same: " .. s[1], function()
 		local w = T.newWorld()
 		local d = driver(w)
 		clock(d, 16, 15)
 		s[2](d)
-		eq(d.W.Drive.WExpressHourDue(), s[3], "the engine")
+		eq(d.W.Drive.Wuber2HourDue(), s[3], "the engine")
 		eq(d.W.Driver.ShowWuberHourCard(), s[3], "the card on the Drive tab")
 		d.W.provider = nil
 		T.clean(w)
 	end)
 end
 
-test("v3 engine: EXPRESS HOUR is not asked of a rider, and not of somebody in a crew", function()
+test("v3 engine: WUBER2.0 HOUR is not asked of a rider, and not of somebody in a crew", function()
 	local w = T.newWorld()
 	local m = T.rider(w, "Pop Mage", { class = "MAGE" })
 	local h = T.rider(w, "Pop Helper", { class = "ROGUE" })

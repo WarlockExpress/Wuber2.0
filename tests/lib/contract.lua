@@ -45,8 +45,8 @@ return function(T)
 		local m = W.modules[name]
 		ok(m, name .. " is registered (W.modules)")
 		local file = name:gsub("%.", "/") .. ".lua"
-		local src = T.readFile(T.dir .. "/../WarlockExpress/" .. file)
-		ok(src, "WarlockExpress/" .. file .. " exists")
+		local src = T.readFile(T.dir .. "/../Wuber2/" .. file)
+		ok(src, "Wuber2/" .. file .. " exists")
 		eq(header(src, "Module"), name, "the header's Module")
 		eq(list(m and m.deps or {}, ", "), list(usesList(header(src, "Uses")), ", "), name .. "'s deps = its header's Uses")
 		eq(header(src, "Test"), testPath, "the header's Test names this file")

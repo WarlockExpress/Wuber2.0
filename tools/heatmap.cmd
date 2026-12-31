@@ -1,5 +1,5 @@
 @echo off
-rem WarlockExpress earnings heatmap: double-click after logging out (or /reload in every game window).
+rem Wuber2.0 earnings heatmap: double-click after logging out (or /reload in every game window).
 rem   heatmap.cmd --demo    made-up data, to see the report
 rem   heatmap.cmd --wtf "<WoW folder>\_forever_\WTF"   another game folder
 where node >nul 2>nul

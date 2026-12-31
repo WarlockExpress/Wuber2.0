@@ -294,18 +294,18 @@ function C.instrument(text, first)
 end
 
 -- A test file ("part", the name tests/run.lua --files= takes) and its path. A feature's test lives in the feature's own folder
--- (docs/FEATURES.md): "features/BagMarks/bagmarks_test" is WarlockExpress/Features/BagMarks/tests/bagmarks_test.lua, a test and no addon code.
+-- (docs/FEATURES.md): "features/BagMarks/bagmarks_test" is Wuber2/Features/BagMarks/tests/bagmarks_test.lua, a test and no addon code.
 function C.partFile(part)
 	local folder, name = part:match("^features/([%w_]+)/(.+)$")
-	return folder and ("WarlockExpress/Features/%s/tests/%s.lua"):format(folder, name) or "tests/" .. part .. ".lua"
+	return folder and ("Wuber2/Features/%s/tests/%s.lua"):format(folder, name) or "tests/" .. part .. ".lua"
 end
 function C.partOf(rel)
-	local folder, name = rel:match("^WarlockExpress/Features/([%w_]+)/tests/(.+)%.lua$")
+	local folder, name = rel:match("^Wuber2/Features/([%w_]+)/tests/(.+)%.lua$")
 	if folder then return "features/" .. folder .. "/" .. name end
 	return not rel:find("^tests/lib/") and rel:match("^tests/(.+)%.lua$") or nil
 end
 function C.isAddon(rel)
-	return rel:find("%.lua$") and (rel:find("^WarlockExpress/") or rel:find("^lab/")) and not rel:find("^WarlockExpress/Features/[%w_]+/tests/") and true or false
+	return rel:find("%.lua$") and (rel:find("^Wuber2/") or rel:find("^lab/")) and not rel:find("^Wuber2/Features/[%w_]+/tests/") and true or false
 end
 
 return C

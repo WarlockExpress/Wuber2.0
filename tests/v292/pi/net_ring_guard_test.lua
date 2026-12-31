@@ -1,4 +1,4 @@
--- 20261219-074117-H-WarlockExpress-Net-RingGuard-lua
+-- 20261219-074117-H-Wuber2-Net-RingGuard-lua
 local T = ...
 local test, eq = T.test, T.eq
 local R = dofile(T.dir .. "/lib/rings.lua")(T)

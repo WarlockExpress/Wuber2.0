@@ -1,4 +1,4 @@
--- 3.0.0: a rider books, and the request itself is lost: only the chat line of their WarlockExpress reaches the driver, who invites them for it.
+-- 3.0.0: a rider books, and the request itself is lost: only the chat line of their Wuber2.0 reaches the driver, who invites them for it.
 -- Their cancel does arrive. It is about that row, so they are not summoned any more; a cancel that is about nothing here changes nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

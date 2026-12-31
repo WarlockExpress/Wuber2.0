@@ -106,18 +106,18 @@ test("r8 c: found and done - the arrival share once per ride, grouped only; its 
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(not H.visible(s.tier) and H.visible(s.share), "the tier chip steps aside for Share")
-	eq(s.shareLine, "Summoned to Undercity by Mia with WarlockExpress - about 9 min saved.", "the line")
+	eq(s.shareLine, "Summoned to Undercity by Mia with Wuber2.0 - about 9 min saved.", "the line")
 	r.W.ride.savedHow = "own"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with WarlockExpress - 9 min saved.", "measured: no about")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber2.0 - 9 min saved.", "measured: no about")
 	-- (round 9, C1) an hour or more ("1 h 5 min") still gives a line; Goldshire is a place, not "gold"
 	r.W.ride.saved = 3900
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with WarlockExpress - 1 h 5 min saved.", "an hour: still a line")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber2.0 - 1 h 5 min saved.", "an hour: still a line")
 	r.W.ride.dest = "Goldshire"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with WarlockExpress - 1 h 5 min saved.", "Goldshire passes")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with Wuber2.0 - 1 h 5 min saved.", "Goldshire passes")
 	r.W.ride.dest = "Undercity"
 	r.W.ride.saved = 540
 	r.W.ride.saved = nil
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with WarlockExpress.", "no time known: no time")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber2.0.", "no time known: no time")
 	ok(#s.shareLine <= 240 and not s.shareLine:lower():find("gold") and not s.shareLine:find("%d+[gs]%f[%s%p]"), "no price, no gold")
 	-- once per ride
 	r.W.UI.state.flexShared = { r8 = true }
@@ -186,15 +186,15 @@ local function wideWorld(pages)
 end
 
 -- screen units per window unit (the window's scale), and the side pane's left edge on screen
-local function unit(r) return R(r.env.WExpressFrame).w / r.env.WExpressFrame:GetWidth() end
-local function sideLeft(r) return R(r.env.WExpressFrame).l + 360 * unit(r) end
+local function unit(r) return R(r.env.Wuber2Frame).w / r.env.Wuber2Frame:GetWidth() end
+local function sideLeft(r) return R(r.env.Wuber2Frame).l + 360 * unit(r) end
 local function errs(w, r)
 	return " [errors: " .. table.concat(w.errors or {}, " / ") .. ((r and r.W.lastError) and (" / last: " .. r.W.lastError) or "") .. "]"
 end
 
 -- the left (primary) pane of the window: x from its left edge to 360
 local function inLeft(r, f)
-	local win = R(r.env.WExpressFrame)
+	local win = R(r.env.Wuber2Frame)
 	local a = R(f)
 	return a.l >= win.l - 0.5 and a.l + a.w <= sideLeft(r) + 0.5
 end
@@ -274,7 +274,7 @@ local function netDriver(w, extra)
 	return d
 end
 
--- WarlockExpress on 2.3.0, the window folded and open
+-- Wuber2.0 on 2.3.0, the window folded and open
 local function appRider(w, opts)
 	local r = T.rider(w, TESTCHAR, opts or {})
 	r.W.VERSION = "2.3.0"
@@ -381,7 +381,7 @@ test("r8 c e2e: the live tracker on Found follows the driver's G messages, phase
 end)
 
 ---------------------------------------------------------------------------
--- The app opens on the pay screen (the author's test 18 Nov #1: "WarlockExpress didn't open for the passenger
+-- The app opens on the pay screen (the author's test 18 Nov #1: "Wuber2.0 didn't open for the passenger
 -- when he got there"): arrived with a fare due, once per ride; not when paid or free; not in
 -- combat (after it); an open window is left alone; the driver's trade opens it too.
 ---------------------------------------------------------------------------

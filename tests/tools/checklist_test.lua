@@ -29,29 +29,29 @@ test("tools/checklist.lua: always the trade, the portal click, taint.log, the ph
 	ok(has(items, "no \"blocked\" popup"), "no blocked popup")
 	ok(has(items, "/lab passive on") and has(items, "/lab passive status"), "the passive lab, both commands")
 	ok(has(items, "A real trade"), "a trade")
-	ok(has(items, "types the gold themselves"), "the player pays, never WarlockExpress")
+	ok(has(items, "types the gold themselves"), "the player pays, never Wuber2.0")
 	ok(has(items, "A real portal click"), "a portal click")
 	ok(has(items, "Start photo tour") and has(items, "/lab tour"), "the photo tour")
-	ok(md:find("# Release checklist: WarlockExpress 2.3.2 (1c0fa02..abc1234)", 1, true), md)
-	ok(md:find("Changed in WarlockExpress: 0 files.", 1, true), md)
+	ok(md:find("# Release checklist: Wuber2.0 2.3.2 (1c0fa02..abc1234)", 1, true), md)
+	ok(md:find("Changed in Wuber2.0: 0 files.", 1, true), md)
 	ok(not md:find("Quit the game", 1, true), "no restart without a new file")
-	ok(not md:find("WExpressLab", 1, true), "the lab by its short name only")
+	ok(not md:find("Wuber2Lab", 1, true), "the lab by its short name only")
 end)
 
 test("tools/checklist.lua: changed modules pick their quick looks; a new or removed file asks for a game restart", function()
-	local _, items = CL.build(changes({ "M WarlockExpress/FX/Nameplates.lua", "M WarlockExpress/UI/Rider/Confirm.lua", "A WarlockExpress/FX/Emblem.lua",
-		"M WarlockExpress/WarlockExpress.toc", "M WarlockExpress/Theme/Tokens.lua" }), {})
+	local _, items = CL.build(changes({ "M Wuber2/FX/Nameplates.lua", "M Wuber2/UI/Rider/Confirm.lua", "A Wuber2/FX/Emblem.lua",
+		"M Wuber2/Wuber2.toc", "M Wuber2/Theme/Tokens.lua" }), {})
 	eq(items[1]:find("Quit the game and start it again", 1, true) ~= nil, true, "the restart first: " .. items[1])
 	ok(has(items, "Pioneer's"), "nameplates changed: look at a Pioneer's nameplate")
 	ok(has(items, "Open Confirm folded and unfolded"), "Confirm changed")
 	eq(#items, 8, "restart, five always, two looks (Nameplates and Emblem share one)")
-	local md = CL.build(changes({ "M WarlockExpress/Theme/Tokens.lua" }), {})
+	local md = CL.build(changes({ "M Wuber2/Theme/Tokens.lua" }), {})
 	ok(md:find("covered by the tour and the passive lab only: Theme.Tokens", 1, true), md)
-	eq(CL.modOf("WarlockExpress/UI/Rider/Confirm.lua"), "UI.Rider.Confirm", "a module is its path with dots")
-	eq(CL.modOf("WarlockExpress\\Drive\\Trade.lua"), "Drive.Trade")
+	eq(CL.modOf("Wuber2/UI/Rider/Confirm.lua"), "UI.Rider.Confirm", "a module is its path with dots")
+	eq(CL.modOf("Wuber2\\Drive\\Trade.lua"), "Drive.Trade")
 	eq(CL.modOf("tests/run.lua"), nil)
-	eq(#changes({ "D WarlockExpress/UI/Old.lua" }), 1)
-	local _, gone = CL.build(changes({ "D WarlockExpress/UI/Old.lua" }), {})
+	eq(#changes({ "D Wuber2/UI/Old.lua" }), 1)
+	local _, gone = CL.build(changes({ "D Wuber2/UI/Old.lua" }), {})
 	ok(has(gone, "Quit the game"), "a removed file too")
 end)
 
@@ -60,13 +60,13 @@ test("tools/checklist.lua: never more than 12 items (10 minutes); the rest join 
 	for _, m in ipairs({ "FX/Nameplates", "UI/Rider/Confirm", "UI/Fold", "UI/Secure", "Core/Flights", "UI/Map/Pins",
 		"UI/Rider/Home", "UI/Driver/Rows", "Drive/Chat", "Drive/Raid", "Drive/Danger", "UI/Rider/Done", "UI/Settings/Panel",
 		"Net/Community", "Net/Base", "UI/Commands", "UI/Minimap", "UI/Phone", "Core/Runtime" }) do
-		all[#all + 1] = "M WarlockExpress/" .. m .. ".lua"
+		all[#all + 1] = "M Wuber2/" .. m .. ".lua"
 	end
-	all[#all + 1] = "A WarlockExpress/Media/pioneer.tga"
+	all[#all + 1] = "A Wuber2/Media/pioneer.tga"
 	local _, items = CL.build(changes(all), {})
 	eq(#items, CL.MAX, "capped")
 	ok(items[#items]:find("^Also changed, a quick look if time allows: "), items[#items])
-	ok(items[#items]:find("Core.Runtime", 1, true) and items[#items]:find("WarlockExpress/Media/pioneer.tga", 1, true), items[#items])
+	ok(items[#items]:find("Core.Runtime", 1, true) and items[#items]:find("Wuber2/Media/pioneer.tga", 1, true), items[#items])
 	ok(has(items, "Pioneer's"), "the first rules win the room")
 	-- exactly enough looks: no 'also changed' line
 	local few = {}
@@ -79,14 +79,14 @@ end)
 test("tools/checklist.lua: git diff --name-status lines (renames off) become changes", function()
 	local ch = CL.parseStatus("M\tWuber/UI/Fold.lua\r\nA\tWuber/FX/Emblem.lua\nD\tWuber/UI/Old.lua\n")
 	eq(#ch, 3)
-	eq(ch[2].status .. " " .. ch[2].path, "A WarlockExpress/FX/Emblem.lua")
+	eq(ch[2].status .. " " .. ch[2].path, "A Wuber2/FX/Emblem.lua")
 end)
 
 test("tools/checklist.lua: --max 8 keeps it to about 5 minutes (8 items, the rest on the 'also changed' line)", function()
 	local all = {}
 	for _, m in ipairs({ "UI/Rider/Confirm", "UI/Fold", "UI/Secure", "UI/Rider/Home", "UI/Driver/Rows", "Drive/Raid",
 		"Drive/Danger", "UI/Settings/Panel", "Net/Rides" }) do
-		all[#all + 1] = "M WarlockExpress/" .. m .. ".lua"
+		all[#all + 1] = "M Wuber2/" .. m .. ".lua"
 	end
 	local md, items = CL.build(changes(all), { max = 8 })
 	eq(#items, 8, "capped at 8")

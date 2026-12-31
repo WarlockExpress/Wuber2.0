@@ -1,4 +1,4 @@
--- Tests for "Scroll facts" in lab/WExpressLab/GameFacts6.lua:
+-- Tests for "Scroll facts" in lab/Wuber2Lab/GameFacts6.lua:
 --   1. panel row before "Show the answers" and SCROLL in G.IDS
 --   2. pressing "Scroll facts" reads item 213548 (GetItemInfo, GetItemSpell, GetItemCount, GetItemCooldown),
 --      scans tooltip lines (cast time, cooldown, Requires), reads IsResting, checks UninviteUnit /
@@ -8,24 +8,24 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-H.ADDONS.WExpressLab = LAB_DIR
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup(class)
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "WarlockExpress", "WExpressLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wuber2", "Wuber2Lab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WExpressLabDB and c.env.WExpressLabDB.facts or {}
+	local f = c.env.Wuber2LabDB and c.env.Wuber2LabDB.facts or {}
 	return f[id] or {}
 end
 
 test("lab scroll facts: panel row before Show the answers and SCROLL in G.IDS", function()
 	local w, c, done = setup()
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	local names = {}
 	for i, row in ipairs(G.PANEL) do names[row[1]] = i end
 	ok(names["Scroll facts"], "Scroll facts button in the panel")
@@ -38,7 +38,7 @@ end)
 
 test("lab scroll facts: reads item 213548, tooltip, resting, uninvite, nil GetItemInfo gives press again, nothing sent", function()
 	local w, c, done = setup("MAGE")
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	ok(type(G.ScrollPress) == "function", "G.ScrollPress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 	local itemReady = false
@@ -118,7 +118,7 @@ end)
 
 test("lab scroll facts: secret values stored as secret", function()
 	local w, c, done = setup("WARLOCK")
-	local G = c.ns.WExpressLab.GameFacts
+	local G = c.ns.Wuber2Lab.GameFacts
 	c.env.IsResting = function() return H.SECRET end
 	c.env.GetItemCount = function() return H.SECRET end
 	c.env.C_Item.GetItemCount = c.env.GetItemCount

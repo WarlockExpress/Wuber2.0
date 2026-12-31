@@ -1,4 +1,4 @@
--- WExpressProbe taint and combat-lockdown probes (job 2908, Fable item 8, feature C): the importer, the sweep-versus-allow-list compare, the list generator,
+-- Wuber2Probe taint and combat-lockdown probes (job 2908, Fable item 8, feature C): the importer, the sweep-versus-allow-list compare, the list generator,
 -- the harness learning its protection rule (H.protectRule) and, when the addon folder is found, the probes run in the fake game (part B as in probe_test.lua).
 -- THE FIXTURE HERE IS SYNTHETIC (tests/fixtures/probe/SYNTHETIC-protect.lua): invented answers, never real client data, never "measured".
 -- Every test fails on the base commit (no taintSweep / protect in the importer, no protection rule in the harness, no tools) unless it carries a "-- guard:" line.
@@ -62,11 +62,11 @@ end)
 -- the generated list
 ---------------------------------------------------------------------------
 test("k4 list: windows, C_ tables and their fields come out; the addon's own names and comments do not", function()
-	local src = { 'local m = WorldMapFrame.ScrollContainer\nC_Map.GetBestMapForUnit("player")\nlocal f = WExpressFrame\n-- TradeFrame2 in a comment\nGameTooltip:Show()' }
+	local src = { 'local m = WorldMapFrame.ScrollContainer\nC_Map.GetBestMapForUnit("player")\nlocal f = Wuber2Frame\n-- TradeFrame2 in a comment\nGameTooltip:Show()' }
 	local list = TL.scan(src, { parents = { Minimap = "x" }, fields = { ["StaticPopup1.text"] = "y" } })
 	local g = "," .. table.concat(list.globals, ",") .. ","
 	for _, n in ipairs({ "WorldMapFrame", "C_Map", "Minimap", "UIParent", "StaticPopup1" }) do ok(g:find("," .. n .. ",", 1, true), n) end
-	ok(not g:find("WExpressFrame", 1, true) and not g:find("TradeFrame2", 1, true) , g)
+	ok(not g:find("Wuber2Frame", 1, true) and not g:find("TradeFrame2", 1, true) , g)
 	local f = {}
 	for _, p in ipairs(list.fields) do f[p[1] .. "." .. p[2]] = true end
 	ok(f["WorldMapFrame.ScrollContainer"] and f["C_Map.GetBestMapForUnit"] and f["StaticPopup1.text"], "fields")
@@ -168,17 +168,17 @@ end)
 ---------------------------------------------------------------------------
 -- part B: the probes run in the fake game
 ---------------------------------------------------------------------------
-local function exists(p) local f = io.open(p .. "/WExpressProbe.toc", "rb") if f then f:close() return true end end
+local function exists(p) local f = io.open(p .. "/Wuber2Probe.toc", "rb") if f then f:close() return true end end
 local PROBE_DIR
-for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../WExpressProbe", T.dir .. "/../WExpressProbe" }) do
+for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../Wuber2Probe", T.dir .. "/../Wuber2Probe" }) do
 	if d and d ~= "" and exists(d) then PROBE_DIR = d break end
 end
 if not PROBE_DIR then
-	test("k4 probe: part B skipped (the WExpressProbe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
+	test("k4 probe: part B skipped (the Wuber2Probe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
 	return
 end
-H.ADDONS.WExpressProbe = PROBE_DIR
-local function probeClient(w) return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "WExpressProbe" }, allowMissing = true }) end
+H.ADDONS.Wuber2Probe = PROBE_DIR
+local function probeClient(w) return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "Wuber2Probe" }, allowMissing = true }) end
 
 test("k4 probe: /probe run auto adds the sweep and the propagation rows, and the propagation rows read the plain defaults of the fake game", function()
 	local w = T.newWorld()
@@ -186,7 +186,7 @@ test("k4 probe: /probe run auto adds the sweep and the propagation rows, and the
 	c:slash("/probe on") c:slash("/probe run auto")
 	for _ = 1, 200 do w:advance(0.25) end
 	w.missingFiles = {}
-	local run = c.env.WExpressProbeDB.runs[#c.env.WExpressProbeDB.runs]
+	local run = c.env.Wuber2ProbeDB.runs[#c.env.Wuber2ProbeDB.runs]
 	for _, n in ipairs({ "sweep", "protprop" }) do
 		ok(run.ran[n] and run.ran[n].done, n .. " finished")
 		eq(run.ran[n].err, nil, n .. " error")
@@ -209,7 +209,7 @@ test("k4 probe: a fight with no dummy step: only reads, nothing changes, the pro
 	w.missingFiles = {}
 	w:enterCombat(c) w:advance(0.5) w:advance(2.5)
 	w:leaveCombat(c) w:advance(0.5)
-	local run = c.env.WExpressProbeDB.runs[#c.env.WExpressProbeDB.runs]
+	local run = c.env.Wuber2ProbeDB.runs[#c.env.Wuber2ProbeDB.runs]
 	ok(run.k4 and #run.k4.combat >= 2, "start and end of the fight were read")
 	eq(run.k4.combat[1].tag, "start") eq(run.k4.combat[#run.k4.combat].tag, "end")
 	eq(run.k4.combat[1].frames.S.prot, true)
@@ -226,7 +226,7 @@ test("k4 probe: the dummy step tries its own secure frame in a fight, the fake g
 	w:enterCombat(c)
 	for _ = 1, 50 do w:advance(0.25) end -- the fight lasts 12 s
 	w:leaveCombat(c) w:advance(1)
-	local run = c.env.WExpressProbeDB.runs[#c.env.WExpressProbeDB.runs]
+	local run = c.env.Wuber2ProbeDB.runs[#c.env.Wuber2ProbeDB.runs]
 	local d = run.p.dummy
 	ok(d and d.fight and #d.fight >= 12, "the ops were tried in the fight")
 	local byOp = {}

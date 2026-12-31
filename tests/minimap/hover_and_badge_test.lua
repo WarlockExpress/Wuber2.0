@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local function tipLines(c)
-	local card = c.env.WExpressTip
+	local card = c.env.Wuber2Tip
 	local out = {}
 	if not (card and card:IsShown()) then return out end
 	for _, fs in ipairs(card.lines or {}) do
@@ -46,9 +46,9 @@ end
 
 test("minimap hover: 0, 1, 3 open drivers, usual first, watched place, and while riding", function()
 	local w = T.newWorld()
-	local r = w:addClient("Mina", { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress" } })
+	local r = w:addClient("Mina", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2" } })
 	w:advance(2)
-	local b = r.env.WExpressMinimapButton
+	local b = r.env.Wuber2MinimapButton
 	ok(b, "minimap button exists")
 
 	-- 0 open drivers: no places line
@@ -95,9 +95,9 @@ end)
 
 test("minimap hover: Warlock not driving sees riders looking for a ride; driving does not", function()
 	local w = T.newWorld()
-	local d = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "WarlockExpress" } })
+	local d = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2" } })
 	w:advance(2)
-	local b = d.env.WExpressMinimapButton
+	local b = d.env.Wuber2MinimapButton
 	ok(b, "minimap button exists")
 
 	-- Not driving, 0 riders looking
@@ -113,7 +113,7 @@ test("minimap hover: Warlock not driving sees riders looking for a ride; driving
 	d.W.BusyZones.Heard("Cal")
 	local linesTwo = hover(d, b)
 	ok(hasLine(linesTwo, "2 riders asked for a summon in the last 10 minutes"), "busy asking count shown for Warlock not driving")
-	ok(hasLine(linesTwo, "3 WarlockExpress players checked for drivers"), "busy checking count shown for Warlock not driving")
+	ok(hasLine(linesTwo, "3 Wuber2.0 players checked for drivers"), "busy checking count shown for Warlock not driving")
 	leave(b)
 
 	-- Driving (open): no busy hint count
@@ -128,9 +128,9 @@ end)
 
 test("minimap hover: count badge for usual or watched open drivers, hidden at 0 and while driving, dot unchanged", function()
 	local w = T.newWorld()
-	local r = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "WarlockExpress" } })
+	local r = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber2" } })
 	w:advance(2)
-	local b = r.env.WExpressMinimapButton
+	local b = r.env.Wuber2MinimapButton
 	ok(b, "minimap button exists")
 
 	-- 0 open drivers: dot hidden, count hidden
@@ -165,9 +165,9 @@ end)
 
 test("minimap hover: portal mark pulses magenta when portalUp and window closed, stops on open, no Scale anim, no second anim", function()
 	local w = T.newWorld()
-	local r = w:addClient("Mina", { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress" } })
+	local r = w:addClient("Mina", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2" } })
 	w:advance(2)
-	local b = r.env.WExpressMinimapButton
+	local b = r.env.Wuber2MinimapButton
 	ok(b, "minimap button exists")
 
 	r.W.ride = { id = "r1", driver = "LockOne", driverKey = "d1", dest = "Orgrimmar", price = 5000, state = "portal", summonUp = true }

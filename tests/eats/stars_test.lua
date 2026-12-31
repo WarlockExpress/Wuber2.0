@@ -1,6 +1,6 @@
--- Express Eats E4, the stars after a delivery (WarlockExpress/Eats/Handover.lua; since 3.0.0 no page asks for them, older versions still send them): no rating before the
+-- Wuber2.0 Eats E4, the stars after a delivery (Wuber2/Eats/Handover.lua; since 3.0.0 no page asks for them, older versions still send them): no rating before the
 -- delivery; the rating t goes to the Mage only after this client saw the trade complete or the buyer tapped "I got it",
--- once per order; the Mage keeps a small tally (WExpressDB.eats: no positions, no names); and an Eats order never counts as a
+-- once per order; the Mage keeps a small tally (Wuber2DB.eats: no positions, no names); and an Eats order never counts as a
 -- ride (W.AddTrip is never called by Eats: the ride totals, levels and streaks stay as they were).
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats stars"
 local T = ...

@@ -1,6 +1,6 @@
--- 2.7.3: a joined faction channel is the one WarlockExpress speaks on, also right after a /reload.
--- Seen live on 17 Dec 2026 (the maintainer's main window, 2.7.2): the chat list read 1.WuberRideH, 2.WuberNet, yet WarlockExpress ran
--- on WuberNet. The Lab's log of that window: after every /reload WarlockExpress's channel was "WuberNet" at index 2 ("NETWORK true"
+-- 2.7.3: a joined faction channel is the one Wuber2.0 speaks on, also right after a /reload.
+-- Seen live on 17 Dec 2026 (the maintainer's main window, 2.7.2): the chat list read 1.WuberRideH, 2.WuberNet, yet Wuber2.0 ran
+-- on WuberNet. The Lab's log of that window: after every /reload Wuber2.0's channel was "WuberNet" at index 2 ("NETWORK true"
 -- on it) while WuberRideH sat at /1. Core starts W.CHANNEL as "WuberNet" (the 2.6.4 name); Net.Channels.sync moved it to
 -- the faction's name only when the old name was NOT in the list, and after a /reload the game keeps the list, so the
 -- bridge's WuberNet (Net.ChannelSlots) was still there and W.CHANNEL stayed on it.
@@ -38,13 +38,13 @@ local function bothJoined(w, c)
 	ok(indexIn(c, faction(c)) ~= nil and indexIn(c, "WuberNet") ~= nil, "setup: both names joined (" .. describe(c) .. ")")
 end
 
--- WarlockExpress never speaks on WuberNet: right after the /reload and every half second for secs.
+-- Wuber2.0 never speaks on WuberNet: right after the /reload and every half second for secs.
 local function neverOnOld(w, c, secs, what)
 	local bad
 	local function look()
 		if not bad and c.W.CHANNEL == "WuberNet" then bad = string.format("%s: W.CHANNEL is WuberNet at %.1f s (%s)", what, w.time, describe(c)) end
 		local i, old = c.W.ChannelIndex(), indexIn(c, "WuberNet")
-		if not bad and i and old and i == old then bad = string.format("%s: WarlockExpress's channel number is WuberNet's /%d (%s)", what, old, describe(c)) end
+		if not bad and i and old and i == old then bad = string.format("%s: Wuber2.0's channel number is WuberNet's /%d (%s)", what, old, describe(c)) end
 	end
 	look()
 	local stop = w.time + secs
@@ -78,7 +78,7 @@ test("faction channel 273: a driver who opens after a /reload speaks on the fact
 	T.goOnline(d2)
 	neverOnOld(w, d2, 60, "open driver after the /reload")
 	ok(d2.W.OnNetwork(), "on the network (" .. describe(d2) .. ")")
-	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number WarlockExpress speaks on is the faction name's")
+	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number Wuber2.0 speaks on is the faction name's")
 	T.clean(w)
 end)
 
@@ -89,8 +89,8 @@ test("faction channel 273: the maintainer's list (no General, no Trade, WuberRid
 	local c = T.driver(w, ANITA, { channels = 0 })
 	w:advance(40)
 	-- (as the game kept them through the /reload)
-	c.player.channels = { { index = 1, name = faction(c) }, { index = 2, name = "WuberNet" }, { index = 7, name = "WExpressSlotA" },
-		{ index = 8, name = "WExpressProbe8" } }
+	c.player.channels = { { index = 1, name = faction(c) }, { index = 2, name = "WuberNet" }, { index = 7, name = "Wuber2SlotA" },
+		{ index = 8, name = "Wuber2Probe8" } }
 	for _, n in ipairs({ faction(c), "WuberNet" }) do w:setChannelOwner(n, nil) end -- (the channels exist: the reload's window is in them)
 	w.leaveLag = 0.5 -- (as in the game: a leave shows a moment later, so Net.Base giving /1 and /2 back is not done yet)
 	local c2 = w:reload(c)

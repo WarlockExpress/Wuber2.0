@@ -1,5 +1,5 @@
 -- Layout scenes for 2.9.0 GLOW UP, the rider's screens (part C; brief section 9). Each is the shipped tour scene of the
--- same page (lab/WExpressLab/PhotoShots.lua) drawn in its real parent window, with the demo driver rows a 2.9.0 driver sends:
+-- same page (lab/Wuber2Lab/PhotoShots.lua) drawn in its real parent window, with the demo driver rows a 2.9.0 driver sends:
 --   pay_glow         the pay card, 10 % chosen: the five-star sign lit, with the up arrow (2 bars + 1 = GLOWING)
 --   pay_glow_baller  the pay card with BALLER MODE on: the sign white-gold, with the up arrow (3 bars + 3 = BLAZING)
 --   done_glow        the Done screen: the GLOW UP row under the thank-you card ("Your tip took Mia to GLOWING")

@@ -1,20 +1,20 @@
-# WarlockExpress 2.9.1 (CurseForge changelog box)
+# Wuber2.0 2.9.1 (CurseForge changelog box)
 
 Paste everything below the line into the CurseForge changelog box for version 2.9.1.
 
 ---
 
-# WarlockExpress 2.9.1
+# Wuber2.0 2.9.1
 
 **Important: after updating, close the game completely and start it again once.** Typing `/reload` is not enough this time, because this update adds new badge and theme artwork files.
 
-WarlockExpress 2.9.1 brings **EXPRESS HOUR** every day from 4:20pm to 5:20pm realm time, smoother **Living Themes** with a **Glass** transparency slider, **Take turns** for multi-Warlock crews, **Request summon** first-click polish, and a **faster login** that cuts login memory use by about 70%. Guides and details are on [wuber.io](https://wuber.io/).
+Wuber2.0 2.9.1 brings **WUBER2.0 HOUR** every day from 4:20pm to 5:20pm realm time, smoother **Living Themes** with a **Glass** transparency slider, **Take turns** for multi-Warlock crews, **Request summon** first-click polish, and a **faster login** that cuts login memory use by about 70%. Guides and details are on [wuber.io](https://wuber.io/).
 
-### EXPRESS HOUR
-- **4:20pm–5:20pm realm time, 67s cap:** Opted-in drivers cap their fare at **67s** (lower fares stay as set) and automatically return to their normal price at 5:20pm. Join for today or turn on automatic daily opt-in under **Settings, Driving** (**EXPRESS HOUR**).
-- **Top of the rider list:** Active EXPRESS HOUR drivers appear at the top of the rider list with a gold **EXPRESS HOUR** badge, and the confirm card locks in the 67s cap and half-price BALLER MODE when accepted.
-- **Half-price BALLER tip (2g 50s):** During EXPRESS HOUR, BALLER MODE costs a flat **+2g 50s** tip and still awards the Silver Badge, Gold Aviator Shades, and **3 GLOW UP bars**.
-- **Badges and 4:20pm advert:** Earn the new **EXPRESS HOUR Rider** and **EXPRESS HOUR Driver** badges on the Trophy shelf, and get a quiet 4:20pm advert nudge with a gold Advertise highlight for the shared EXPRESS HOUR advert line.
+### WUBER2.0 HOUR
+- **4:20pm–5:20pm realm time, 67s cap:** Opted-in drivers cap their fare at **67s** (lower fares stay as set) and automatically return to their normal price at 5:20pm. Join for today or turn on automatic daily opt-in under **Settings, Driving** (**WUBER2.0 HOUR**).
+- **Top of the rider list:** Active WUBER2.0 HOUR drivers appear at the top of the rider list with a gold **WUBER2.0 HOUR** badge, and the confirm card locks in the 67s cap and half-price BALLER MODE when accepted.
+- **Half-price BALLER tip (2g 50s):** During WUBER2.0 HOUR, BALLER MODE costs a flat **+2g 50s** tip and still awards the Silver Badge, Gold Aviator Shades, and **3 GLOW UP bars**.
+- **Badges and 4:20pm advert:** Earn the new **WUBER2.0 HOUR Rider** and **WUBER2.0 HOUR Driver** badges on the Trophy shelf, and get a quiet 4:20pm advert nudge with a gold Advertise highlight for the shared WUBER2.0 HOUR advert line.
 
 ### Living Themes and Glass
 - **Crossfading flipbooks and drifting layers:** Living Themes now crossfade smoothly between frames with three calm drifting material layers behind the cards.
@@ -25,4 +25,4 @@ WarlockExpress 2.9.1 brings **EXPRESS HOUR** every day from 4:20pm to 5:20pm rea
 - **Request first-click polish:** Tighter overlay tracking across window animations and UI scale changes keeps **Request summon** aligned on the first click.
 - **Faster login:** Deferred building of the window interior, unshown tabs, theme definitions, and Living FX cuts login memory use by about 70%.
 
-More guides and details are on [wuber.io](https://wuber.io/) · [Get WarlockExpress on CurseForge](https://www.curseforge.com/wow/addons/wuber)
+More guides and details are on [wuber.io](https://wuber.io/) · [Get Wuber2.0 on CurseForge](https://www.curseforge.com/wow/addons/wuber)

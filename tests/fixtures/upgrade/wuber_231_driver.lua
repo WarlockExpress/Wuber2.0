@@ -1,7 +1,7 @@
--- Saved variables of WarlockExpress 2.3.1 (before the 2.3.2 public-invite switch, with Simple mode already
+-- Saved variables of Wuber2.0 2.3.1 (before the 2.3.2 public-invite switch, with Simple mode already
 -- chosen), a driver with options of his own. Built by hand and scrubbed: neutral names only.
 -- Loaded by tests/upgrade/upgrade_saved_vars.lua.
-WExpressDB = {
+Wuber2DB = {
 	["ruleset"] = "EU-PvE",
 	["advanced"] = true,
 	["progressReady"] = true,

@@ -1,25 +1,25 @@
--- lab/WExpressLab/Auto270.lua and the Auto check's resume after a /reload. The checks run here against whatever WarlockExpress this is:
+-- lab/Wuber2Lab/Auto270.lua and the Auto check's resume after a /reload. The checks run here against whatever Wuber2.0 this is:
 -- a part that is there must pass, a part that is not must be "skip"; nothing is ever sent.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/Auto270.lua") then
 	test("lab look270: Auto270.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+		addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.W.UI.Toggle(true)
 	w:advance(2)
-	return w, c, c.ns.WExpressLab
+	return w, c, c.ns.Wuber2Lab
 end
 
 local function watchSends(w, c)
@@ -42,7 +42,7 @@ end
 local IDS = { "a270_stow_factions", "a270_stow_shelf", "a270_stow_lift", "a270_stow_address", "a270_stow_eyes", "a270_settings",
 	"a270_flightmap", "a270_oops", "a270_remember_tip", "a270_not_built" }
 
-local function look(c) return (c.env.WExpressLabDB.look270 or {})["Anita Lift"] or {} end
+local function look(c) return (c.env.Wuber2LabDB.look270 or {})["Anita Lift"] or {} end
 
 test("lab look270: the screens are there, before the one that leaves a ride under way", function()
 	local _, _, L = setup()
@@ -69,9 +69,9 @@ test("lab look270: each check writes a named line with its value; nothing fails,
 		ok(type(e.value) == "string" and e.value ~= "" and e.taintLog and e.blocked == 0, "a value and the taint state: " .. name)
 	end
 	table.sort(failed)
-	eq(table.concat(failed, "\n"), "", "no check fails on this WarlockExpress")
+	eq(table.concat(failed, "\n"), "", "no check fails on this Wuber2.0")
 	ok(r.time_is_gold and r.languages and r.crew_offer_summary, "the parts with no check say so")
-	-- what this WarlockExpress has must have been really checked
+	-- what this Wuber2.0 has must have been really checked
 	local has = c.W.Stow and {
 		"stow_faction_safe_H", "stow_faction_safe_A", "stow_shelf", "stow_lift_eases", "stow_lift_finishes", "stow_lift_in_list",
 		"stow_address_eases", "stow_address_hint", "stow_address_finishes", "stow_address_in_list", "stow_eyes",
@@ -94,7 +94,7 @@ test("lab look270: each check writes a named line with its value; nothing fails,
 	clean(w)
 end)
 
-test("lab look270: a flight map the player opens is compared with what WarlockExpress saved", function()
+test("lab look270: a flight map the player opens is compared with what Wuber2.0 saved", function()
 	local w, c, L = setup()
 	L.db.taxi = L.db.taxi or {}
 	local open = { at = L.Epoch() - 10, nodes = { { slot = 1, name = "Orgrimmar, Durotar", type = "CURRENT", id = 23 } }, compare = { missing = {} } }
@@ -179,6 +179,6 @@ test("lab look270: a pickup check cut off by a /reload is put back at the next l
 	eq(c.W.db.stow.list.s2, nil, "what the check saved is gone")
 	eq(c.W.db.stow.list.s1.n, 1, "what was there is back")
 	eq(c.W.Stow.LabSpotOverride, nil)
-	eq(c.ns.WExpressLab.db.stowSnap, nil)
+	eq(c.ns.Wuber2Lab.db.stowSnap, nil)
 	clean(w)
 end)

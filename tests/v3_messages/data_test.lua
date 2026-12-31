@@ -49,7 +49,7 @@ test("v3 messages data: the list has every message once, in the order the engine
 	T.clean(w)
 end)
 
-test("v3 messages data: the editor opens with the driver's own words, or with WarlockExpress's", function()
+test("v3 messages data: the editor opens with the driver's own words, or with Wuber2.0's", function()
 	local w, _, _, DR, Mod = driver()
 	DR.SetTemplate("thanks", "Cheers {name}, see you!")
 	local p = open(w, Mod, "thanks")
@@ -64,14 +64,14 @@ test("v3 messages data: the editor opens with the driver's own words, or with Wa
 	T.clean(w)
 end)
 
-test("v3 messages data: every preview is the line the engine writes, with WarlockExpress's words and with the driver's own", function()
+test("v3 messages data: every preview is the line the engine writes, with Wuber2.0's words and with the driver's own", function()
 	local w, _, W, DR, Mod = driver()
 	for _, kind in ipairs(DR.TEMPLATE_ORDER) do
 		if kind ~= "advert" then
 			local price = DR.EffectivePrice()
 			local c = { name = "Dan Rider", key = "dan rider", price = price, state = "arrived", reason = "you left without paying last time",
 				summoner = W.Me(), paid = kind == "tip" and math.floor(price * 1.2) or kind == "short" and math.floor(price * 0.6) or price }
-			eq((Mod.Preview(kind)), DR.Text(kind, c), kind .. ", WarlockExpress's words")
+			eq((Mod.Preview(kind)), DR.Text(kind, c), kind .. ", Wuber2.0's words")
 			local own = "Hey {name},   {service} here: {price} to {dest}, ask {payto}"
 			local before = Mod.Preview(kind, own)
 			ok(DR.SetTemplate(kind, own))
@@ -88,16 +88,16 @@ test("v3 messages data: a crew mate who gets the gold is named in the preview, a
 	local line = Mod.Preview("pay")
 	has(line, "Bea") eq(line, DR.Text("pay", { name = "Dan Rider", key = "dan rider", price = DR.EffectivePrice(), paid = DR.EffectivePrice() }))
 	eq((Mod.Preview("pay", "Pay {name}")), "Pay Dan", "the driver's own words go out as written")
-	-- (3.0.0) the box has the words that go out, so there is nothing to explain; WarlockExpress's other words in it do need the line
+	-- (3.0.0) the box has the words that go out, so there is nothing to explain; Wuber2.0's other words in it do need the line
 	open(w, Mod, "pay")
 	eq(Mod.page.text, DR.PAYTO_TEMPLATES.pay, "the box") eq(data(Mod).editor.preview, line) eq(data(Mod).editor.payee, nil)
 	Mod.Acts.typed(DR.TEMPLATES.pay)
-	eq(data(Mod).editor.payee, "Bea takes the gold, so WarlockExpress uses its own words.")
+	eq(data(Mod).editor.payee, "Bea takes the gold, so Wuber2.0 uses its own words.")
 	W.db.streamHide = true
 	Mod.Acts.typed(DR.TEMPLATES.pay)
 	local hidden = data(Mod).editor.payee
 	ok(hidden and not hidden:find("Bea", 1, true), "Streaming: hide names holds for this line too: " .. tostring(hidden))
-	eq(hidden, W.Lf("%s takes the gold, so WarlockExpress uses its own words.", DR.ShortShown("bea jones")))
+	eq(hidden, W.Lf("%s takes the gold, so Wuber2.0 uses its own words.", DR.ShortShown("bea jones")))
 	W.db.streamHide = nil
 	Mod.Acts.typed("Pay {name}")
 	eq(data(Mod).editor.payee, nil, "not beside the driver's own words: they go out as written")
@@ -112,24 +112,24 @@ test("v3 messages data: the advert's preview is the line a click on Advertise po
 	local function posted() return (W.AdvertOwnText(DR.AdvertText())) end
 	local p = open(w, Mod, "advert")
 	local e = data(Mod).editor
-	eq(e.when, "Sent in public chat when you click Advertise. WarlockExpress adds [Wuber] in front.")
-	eq(e.preview, posted(), "WarlockExpress's own line") eq(p.text, DR.DefaultAdvertLine())
-	eq(e.why, nil, "WarlockExpress's own line is never refused") eq(e.save.off, nil)
+	eq(e.when, "Sent in public chat when you click Advertise. Wuber2.0 adds [Wuber] in front.")
+	eq(e.preview, posted(), "Wuber2.0's own line") eq(p.text, DR.DefaultAdvertLine())
+	eq(e.why, nil, "Wuber2.0's own line is never refused") eq(e.save.off, nil)
 	eq(e.box.bytes, 200) has(e.note, "Typing your own adverts in Trade?")
-	eq((Mod.Preview("advert", "   ")), posted(), "an emptied box goes back to WarlockExpress's line")
+	eq((Mod.Preview("advert", "   ")), posted(), "an emptied box goes back to Wuber2.0's line")
 	local own = "{service}: summons to {dest} for {price}, ask {name}"
 	local before = Mod.Preview("advert", own)
 	ok(DR.SetTemplate("advert", own))
 	eq(before, posted(), "own words: nobody is meant, so {name} is empty, as in chat")
 	has(before, "[Wuber] ")
-	-- EXPRESS HOUR: the engine posts its own line whatever the driver wrote, and the page says so
+	-- WUBER2.0 HOUR: the engine posts its own line whatever the driver wrote, and the page says so
 	eq(data(Mod).editor.hour, nil)
-	local active = DR.WExpressHourActive
-	DR.WExpressHourActive = function() return true end
+	local active = DR.Wuber2HourActive
+	DR.Wuber2HourActive = function() return true end
 	open(w, Mod, "advert")
-	eq(data(Mod).editor.hour, "During EXPRESS HOUR WarlockExpress posts its own line instead of yours.")
+	eq(data(Mod).editor.hour, "During WUBER2.0 HOUR Wuber2.0 posts its own line instead of yours.")
 	eq(Mod.page.text, own, "the driver's own line is still in the box")
-	DR.WExpressHourActive = active
+	DR.Wuber2HourActive = active
 	T.clean(w)
 end)
 
@@ -212,7 +212,7 @@ test("v3 messages acts: opening, looking and going back change no saved word", f
 	T.clean(w)
 end)
 
-test("v3 messages acts: WarlockExpress's advert saved untouched stays WarlockExpress's, also when the fare changed while the page was open", function()
+test("v3 messages acts: Wuber2.0's advert saved untouched stays Wuber2.0's, also when the fare changed while the page was open", function()
 	local w, _, W, DR, Mod = driver()
 	open(w, Mod, "advert")
 	local shown = Mod.page.text
@@ -220,20 +220,20 @@ test("v3 messages acts: WarlockExpress's advert saved untouched stays WarlockExp
 	ok(DR.DefaultAdvertLine() ~= shown, "the line has another fare now")
 	ok(Mod.Acts.save({ kind = "advert", text = shown }))
 	eq(DR.db.templates.advert, nil, "the old fare is not frozen into the driver's own line")
-	-- typed back to WarlockExpress's line by hand: it is WarlockExpress's again
+	-- typed back to Wuber2.0's line by hand: it is Wuber2.0's again
 	DR.SetTemplate("advert", "Summons here")
 	open(w, Mod, "advert")
 	ok(save(Mod, DR.DefaultAdvertLine())) eq(DR.db.templates.advert, nil)
 	T.clean(w)
 end)
 
-test("v3 messages acts: Reset gives WarlockExpress's words back, and Undo the driver's own, letter for letter", function()
+test("v3 messages acts: Reset gives Wuber2.0's words back, and Undo the driver's own, letter for letter", function()
 	local w, _, _, DR, Mod, toasts = driver()
 	local own = "Cheers {name}, mind the {dest} guards"
 	DR.SetTemplate("thanks", own)
 	open(w, Mod, "thanks")
 	ok(Mod.Acts.reset("thanks"))
-	eq(DR.db.templates.thanks, nil) eq(toasts[1], "Back to WarlockExpress's own words") eq(Mod.page.load, DR.TEMPLATES.thanks)
+	eq(DR.db.templates.thanks, nil) eq(toasts[1], "Back to Wuber2.0's own words") eq(Mod.page.load, DR.TEMPLATES.thanks)
 	toasts.undo()
 	eq(DR.db.templates.thanks, own) eq(Mod.page.load, own, "the box shows them again")
 	-- newer words are never overwritten by an old Undo, and what is being typed stays

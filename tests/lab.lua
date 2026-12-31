@@ -1,25 +1,25 @@
--- WarlockExpress Lab tests: the developer-only test mode (lab/WExpressLab), loaded on
--- top of WarlockExpress (and Ritual Rides) in the harness. Loaded by run.lua with its helpers; skipped
--- with one passing note when the lab isn't there. WarlockExpress Lab is never shipped.
+-- Wuber2.0 Lab tests: the developer-only test mode (lab/Wuber2Lab), loaded on
+-- top of Wuber2.0 (and Ritual Rides) in the harness. Loaded by run.lua with its helpers; skipped
+-- with one passing note when the lab isn't there. Wuber2.0 Lab is never shipped.
 
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean, rideState, requestVia = T.newWorld, T.settle, T.clean, T.rideState, T.requestVia
 local HAVE_UI, HAVE_RR = T.HAVE_UI, T.HAVE_RR
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") then
-	test("lab: WarlockExpress Lab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") then
+	test("lab: Wuber2.0 Lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local ANITA, FARRA, HAYLEY, ROCKS = "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks"
 
-local function labOf(c) return c.ns.WExpressLab end
+local function labOf(c) return c.ns.Wuber2Lab end
 
 local function lines(c, name)
-	local db = c.env.WExpressLabDB
+	local db = c.env.Wuber2LabDB
 	local ch = db and db.chars and db.chars[name or c.player.name]
 	return ch and ch.lines or {}
 end
@@ -73,14 +73,14 @@ end
 
 local function dumpSaved(c, account, dir)
 	dir = dir or os.getenv("LAB_DUMP")
-	if not dir or not c.env.WExpressLabDB then return end
+	if not dir or not c.env.Wuber2LabDB then return end
 	local path = dir .. "/WTF/Account/" .. account .. "/SavedVariables"
 	os.execute('mkdir -p "' .. path .. '"')
 	local out = { "\n" }
-	out[#out + 1] = "WExpressLabDB = "
-	serialize(c.env.WExpressLabDB, "", out)
+	out[#out + 1] = "Wuber2LabDB = "
+	serialize(c.env.Wuber2LabDB, "", out)
 	out[#out + 1] = "\n"
-	local f = assert(io.open(path .. "/WExpressLab.lua", "wb"))
+	local f = assert(io.open(path .. "/Wuber2Lab.lua", "wb"))
 	f:write(table.concat(out))
 	f:close()
 end
@@ -88,13 +88,13 @@ end
 local function labRider(w, opts)
 	opts = opts or {}
 	return w:addClient(opts.name or ROCKS, { spot = opts.spot or "Orgrimmar", class = "MAGE", money = opts.money or 100000,
-		addons = opts.addons or { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI, prepare = opts.prepare, saved = opts.saved })
+		addons = opts.addons or { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI, prepare = opts.prepare, saved = opts.saved })
 end
 
 local function labTeam(w)
 	local cs = {}
 	for i, n in ipairs({ ANITA, FARRA, HAYLEY }) do
-		cs[i] = w:addClient(n, { spot = "Ratchet", class = "WARLOCK", addons = { "WarlockExpress", "RitualRides", "WExpressLab" }, allowMissing = not HAVE_UI })
+		cs[i] = w:addClient(n, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2", "RitualRides", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	end
 	w:group({ ANITA, FARRA, HAYLEY })
 	w:advance(1)
@@ -106,45 +106,45 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab: loads and logs with neither WarlockExpress nor Ritual Rides", function()
+test("lab: loads and logs with neither Wuber2.0 nor Ritual Rides", function()
 	local w = newWorld()
-	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 5000, addons = { "WExpressLab" }, allowMissing = true })
+	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 5000, addons = { "Wuber2Lab" }, allowMissing = true })
 	local L = labOf(c)
 	ok(L and L.Log, "the lab loaded")
 	w:advance(10)
 	ok(#find(c, "login", "char=Wuber Rocks") == 1, "login line: " .. list(lines(c), "\n"))
-	ok(#find(c, "login", "WarlockExpress=off") == 1, "WarlockExpress shown as not loaded")
+	ok(#find(c, "login", "Wuber2.0=off") == 1, "Wuber2.0 shown as not loaded")
 	eq(L.Role(), "rider", "role by name")
 	-- game events still logged
 	c:fire("PARTY_INVITE_REQUEST", "Anita")
 	c:fire("CHAT_MSG_WHISPER", "WTB summon to Ratchet", "Bob Stone")
 	c:fire("CHAT_MSG_SYSTEM", "No player named 'Bob Stone' is currently playing.")
-	c:fire("ADDON_ACTION_BLOCKED", "WarlockExpress", "AcceptTrade()")
+	c:fire("ADDON_ACTION_BLOCKED", "Wuber2", "AcceptTrade()")
 	w:advance(1)
 	ok(#find(c, "ev", "inviter='Anita'") == 1, "raw inviter name logged")
 	ok(#find(c, "probe", "invite 0.6s later") == 1, "invite probe")
 	ok(#find(c, "whsp", "WTB summon") == 1, "whisper logged")
 	ok(#find(c, "sys", "No player named") == 1, "system line")
 	ok(#find(c, "block", "AcceptTrade") == 1, "blocked action")
-	-- every tool says no without WarlockExpress, and nothing breaks
+	-- every tool says no without Wuber2.0, and nothing breaks
 	for _, line in ipairs({ "/lab", "/lab fakes on", "/lab fx", "/lab check", "/lab mark hello there", "/lab book cheap", "/lab role driver", "/lab", "/lab nonsense" }) do
 		c:slash(line)
 	end
-	eq(L.FreshRiderNow(), false, "no fresh rider without WarlockExpress")
-	eq(L.fakesOn, false, "no fakes without WarlockExpress")
+	eq(L.FreshRiderNow(), false, "no fresh rider without Wuber2.0")
+	eq(L.fakesOn, false, "no fakes without Wuber2.0")
 	ok(#find(c, "mark", "hello there") == 1, "mark line")
 	eq(L.Role(), "driver", "role override")
 	ok(#find(c, "laberr") == 0, "no lab faults: " .. list(find(c, "laberr"), "\n"))
 	clean(w)
 end)
 
-test("lab: WarlockExpress without Ritual Rides, panel, tabs, pass/fail and notes", function()
+test("lab: Wuber2.0 without Ritual Rides, panel, tabs, pass/fail and notes", function()
 	local w = newWorld()
 	local c = labRider(w)
 	local L = labOf(c)
 	settle(w)
 	c:slash("/lab")
-	local panel = c.env.WExpressLabPanel
+	local panel = c.env.Wuber2LabPanel
 	ok(panel and panel:IsShown(), "panel shown")
 	w:advance(1)
 	-- the first tab is Basics; click Pass on the first row, Fail on the second with a note
@@ -205,17 +205,17 @@ test("lab: WarlockExpress without Ritual Rides, panel, tabs, pass/fail and notes
 	c:pressEscape()
 	ok(not panel:IsShown(), "Esc closes the panel")
 	-- login self-test stored after 8 s
-	local ch = c.env.WExpressLabDB.chars[ROCKS]
+	local ch = c.env.Wuber2LabDB.chars[ROCKS]
 	ok(ch.selftest and #ch.selftest.list > 0, "self-test stored")
 	ok(#find(c, "self", "[login]") == 1, "login self-test logged")
 	ok(#find(c, "probe", "font Poppins") == 1, "font probe")
 	ok(#find(c, "laberr") == 0, "no lab faults: " .. list(find(c, "laberr"), "\n"))
 	-- the lab's only globals
-	local allowed = { WExpressLab = true, WExpressLabDB = true, SLASH_WEXPRESSLAB1 = true, SLASH_WEXPRESSLAB2 = true,
-		BINDING_HEADER_WEXPRESSLAB = true, BINDING_NAME_WEXPRESSLAB_HUH = true }
+	local allowed = { Wuber2Lab = true, Wuber2LabDB = true, SLASH_WUBER2LAB1 = true, SLASH_WUBER2LAB2 = true,
+		BINDING_HEADER_WUBER2LAB = true, BINDING_NAME_WUBER2LAB_HUH = true }
 	for k, who in pairs(c.globalWrites) do
-		if tostring(who):find("WExpressLab/", 1, true) then
-			ok(allowed[k] or tostring(k):match("^WExpressLab"), "stray global " .. tostring(k) .. " from " .. tostring(who))
+		if tostring(who):find("Wuber2Lab/", 1, true) then
+			ok(allowed[k] or tostring(k):match("^Wuber2Lab"), "stray global " .. tostring(k) .. " from " .. tostring(who))
 		end
 	end
 	clean(w)
@@ -233,7 +233,7 @@ test("lab: fake drivers stay inside the rider's window and answer locally", func
 	local n = 0
 	for k in pairs(r.W.drivers) do if k:match(" labfake$") then n = n + 1 end end
 	eq(n, 5, "five fakes listed")
-	ok(r.W.drivers["spam labfake"].serviceRefused, "spammy service refused by WarlockExpress's filter")
+	ok(r.W.drivers["spam labfake"].serviceRefused, "spammy service refused by Wuber2.0's filter")
 	eq(checked(r, "r_spam"), "auto", "spam step ticked")
 	eq(r.W.drivers["busy labfake"].state, "busy")
 	-- the real Request button: no macro (so no whisper), the lab books it locally
@@ -250,7 +250,7 @@ test("lab: fake drivers stay inside the rider's window and answer locally", func
 	eq(checked(r, "r_accepted"), nil, "a fake doesn't tick the real ride steps")
 	eq(checked(r, "r_booked"), nil, "a fake doesn't tick booking")
 	r.W.ClearRide()
-	-- no answer -> timeout (with WarlockExpress's own resend, also kept local)
+	-- no answer -> timeout (with Wuber2.0's own resend, also kept local)
 	ok(L.BookFake("spam"), "booked spam")
 	w:advance(45)
 	eq(rideState(r), "timeout", "timed out")
@@ -330,12 +330,12 @@ test("lab: fresh rider and restore round-trip the history", function()
 	eq(L.RestoreRiderNow(), false, "nothing to restore twice")
 	-- the dialog path (StaticPopup) runs the same
 	L.FreshRider()
-	local dlg = r.env.StaticPopupDialogs.WEXPRESSLAB_CONFIRM
+	local dlg = r.env.StaticPopupDialogs.WUBER2LAB_CONFIRM
 	ok(dlg and dlg.OnAccept, "confirm dialog")
 	dlg.OnAccept()
 	eq(#W.db.rides, 0, "cleared through the dialog")
 	L.RestoreRider()
-	r.env.StaticPopupDialogs.WEXPRESSLAB_CONFIRM.OnAccept()
+	r.env.StaticPopupDialogs.WUBER2LAB_CONFIRM.OnAccept()
 	same(before, snap(), "W.db after the dialogs")
 	ok(#find(r, "laberr") == 0, "no lab faults")
 	clean(w)
@@ -365,7 +365,7 @@ test("lab: Lua errors are logged and the error handler chain keeps working (and 
 	-- the same error twice within 2 s is logged once
 	current("boom at line 3")
 	eq(#find(r, "err", "boom at line 3"), 1, "deduplicated")
-	-- WarlockExpress's own caught errors
+	-- Wuber2.0's own caught errors
 	r.W.Error("test", "caught thing")
 	ok(#find(r, "werr", "caught thing") == 1, "W.Error logged")
 	r.W.lastError = nil
@@ -383,7 +383,7 @@ test("lab: the timeline is capped per character", function()
 	ok(#ls <= L.CAP, "at most CAP lines: " .. #ls)
 	ok(#ls >= L.CAP - 250, "most kept: " .. #ls)
 	ok(ls[#ls]:find("line " .. (L.CAP + 700), 1, true), "newest last")
-	ok(r.env.WExpressLabDB.chars[ROCKS].dropped > 0, "dropped counted")
+	ok(r.env.Wuber2LabDB.chars[ROCKS].dropped > 0, "dropped counted")
 	-- lines are "epoch.ms|char|kind|text", no line breaks or pipes in the text
 	L.Log("mark", "a|b\nc")
 	local last = lines(r)[#lines(r)]
@@ -440,7 +440,7 @@ test("lab plan: the data loads, every auto-tick names a signal the lab sends, th
 	end
 	ok(n >= 50, "every step of TESTPLAN.md: " .. n)
 	ok(L.PLAN_STEP.s1_1.text:find("start4.ps1", 1, true), "the current Windows section")
-	eq(#c.env.WExpressLabDB.planSteps, n, "step list saved for the report")
+	eq(#c.env.Wuber2LabDB.planSteps, n, "step list saved for the report")
 	-- the Plan tab: the section with the next step is open, the rest closed
 	c:slash("/lab")
 	w:advance(1)
@@ -469,8 +469,8 @@ test("lab plan: the data loads, every auto-tick names a signal the lab sends, th
 	-- a note on the selected plan step
 	for _, r in ipairs(P.planRows) do if r.pstep and r.pstep.id == "s5_2" then c:clickOn(r) end end
 	eq(P.planSel, "s5_2")
-	c:type(P.note, "tooltip says WarlockExpress founder twice")
-	eq(L.PlanRec("s5_2").note, "tooltip says WarlockExpress founder twice")
+	c:type(P.note, "tooltip says Wuber2.0 founder twice")
+	eq(L.PlanRec("s5_2").note, "tooltip says Wuber2.0 founder twice")
 	-- the Now strip's Done ticks the next step
 	local nxt = L.PlanNext()
 	c:clickOn(P.now.done)
@@ -481,7 +481,7 @@ test("lab plan: the data loads, every auto-tick names a signal the lab sends, th
 	c:clickText("A+")
 	ok(L.Scale() > before, "A+ scales up")
 	c:slash("/lab resetplan")
-	c.env.StaticPopupDialogs.WEXPRESSLAB_CONFIRM.OnAccept()
+	c.env.StaticPopupDialogs.WUBER2LAB_CONFIRM.OnAccept()
 	eq(L.PlanRec(nxt.id), nil, "reset plan")
 	ok(#find(c, "laberr") == 0, "no lab faults: " .. list(find(c, "laberr"), "\n"))
 	clean(w)
@@ -557,7 +557,7 @@ test("lab plan: probes, the mini Now strip toggles and is remembered", function(
 	eq(L.PlanRec("s0_4"), nil, "F1 not ticked until all four said so")
 	ok(#find(r, "probe", "plan s0_3 (sound) on Wuber Rocks: ok") == 1, "probe logged")
 	ok(L.SetMini(true), "mini on")
-	local m = r.env.WExpressLabMini
+	local m = r.env.Wuber2LabMini
 	ok(m and m:IsShown(), "mini shown")
 	ok(m.now.big:GetText():find(L.PlanNext().text, 1, true), "mini shows the next step")
 	local nxt = L.PlanNext()
@@ -566,20 +566,20 @@ test("lab plan: probes, the mini Now strip toggles and is remembered", function(
 	r:drag(m, 40, -30)
 	local r2 = w:reload(r)
 	w:advance(12)
-	local m2 = r2.env.WExpressLabMini
+	local m2 = r2.env.Wuber2LabMini
 	ok(m2 and m2:IsShown(), "mini remembered after a reload")
-	ok(type(r2.env.WExpressLabDB.miniPos) == "table", "position remembered")
+	ok(type(r2.env.Wuber2LabDB.miniPos) == "table", "position remembered")
 	r2:slash("/lab mini")
 	ok(not m2:IsShown(), "mini off")
-	eq(r2.env.WExpressLabDB.miniShown, false)
+	eq(r2.env.Wuber2LabDB.miniShown, false)
 	clean(w)
 end)
 
 test("lab: the community is logged as found and used for whisper seeds only (SPEC5: no community transport)", function()
 	local w = newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "WarlockExpress", members = { [ANITA] = 1, [ROCKS] = 4 } })
-	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
-	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI,
+	w:addClub({ id = 77, name = "Wuber2", members = { [ANITA] = 1, [ROCKS] = 4 } })
+	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
+	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI,
 		channelCopy = "realm5" })
 	settle(w, 25)
 	ok(#find(r, "comm", "found: club 77") == 1, "found logged: " .. list(lines(r), "\n"))
@@ -599,8 +599,8 @@ end)
 
 test("lab: adverts are logged (posted with channel and text, tagged lines heard, the sender confirmed)", function()
 	local w = newWorld()
-	local d = w:addClient("Bob Stone", { spot = "Ratchet", class = "WARLOCK", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
-	local r = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "MAGE", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local d = w:addClient("Bob Stone", { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
+	local r = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	w:splitChannel(d, "other")
 	settle(w, 20)
 	ok(d.W.Driver.SetOnline(true), "online")
@@ -644,11 +644,11 @@ local function simSaved(me, names, captain)
 	for _, n in ipairs(names) do
 		if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 	end
-	return { WarlockExpress = { chars = { [lkey(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } } }
+	return { Wuber2 = { chars = { [lkey(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } } }
 end
 
 local function bigClick(c)
-	local b = c.env.WExpressDriveButton
+	local b = c.env.Wuber2DriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button is shown")
 	return c:click(b)
 end
@@ -666,7 +666,7 @@ local function noShardsTeam(simOn)
 	local names = { ANITA, FARRA, HAYLEY }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "WarlockExpress", "WExpressLab" },
+		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = 0, addons = { "Wuber2", "Wuber2Lab" },
 			allowMissing = not HAVE_UI, saved = simSaved(n, names, ANITA) })
 	end
 	local r = labRider(w, { spot = "Orgrimmar" })
@@ -685,10 +685,10 @@ test("lab sim: a full paid ride with zero Soul Shards - the fake cast flows to t
 	local w, cs, r = noShardsTeam(true)
 	local an, fa, ha = cs[1], cs[2], cs[3]
 	eq(w:player(ANITA).shards, 0, "no shards at all")
-	ok(DRof(an).SimHooks, "WarlockExpress's hook table is set while on")
+	ok(DRof(an).SimHooks, "Wuber2.0's hook table is set while on")
 	eq(DRof(an).Shards(), 20, "shard checks pass")
-	ok(an.env.WExpressLabSimBanner:IsShown() and r.env.WExpressLabSimBanner:IsShown(), "banner on both windows")
-	ok(H.visible(an.env.WExpressLabSimBanner), "banner drawn")
+	ok(an.env.Wuber2LabSimBanner:IsShown() and r.env.Wuber2LabSimBanner:IsShown(), "banner on both windows")
+	ok(H.visible(an.env.Wuber2LabSimBanner), "banner drawn")
 	-- the rider asks
 	ok(requestVia(r, lkey(ANITA)), "the rider books Anita")
 	w:advance(10)
@@ -714,14 +714,14 @@ test("lab sim: a full paid ride with zero Soul Shards - the fake cast flows to t
 	eq(w:player(ANITA).shards, 0)
 	eq(w:player(ROCKS).zone ~= SIM_SPOT, true, "the rider stayed where they were")
 	-- the rider's fake card
-	local card = r.env.WExpressLabSimCard
+	local card = r.env.Wuber2LabSimCard
 	ok(card and card:IsShown(), "the summon card shows on the rider's window")
 	ok(list(r:visibleTexts()):find("Anita Lift is summoning you to", 1, true), "card text: " .. list(r:visibleTexts()))
 	eq(simWlab(w, "summon"), 1, "one WLAB message")
 	r:clickOn(card.accept)
 	w:advance(4)
 	ok(simWlab(w, "accept") >= 1, "accept sent (whisper, relayed to the group)")
-	eq(cust(an, ROCKS).state, "arrived", "WarlockExpress treats the rider as arrived")
+	eq(cust(an, ROCKS).state, "arrived", "Wuber2.0 treats the rider as arrived")
 	-- pay by trade as normal (real gold). The game only trades next to each other: the player walks up.
 	w:move(ROCKS, SIM_SPOT)
 	w:advance(2)
@@ -745,7 +745,7 @@ test("lab sim: a full paid ride with zero Soul Shards - the fake cast flows to t
 	for _, c in ipairs({ an, fa, ha, r }) do labOf(c).SimSet(false) end
 	eq(DRof(an).SimHooks, nil, "hook table gone")
 	eq(DRof(an).Shards(), 0, "real shards again")
-	ok(not an.env.WExpressLabSimBanner:IsShown(), "banner off")
+	ok(not an.env.Wuber2LabSimBanner:IsShown(), "banner off")
 	clean(w)
 end)
 
@@ -760,7 +760,7 @@ test("lab sim: the card can be declined, and an accepted rider counts as here un
 	labOf(cs[2]).SimHelperClick()
 	labOf(cs[3]).SimHelperClick()
 	w:advance(4)
-	local card = r.env.WExpressLabSimCard
+	local card = r.env.Wuber2LabSimCard
 	ok(card:IsShown(), "card")
 	r:clickOn(card.decline)
 	w:advance(2)
@@ -800,9 +800,9 @@ local function raidWorld()
 	local w = simWorld()
 	local lead = "Lea Dorn"
 	w:addBot(lead, { spot = "Blackrock Mountain", class = "WARRIOR" })
-	local dru = w:addClient("Dru Oak", { spot = "Blackrock Mountain", class = "DRUID", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
-	local cal = w:addClient("Cal Brown", { spot = "Blackrock Mountain", class = "WARLOCK", shards = 0, addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
-	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE", addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not HAVE_UI })
+	local dru = w:addClient("Dru Oak", { spot = "Blackrock Mountain", class = "DRUID", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
+	local cal = w:addClient("Cal Brown", { spot = "Blackrock Mountain", class = "WARLOCK", shards = 0, addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
+	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local names = { lead, "Dru Oak", "Cal Brown", "Ray Ash" }
 	for i = 1, 12 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -840,7 +840,7 @@ test("lab sim: a raid-mode summon completes with zero shards (summoner's click, 
 	w:advance(5)
 	eq(w.casts, 0, "no real cast")
 	eq(#w.summons, 0, "nobody really summoned")
-	local card = ray.env.WExpressLabSimCard
+	local card = ray.env.Wuber2LabSimCard
 	ok(card and card:IsShown(), "Ray's card")
 	ok(list(ray:visibleTexts()):find("Cal Brown is summoning you to", 1, true), list(ray:visibleTexts()))
 	local done = 0
@@ -859,7 +859,7 @@ test("lab sim: with the mode off nothing changes (no hooks, the cast line stays,
 	local an = cs[1]
 	eq(DRof(an).SimHooks, nil, "no hook table")
 	eq(DRof(an).Shards(), 0, "real shards")
-	ok(not an.env.WExpressLabSimBanner or not an.env.WExpressLabSimBanner:IsShown(), "no banner")
+	ok(not an.env.Wuber2LabSimBanner or not an.env.Wuber2LabSimBanner:IsShown(), "no banner")
 	w:player(ANITA).shards = 1 -- (2.9.26: with none left nobody new is taken: the booking comes first, then the last shard goes)
 	w:advance(6)
 	ok(requestVia(r, lkey(ANITA)), "the rider books Anita")
@@ -879,7 +879,7 @@ test("lab sim: with the mode off nothing changes (no hooks, the cast line stays,
 	-- a stray message does nothing while off
 	w:sendAddon(an, "WLAB", "SIM~summon~Anita Lift~Undercity", "WHISPER", ROCKS)
 	w:advance(1)
-	ok(not (r.env.WExpressLabSimCard and r.env.WExpressLabSimCard:IsShown()), "no card with the mode off")
+	ok(not (r.env.Wuber2LabSimCard and r.env.Wuber2LabSimCard:IsShown()), "no card with the mode off")
 	eq(labOf(an).SimHelperClick(), false, "no pretend click either")
 	eq(w.casts, 0)
 	eq(#w.summons, 0)
@@ -905,7 +905,7 @@ end
 test("lab sim (review 2.2 #3): the sim driver is off the public network; only a lab rider with the mode on finds and books it", function()
 	local w, cs, r = noShardsTeam(true)
 	local an = cs[1]
-	-- a plain WarlockExpress rider (no lab)
+	-- a plain Wuber2.0 rider (no lab)
 	local dan = w:addClient("Dan Plain", { spot = "Orgrimmar", class = "MAGE", money = 100000, allowMissing = not HAVE_UI })
 	w:advance(20)
 	local since = #w.addonLog
@@ -1006,7 +1006,7 @@ test("lab sim (review 2.2 #15): an accept speaks for its sender, not field 3; a 
 	w:sendAddon(fa, "WLAB", "SIM~accept~Wuber Rocks", "WHISPER", ANITA)
 	w:advance(1)
 	ok(not labOf(an).SimArrived(lkey(ROCKS)), "the rider is not marked by someone else's word")
-	-- a pretend cast, then the mode off within 0.5 s: WarlockExpress's cast ends at once
+	-- a pretend cast, then the mode off within 0.5 s: Wuber2.0's cast ends at once
 	ok(requestVia(r, lkey(ANITA)), "booked")
 	w:advance(10)
 	bigClick(an)
@@ -1024,7 +1024,7 @@ test("lab sim (review 2.2 #15): an accept speaks for its sender, not field 3; a 
 end)
 
 test("lab (review 2.2 #13 note): the lab's TOC never names the old summoning addon in its Notes", function()
-	local toc = assert(io.open(LAB_DIR .. "/WExpressLab.toc")):read("*a")
+	local toc = assert(io.open(LAB_DIR .. "/Wuber2Lab.toc")):read("*a")
 	local notes = toc:match("## Notes: ([^\n]*)")
 	ok(notes, "Notes")
 	ok(not notes:lower():find("ritual", 1, true), "Notes: " .. notes)
@@ -1039,7 +1039,7 @@ local function testcharRaid(simOn)
 	local names = { ANITA, FARRA, HAYLEY }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = i == 1 and 20 or 0, addons = { "WarlockExpress", "WExpressLab" },
+		cs[i] = w:addClient(n, { spot = SIM_SPOT, class = "WARLOCK", shards = i == 1 and 20 or 0, addons = { "Wuber2", "Wuber2Lab" },
 			allowMissing = not HAVE_UI, saved = simSaved(n, names, ANITA) })
 	end
 	local r = labRider(w, { spot = "Orgrimmar" })
@@ -1066,7 +1066,7 @@ end
 -- The tester's clicks: on the console first (Start, the queue row, the Summoners sheet...), each a
 -- mouse-down in the toplevel window, which the game raises over its strata; then the big button
 local function busyWindow(c, n)
-	local win = c.env.WExpressFrame
+	local win = c.env.Wuber2Frame
 	-- (2.9.5) the slimmer big button moved a control under the window's centre: press a spot where the window itself takes the mouse
 	local r, x, y = H.rect(win), nil, nil
 	for iy = 1, 39 do
@@ -1100,10 +1100,10 @@ local function testcharRaidClick(simOn)
 	local row = DR.raidRows[lkey(ROCKS)]
 	ok(row, "queued")
 	eq(row and row.name, ROCKS, "the row has the full name")
-	local B, b = DR.Button, an.env.WExpressDriveButton
+	local B, b = DR.Button, an.env.Wuber2DriveButton
 	ok(B.Docked(), "docked over the console's slot")
 	local p = b.plan
-	eq(p.title, "Summon WarlockExpress", "the button says it")
+	eq(p.title, "Summon Wuber2.0", "the button says it")
 	ok(p.macrotext and p.macrotext:find("/target " .. ROCKS .. "\n", 1, true), "targets the full name: " .. tostring(p.macrotext))
 	-- a click in the window, then the big button at once: the window is raised, the button stays on top
 	local win = busyWindow(an, 1)
@@ -1116,7 +1116,7 @@ local function testcharRaidClick(simOn)
 	busyWindow(an, 120)
 	ok(win:GetFrameLevel() <= 10000 and b:GetFrameLevel() <= 10000, "levels within 0..10000")
 	local hit = an:clickOn(slot)
-	eq(hit, b, "the click on the slot's place lands on WExpressDriveButton")
+	eq(hit, b, "the click on the slot's place lands on Wuber2DriveButton")
 	w:advance(1)
 	return w, an, r, DR, b
 end
@@ -1131,9 +1131,9 @@ test("lab sim (the author 18 Nov): raid summons, runner = only summoner, party->
 	eq(posts, 1, "the /ra line (everyone runs the test mode)")
 	eq(DR.raidRows[lkey(ROCKS)].state, "summoning", "claimed")
 	-- the lab logged the click: plan, macro, marks
-	ok(#find(an, "click", "big button: 'Summon WarlockExpress'") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "big button: 'Summon Wuber2.0'") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "docked FULLSCREEN_DIALOG/") == 1, "where the button was")
-	ok(#find(an, "click", "macro: /w WarlockExpress-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /stopmacro") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "macro: /w Wuber2-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /stopmacro") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "noted: raidsum Wuber Rocks, cast Wuber Rocks") == 1, list(find(an, "click"), "\n"))
 	eq(#find(an, "click", "MISSED"), 0, "no missed click")
 	w:advance(10)
@@ -1146,7 +1146,7 @@ test("lab (the author 18 Nov): the same raid with the test mode off: the docked 
 	eq(w.casts, 1, "Ritual of Summoning cast")
 	ok(DR.cast and DR.cast.name == ROCKS, "on Wuber Rocks")
 	eq(#find(an, "sim", "pretend cast"), 0)
-	ok(#find(an, "click", "macro: /w WarlockExpress-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /cast Ritual of Summoning") == 1, list(find(an, "click"), "\n"))
+	ok(#find(an, "click", "macro: /w Wuber2-Rocks") == 1 and #find(an, "click", "; /target Wuber Rocks ; /cast Ritual of Summoning") == 1, list(find(an, "click"), "\n"))
 	ok(#find(an, "click", "noted: raidsum Wuber Rocks, cast Wuber Rocks") == 1, list(find(an, "click"), "\n"))
 	w:advance(10)
 	clean(w)
@@ -1158,7 +1158,7 @@ test("lab (the author 18 Nov): a click that falls on the slot under the big butt
 	ok(DRof(an).SetOpen(true))
 	T.openDrive(an)
 	w:advance(3)
-	local b = an.env.WExpressDriveButton
+	local b = an.env.Wuber2DriveButton
 	b:Hide() -- (as if something kept the button off its slot)
 	an:clickOn(an.W.Driver.ui.console.slot)
 	ok(#find(an, "click", "MISSED: the click fell on the slot") == 1, list(find(an, "click"), "\n"))
@@ -1175,7 +1175,7 @@ do
 	local chunk = loadfile(here .. "/lab_run.lua")
 	if chunk and not H.exists(LAB_DIR .. "/Run.lua") then
 		chunk = nil -- (an older lab, without the test run: WUBER_LAB_DIR names the newer one)
-		test("lab run: this WarlockExpress Lab has no test run (Run.lua) - skipped", function() end)
+		test("lab run: this Wuber2.0 Lab has no test run (Run.lua) - skipped", function() end)
 	end
 	if chunk then
 		chunk({ T = T, LAB_DIR = LAB_DIR, labOf = labOf, find = find, lines = lines, labRider = labRider, simWorld = simWorld,

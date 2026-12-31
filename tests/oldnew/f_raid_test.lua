@@ -1,4 +1,4 @@
--- The same messages as main: raid summons. A raid of 20 with two Warlocks and a raider who has WarlockExpress: asked in raid chat
+-- The same messages as main: raid summons. A raid of 20 with two Warlocks and a raider who has Wuber2.0: asked in raid chat
 -- and by the click, moved to the top (RT), claimed, channelled (CH), arrived, cancelled, paused, back to selling.
 -- Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...

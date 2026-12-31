@@ -19,7 +19,7 @@ done
 [ "$par" -gt 2 ] && par=2
 cd "$(dirname "$0")/../.." || exit 1
 LUA="${WUBER_LUA:-lua5.1}"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$PWD/lab/WExpressLab}"
+export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$PWD/lab/Wuber2Lab}"
 out="${out:-tests/out/surface}"; mkdir -p "$out"
 free_gb() {
   if command -v powershell >/dev/null 2>&1; then

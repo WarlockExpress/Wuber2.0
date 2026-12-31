@@ -1,9 +1,9 @@
--- Express Eats 2.8.3: the quiet listen and the ask (the Eats study of 19 Dec 2026, bugs 3 and 4).
+-- Wuber2.0 Eats 2.8.3: the quiet listen and the ask (the Eats study of 19 Dec 2026, bugs 3 and 4).
 --   1. QUIET LISTEN: a player low on food or water (UI.Eats.Offer's Mod.Low, the cards' own reading) holds the faction's
 --      channel name as a rider does, window shut too, so the food and water cards and the minimap mark find the Mages'
 --      beacons. Nothing is sent for it; it ends shortly after the player is no longer low; never started in a fight, never
 --      in an instance.
---   2. ASK ONCE: a buyer who opens Express Eats sends one "any Mages?" (an E with "a" in the beacon's on field) on the
+--   2. ASK ONCE: a buyer who opens Wuber2.0 Eats sends one "any Mages?" (an E with "a" in the beacon's on field) on the
 --      channel, at most once a minute; a Delivering Mage answers with her normal beacon at once (at most once in 15 s).
 --      2.8.2 (the released code, the v2.8.2 tag) drops the ask without an error and lists nothing from it.
 --   3. The size of the ask against the channel's limit.
@@ -32,7 +32,7 @@ local function until_(w, limit, fn)
 	return nil
 end
 
--- every WarlockExpress message a player sent after index "from" of the world's log
+-- every Wuber2.0 message a player sent after index "from" of the world's log
 local function sentSince(w, name, from)
 	local out = {}
 	for i, e in ipairs(w.addonLog) do
@@ -77,7 +77,7 @@ local function nobody(seed)
 	w:advance(90)
 	return w, b
 end
--- a Mage delivering, window shut, past every tail; and a Warrior buyer who never opened WarlockExpress
+-- a Mage delivering, window shut, past every tail; and a Warrior buyer who never opened Wuber2.0
 local function scene(seed, buyerOpts)
 	local w = realWorld(seed)
 	local m = E.mage(w, MAGE)
@@ -104,7 +104,7 @@ end
 -- 1. The quiet listen
 ---------------------------------------------------------------------------
 
-test("eats listen ask: low on health with no food, window never opened: WarlockExpress listens, hears the Mage, the mark shows, and the buyer sends nothing", function()
+test("eats listen ask: low on health with no food, window never opened: Wuber2.0 listens, hears the Mage, the mark shows, and the buyer sends nothing", function()
 	local w, m, b = scene(4)
 	ok(not b.W.OnNetwork(), "before: not low, window never opened: no channel name of ours")
 	eq(#b.W.Eats.Couriers(), 0, "before: no Mage known")
@@ -115,7 +115,7 @@ test("eats listen ask: low on health with no food, window never opened: WarlockE
 	ok(listening(b), "Eats.Listening says so")
 	local heard = until_(w, 90, function() return #b.W.Eats.Couriers() >= 1 end)
 	ok(heard ~= nil, "the Mage's next beacon is heard within 90 s (" .. tostring(heard) .. ")")
-	if T.HAVE_UI then ok(markUp(b), "the Express Eats mark by the minimap shows") end
+	if T.HAVE_UI then ok(markUp(b), "the Wuber2.0 Eats mark by the minimap shows") end
 	ok(not b.W.UI.IsShown(), "the window stayed shut")
 	w:advance(120)
 	local sent = sentSince(w, BUYER, from)
@@ -203,7 +203,7 @@ end)
 -- 2. The ask
 ---------------------------------------------------------------------------
 
-test("eats listen ask: a buyer opening WarlockExpress sends one ask and the Mage answers with her beacon within seconds, not up to a minute", function()
+test("eats listen ask: a buyer opening Wuber2.0 sends one ask and the Mage answers with her beacon within seconds, not up to a minute", function()
 	local w, m, b = scene(12)
 	-- (the Mage's beacon has just gone: without the ask the buyer would wait about a minute. 3.0.0: said so lately, her answer goes to
 	-- the buyer alone; tests/v3_eats/ask_calm_test.lua has the answers over the channel)
@@ -212,7 +212,7 @@ test("eats listen ask: a buyer opening WarlockExpress sends one ask and the Mage
 	local before = beacons(w, MAGE)
 	b.W.UI.Show("Eats")
 	local t = until_(w, 60, function() return #b.W.Eats.Couriers() >= 1 end)
-	ok(t ~= nil and t <= 20, "the buyer lists the Mage within 20 s of opening WarlockExpress (" .. tostring(t) .. ")")
+	ok(t ~= nil and t <= 20, "the buyer lists the Mage within 20 s of opening Wuber2.0 (" .. tostring(t) .. ")")
 	eq(asks(w, BUYER), 1, "one ask on the channel")
 	eq(beacons(w, MAGE), before, "nothing more on the channel, where she had just said it")
 	local askAt
@@ -226,7 +226,7 @@ test("eats listen ask: a buyer opening WarlockExpress sends one ask and the Mage
 	T.clean(w)
 end)
 
-test("eats listen ask: once a minute at most, however often Express Eats is opened", function()
+test("eats listen ask: once a minute at most, however often Wuber2.0 Eats is opened", function()
 	local w, b = nobody(13)
 	b.W.UI.Show("Eats")
 	ok(until_(w, 30, function() return asks(w, BUYER) >= 1 end) ~= nil, "the first ask went")
@@ -242,14 +242,14 @@ test("eats listen ask: once a minute at most, however often Express Eats is open
 	b.W.UI.Toggle(false)
 	w:advance(65) -- (whoever was on the channel all the last minute has heard every Mage there is)
 	b.W.UI.Show("Eats")
-	ok(until_(w, 25, function() return asks(w, BUYER) >= 2 end) ~= nil, "a minute later, opening WarlockExpress asks again")
+	ok(until_(w, 25, function() return asks(w, BUYER) >= 2 end) ~= nil, "a minute later, opening Wuber2.0 asks again")
 	T.clean(w)
 end)
 
 test("eats listen ask: one ask per opening: a window left open on the Eats tab for five minutes, redrawn by every beacon, asks once", function()
 	local w, b = nobody(15)
 	b.W.UI.Show("Eats")
-	ok(until_(w, 30, function() return asks(w, BUYER) >= 1 end) ~= nil, "opening WarlockExpress asked")
+	ok(until_(w, 30, function() return asks(w, BUYER) >= 1 end) ~= nil, "opening Wuber2.0 asked")
 	-- (the Mage's beacon every minute redraws the tab: that is no new opening)
 	for _ = 1, 10 do
 		w:advance(30)
@@ -264,7 +264,7 @@ test("eats listen ask: one ask per opening: a window left open on the Eats tab f
 	T.clean(w)
 end)
 
-test("eats listen ask: /wx bug and /wx improve open the window but are no opening of Express Eats: no ask", function()
+test("eats listen ask: /w2 bug and /w2 improve open the window but are no opening of Wuber2.0 Eats: no ask", function()
 	local w, b = nobody(16)
 	b.W.SlashCommand("bug")
 	w:advance(45)
@@ -287,7 +287,7 @@ test("eats listen ask: a Mage answers asks at most once in 15 s; no ask from a M
 	b.W.UI.Show("Eats")
 	ok(until_(w, 30, function() return asks(w, BUYER) >= 1 end) ~= nil, "buyer 1 asked")
 	w:advance(3)
-	-- (3.0.0: buyer 2's own page would not ask, the Mage has just answered; a press on Express Eats does)
+	-- (3.0.0: buyer 2's own page would not ask, the Mage has just answered; a press on Wuber2.0 Eats does)
 	b2.W.UI.Show("Eats")
 	ok(until_(w, 10, function() return b2.W.OnNetwork() end) ~= nil, "buyer 2 is on the channel")
 	b2.W.Eats.OpenOrder(nil)
@@ -312,7 +312,7 @@ test("eats listen ask: a Mage answers asks at most once in 15 s; no ask from a M
 	b.W.UI.Show("Eats")
 	w:advance(10)
 	eq(asks(w, BUYER), 1, "with an order on the go: no second ask")
-	-- the Eats card hidden (3.0.0: Express Eats switched off, the one switch there is; its tab goes): no ask
+	-- the Eats card hidden (3.0.0: Wuber2.0 Eats switched off, the one switch there is; its tab goes): no ask
 	local w2, m2, c = scene(15)
 	c.W.db.eatsOff = true
 	c.W.UI.Show("Eats")
@@ -346,29 +346,29 @@ test("eats listen ask: the ask is a few bytes, far under the Eats limit and the 
 	T.clean(w)
 end)
 
--- the whole WarlockExpress folder of a release (git archive of the tag), extracted once into the temporary folder
+-- the whole Wuber2.0 folder of a release (git archive of the tag), extracted once into the temporary folder
 local function releaseDir(tag)
 	local repo = (T.dir .. "/.."):gsub("\\", "/")
 	local rev = dofile(T.dir .. "/lib/oldcommit.lua")(repo, tag) -- (it errors when the release cannot be had)
 	local tmp = os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
 	tmp = tmp:gsub("\\", "/"):gsub("/+$", "")
-	local dir = tmp .. "/wx-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+	local dir = tmp .. "/w2-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 	local function exists(f) local h = io.open(f, "rb") if h then h:close() return true end return false end
 	if not exists(dir .. "/complete") then
 		if package.config:sub(1, 1) == "\\" then os.execute('mkdir "' .. dir:gsub("/", "\\") .. '" 2>nul') else os.execute('mkdir -p "' .. dir .. '"') end
-		os.execute('git -C "' .. repo .. '" archive ' .. rev .. ' WarlockExpress | tar -x -C "' .. dir .. '"')
-		if not exists(dir .. "/WarlockExpress/WarlockExpress.toc") or not exists(dir .. "/WarlockExpress/Eats/Net.lua") then error("could not extract " .. tag, 0) end
+		os.execute('git -C "' .. repo .. '" archive ' .. rev .. ' Wuber2.0 | tar -x -C "' .. dir .. '"')
+		if not exists(dir .. "/Wuber2/Wuber2.toc") or not exists(dir .. "/Wuber2/Eats/Net.lua") then error("could not extract " .. tag, 0) end
 		local h = io.open(dir .. "/complete", "wb")
 		if h then h:write(rev, "\n") h:close() end
 	end
-	return dir .. "/WarlockExpress"
+	return dir .. "/Wuber2"
 end
 
 test("eats listen ask: 2.8.2 against the ask: an old Mage drops it without an error and goes on beaconing; an old buyer lists nothing from it; a new buyer still finds the old Mage", function()
 	local dir = releaseDir("v2.8.2")
 	local w = realWorld(16)
-	local old = T.rider(w, MAGE, { class = "MAGE", addonDirs = { WarlockExpress = dir } })
-	local oldBuyer = T.rider(w, BUYER2, { class = "WARRIOR", addonDirs = { WarlockExpress = dir } })
+	local old = T.rider(w, MAGE, { class = "MAGE", addonDirs = { Wuber2 = dir } })
+	local oldBuyer = T.rider(w, BUYER2, { class = "WARRIOR", addonDirs = { Wuber2 = dir } })
 	quiet(old)
 	quiet(oldBuyer)
 	T.settle(w, 30)

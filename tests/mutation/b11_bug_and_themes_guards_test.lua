@@ -1,11 +1,11 @@
 -- Mutation run guards for newest bug report and theme features:
--- WarlockExpress/UI/Bug.lua (#205), WarlockExpress/Theme/Tokens.lua (#181, #207).
+-- Wuber2/UI/Bug.lua (#205), Wuber2/Theme/Tokens.lua (#181, #207).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards WarlockExpress/Theme/Tokens.lua:1136 (local value -> nil: ApplyTheme mutates T.C colour tables in place for new themes)
--- guards WarlockExpress/Theme/Tokens.lua:1171 (cmp ==->~=: SetTheme persists new theme id in W.db.theme)
+-- guards Wuber2/Theme/Tokens.lua:1136 (local value -> nil: ApplyTheme mutates T.C colour tables in place for new themes)
+-- guards Wuber2/Theme/Tokens.lua:1171 (cmp ==->~=: SetTheme persists new theme id in W.db.theme)
 test("mutation b11 themes: SetTheme updates T.C tables in place and persists new theme ids", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

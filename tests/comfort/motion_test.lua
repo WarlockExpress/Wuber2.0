@@ -6,21 +6,21 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
 if not H.exists(LAB_DIR .. "/Photo.lua") then
-	test("comfort.motion: WarlockExpress Lab's Photo.lua not found (skipped)", function() end)
+	test("comfort.motion: Wuber2.0 Lab's Photo.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
--- who started it: the first WarlockExpress line of the Lua stack, "WarlockExpress/UI/Rider/Home.lua:576"
+-- who started it: the first Wuber2.0 line of the Lua stack, "Wuber2/UI/Rider/Home.lua:576"
 local function who()
 	local tb = debug.traceback("", 3)
 	for line in tb:gmatch("[^\n]+") do
-		local f, n = line:match("(WarlockExpress[/\\][%w_/\\%.]+):(%d+):")
+		local f, n = line:match("(Wuber2.0[/\\][%w_/\\%.]+):(%d+):")
 		if f and not f:find("Theme[/\\]Anim") then return (f:gsub("\\", "/")) .. ":" .. n end
 	end
-	local f, n = tb:match("(WarlockExpress[/\\][%w_/\\%.]+):(%d+):")
+	local f, n = tb:match("(Wuber2.0[/\\][%w_/\\%.]+):(%d+):")
 	return f and ((f:gsub("\\", "/")) .. ":" .. n) or "?"
 end
 
@@ -65,8 +65,8 @@ local function install(c, found, origin)
 		if why then
 			local trail = {}
 			for line in debug.traceback("", 2):gmatch("[^\n]+") do
-				local f, n = line:match("(WarlockExpress[/\\][%w_/\\%.]+):(%d+):")
-				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^WarlockExpress/", "") .. ":" .. n end
+				local f, n = line:match("(Wuber2.0[/\\][%w_/\\%.]+):(%d+):")
+				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^Wuber2/", "") .. ":" .. n end
 			end
 			local key = (origin[g] or "(made before the tour)") .. " " .. why .. " <- " .. table.concat(trail, " <- ")
 			found[key] = (found[key] or 0) + 1
@@ -87,7 +87,7 @@ end
 -- the client with the monitor on from its first frame (so every group is named by the line that made it)
 local function client(w, name, class, found, motion)
 	local origin, unname = naming()
-	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	local undo0 = install(c, found, origin)
 	local undo = function() undo0() unname() end
@@ -103,7 +103,7 @@ end
 
 local flagWanted
 local function tour(c, w)
-	local L = c.ns.WExpressLab
+	local L = c.ns.Wuber2Lab
 	ok(L.TourStart(), "the tour started")
 	for _ = 1, 900 do
 		if not L.Touring() then break end
@@ -134,7 +134,7 @@ test("comfort.motion: control: with Reduce motion OFF the monitor sees the anima
 	c.W.db.reduceMotion = true -- the monitor only counts while it is on: switch it on for the opening of the window
 	c.W.UI.Toggle(true)
 	w:advance(3)
-	-- every start of WarlockExpress's own asks the switch now (the tip outline was the last that did not, and was what this
+	-- every start of Wuber2.0's own asks the switch now (the tip outline was the last that did not, and was what this
 	-- control used to see), so the control starts a repeating animation of its own through the same game calls
 	local f = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	local g = f:CreateAnimationGroup()

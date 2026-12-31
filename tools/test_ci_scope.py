@@ -25,9 +25,9 @@ class Docs(unittest.TestCase):
             self.assertTrue(S.docs_only([p]), p)
 
     def test_full_run(self):
-        for p in ("WarlockExpress/README.md", "lab/README.md", "tests/README.md", "tools/x.md", ".github/workflows/ci.yml",
-                  ".github/PULL_REQUEST_TEMPLATE.md", "WarlockExpress/Locales/deDE.lua", "tests/fixtures/test-times.txt",
-                  "docs/x.lua", ".agents/run.py", "site/app.js", "site/logo.png", "x.sh", "WarlockExpress/WarlockExpress.toc",
+        for p in ("Wuber2/README.md", "lab/README.md", "tests/README.md", "tools/x.md", ".github/workflows/ci.yml",
+                  ".github/PULL_REQUEST_TEMPLATE.md", "Wuber2/Locales/deDE.lua", "tests/fixtures/test-times.txt",
+                  "docs/x.lua", ".agents/run.py", "site/app.js", "site/logo.png", "x.sh", "Wuber2/Wuber2.toc",
                   "scrub-patterns.public.txt", "release/page.html"):
             self.assertFalse(S.docs_only([p]), p)
             self.assertFalse(S.docs_only(["README.md", p]), p)
@@ -36,9 +36,9 @@ class Docs(unittest.TestCase):
 
 class Layout(unittest.TestCase):
     def test_paths_that_always_need_it(self):
-        for p in ("WarlockExpress/UI/Rider/Trips.lua", "WarlockExpress/Theme/Theme.lua", "WarlockExpress/Locales/deDE.lua", "WarlockExpress/Media/a.tga",
-                  "WarlockExpress/FX/Effects.lua", "WarlockExpress/Features/TeaTime/Feature.lua", "WarlockExpress/Features/TeaTime/Tea.lua", "WarlockExpress/WarlockExpress.toc", "WarlockExpress/Bindings.xml", "WarlockExpress/Core/Words.lua",
-                  "lab/WExpressLab/AutoLayout.lua", "lab/WExpressLab/Photo.lua", "tests/layout/run.lua", "tests/lib/fakes8.lua",
+        for p in ("Wuber2/UI/Rider/Trips.lua", "Wuber2/Theme/Theme.lua", "Wuber2/Locales/deDE.lua", "Wuber2/Media/a.tga",
+                  "Wuber2/FX/Effects.lua", "Wuber2/Features/TeaTime/Feature.lua", "Wuber2/Features/TeaTime/Tea.lua", "Wuber2/Wuber2.toc", "Wuber2/Bindings.xml", "Wuber2/Core/Words.lua",
+                  "lab/Wuber2Lab/AutoLayout.lua", "lab/Wuber2Lab/Photo.lua", "tests/layout/run.lua", "tests/lib/fakes8.lua",
                   "tests/harness.lua", "tests/fixtures/probe/game-a.lua", "tests/locale/fit_known.lua",
                   "tools/layout-check.lua", "tools/preview/fontmetrics.lua", "tools/ci-scope.py",
                   ".github/workflows/checks-heavy.yml", ".github/actions/merge-check/action.yml"):
@@ -46,16 +46,16 @@ class Layout(unittest.TestCase):
 
     def test_paths_that_do_not(self):
         for p in ("tools/ci-shard.sh", "tools/release.sh", "tests/net/a_test.lua", "tests/fixtures/test-times.txt",
-                  ".github/workflows/ci.yml", "README.md", "WarlockExpress/Net/Rings.lua"):
+                  ".github/workflows/ci.yml", "README.md", "Wuber2/Net/Rings.lua"):
             self.assertFalse(layout([p]), p)
 
     def test_a_features_own_test_does_not(self):
-        p = "WarlockExpress/Features/TeaTime/tests/tea_test.lua"
+        p = "Wuber2/Features/TeaTime/tests/tea_test.lua"
         self.assertFalse(layout([p], before=None, after='f:SetPoint("TOP")', lines=['say("clickers offline")']))
-        self.assertTrue(layout([p, "WarlockExpress/Features/TeaTime/Tea.lua"]))
+        self.assertTrue(layout([p, "Wuber2/Features/TeaTime/Tea.lua"]))
 
     def test_addon_logic_files(self):
-        p = ["WarlockExpress/Drive/Rank.lua"]
+        p = ["Wuber2/Drive/Rank.lua"]
         self.assertFalse(layout(p, lines=["local x = 2", "-- two words here: \"not text\""]))
         self.assertTrue(layout(p, lines=['say("clickers offline")']))
         self.assertTrue(layout(p, after='f:SetPoint("TOP")'))
@@ -102,7 +102,7 @@ class Git(unittest.TestCase):
     def test_decide(self):
         self.assertEqual(self.run_in(["README.md"]), ((True, True), (False, False), (True, True)))
         self.assertEqual(self.run_in(["tools/x.py"])[1], (True, False))
-        self.assertEqual(self.run_in(["WarlockExpress/UI/x.lua"])[1], (True, True))
+        self.assertEqual(self.run_in(["Wuber2/UI/x.lua"])[1], (True, True))
 
 
 if __name__ == "__main__":

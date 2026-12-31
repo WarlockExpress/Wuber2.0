@@ -8,7 +8,7 @@ local S = H.state
 local root = T.root or (H.root)
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 
--- a client with no addon; frames made here are marked as WarlockExpress's (the engine checks only WarlockExpress's)
+-- a client with no addon; frames made here are marked as Wuber2.0's (the engine checks only Wuber2.0's)
 local function screen()
 	local w = T.newWorld()
 	local c = w:addClient("Lay Out", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true, screenW = 1000, screenH = 800 })
@@ -17,7 +17,7 @@ local function screen()
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "WarlockExpress"
+		S[f].lcTag = "Wuber2"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -160,7 +160,7 @@ test("layout engine: a text just under the portal art's see-through rim is not u
 		pic:SetFrameLevel(win:GetFrameLevel() + 5)
 		local t = pic:CreateTexture(nil, "ARTWORK")
 		t:SetAllPoints(pic)
-		if art then t:SetTexture("Interface\\AddOns\\WarlockExpress\\Media\\fx\\portal_loop") else t:SetColorTexture(0.2, 0.1, 0.3, 1) end
+		if art then t:SetTexture("Interface\\AddOns\\Wuber2\\Media\\fx\\portal_loop") else t:SetColorTexture(0.2, 0.1, 0.3, 1) end
 		local k = kinds(E.check(c))
 		eq((k.under or 0) > 0, not art, art and "the portal's rim: not under" or "a solid card: under")
 	end
@@ -178,7 +178,7 @@ test("layout engine: a page hidden whole under another page drawn above it is no
 	eq(#out, 0, "problems:\n  " .. list(out))
 end)
 
-test("layout engine: two of WarlockExpress's windows on each other count once (windows), and a tooltip off the screen is found", function()
+test("layout engine: two of Wuber2.0's windows on each other count once (windows), and a tooltip off the screen is found", function()
 	local w, c, frame, text = screen()
 	local a = frame(nil, 100, 100, 300, 400, true)
 	text(a, 10, 300, "Phone")
@@ -234,7 +234,7 @@ test("layout engine: chrome (design 2) - page content in the place of a header b
 	end
 	ok(bars >= 1, "the row in the tab bar: chrome\n  " .. list(out))
 	ok(heads >= 1 or (kinds(out).under or 0) + (kinds(out).boxes or 0) >= 1, "the title or the chip under the x is named\n  " .. list(out))
-	-- no chrome given and no WarlockExpress: the rule is off
+	-- no chrome given and no Wuber2.0: the rule is off
 	eq(kinds(E.check(c)).chrome or 0, 0, "off without a window's chrome")
 end)
 
@@ -243,14 +243,14 @@ end)
 test("layout engine: taking a tagger off keeps the one under it as the active one, so it is never added twice", function()
 	local maker, active = H.newWidget, H.tagActive
 	local ran, err = pcall(function()
-		E.tag({ WarlockExpress = "outer/WarlockExpress" })
+		E.tag({ Wuber2 = "outer/Wuber2" })
 		local outer = H.newWidget
-		local untag = E.tag({ WarlockExpress = "inner/WarlockExpress" })
+		local untag = E.tag({ Wuber2 = "inner/Wuber2" })
 		ok(H.newWidget ~= outer, "control: other folders add their own tagger")
 		untag()
 		ok(H.newWidget == outer, "the inner tagger is off again")
-		eq(H.tagActive and H.tagActive.WarlockExpress, "outer/WarlockExpress", "the outer one is the active one")
-		E.tag({ WarlockExpress = "outer/WarlockExpress" })
+		eq(H.tagActive and H.tagActive.Wuber2, "outer/Wuber2", "the outer one is the active one")
+		E.tag({ Wuber2 = "outer/Wuber2" })
 		ok(H.newWidget == outer, "asking for the outer one again adds nothing")
 	end)
 	H.newWidget, H.tagActive = maker, active
@@ -261,14 +261,14 @@ test("layout engine: a widget has the same name under one tagger and under sever
 	local maker, active = H.newWidget, H.tagActive
 	local ran, err = pcall(function()
 		local c = T.newWorld():addClient("Two Tags", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true })
-		-- made by WarlockExpress's Theme for a file of WarlockExpress's: named by both, "Page.lua:1(Kit.lua)"
-		local kit = assert(loadstring("local make, up = ... local f = make('Frame', nil, up) return f", "@some/WarlockExpress/Theme/Kit.lua"))
-		local page = assert(loadstring("local kit, make, up = ... local f = kit(make, up) return f", "@some/WarlockExpress/UI/Page.lua"))
+		-- made by Wuber2.0's Theme for a file of Wuber2.0's: named by both, "Page.lua:1(Kit.lua)"
+		local kit = assert(loadstring("local make, up = ... local f = make('Frame', nil, up) return f", "@some/Wuber2/Theme/Kit.lua"))
+		local page = assert(loadstring("local kit, make, up = ... local f = kit(make, up) return f", "@some/Wuber2/UI/Page.lua"))
 		local function name() return S[page(kit, c.env.CreateFrame, c.env.UIParent)].lcSrc end
 		H.newWidget, H.tagActive = maker, nil
-		E.tag({ WarlockExpress = "some/WarlockExpress" })
+		E.tag({ Wuber2 = "some/Wuber2" })
 		local one = name()
-		E.tag({ WarlockExpress = "some/WarlockExpress", WExpressLab = "some/WExpressLab" })
+		E.tag({ Wuber2 = "some/Wuber2", Wuber2Lab = "some/Wuber2Lab" })
 		ok(one:find("Page.lua:1(Kit.lua)", 1, true), "control: " .. tostring(one))
 		eq(name(), one, "a second tagger over the first")
 	end)
@@ -277,12 +277,12 @@ test("layout engine: a widget has the same name under one tagger and under sever
 end)
 
 -- (job 211, D) the route walks (tests/layout/routes.lua): the real moves between pages (tabs, cog, Settings back, Options >
--- Open WarlockExpress settings, fold, the ride page's chevron and pill, the driver's console) leave exactly one page shown, the
+-- Open Wuber2.0 settings, fold, the ride page's chevron and pill, the driver's console) leave exactly one page shown, the
 -- head visible and uncovered, and the normal layout kinds clean. Run as the checker runs them: a child process on this tree.
 test("layout routes: the route walks find no problem on this tree", function()
 	local lua = (arg and arg[-1]) or "lua5.1"
 	local script = root .. "/tools/layout-check.lua"
-	local cmd = ('"%s" "%s" --routes-only --wuber "%s/WarlockExpress" 2>&1'):format(lua, script, root):gsub("\\", "/")
+	local cmd = ('"%s" "%s" --routes-only --wuber "%s/Wuber2" 2>&1'):format(lua, script, root):gsub("\\", "/")
 	if package.config:sub(1, 1) == "\\" then cmd = '"' .. cmd .. '"' end
 	local p = io.popen(cmd, "r")
 	local text = p:read("*a") or ""

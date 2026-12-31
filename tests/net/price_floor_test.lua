@@ -1,5 +1,5 @@
 -- (3.0.0) The two floors: what a player may SET (W.MIN_PRICE, 1g) and what is still HEARD (W.MIN_PRICE_HEARD, 50s), and that a
--- rider always pays the price they saw: whole rides between this tree's WarlockExpress and main's (tests/oldnew/), EXPRESS HOUR both ways,
+-- rider always pays the price they saw: whole rides between this tree's Wuber2.0 and main's (tests/oldnew/), WUBER2.0 HOUR both ways,
 -- and rides agreed at 50s before the update (the released code of tests/fixtures/reload/, tests/lib/reload_ride.lua).
 -- Loaded by tests/run.lua with its table T.
 local T = ...
@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local Ride = dofile(T.dir .. "/lib/reload_ride.lua")(T)
-local LOWEST = "WarlockExpress's lowest fare is %s: your price is %s"
+local LOWEST = "Wuber2.0's lowest fare is %s: your price is %s"
 
 local function told(c)
 	local n = 0
@@ -19,7 +19,7 @@ local function saved(w, char, name)
 	name = name or T.ANITA
 	local ch = { wizard = true }
 	for k, v in pairs(char) do ch[k] = v end
-	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { WarlockExpress = { chars = { [P.key(name)] = ch } } } })
+	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { Wuber2 = { chars = { [P.key(name)] = ch } } } })
 	c.priceNews = {}
 	c.W.Listen("DRIVE_ALERT", function(text) c.priceNews[#c.priceNews + 1] = text end)
 	return c
@@ -51,7 +51,7 @@ test("price floor: 1g is the least that can be set, 50s the least that is heard"
 	T.clean(w)
 end)
 
-test("price floor: an older WarlockExpress's 50s driver and 50s offer are heard as they are, less is not", function()
+test("price floor: an older Wuber2.0's 50s driver and 50s offer are heard as they are, less is not", function()
 	local w = T.newWorld()
 	local d, r = T.driver(w), T.rider(w)
 	T.settle(w)
@@ -79,7 +79,7 @@ test("price floor: an older WarlockExpress's 50s driver and 50s offer are heard 
 	T.clean(w)
 end)
 
-test("price floor: another addon's fare is held to 1g, EXPRESS HOUR's is not", function()
+test("price floor: another addon's fare is held to 1g, WUBER2.0 HOUR's is not", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
 	T.settle(w)
@@ -90,7 +90,7 @@ test("price floor: another addon's fare is held to 1g, EXPRESS HOUR's is not", f
 	fare = 25000
 	eq(d.W.DriverBeacon().price, 25000, "2g 50s as it is")
 	fare, hour = 6700, true
-	eq(d.W.DriverBeacon().price, 6700, "67s in EXPRESS HOUR")
+	eq(d.W.DriverBeacon().price, 6700, "67s in WUBER2.0 HOUR")
 	d.W.provider = nil
 	T.clean(w)
 end)
@@ -190,7 +190,7 @@ local function hour(driverSide, riderSide)
 		end
 		d.W.Char().wuberHourAuto = true
 		T.settle(w)
-		eq(d.W.Drive.WExpressHourActive(), true, "EXPRESS HOUR is on")
+		eq(d.W.Drive.Wuber2HourActive(), true, "WUBER2.0 HOUR is on")
 		P.open(w, d)
 		eq(P.knows(w, r, P.DRIVER).price, 6700, "the list says 67s")
 		P.request(w, r, P.DRIVER)
@@ -203,10 +203,10 @@ local function hour(driverSide, riderSide)
 		T.clean(w)
 	end)
 end
-test("price floor: EXPRESS HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
-test("price floor: EXPRESS HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
+test("price floor: WUBER2.0 HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
+test("price floor: WUBER2.0 HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
 
--- what the driver's record of a rider says was agreed: a EXPRESS HOUR fare, and a lower offer from chat taken before the update
+-- what the driver's record of a rider says was agreed: a WUBER2.0 HOUR fare, and a lower offer from chat taken before the update
 test("price floor: a fare the driver agreed to under 1g stays as agreed on their own record", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -221,7 +221,7 @@ test("price floor: a fare the driver agreed to under 1g stays as agreed on their
 end)
 
 -- agreed at 50s, then one of them or both update in the middle of the ride: it ends at 50s
--- ("asking": the driver's WarlockExpress had the rider's chat line and has them on its list, and the request itself comes after the /reload.
+-- ("asking": the driver's Wuber2.0 had the rider's chat line and has them on its list, and the request itself comes after the /reload.
 -- "looking" is not here: the rider's button shows the new 1g then.)
 for _, o in ipairs({ { who = "driver", at = "asking" }, { who = "driver", at = "queued" }, { who = "driver", at = "group" }, { who = "driver", at = "landed" }, { who = "driver", at = "trade" },
 	{ who = "rider", at = "group" }, { who = "rider", at = "landed" }, { who = "both", at = "group" }, { who = "both", at = "landed" } }) do

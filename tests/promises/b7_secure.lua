@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Secure (WarlockExpress/UI/Secure.lua).
+-- Bug hunt wave 4 promises for UI.Secure (Wuber2/UI/Secure.lua).
 -- Prefix: b7secure.
 return function(Hunt)
 	local function sec(ctx)
@@ -11,11 +11,11 @@ return function(Hunt)
 		id = "b7secure.buttons_created_and_idle_empty",
 		area = "Secure",
 		text = "After login, all five secure buttons exist and carry an empty macrotext when idle.",
-		source = "WarlockExpress/UI/Secure.lua:306-409",
+		source = "Wuber2/UI/Secure.lua:306-409",
 		kind = "scenario",
 		check = function(ctx)
 			local env = ctx.me.env
-			local names = { "WExpressRequestButton", "WExpressCancelButton", "WExpressGoButton", "WExpressAdvertButton", "WExpressShareButton" }
+			local names = { "Wuber2RequestButton", "Wuber2CancelButton", "Wuber2GoButton", "Wuber2AdvertButton", "Wuber2ShareButton" }
 			for _, name in ipairs(names) do
 				local b = env and env[name]
 				if type(b) ~= "table" then
@@ -33,7 +33,7 @@ return function(Hunt)
 		id = "b7secure.request_block_gone_for_unknown_driver",
 		area = "Secure",
 		text = "requestBlock returns 'gone' for an unknown driver key.",
-		source = "WarlockExpress/UI/Secure.lua:41-43",
+		source = "Wuber2/UI/Secure.lua:41-43",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -49,7 +49,7 @@ return function(Hunt)
 		id = "b7secure.request_block_self_for_own_key",
 		area = "Secure",
 		text = "requestBlock returns 'self' when the driver key is the player's own key.",
-		source = "WarlockExpress/UI/Secure.lua:44",
+		source = "Wuber2/UI/Secure.lua:44",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -69,7 +69,7 @@ return function(Hunt)
 		id = "b7secure.request_block_paused_driver",
 		area = "Secure",
 		text = "requestBlock returns 'paused' when the target driver is paused.",
-		source = "WarlockExpress/UI/Secure.lua:45",
+		source = "Wuber2/UI/Secure.lua:45",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -94,7 +94,7 @@ return function(Hunt)
 		id = "b7secure.request_block_active_during_ride",
 		area = "Secure",
 		text = "requestBlock returns 'active' when the player already has a ride under way.",
-		source = "WarlockExpress/UI/Secure.lua:46",
+		source = "Wuber2/UI/Secure.lua:46",
 		kind = "scenario",
 		when = function(sit) return sit.ride == "requested" or sit.ride == "summoning" or sit.ride == "arrived" end,
 		check = function(ctx)
@@ -120,7 +120,7 @@ return function(Hunt)
 		id = "b7secure.request_macro_valid_whisper",
 		area = "Secure",
 		text = "requestMacro produces a single-line /w whisper macro within 255 bytes.",
-		source = "WarlockExpress/UI/Secure.lua:64-86",
+		source = "Wuber2/UI/Secure.lua:64-86",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -142,7 +142,7 @@ return function(Hunt)
 		id = "b7secure.block_text_has_all_reasons",
 		area = "Secure",
 		text = "UI.Secure BLOCK_TEXT provides a player-readable message for every block reason.",
-		source = "WarlockExpress/UI/Secure.lua:53-61",
+		source = "Wuber2/UI/Secure.lua:53-61",
 		kind = "scenario",
 		check = function(ctx)
 			local S = sec(ctx)
@@ -159,7 +159,7 @@ return function(Hunt)
 		id = "b7secure.hide_overlays_clears_macrotext",
 		area = "Secure",
 		text = "Calling UI.Secure.hideOverlays out of combat hides all secure overlay buttons and clears their macrotext.",
-		source = "WarlockExpress/UI/Secure.lua:415",
+		source = "Wuber2/UI/Secure.lua:415",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
@@ -168,7 +168,7 @@ return function(Hunt)
 			if not S.hideOverlays then ctx:cannot("no hideOverlays") end
 			S.hideOverlays()
 			local env = ctx.me.env
-			for _, name in ipairs({ "WExpressRequestButton", "WExpressCancelButton", "WExpressGoButton", "WExpressAdvertButton", "WExpressShareButton" }) do
+			for _, name in ipairs({ "Wuber2RequestButton", "Wuber2CancelButton", "Wuber2GoButton", "Wuber2AdvertButton", "Wuber2ShareButton" }) do
 				local b = env and env[name]
 				if b and (b:IsShown() or (b:GetAttribute("macrotext") or "") ~= "") then
 					ctx:fail("hideOverlays left " .. name .. " shown or armed.", "")
@@ -180,14 +180,14 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7secure.request_button_clears_macro_after_click",
 		area = "Secure",
-		text = "After clicking WExpressRequestButton out of combat, its macrotext is cleared back to empty.",
-		source = "WarlockExpress/UI/Secure.lua:290-297",
+		text = "After clicking Wuber2RequestButton out of combat, its macrotext is cleared back to empty.",
+		source = "Wuber2/UI/Secure.lua:290-297",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			if ctx.me.player.combat then ctx:na("in combat") end
-			local b = ctx.me.env and ctx.me.env.WExpressRequestButton
-			if not b then ctx:cannot("no WExpressRequestButton") end
+			local b = ctx.me.env and ctx.me.env.Wuber2RequestButton
+			if not b then ctx:cannot("no Wuber2RequestButton") end
 			b:SetSize(40, 20)
 			b:SetPoint("CENTER", ctx.me.env.UIParent, "CENTER", 0, 0)
 			b:Show()
@@ -195,7 +195,7 @@ return function(Hunt)
 			ctx:advance(0.1)
 			b:Hide()
 			if (b:GetAttribute("macrotext") or "") ~= "" then
-				ctx:fail("WExpressRequestButton kept a non-empty macrotext after click.", tostring(b:GetAttribute("macrotext")))
+				ctx:fail("Wuber2RequestButton kept a non-empty macrotext after click.", tostring(b:GetAttribute("macrotext")))
 			end
 		end,
 	}
@@ -204,20 +204,20 @@ return function(Hunt)
 		id = "b7secure.combat_hides_open_overlays",
 		area = "Secure",
 		text = "Entering combat hides any shown secure overlay button and clears its macrotext.",
-		source = "WarlockExpress/UI/Secure.lua:200-230,415",
+		source = "Wuber2/UI/Secure.lua:200-230,415",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			if ctx.me.player.combat then ctx:na("in combat") end
-			local b = ctx.me.env and ctx.me.env.WExpressShareButton
-			if not b then ctx:cannot("no WExpressShareButton") end
+			local b = ctx.me.env and ctx.me.env.Wuber2ShareButton
+			if not b then ctx:cannot("no Wuber2ShareButton") end
 			b:SetSize(40, 20)
 			b:SetPoint("CENTER", ctx.me.env.UIParent, "CENTER", 0, 0)
 			b:Show()
 			ctx.w:enterCombat(ctx.me)
 			ctx:advance(0.2)
 			if b:IsShown() or (b:GetAttribute("macrotext") or "") ~= "" then
-				ctx:fail("Entering combat left WExpressShareButton shown or armed.", "")
+				ctx:fail("Entering combat left Wuber2ShareButton shown or armed.", "")
 			end
 		end,
 	}

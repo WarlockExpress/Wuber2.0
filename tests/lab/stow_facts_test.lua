@@ -1,15 +1,15 @@
--- lab/WExpressLab/StowFacts.lua: each Stowaways check records what it says on a fake client, with a stand-in for WarlockExpress's Stow
+-- lab/Wuber2Lab/StowFacts.lua: each Stowaways check records what it says on a fake client, with a stand-in for Wuber2.0's Stow
 -- files and without them; nothing is sent; no OnUpdate is left running after the Auto check's screens.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-if not H.exists(LAB_DIR .. "/WExpressLab.toc") then
-	test("lab stow facts: WExpressLab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+if not H.exists(LAB_DIR .. "/Wuber2Lab.toc") then
+	test("lab stow facts: Wuber2Lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WExpressLab = LAB_DIR
+H.ADDONS.Wuber2Lab = LAB_DIR
 
 local DAY_SECONDS = 86400
 
@@ -45,20 +45,20 @@ local function fakeStow(c)
 	return S
 end
 
--- withStow: the stand-in is put in as W.Stow; without: W.Stow is taken away (a WarlockExpress that has it or not)
+-- withStow: the stand-in is put in as W.Stow; without: W.Stow is taken away (a Wuber2.0 that has it or not)
 local function setup(withStow)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "WarlockExpress", "WExpressLab" }, allowMissing = not T.HAVE_UI })
+		addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
 	local S = withStow and fakeStow(c) or nil
 	c.W.Stow = S
 	w:advance(1) -- the Lab's half-second look finds it
-	return w, c, c.ns.WExpressLab, S
+	return w, c, c.ns.Wuber2Lab, S
 end
 
 local function saved(c, check)
-	local mine = (c.env.WExpressLabDB.stow or {})["Anita Lift"] or {}
+	local mine = (c.env.Wuber2LabDB.stow or {})["Anita Lift"] or {}
 	return mine[check] or {}
 end
 
@@ -106,10 +106,10 @@ local function updates(c)
 end
 
 test("lab stow facts: source matcher ignores checkout folder names containing stow", function()
-	eq(isStowSource("@/tmp/wt-stow/lab/WExpressLab/Init.lua"), false, "Init.lua in stow folder is not Stow")
-	eq(isStowSource("@/tmp/wt-stow/WarlockExpress/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
-	eq(isStowSource("@/tmp/wt-stow/lab/WExpressLab/StowFacts.lua"), true, "StowFacts.lua matches")
-	eq(isStowSource("@/tmp/wt-stow/WarlockExpress/Stow/Core.lua"), true, "WarlockExpress/Stow/Core.lua matches")
+	eq(isStowSource("@/tmp/wt-stow/lab/Wuber2Lab/Init.lua"), false, "Init.lua in stow folder is not Stow")
+	eq(isStowSource("@/tmp/wt-stow/Wuber2/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
+	eq(isStowSource("@/tmp/wt-stow/lab/Wuber2Lab/StowFacts.lua"), true, "StowFacts.lua matches")
+	eq(isStowSource("@/tmp/wt-stow/Wuber2/Stow/Core.lua"), true, "Wuber2/Stow/Core.lua matches")
 	eq(isStowSource("@/tmp/wt-stow/tests/lab/stow_facts_test.lua"), true, "stow_facts_test.lua matches")
 end)
 
@@ -139,8 +139,8 @@ test("lab stow facts: with the Stow files each check records what it says, and n
 	w:advance(2)
 	eq(#saved(c, "here"), n, "the same place again is not a new record")
 
-	local frame = c.env.WExpressFrame or c.env.CreateFrame("Frame", "WExpressFrame")
-	c.env.WExpressFrame = frame
+	local frame = c.env.Wuber2Frame or c.env.CreateFrame("Frame", "Wuber2Frame")
+	c.env.Wuber2Frame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	frame.GetRect = function() return 10, 20, 300, 400 end
 	c.env.GetCursorPosition = function() return 100, 200 end
@@ -192,8 +192,8 @@ test("lab stow facts: without the Stow files the stage is skipped, no cursor or 
 	w:advance(2)
 	local here = saved(c, "here")
 	ok(#here >= 1, "DestHere is still recorded") eq(here[#here].spots, nil)
-	local frame = c.env.WExpressFrame or c.env.CreateFrame("Frame", "WExpressFrame")
-	c.env.WExpressFrame = frame
+	local frame = c.env.Wuber2Frame or c.env.CreateFrame("Frame", "Wuber2Frame")
+	c.env.Wuber2Frame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	w:advance(3)
 	eq(#saved(c, "cursor"), 0) eq(#saved(c, "hold"), 0) eq(#saved(c, "stage"), 0)

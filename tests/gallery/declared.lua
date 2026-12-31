@@ -3,8 +3,8 @@
 --   local Declared = assert(loadfile("tests/gallery/declared.lua"))(H, root)
 --   Declared.list()              -> the declarations, sorted by id; Declared.problems: { "<file>: <what is wrong>" }
 --   Declared.shots()             -> { { id = "trips.empty", side, title, views, decl, state } ... }
---   Declared.forFile("UI/Rider/Trips.lua") -> { "trips." ... }, own: what a changed file under WarlockExpress/ draws; own: it draws nothing else (the
---                                   screen's own file: named after it, and no other file of WarlockExpress's uses its module)
+--   Declared.forFile("UI/Rider/Trips.lua") -> { "trips." ... }, own: what a changed file under Wuber2/ draws; own: it draws nothing else (the
+--                                   screen's own file: named after it, and no other file of Wuber2.0's uses its module)
 --   Declared.use(folder)         -> another folder than tests/gallery/screens (tools/layout-check.lua --declared, for tests)
 local H, root = ...
 local Declared = { problems = {} }
@@ -78,7 +78,7 @@ function Declared.check(d, name)
 	if d.parent ~= nil and type(d.parent) ~= "string" and type(d.parent) ~= "function" then bad('parent is "window", "screen" or a function that returns the frame') end
 	if badView(d.views) then bad("views are folded and unfolded, not " .. badView(d.views)) end
 	for _, f in ipairs(type(d.files) == "table" and d.files or {}) do
-		if type(f) ~= "string" or not H.exists(H.ADDONS.WarlockExpress .. "/" .. f) then bad("files: no WarlockExpress/" .. tostring(f)) end
+		if type(f) ~= "string" or not H.exists(H.ADDONS.Wuber2 .. "/" .. f) then bad("files: no Wuber2/" .. tostring(f)) end
 	end
 	for i, a in ipairs(type(d.allow) == "table" and d.allow or {}) do
 		local why = type(a) == "table" and (a.reason or a.known)
@@ -136,16 +136,16 @@ function Declared.shots()
 	return out
 end
 
--- the file's module is named in no other file of WarlockExpress's
+-- the file's module is named in no other file of Wuber2.0's
 local function usedByNobody(rel)
 	local name = '"' .. rel:gsub("%.lua$", ""):gsub("/", ".") .. '"'
 	local function read(f)
-		local fh = io.open(H.ADDONS.WarlockExpress .. "/" .. f, "rb")
+		local fh = io.open(H.ADDONS.Wuber2 .. "/" .. f, "rb")
 		local text = fh and fh:read("*a") or ""
 		if fh then fh:close() end
 		return text
 	end
-	for f in read("WarlockExpress.toc"):gsub("\\", "/"):gmatch("[^\r\n]+%.lua") do
+	for f in read("Wuber2.toc"):gsub("\\", "/"):gmatch("[^\r\n]+%.lua") do
 		if f ~= rel and read(f):find(name, 1, true) then return false end
 	end
 	return true

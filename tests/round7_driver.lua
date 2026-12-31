@@ -1,4 +1,4 @@
--- WarlockExpress 2.2.1 round seven: the driver screens rebuilt to the author's picks (ref/google/round2:
+-- Wuber2.0 2.2.1 round seven: the driver screens rebuilt to the author's picks (ref/google/round2:
 -- "06 v2" console hero, "08 v3" earnings). Loaded by run.lua with the round-six helpers.
 -- Test names start "r7 driver:". The look itself is checked in tools/preview7_driver.png
 -- (tools/preview/scene7_driver.lua + sheet7_driver.py); these pin what the look rests on.
@@ -72,9 +72,9 @@ test("r7 driver: closed, the hero card dims (the gold Open pill is the one brigh
 	clean(w)
 end)
 
-test("r7 driver: the docked big button stays the secure WExpressDriveButton, its own face hidden, over the slot", function()
+test("r7 driver: the docked big button stays the secure Wuber2DriveButton, its own face hidden, over the slot", function()
 	local w, a, W, DR = console("go")
-	local b = DR.button or a.env.WExpressDriveButton
+	local b = DR.button or a.env.Wuber2DriveButton
 	ok(b, "the big button")
 	ok(b:IsProtected() ~= false, "a secure button")
 	ok(DR.Button.Docked(), "docked over the console's slot")

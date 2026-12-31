@@ -1,19 +1,19 @@
 -- tests/lib/maptaint.lua: three world-map taint rules of the fake game (decisions round, group J; Polestar ideas 2 and 11).
 -- In the real game the world map is the game's own window: addon code that makes frames under it, puts click scripts
 -- on its children or opens it with the game's Lua runs inside the map's code and can leave it "tainted" (a blocked
--- open in a fight, lost quest pins, "AddOn blocked" with the gamepad interface). The fake game holds WarlockExpress to:
+-- open in a fight, lost quest pins, "AddOn blocked" with the gamepad interface). The fake game holds Wuber2.0 to:
 --   (a) frame   no frame is created with a parent under WorldMapFrame, except the lines listed in
---               tests/fixtures/map-taint-known.txt (what WarlockExpress's map pins do today; rewriting them is another job);
+--               tests/fixtures/map-taint-known.txt (what Wuber2.0's map pins do today; rewriting them is another job);
 --   (b) click   no OnClick / OnMouseDown / OnMouseUp script (SetScript, HookScript) on a frame under the map, except
 --               the listed lines;
---   (c) open    the map is opened or moved only through the game's safe opener C_Map.OpenWorldMap (WarlockExpress: W.Map.Open).
+--   (c) open    the map is opened or moved only through the game's safe opener C_Map.OpenWorldMap (Wuber2.0: W.Map.Open).
 --               ShowUIPanel(WorldMapFrame), OpenWorldMap(), ToggleWorldMap(), WorldMapFrame:Show() and
---               WorldMapFrame:SetMapID() from WarlockExpress's code raise, like a call on tools/forbidden.lua. Allowed only
---               when the client has no C_Map.OpenWorldMap at all (WarlockExpress's fallback). The safe opener in combat is a
---               violation too (WarlockExpress refuses first).
+--               WorldMapFrame:SetMapID() from Wuber2.0's code raise, like a call on tools/forbidden.lua. Allowed only
+--               when the client has no C_Map.OpenWorldMap at all (Wuber2.0's fallback). The safe opener in combat is a
+--               violation too (Wuber2.0 refuses first).
 -- A case of (a) or (b) is named by its file and the text of its source line (not the line number, so edits above it
 -- do not matter). A case not on the list is a violation that fails the test, cleaned or not (H.forbiddenLeft).
--- Only code in the shipped WarlockExpress folder is judged: tests, the harness and other addons may do as they like, and so
+-- Only code in the shipped Wuber2.0 folder is judged: tests, the harness and other addons may do as they like, and so
 -- may a client that replays old code (client.rewrite).
 -- WUBER_MAPTAINT_LOG=<file>: every case seen is appended there ("known" or "NEW"), to mend the list after a real change.
 return function(H, isUnder)
@@ -42,11 +42,11 @@ return function(H, isUnder)
 	end
 	MT.known = MT.load()
 
-	-- WarlockExpress's file and line now running, skipping C functions and the harness; nil when a test, the harness itself
+	-- Wuber2.0's file and line now running, skipping C functions and the harness; nil when a test, the harness itself
 	-- or another addon is the first code found.
 	local lines = {}
 	function MT.caller()
-		local dir = H.ADDONS and H.ADDONS.WarlockExpress
+		local dir = H.ADDONS and H.ADDONS.Wuber2
 		if not dir then return nil end
 		dir = dir:gsub("\\", "/")
 		for level = 3, 60 do
@@ -54,7 +54,7 @@ return function(H, isUnder)
 			if not info then return nil end
 			if info.what ~= "C" and info.what ~= "tail" then
 				local src = (info.source or ""):gsub("\\", "/")
-				if src:find("/wx-full-", 1, true) then return nil end -- (tests/lib/release_dir.lua: a released copy is as it was; the list is about this checkout)
+				if src:find("/w2-full-", 1, true) then return nil end -- (tests/lib/release_dir.lua: a released copy is as it was; the list is about this checkout)
 				local at = src:find(dir, 1, true)
 				local before = at and src:sub(at - 1, at - 1) or ""
 				if at and (at <= 2 or before == "/" or before == "@") then
@@ -79,8 +79,8 @@ return function(H, isUnder)
 
 	local function judged(client)
 		-- (a released version or a changed copy played from memory, tests/lib/oldwuber.lua, is not this tree's code)
-		local dir = client and client.addonDirs and client.addonDirs.WarlockExpress
-		return client and client.world and not client.rewrite and not (dir and H.memFiles[dir .. "/WarlockExpress.toc"])
+		local dir = client and client.addonDirs and client.addonDirs.Wuber2
+		return client and client.world and not client.rewrite and not (dir and H.memFiles[dir .. "/Wuber2.toc"])
 	end
 	local function note(client, kind)
 		if not judged(client) then return end
@@ -121,7 +121,7 @@ return function(H, isUnder)
 		if not map or frame == map or not isUnder(frame, map) then return end
 		note(client, "click")
 	end
-	-- (c) from the fake's Lua openers; raises when WarlockExpress's code is the caller and the game has the safe opener
+	-- (c) from the fake's Lua openers; raises when Wuber2.0's code is the caller and the game has the safe opener
 	function MT.opener(client, what)
 		if MT.safe > 0 or not judged(client) then return end
 		local file, line = MT.caller()
@@ -138,7 +138,7 @@ return function(H, isUnder)
 		if client.player.combat and judged(client) and MT.caller() then
 			local w = client.world
 			w.violations[#w.violations + 1] = client.player.name .. ": C_Map.OpenWorldMap() in combat" .. MT.MARK
-			client:fire("ADDON_ACTION_BLOCKED", "WarlockExpress", "C_Map.OpenWorldMap()")
+			client:fire("ADDON_ACTION_BLOCKED", "Wuber2", "C_Map.OpenWorldMap()")
 			return
 		end
 		MT.safe = MT.safe + 1
@@ -149,7 +149,7 @@ return function(H, isUnder)
 	-- every case of this run's known list whose source line is gone (the list is stale): for the test
 	function MT.stale(known)
 		local out = {}
-		local dir = H.ADDONS.WarlockExpress
+		local dir = H.ADDONS.Wuber2
 		for key in pairs(known or MT.known) do
 			local kind, file, text = key:match("^(%S+) | (%S+) | (.*)$")
 			local found = false

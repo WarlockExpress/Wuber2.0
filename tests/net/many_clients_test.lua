@@ -148,11 +148,11 @@ test("swarm light clients: a client loaded from another folder is as light, shar
 	local Swarm = lib()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = 3 })
 	-- the same files under another spelling of the path: a folder the fake game does not know unless the harness tells it
-	local other = H.ADDONS.WarlockExpress:gsub("/WarlockExpress$", "/./WarlockExpress")
-	ok(other ~= H.ADDONS.WarlockExpress, "the folder is spelled differently")
-	local a = Swarm.addClient(w, ANA, { light = true, addonDirs = { WarlockExpress = other } })
+	local other = H.ADDONS.Wuber2:gsub("/Wuber2$", "/./Wuber2")
+	ok(other ~= H.ADDONS.Wuber2, "the folder is spelled differently")
+	local a = Swarm.addClient(w, ANA, { light = true, addonDirs = { Wuber2 = other } })
 	local chunks = Swarm.sharedChunkCount()
-	local b = Swarm.addClient(w, BEA, { light = true, addonDirs = { WarlockExpress = other } })
+	local b = Swarm.addClient(w, BEA, { light = true, addonDirs = { Wuber2 = other } })
 	eq(Swarm.sharedChunkCount(), chunks, "a second client from the folder compiles nothing")
 	-- light: only Core and Net hold code
 	eq(a.W.UI.Toggle, nil, "no window code was loaded")
@@ -434,8 +434,8 @@ test("swarm scenario: the extension points: rings switch, scripted actors, per-c
 	for _, c in ipairs(scn.clients) do
 		eq(c.swarmRec.tot["r:Q:C"], nil, "refused clients hear no channel message")
 	end
-	local _, scn2 = Swarm.simulate({ players = 6, minutes = 1, warm = 0, seed = 3, oldShare = 1, oldDir = H.ADDONS.WarlockExpress })
-	eq(scn2.clients[1].addonDirs.WarlockExpress, H.ADDONS.WarlockExpress, "old clients load the addon from the old folder")
+	local _, scn2 = Swarm.simulate({ players = 6, minutes = 1, warm = 0, seed = 3, oldShare = 1, oldDir = H.ADDONS.Wuber2 })
+	eq(scn2.clients[1].addonDirs.Wuber2, H.ADDONS.Wuber2, "old clients load the addon from the old folder")
 end)
 
 test("swarm tool: --help prints the options and it refuses to write a result file inside the repository except tests/out", function()

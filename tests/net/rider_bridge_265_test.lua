@@ -1,8 +1,8 @@
 -- 2.6.5, the rider's bridge (14 Dec 2026; the faction-first grid: with every driver still on 2.6.4 a 2.6.5 rider found
--- nobody, with mixed drivers only the 2.6.5 half). A 2.6.5 rider holds WuberNet as her second WarlockExpress name while she heard
+-- nobody, with mixed drivers only the 2.6.5 half). A 2.6.5 rider holds WuberNet as her second Wuber2.0 name while she heard
 -- a 2.6.4 client in the last 30 minutes or lists no driver 15 s after her faction name was joined (and two minutes more),
 -- plus one short look a session while her saved world says a 2.6.4 client was heard in the last week (or she never
--- looked). Never three WarlockExpress names; WuberNet is never her LIVE and never her place.
+-- looked). Never three Wuber2.0 names; WuberNet is never her LIVE and never her place.
 -- 2.9.20, a new rule (the maintainer, 25 Dec 2026): 2.6.4 and older are not looked after any more, so no rider joins
 -- WuberNet, for no reason. Until 2.9.19 these tests asked for the opposite. Same scenes: she stays in her faction names, finds
 -- every driver from 2.6.5 on, and a driver on 2.6.4 only by a whisper to a name she knows.
@@ -60,7 +60,7 @@ local function oldDriver(w, name)
 	return c
 end
 
--- Watches one rider: the most WarlockExpress names at once, whether WuberNet was ever her LIVE or her place flag.
+-- Watches one rider: the most Wuber2.0 names at once, whether WuberNet was ever her LIVE or her place flag.
 local function watch(r)
 	local o = { most = 0, mostNames = "", oldLive = false, oldPlace = false }
 	function o.look()
@@ -88,7 +88,7 @@ test("rider bridge: every driver on 2.6.4: a rider never joins WuberNet, and sta
 	for _ = 1, 240 do w:advance(0.5) o.look() end
 	ok(not o.onOld, "never on WuberNet (" .. select(2, ours(r)) .. ")" .. diag(r))
 	eq(r.W.CHANNEL, chan(r).Name(1), "her LIVE is her faction's first name")
-	ok(o.most <= 2, "never three WarlockExpress names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Wuber2.0 names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	ok(not o.oldPlace, "WuberNet never a place")
 	-- (a 2.6.4 driver she knows by name still answers a whispered question)
@@ -121,7 +121,7 @@ test("rider bridge: mixed drivers: a rider lists every driver from 2.6.5 on with
 		.. tostring(lists(r, ANA)) .. ", bea " .. tostring(lists(r, BEA)) .. ", anita " .. tostring(lists(r, ANITA))
 		.. ", bob " .. tostring(lists(r, BOB)) .. "; " .. select(2, ours(r)) .. ")" .. diag(r))
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
-	ok(o.most <= 2, "never three WarlockExpress names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Wuber2.0 names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	T.clean(w)
 end)
@@ -150,7 +150,7 @@ test("rider bridge: a 2.6.4 driver about, then gone: a rider is never on WuberNe
 	end
 	ok(lists(r, ANITA), "she still lists the driver")
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
-	ok(o.most <= 2, "never three WarlockExpress names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Wuber2.0 names (" .. o.most .. ": " .. o.mostNames .. ")")
 	T.clean(w)
 end)
 

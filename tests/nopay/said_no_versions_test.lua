@@ -15,20 +15,20 @@ local function play(old, fn)
 	local dir, why = release(BEFORE)
 	if not dir then print("SKIP said no to the summon, " .. BEFORE .. ": " .. tostring(why)) return end
 	local w = T.newWorld()
-	local add, before, check = w.addClient, H.ADDONS.WExpressBefore, H.checkFile
+	local add, before, check = w.addClient, H.ADDONS.Wuber2Before, H.checkFile
 	w.addClient = function(self, name, o)
 		local own = {}
 		for k, v in pairs(o or {}) do own[k] = v end
-		if old[name] then own.addonDirs = { WarlockExpress = dir } end
+		if old[name] then own.addonDirs = { Wuber2 = dir } end
 		return add(self, name, own)
 	end
-	H.ADDONS.WExpressBefore = dir
+	H.ADDONS.Wuber2Before = dir
 	H.checkFile = function(client, ...)
-		if client.addonDirs and client.addonDirs.WarlockExpress == dir then return true end
+		if client.addonDirs and client.addonDirs.Wuber2 == dir then return true end
 		return check(client, ...)
 	end
 	local good, err = xpcall(function() fn(w) end, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
-	H.ADDONS.WExpressBefore, H.checkFile = before, check
+	H.ADDONS.Wuber2Before, H.checkFile = before, check
 	if not good then error(err, 0) end
 end
 
@@ -115,7 +115,7 @@ for _, case in ipairs({
 			r:fire("CANCEL_SUMMON")
 			w:advance(2)
 			ok(r.W.ride.state ~= "cancelled", "nobody called off: " .. tostring(r.W.ride.state))
-			w:advance(150) -- (the rider's own WarlockExpress may give the ride up meanwhile, and says it as a cancel)
+			w:advance(150) -- (the rider's own Wuber2.0 may give the ride up meanwhile, and says it as a cancel)
 			local c = DR.customers[KEY]
 			eq(c and c.state, "joined", "on the list")
 			eq(c.refused, nil)
@@ -145,7 +145,7 @@ test("said no to the summon: the rider with " .. BEFORE .. " says no, is summone
 		local d, r, DR = setup(w)
 		summon(w, d)
 		w:advance(5)
-		-- (their WarlockExpress can't say the clear no; whoever writes that message by hand still lands with the fare)
+		-- (their Wuber2.0 can't say the clear no; whoever writes that message by hand still lands with the fare)
 		r.W.SendTo(r.W.ride.addr, "C", r.W.ride.id, "n")
 		w:advance(2)
 		eq((DR.customers[KEY] or {}).refused, true, "control: heard")

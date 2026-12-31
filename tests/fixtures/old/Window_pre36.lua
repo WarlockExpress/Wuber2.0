@@ -47,7 +47,7 @@
 --   pops through MomentsMod.popCount()
 -- Standalone: no
 -- Test: tests/ui/window_test.lua
--- From: UI.lua 908-1079, 4040-4121, 4808-4961, 5096-5294 (WarlockExpress 2.2.1)
+-- From: UI.lua 908-1079, 4040-4121, 4808-4961, 5096-5294 (Wuber2.0 2.2.1)
 --
 local _, W = ...
 local Mod = W.Module("UI.Window", { "UI.Kit", "UI.Secure" })
@@ -136,7 +136,7 @@ function UI.MigrateScale()
 end
 
 -- Above the world map while it is open (a map pin opens Confirm), or above the game's Options window while it
--- was opened from there (Options > AddOns > WarlockExpress, ui.overOptions: until the window shuts), else the usual layer.
+-- was opened from there (Options > AddOns > Wuber2.0, ui.overOptions: until the window shuts), else the usual layer.
 local function raise()
 	local win = ui.win
 	if not win then return end
@@ -260,7 +260,7 @@ end
 
 -- (r49, E1-07) lifts the header's buttons (fold, cog, x, and the back chevron of a pushed page) over a modal sheet's dim, or
 -- puts them back (see the top of this file). Only while a sheet is up: a button left in that strata would also draw over the
--- game's own dialogs that lie over WarlockExpress.
+-- game's own dialogs that lie over Wuber2.0.
 -- the round "back" chevrons of the pushed pages (UI.HeadPush's frames): Button children with a glyph texture "back", looked
 -- for down to four levels (each page makes its own; none has a name to look up)
 local function backButtons(list)
@@ -711,13 +711,13 @@ local function maybeSimpleNote()
 	if KitMod.inCombat() then return end
 	db.simpleNote = nil
 	if type(UI.Toast) == "function" then
-		UI.Toast("WarlockExpress is simpler now. Everything else is in Settings: Advanced mode.", "info")
+		UI.Toast("Wuber2.0 is simpler now. Everything else is in Settings: Advanced mode.", "info")
 	end
 end
 
 local function buildWindow()
 	if ui.win then return ui.win end
-	local win = CreateFrame("Frame", "WExpressFrame", UIParent)
+	local win = CreateFrame("Frame", "Wuber2Frame", UIParent)
 	ui.win = win
 	-- labels built while hidden (before the addon font was loaded) are redrawn the first times the
 	-- window shows, then once more a moment later
@@ -748,8 +748,8 @@ local function buildWindow()
 	PhoneMod.buildPhone(win)
 	if type(UISpecialFrames) == "table" then
 		local there = false
-		for _, n in ipairs(UISpecialFrames) do if n == "WExpressFrame" then there = true end end
-		if not there then table.insert(UISpecialFrames, "WExpressFrame") end
+		for _, n in ipairs(UISpecialFrames) do if n == "Wuber2Frame" then there = true end end
+		if not there then table.insert(UISpecialFrames, "Wuber2Frame") end
 	end
 
 	-- (design 2, C) the top: no bar, no fill, no logo. An invisible strip is the handle the window is dragged by; it
@@ -768,16 +768,16 @@ local function buildWindow()
 	close:SetPoint("RIGHT", top, "RIGHT", -HEAD.edge, 0)
 	ui.close = close
 	safeScript(close, "OnClick", function()
-		-- (E1-01) Settings was opened over the game's Options ("Open WarlockExpress settings") and is on screen: the X puts
-		-- Settings away, back to the page it came from, like the back arrow. WarlockExpress stays up and the game's Options is
-		-- left as it is; the next press of the X (no Settings) hides WarlockExpress as everywhere else.
+		-- (E1-01) Settings was opened over the game's Options ("Open Wuber2.0 settings") and is on screen: the X puts
+		-- Settings away, back to the page it came from, like the back arrow. Wuber2.0 stays up and the game's Options is
+		-- left as it is; the next press of the X (no Settings) hides Wuber2.0 as everywhere else.
 		if ui.overOptions and ui.settingsOpen and UI.SettingsShown and UI.SettingsShown() and UI.CloseSettings then
 			W.Safe("settings", UI.CloseSettings)
 			return
 		end
 		UI.Toggle(false)
 	end)
-	T.Tip(close, "Close", "Hide WarlockExpress. Your ride carries on; type /wx to open it again.", "ANCHOR_BOTTOM")
+	T.Tip(close, "Close", "Hide Wuber2.0. Your ride carries on; type /w2 to open it again.", "ANCHOR_BOTTOM")
 	-- the tab bar: 56 high at the bottom of the screen, above the home strip; the sheet's flat colour, a line on top
 	-- (design 4, C) it lives in a strip of its own size that cuts it off: on its way out (a ride) it drops out of
 	-- sight there and never over the handset's foot
@@ -823,7 +823,7 @@ local function buildWindow()
 		end
 	end)
 	T.Tip(gear, "Settings", function()
-		if UI.state and UI.state.tab == "Drive" then return "Every driving option, in plain words, and the rest of WarlockExpress's settings." end
+		if UI.state and UI.state.tab == "Drive" then return "Every driving option, in plain words, and the rest of Wuber2.0's settings." end
 		return "Sounds, effects, the map, your time's worth, and a check of your game."
 	end, "ANCHOR_BOTTOM")
 	ui.gear = gear
@@ -1041,7 +1041,7 @@ end
 function UI.Show(screen, arg)
 	screen = S(screen) or "home"
 	local shut = not UI.IsShown() -- (design 2, N) a window that was shut opens on the settled page: nothing slides
-	-- Settings ("/wx help", "/wx settings")
+	-- Settings ("/w2 help", "/w2 settings")
 	local low = screen:lower()
 	if low == "settings" or low == "options" or low == "help" then
 		UI.Toggle(true)
@@ -1068,7 +1068,7 @@ function UI.Show(screen, arg)
 			if type(tips) == "table" and type(tips.NoteDriveAsked) == "function" then call(tips.NoteDriveAsked) end
 		end
 		UI.Toggle(true)
-		if not target then return false end -- (as before) a name WarlockExpress does not know still opens the window
+		if not target then return false end -- (as before) a name Wuber2.0 does not know still opens the window
 		return UI.SelectTab(target)
 	end
 	if ui.settingsOpen and UI.CloseSettings then UI.CloseSettings(true) end

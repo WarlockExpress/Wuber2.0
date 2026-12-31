@@ -10,7 +10,7 @@ test("transcript: the build's version is read from Core/Base.lua and agrees with
 	local TR = dofile(path)
 	local ver = TR.buildVersion(T.dir .. "/..")
 	ok(type(ver) == "string" and ver ~= "", "W.VERSION found")
-	local toc = T.readFile(T.dir .. "/../WarlockExpress/WarlockExpress.toc")
+	local toc = T.readFile(T.dir .. "/../Wuber2/Wuber2.toc")
 	eq(toc:match("## Version: *([^\r\n]+)"), ver, "the TOC says the same")
 end)
 
@@ -28,7 +28,7 @@ test("transcript: the build's -dev version is written as <ver>, other versions a
 	local TR = dofile(path)
 	TR.useVersion("2.3.2")
 	eq(TR.str("D~1~Ratchet~H~2.3.2-dev~~0~1"), '"D~1~Ratchet~H~<ver>~~0~1"', "in a message")
-	eq(TR.str("WarlockExpress 2.3.2-dev, /wx\n2.3.2-dev"), '"WarlockExpress <ver>, /wx\\n<ver>"', "in a text, every time")
+	eq(TR.str("Wuber2.0 2.3.2-dev, /w2\n2.3.2-dev"), '"Wuber2.0 <ver>, /w2\\n<ver>"', "in a text, every time")
 	eq(TR.str("2.3.2"), '"2.3.2"', "a plain number a test sets is kept")
 	eq(TR.str("2.3.0-dev"), '"2.3.0-dev"', "another -dev is kept")
 	eq(TR.str("2x3x2-dev"), '"2x3x2-dev"', "dots are dots")

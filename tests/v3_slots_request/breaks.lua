@@ -61,8 +61,8 @@ return {
 		edits = { swap("Net/Rides.lua", "	if waited then Mod.tookIt(r) end -- (3.0.0: their yes named", "	if false then Mod.tookIt(r) end -- (3.0.0: their yes named") } },
 	{ name = "a refused driver's open invite stays", file = "../v300/fare_as_read", tests = { "fare as read 300: Ana's open invite" }, says = "rides with",
 		edits = { swap("Net/Rides.lua", "			Mod.turnDown(r.driverKey)\n", "") } },
-	-- the list a player looks through has an order of its own ("list"), which nothing WarlockExpress picks may go by
-	{ name = "the list on the screen is in the order WarlockExpress picks by", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "the screen shows that order",
+	-- the list a player looks through has an order of its own ("list"), which nothing Wuber2.0 picks may go by
+	{ name = "the list on the screen is in the order Wuber2.0 picks by", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "the screen shows that order",
 		edits = { swap("UI/Kit.lua", '		if order == "best" then order = "list" end', "") } },
 	{ name = "the list puts a ride on the house first", file = "../v3_guild_rides/rider", tests = { "v3 guild rides: a ride on the house is asked for before" }, says = "the list on the screen keeps its order",
 		edits = { swap("Net/DriverList.lua", 'lookAt(list, best, order == "list")', "lookAt(list, best)") } },

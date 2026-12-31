@@ -1,5 +1,5 @@
 -- d4 X4: a summon of the driver's own that lands is an arrival, not a rider who "walked up" (design round 4).
--- The harness's World:summon now tells a driver caster's WarlockExpress about its cast, as UNIT_SPELLCAST_START does in
+-- The harness's World:summon now tells a driver caster's Wuber2.0 about its cast, as UNIT_SPELLCAST_START does in
 -- the game (customer tries >= 1), so the older tests that use w:summon as their shortcut reach "arrived" and pay.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok

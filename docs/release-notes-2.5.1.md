@@ -4,7 +4,7 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# WarlockExpress 2.5.1
+# Wuber2.0 2.5.1
 
 A small update for drivers who run a crew of clickers.
 
@@ -14,15 +14,15 @@ A small update for drivers who run a crew of clickers.
 
 ### Fixed
 
-* **Clickers who relog (drivers):** when one of your clickers logs out to relog, WarlockExpress still pauses you (nobody can click the portal for them while they are offline), but the Drive screen and the Ready checklist now say "Waiting for <name> to come back online: driving goes on by itself." instead of telling you to invite someone who is already in your group. Driving goes on by itself within a second of them coming back online. The crew rule does not change: WarlockExpress still needs 2 others in your group who can click the portal.
+* **Clickers who relog (drivers):** when one of your clickers logs out to relog, Wuber2.0 still pauses you (nobody can click the portal for them while they are offline), but the Drive screen and the Ready checklist now say "Waiting for <name> to come back online: driving goes on by itself." instead of telling you to invite someone who is already in your group. Driving goes on by itself within a second of them coming back online. The crew rule does not change: Wuber2.0 still needs 2 others in your group who can click the portal.
 
 ### Changed
 
-* **Hosting with the window closed (drivers):** under "Waiting for riders" the Drive tab now says that you can close the WarlockExpress window while you host: the big button stays on screen and keeps hosting. If "Big button on screen" is set to "Only in WarlockExpress", it tells you to keep the window open instead.
+* **Hosting with the window closed (drivers):** under "Waiting for riders" the Drive tab now says that you can close the Wuber2.0 window while you host: the big button stays on screen and keeps hosting. If "Big button on screen" is set to "Only in Wuber2.0", it tells you to keep the window open instead.
 
 ### Added
 
-* **For power users, off by default: "Keep driving with clickers offline" (drivers).** Settings, Driving, shown in Advanced mode. If you keep your clickers logged out but still in your group, WarlockExpress stays open and takes riders; riders see you as busy, and nothing is summoned until enough of your clickers can click. The Drive screen says whom to log in, and it all goes on by itself once they are online. Your crew's own WarlockExpress windows hold the same way; a crew member still on 2.5.0 will not, so update every crew window first. With the setting off, nothing changes.
+* **For power users, off by default: "Keep driving with clickers offline" (drivers).** Settings, Driving, shown in Advanced mode. If you keep your clickers logged out but still in your group, Wuber2.0 stays open and takes riders; riders see you as busy, and nothing is summoned until enough of your clickers can click. The Drive screen says whom to log in, and it all goes on by itself once they are online. Your crew's own Wuber2.0 windows hold the same way; a crew member still on 2.5.0 will not, so update every crew window first. With the setting off, nothing changes.
 
 ### Translations
 

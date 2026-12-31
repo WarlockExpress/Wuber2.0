@@ -1,4 +1,4 @@
--- WarlockExpress 2.4, Settings diet step B: merged rows, inline action buttons, conditional nameplates button, Help URL box and search keywords. Loaded by tests/run.lua with its helper table T.
+-- Wuber2.0 2.4, Settings diet step B: merged rows, inline action buttons, conditional nameplates button, Help URL box and search keywords. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -63,7 +63,7 @@ test("v24 diet b: Help has the Replay button; Riding has no Login tips and This 
 	w:advance(1)
 	local replay = r:button("Replay")
 	ok(replay and H.visible(replay), "Replay button visible in Help")
-	ok(hasText(r, "How WarlockExpress works"), "beside How WarlockExpress works")
+	ok(hasText(r, "How Wuber2.0 works"), "beside How Wuber2.0 works")
 	r.W.UI.OpenSettings("window")
 	w:advance(0.5)
 	eq(#r:findText("Replay tips", true, true), 0, "This window has no Replay tips")
@@ -72,23 +72,23 @@ end)
 
 test("v24 diet b: Flight offers combines birdTip and flightOffers with no Flight master tip", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { birdTip = false } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { birdTip = false } } })
 	T.settle(w)
 	local st = openSettings(r, w, "riding")
 	eq(#r:findText("Flight master tip", true, true), 0, "no Flight master tip text in Settings")
 	eq(st.controls.birdTip, nil, "birdTip key left st.controls")
 	local sw = st.controls.flightOffers
 	ok(sw, "flightOffers switch exists")
-	eq(sw.on, false, "reads off when WExpressDB.birdTip is false")
+	eq(sw.on, false, "reads off when Wuber2DB.birdTip is false")
 	r:click(sw)
 	w:advance(0.5)
-	ok(r.env.WExpressDB.birdTip ~= false, "turning on makes birdTip not false")
-	ok(r.env.WExpressDB.flightOffers ~= false, "turning on makes flightOffers not false")
+	ok(r.env.Wuber2DB.birdTip ~= false, "turning on makes birdTip not false")
+	ok(r.env.Wuber2DB.flightOffers ~= false, "turning on makes flightOffers not false")
 	eq(sw.on, true, "switch reads on")
 	r:click(sw)
 	w:advance(0.5)
-	eq(r.env.WExpressDB.birdTip, false, "turning off makes birdTip false")
-	eq(r.env.WExpressDB.flightOffers, false, "turning off makes flightOffers false")
+	eq(r.env.Wuber2DB.birdTip, false, "turning off makes birdTip false")
+	eq(r.env.Wuber2DB.flightOffers, false, "turning off makes flightOffers false")
 	eq(sw.on, false, "switch reads off")
 	T.clean(w)
 end)
@@ -116,7 +116,7 @@ test("v24 diet b: Group size slider covers Auto, numbered size and slash command
 	w:advance(0.2)
 	eq(d.W.Drive.opts().maxGroup, 7, "stop 7 sets maxGroup to 7")
 	ok(hasText(d, "7 people"), "stop 7 shows 7 people")
-	d:slash("/wx drive max 9")
+	d:slash("/w2 drive max 9")
 	d.W.UI.UpdateSettings()
 	w:advance(0.2)
 	eq(sl.value, 9, "slider moves to stop 9")
@@ -201,23 +201,23 @@ test("v24 diet b: Big button on screen three-way choice sets shown and keepClose
 	ok(seg, "drive.onScreen control exists")
 	do local b = d:button("Always"); ok(d:scrollIntoView(b), "Always scrolls into view"); d:click(b) end
 	w:advance(0.2)
-	eq(d.env.WExpressDB.drive.button.shown, true, "Always sets shown on")
-	eq(d.env.WExpressDB.drive.button.keepClosed, true, "Always sets keepClosed on")
+	eq(d.env.Wuber2DB.drive.button.shown, true, "Always sets shown on")
+	eq(d.env.Wuber2DB.drive.button.keepClosed, true, "Always sets keepClosed on")
 	do local b = d:button("When riders wait"); ok(d:scrollIntoView(b), "When riders wait scrolls into view"); d:click(b) end
 	w:advance(0.2)
-	eq(d.env.WExpressDB.drive.button.shown, true, "When riders wait sets shown on")
-	eq(d.env.WExpressDB.drive.button.keepClosed, false, "When riders wait sets keepClosed off")
+	eq(d.env.Wuber2DB.drive.button.shown, true, "When riders wait sets shown on")
+	eq(d.env.Wuber2DB.drive.button.keepClosed, false, "When riders wait sets keepClosed off")
 	do local b = d:button("Always"); ok(d:scrollIntoView(b), "Always scrolls into view"); d:click(b) end
 	w:advance(0.2)
-	do local b = d:button("Only in WarlockExpress"); ok(d:scrollIntoView(b), "Only in WarlockExpress scrolls into view"); d:click(b) end
+	do local b = d:button("Only in Wuber2.0"); ok(d:scrollIntoView(b), "Only in Wuber2.0 scrolls into view"); d:click(b) end
 	w:advance(0.2)
-	eq(d.env.WExpressDB.drive.button.shown, false, "Only in WarlockExpress sets shown off")
-	eq(d.env.WExpressDB.drive.button.keepClosed, true, "Only in WarlockExpress leaves keepClosed untouched")
+	eq(d.env.Wuber2DB.drive.button.shown, false, "Only in Wuber2.0 sets shown off")
+	eq(d.env.Wuber2DB.drive.button.keepClosed, true, "Only in Wuber2.0 leaves keepClosed untouched")
 	do local b = d:button("Always"); ok(d:scrollIntoView(b), "Always scrolls into view"); d:click(b) end
 	w:advance(0.2)
-	d.env.WExpressDB.drive.button.shown = false
+	d.env.Wuber2DB.drive.button.shown = false
 	d.W.UI.UpdateSettings()
-	eq(seg.value, "wuber", "shown off reads Only in WarlockExpress")
+	eq(seg.value, "wuber", "shown off reads Only in Wuber2.0")
 	T.clean(w)
 end)
 
@@ -283,8 +283,8 @@ test("v24 diet b: Badges over heads writes plates and emblems; Turn on friendly 
 	w:advance(0.5)
 	r:click(st.controls.plates)
 	w:advance(0.5)
-	eq(r.env.WExpressDB.plates, false, "WExpressDB.plates set false")
-	eq(r.env.WExpressDB.emblems, false, "WExpressDB.emblems set false")
+	eq(r.env.Wuber2DB.plates, false, "Wuber2DB.plates set false")
+	eq(r.env.Wuber2DB.emblems, false, "Wuber2DB.emblems set false")
 	setFriendlyPlates(r, "0")
 	r.W.UI.UpdateSettings()
 	ok(H.visible(st.controls.nameplates), "Turn on friendly nameplates visible when off")
@@ -298,11 +298,11 @@ test("v24 diet b: Badges over heads writes plates and emblems; Turn on friendly 
 	T.clean(w)
 end)
 
-test("v24 diet b: the Size row has the Reset button, no Window position row, and Reset clears WExpressDB.pos", function()
+test("v24 diet b: the Size row has the Reset button, no Window position row, and Reset clears Wuber2DB.pos", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
-	r.env.WExpressDB.pos = { "CENTER", 0, 120 }
+	r.env.Wuber2DB.pos = { "CENTER", 0, 120 }
 	local st = openSettings(r, w, "window")
 	ok(hasText(r, "Size"), "Size shown")
 	eq(#r:findText("Window size", true, true), 0, "(3.0.0) and no second row for it")
@@ -315,11 +315,11 @@ test("v24 diet b: the Size row has the Reset button, no Window position row, and
 	r:scrollIntoView(resetBtn) -- (3.0.0) the looks stand first on this page
 	r:click(resetBtn)
 	w:advance(0.5)
-	eq(r.env.WExpressDB.pos, nil, "clicking Reset puts WExpressDB.pos back to nil")
+	eq(r.env.Wuber2DB.pos, nil, "clicking Reset puts Wuber2DB.pos back to nil")
 	T.clean(w)
 end)
 
-test("v24 diet b: Help shows Where to get WarlockExpress with W.UPDATE_URL in a box", function()
+test("v24 diet b: Help shows Where to get Wuber2.0 with W.UPDATE_URL in a box", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
@@ -328,7 +328,7 @@ test("v24 diet b: Help shows Where to get WarlockExpress with W.UPDATE_URL in a 
 	w:advance(1)
 	r.W.UI.OpenHelp("settings")
 	w:advance(1)
-	ok(hasText(r, "Where to get WarlockExpress"), "Help shows Where to get WarlockExpress")
+	ok(hasText(r, "Where to get Wuber2.0"), "Help shows Where to get Wuber2.0")
 	local help = r.W.UI.settings.help
 	ok(help and help.urlBox and H.visible(help.urlBox), "address box is visible on Help")
 	ok(type(r.W.UPDATE_URL) == "string" and #r.W.UPDATE_URL > 0, "W.UPDATE_URL is non-empty")
@@ -353,14 +353,14 @@ test("v24 diet b: Search finds Group size, Chat channels and Help from old terms
 	for _, q in ipairs({ "replay", "tutorial", "hints", "tips" }) do
 		d:type(st.find.box.edit, q, false)
 		w:advance(0.5)
-		ok(findResult(st, "Help: how WarlockExpress finds drivers"), q .. " finds Help")
+		ok(findResult(st, "Help: how Wuber2.0 finds drivers"), q .. " finds Help")
 	end
 	d:type(st.find.box.edit, "drivers", false)
 	w:advance(0.5)
-	ok(not findResult(st, "Help: how WarlockExpress finds drivers"), "its name alone brings it into no other search")
+	ok(not findResult(st, "Help: how Wuber2.0 finds drivers"), "its name alone brings it into no other search")
 	d:type(st.find.box.edit, "replay", false)
 	w:advance(0.5)
-	d:clickOn(findResult(st, "Help: how WarlockExpress finds drivers"))
+	d:clickOn(findResult(st, "Help: how Wuber2.0 finds drivers"))
 	w:advance(1)
 	ok(d.W.UI.HelpShown(), "a click opens Help")
 	ok(d:button("Replay"), "with the Replay button")

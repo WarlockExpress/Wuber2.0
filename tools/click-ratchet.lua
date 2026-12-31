@@ -70,12 +70,12 @@ end
 -- every tracked or new .lua file under tests/ or a feature's own tests/ (git); falls back to dir listing is not needed: the tool runs in a repository
 function R.files(root)
 	local out, seen = {}, {}
-	for _, cmd in ipairs({ "git ls-files -- tests WarlockExpress/Features", "git ls-files --others --exclude-standard -- tests WarlockExpress/Features" }) do
+	for _, cmd in ipairs({ "git ls-files -- tests Wuber2/Features", "git ls-files --others --exclude-standard -- tests Wuber2/Features" }) do
 		local p = io.popen('cd "' .. root .. '" && ' .. cmd .. " 2>&1")
 		if p then
 			for l in p:lines() do
 				l = l:gsub("\r", "")
-				if l:match("%.lua$") and (l:find("^tests/") or l:find("^WarlockExpress/Features/[^/]+/tests/")) and not seen[l] and not skip(l) then seen[l] = true out[#out + 1] = l end
+				if l:match("%.lua$") and (l:find("^tests/") or l:find("^Wuber2/Features/[^/]+/tests/")) and not seen[l] and not skip(l) then seen[l] = true out[#out + 1] = l end
 			end
 			p:close()
 		end

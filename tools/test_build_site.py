@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""tools/build-site.py: only WarlockExpress's own releases reach the changelog and the download count; the video card is built only
+"""tools/build-site.py: only Wuber2.0's own releases reach the changelog and the download count; the video card is built only
 with an id and loads nothing from YouTube.  python tools/test_build_site.py"""
 import importlib.util
 import json
@@ -18,8 +18,8 @@ bs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bs)
 
 RELEASES = [
-    {"tag_name": "v9.9.9", "body": "addon notes", "assets": [{"name": "WarlockExpress-9.9.9.zip", "download_count": 20000}]},
-    {"tag_name": "streamer-kit-v1.0.0", "body": "STREAMER KIT NOTES", "assets": [{"name": "WarlockExpress-Streamer-Kit-1.0.0.zip", "download_count": 70000}]},
+    {"tag_name": "v9.9.9", "body": "addon notes", "assets": [{"name": "Wuber2-9.9.9.zip", "download_count": 20000}]},
+    {"tag_name": "streamer-kit-v1.0.0", "body": "STREAMER KIT NOTES", "assets": [{"name": "Wuber2-Streamer-Kit-1.0.0.zip", "download_count": 70000}]},
 ]
 
 
@@ -146,7 +146,7 @@ class Video(unittest.TestCase):
 
 
 class ShortAddress(unittest.TestCase):
-    """wuber.io/mage (the addon's Mage tip shows it): a page that sends the reader on to the Mage part of the Express Eats guide."""
+    """wuber.io/mage (the addon's Mage tip shows it): a page that sends the reader on to the Mage part of the Wuber2.0 Eats guide."""
 
     def test_mage_goes_to_the_mage_part_of_the_guide(self):
         real = bs.read
@@ -239,7 +239,7 @@ class AddonPages(unittest.TestCase):
                 self.assertRegex(url, r"^" + re.escape(self.CF) + r"[a-z0-9-]+$", name)
                 self.assertEqual(label, "Get it on CurseForge", name)
         hub = self.pages()["(hub)"]
-        self.assertEqual(len(re.findall(r'>Get it on CurseForge<', hub)), 12, "WarlockExpress and 11 small addons")
+        self.assertEqual(len(re.findall(r'>Get it on CurseForge<', hub)), 12, "Wuber2.0 and 11 small addons")
 
     def test_unpublished_addons_stay_hidden(self):
         pages = self.pages()
@@ -332,7 +332,7 @@ class CurseForgeCount(unittest.TestCase):
 
 
 class GrowingCounts(unittest.TestCase):
-    """Public 'WarlockExpress is growing' card on home and Helper pages: uses only already-published download totals and
+    """Public 'Wuber2.0 is growing' card on home and Helper pages: uses only already-published download totals and
     the 16 public Helper list JSONs, degrades cleanly offline, preserves privacy promises and honest wording."""
 
     ROOT = os.path.dirname(HERE)
@@ -365,7 +365,7 @@ class GrowingCounts(unittest.TestCase):
         for name in ("home", "helper"):
             page = pages[name]
             self.assertIn('id="growing"', page, name)
-            self.assertIn("WarlockExpress is growing", page, name)
+            self.assertIn("Wuber2.0 is growing", page, name)
             self.assertIn("73,456", page, name)
             self.assertIn("assets/helper/counts.js", page, name)
             # Live Helper tiles start hidden so offline / no-JS visitors never see broken zeros.
@@ -388,7 +388,7 @@ class GrowingCounts(unittest.TestCase):
         self.assertEqual(code, 0)
 
         # Existing privacy promises stay 100% intact.
-        self.assertIn("WarlockExpress has no server and sends nothing outside the game.", pages["privacy"])
+        self.assertIn("Wuber2.0 has no server and sends nothing outside the game.", pages["privacy"])
         self.assertIn("sets no cookies, runs no analytics or tracking", pages["privacy"])
         self.assertIn("rides, prices, chat", pages["helper_privacy"])
         self.assertIn("never leave your PC", pages["helper_privacy"])
@@ -408,7 +408,7 @@ class GrowingCounts(unittest.TestCase):
 
     def test_css_supports_hidden_tiles_and_reduced_motion(self):
         css = bs.read(os.path.join(bs.SITE, "assets", "site.css"))
-        marker = "/* WarlockExpress is growing:"
+        marker = "/* Wuber2.0 is growing:"
         self.assertIn(marker, css)
         self.assertIn(".growing-card", css)
         self.assertIn("[data-growing-live][hidden]", css)
@@ -462,12 +462,12 @@ class SiteTemplateAndAssets(unittest.TestCase):
         self.assertEqual(cfg_wrong_host["wowup"], default_url)
 
         cfg_bad_id = self._run_wowup_lookup([
-            {"repository": "https://github.com/WuberAddon/wx", "id": '123" data-x="1'},
+            {"repository": "https://github.com/WuberAddon/w2", "id": '123" data-x="1'},
         ])
         self.assertEqual(cfg_bad_id["wowup"], default_url)
 
         cfg_good = self._run_wowup_lookup([
-            {"repository": "https://github.com/WuberAddon/wx.git/", "id": 98765},
+            {"repository": "https://github.com/WuberAddon/w2.git/", "id": 98765},
         ])
         self.assertEqual(cfg_good["wowup"], "https://wowup.io/addons/98765")
         self.assertEqual(cfg_good["other_stores"][0]["url"], "https://wowup.io/addons/98765")
@@ -597,7 +597,7 @@ class SiteTemplateAndAssets(unittest.TestCase):
         self.assertIn('"robots":"noindex"', page)
         self.assertNotRegex(page, r"(?i)<(?:form|input|select|textarea|button|script|iframe)\b|\bon[a-z]+=|\baction=")
         self.assertNotRegex(page, r"(?i)discord|e-mail|\bclaim|come back|opens soon")
-        for words in ("The Pioneer Driver rank is gone", "press <strong>Done</strong> in WarlockExpress", "summons still count"):
+        for words in ("The Pioneer Driver rank is gone", "press <strong>Done</strong> in Wuber2.0", "summons still count"):
             self.assertIn(words, page)
         self.assertEqual(page.count("<p>"), 1)
 

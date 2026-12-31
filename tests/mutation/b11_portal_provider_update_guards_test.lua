@@ -1,4 +1,4 @@
--- Mutation guard tests for WarlockExpress/Net/Portal.lua, WarlockExpress/Net/Provider.lua, and WarlockExpress/Net/Update.lua.
+-- Mutation guard tests for Wuber2/Net/Portal.lua, Wuber2/Net/Provider.lua, and Wuber2/Net/Update.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -13,18 +13,18 @@ end
 
 -- Net.Provider
 
--- guards WarlockExpress/Net/Provider.lua:27 (if cond negated: guarded pcall error handling)
--- guards WarlockExpress/Net/Provider.lua:28 (drop statement: W.Error called when WExpressAPI call errors)
--- guards WarlockExpress/Net/Provider.lua:29 (return -> nil: guarded returns nil on error)
--- guards WarlockExpress/Net/Provider.lua:31 (return -> nil: guarded forwards multiple return values including nil)
--- guards WarlockExpress/Net/Provider.lua:40 (drop statement: WExpressAPI.version = 3)
--- guards WarlockExpress/Net/Provider.lua:55 (cmp ~=->==: SetDriver rejects non-table)
--- guards WarlockExpress/Net/Provider.lua:57 (drop statement: SetDriver fires PROVIDER)
-test("mutation b11 provider: WExpressAPI version, SetDriver validation, error guard and multi-return", function()
+-- guards Wuber2/Net/Provider.lua:27 (if cond negated: guarded pcall error handling)
+-- guards Wuber2/Net/Provider.lua:28 (drop statement: W.Error called when Wuber2API call errors)
+-- guards Wuber2/Net/Provider.lua:29 (return -> nil: guarded returns nil on error)
+-- guards Wuber2/Net/Provider.lua:31 (return -> nil: guarded forwards multiple return values including nil)
+-- guards Wuber2/Net/Provider.lua:40 (drop statement: Wuber2API.version = 3)
+-- guards Wuber2/Net/Provider.lua:55 (cmp ~=->==: SetDriver rejects non-table)
+-- guards Wuber2/Net/Provider.lua:57 (drop statement: SetDriver fires PROVIDER)
+test("mutation b11 provider: Wuber2API version, SetDriver validation, error guard and multi-return", function()
 	local w, c, W = setupClient()
-	local API = c.env.WExpressAPI
+	local API = c.env.Wuber2API
 	eq(API.version, 3, "API version is 3")
-	eq(W.API, API, "W.API aliases WExpressAPI")
+	eq(W.API, API, "W.API aliases Wuber2API")
 
 	local fired = {}
 	W.Listen("PROVIDER", function(p) fired[#fired + 1] = p or "nil" end)
@@ -42,7 +42,7 @@ test("mutation b11 provider: WExpressAPI version, SetDriver validation, error gu
 	W.SendStage = function() error("boom") end
 	eq(API.Status("r1", "Buyer", "invited"), nil, "erroring call returns nil")
 	eq(#errs, 1, "W.Error recorded")
-	eq(errs[1].where, "WExpressAPI.Status", "W.Error names method")
+	eq(errs[1].where, "Wuber2API.Status", "W.Error names method")
 
 	W.SendStage = function() return "a", nil, "c" end
 	local r1, r2, r3 = API.Status("r1", "Buyer", "invited")
@@ -56,16 +56,16 @@ end)
 
 -- Net.Portal
 
--- guards WarlockExpress/Net/Portal.lua:63 (drop statement: outOrder tracks rides for pruning)
--- guards WarlockExpress/Net/Portal.lua:64 (cmp >-><=: outOrder prunes oldest ride after PK.KEEP)
--- guards WarlockExpress/Net/Portal.lua:90 (if cond negated: SendRitual rejects bad phase)
--- guards WarlockExpress/Net/Portal.lua:92 (cmp ==->~=: SendRitual checks verByRide key)
--- guards WarlockExpress/Net/Portal.lua:93 (drop statement: SendRitual clamps tapped)
--- guards WarlockExpress/Net/Portal.lua:94 (drop statement: SendRitual clamps need)
--- guards WarlockExpress/Net/Portal.lua:97 (swap or->and: SendRitual clamps danger)
--- guards WarlockExpress/Net/Portal.lua:99 (swap and->or: SendRitual rejects different rider with same rideId)
--- guards WarlockExpress/Net/Portal.lua:108 (cmp ==->~=: SendRitual deduplicates matching pending G)
--- guards WarlockExpress/Net/Portal.lua:112 (swap or->and: SendRitual sends phase f immediately without waiting)
+-- guards Wuber2/Net/Portal.lua:63 (drop statement: outOrder tracks rides for pruning)
+-- guards Wuber2/Net/Portal.lua:64 (cmp >-><=: outOrder prunes oldest ride after PK.KEEP)
+-- guards Wuber2/Net/Portal.lua:90 (if cond negated: SendRitual rejects bad phase)
+-- guards Wuber2/Net/Portal.lua:92 (cmp ==->~=: SendRitual checks verByRide key)
+-- guards Wuber2/Net/Portal.lua:93 (drop statement: SendRitual clamps tapped)
+-- guards Wuber2/Net/Portal.lua:94 (drop statement: SendRitual clamps need)
+-- guards Wuber2/Net/Portal.lua:97 (swap or->and: SendRitual clamps danger)
+-- guards Wuber2/Net/Portal.lua:99 (swap and->or: SendRitual rejects different rider with same rideId)
+-- guards Wuber2/Net/Portal.lua:108 (cmp ==->~=: SendRitual deduplicates matching pending G)
+-- guards Wuber2/Net/Portal.lua:112 (swap or->and: SendRitual sends phase f immediately without waiting)
 test("mutation b11 portal: SendRitual validation, clamping, dedup, immediate f, different-rider block and prune", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true })
@@ -116,14 +116,14 @@ test("mutation b11 portal: SendRitual validation, clamping, dedup, immediate f, 
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Net/Portal.lua:45 (if cond negated: casterOf handles full name with space)
--- guards WarlockExpress/Net/Portal.lua:48 (swap and->or: casterOf matches short name against payee/driver)
--- guards WarlockExpress/Net/Portal.lua:51 (return false->true: casterOf rejects unknown short name)
--- guards WarlockExpress/Net/Portal.lua:132 (cmp ~=->==: G ignored on CHANNEL)
--- guards WarlockExpress/Net/Portal.lua:135 (cmp ==->~=: G checks ride id and driverKey)
--- guards WarlockExpress/Net/Portal.lua:137 (if cond negated: G rejects invalid phase)
--- guards WarlockExpress/Net/Portal.lua:139 (cmp >-><=: G caps at MAX_HEARD 40 per ride)
--- guards WarlockExpress/Net/Portal.lua:140 (drop statement: heardCount incremented)
+-- guards Wuber2/Net/Portal.lua:45 (if cond negated: casterOf handles full name with space)
+-- guards Wuber2/Net/Portal.lua:48 (swap and->or: casterOf matches short name against payee/driver)
+-- guards Wuber2/Net/Portal.lua:51 (return false->true: casterOf rejects unknown short name)
+-- guards Wuber2/Net/Portal.lua:132 (cmp ~=->==: G ignored on CHANNEL)
+-- guards Wuber2/Net/Portal.lua:135 (cmp ==->~=: G checks ride id and driverKey)
+-- guards Wuber2/Net/Portal.lua:137 (if cond negated: G rejects invalid phase)
+-- guards Wuber2/Net/Portal.lua:139 (cmp >-><=: G caps at MAX_HEARD 40 per ride)
+-- guards Wuber2/Net/Portal.lua:140 (drop statement: heardCount incremented)
 test("mutation b11 portal: Mod.heard channel/ride/phase/cap guards and casterOf resolution", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true })
@@ -177,18 +177,18 @@ end)
 
 -- Net.Update
 
--- guards WarlockExpress/Net/Update.lua:84 (cmp ==->~=: saved clears nil/non-table)
--- guards WarlockExpress/Net/Update.lua:90 (if cond negated: saved expires after FORGET)
--- guards WarlockExpress/Net/Update.lua:157 (cmp >-><=: trust does not downgrade newer saved version)
--- guards WarlockExpress/Net/Update.lua:158 (cmp ==->~=: trust refreshes timestamp on same version without refiring)
--- guards WarlockExpress/Net/Update.lua:164 (drop statement: trust schedules notice)
--- guards WarlockExpress/Net/Update.lua:174 (cmp <-><=: prune drops reports older than KEEP)
--- guards WarlockExpress/Net/Update.lua:186 (cmp >-><=: agreed picks U.NEED-th highest version)
--- guards WarlockExpress/Net/Update.lua:203 (drop statement: HeardVersion prunes stale reports)
--- guards WarlockExpress/Net/Update.lua:205 (cmp >=-><: HeardVersion caps remembered players at U.MAX)
--- guards WarlockExpress/Net/Update.lua:208 (if cond negated: HeardVersion evicts oldest report)
--- guards WarlockExpress/Net/Update.lua:213 (drop statement: HeardVersion deletes evicted key)
--- guards WarlockExpress/Net/Update.lua:217 (drop statement: HeardVersion increments count)
+-- guards Wuber2/Net/Update.lua:84 (cmp ==->~=: saved clears nil/non-table)
+-- guards Wuber2/Net/Update.lua:90 (if cond negated: saved expires after FORGET)
+-- guards Wuber2/Net/Update.lua:157 (cmp >-><=: trust does not downgrade newer saved version)
+-- guards Wuber2/Net/Update.lua:158 (cmp ==->~=: trust refreshes timestamp on same version without refiring)
+-- guards Wuber2/Net/Update.lua:164 (drop statement: trust schedules notice)
+-- guards Wuber2/Net/Update.lua:174 (cmp <-><=: prune drops reports older than KEEP)
+-- guards Wuber2/Net/Update.lua:186 (cmp >-><=: agreed picks U.NEED-th highest version)
+-- guards Wuber2/Net/Update.lua:203 (drop statement: HeardVersion prunes stale reports)
+-- guards Wuber2/Net/Update.lua:205 (cmp >=-><: HeardVersion caps remembered players at U.MAX)
+-- guards Wuber2/Net/Update.lua:208 (if cond negated: HeardVersion evicts oldest report)
+-- guards Wuber2/Net/Update.lua:213 (drop statement: HeardVersion deletes evicted key)
+-- guards Wuber2/Net/Update.lua:217 (drop statement: HeardVersion increments count)
 test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U.MAX eviction, saved expiry", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
@@ -247,10 +247,10 @@ test("mutation b11 update: trust no-downgrade/refresh, agreed order, prune and U
 	T.clean(w)
 end)
 
--- guards WarlockExpress/Net/Update.lua:233 (swap and->or: SETTINGS listener reschedules when updateNotes turned on)
--- guards WarlockExpress/Net/Update.lua:241 (cmp ~=->==: Why returns nil when d.newer is not a table)
--- guards WarlockExpress/Net/Update.lua:245 (if cond negated: Why reports already shown this session)
--- guards WarlockExpress/Net/Update.lua:246 (if cond negated: Why reports updateNotes off)
+-- guards Wuber2/Net/Update.lua:233 (swap and->or: SETTINGS listener reschedules when updateNotes turned on)
+-- guards Wuber2/Net/Update.lua:241 (cmp ~=->==: Why returns nil when d.newer is not a table)
+-- guards Wuber2/Net/Update.lua:245 (if cond negated: Why reports already shown this session)
+-- guards Wuber2/Net/Update.lua:246 (if cond negated: Why reports updateNotes off)
 test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable schedules the line", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR, { version = "2.3.0" })
@@ -262,7 +262,7 @@ test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable s
 	eq(Upd.Why(), nil, "Why nil when no newer version")
 	eq(r.W.HeardVersion(r.W.Key(ANITA), "2.3.1"), true, "founder version heard")
 	eq(r.W.NewerVersion(), "2.3.1", "newer version saved")
-	eq(Upd.Why(), "Update notice: off (type /wx updates on).", "Why reports updates off")
+	eq(Upd.Why(), "Update notice: off (type /w2 updates on).", "Why reports updates off")
 	-- Let HeardVersion's initial U.SOON timer fire while updateNotes is still false (waiting resets to false)
 	w:advance(6)
 	eq(Upd.shown(), false, "no line while updateNotes is false")
@@ -279,7 +279,7 @@ test("mutation b11 update: Why states (nil, off, shown) and SETTINGS re-enable s
 	eq(Upd.shown(), true, "told after re-enabling updateNotes")
 	eq(#told, 1, "one line")
 	eq(told[1] and told[1].kind, "chat", "in the own chat window")
-	eq(Upd.Why(), "Update notice: already shown this session (WarlockExpress 2.3.1 is out).", "Why reports already shown")
+	eq(Upd.Why(), "Update notice: already shown this session (Wuber2.0 2.3.1 is out).", "Why reports already shown")
 
 	T.clean(w)
 end)

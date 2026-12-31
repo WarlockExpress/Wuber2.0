@@ -1,4 +1,4 @@
--- WExpressProbe (the developer-only one-time probe pack): what the fake game learns from a probe fixture (part A, always runs), and the
+-- Wuber2Probe (the developer-only one-time probe pack): what the fake game learns from a probe fixture (part A, always runs), and the
 -- probe addon itself run in the fake game with the importer (part B, needs the addon folder: WUBER_PROBE_DIR). (Job 2861 C.)
 --
 -- THE FIXTURE HERE IS SYNTHETIC. tests/fixtures/probe/SYNTHETIC-standin.lua is the probe pack run in the fake game set to invented
@@ -37,9 +37,9 @@ end
 ---------------------------------------------------------------------------
 -- Part A: the fake game learns from a fixture
 ---------------------------------------------------------------------------
--- what the fake game answers now: the ids of some WarlockExpress media and the widths of some texts, against the stand-in's truth
+-- what the fake game answers now: the ids of some Wuber2.0 media and the widths of some texts, against the stand-in's truth
 local TEXTS = { "Settings", "Wuber Rocks", "Pickup at dawn in Orgrimmar", "1,234g 56s", "Paused during combat" }
-local FONTS = { "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Bold.ttf" }
+local FONTS = { "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Bold.ttf" }
 local function disagreements(fx)
 	local w = T.newWorld()
 	local c = plainClient(w)
@@ -103,7 +103,7 @@ test("wprobe: learn: the hooks are nil by default and the fake keeps its own ids
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\WarlockExpress\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wuber2\\Media\\arc.tga")
 		ok(t:GetTexture() < 0, "an invented negative id, as before the probe pack")
 		T.clean(w)
 	end)
@@ -113,24 +113,24 @@ end)
 test("wprobe: learn: widths of sizes nobody measured scale from the nearest measured size", function()
 	local fx = assert(L.load(FIXTURE))
 	local fn = L.widthFn(fx)
-	local f = "Interface\\AddOns\\WarlockExpress\\Media\\fonts\\Inter-Regular.ttf"
+	local f = "Interface\\AddOns\\Wuber2\\Media\\fonts\\Inter-Regular.ttf"
 	ok(math.abs(fn(f, 11, "Settings") * 2 - fn(f, 22, "Settings")) < 0.05, "22 = 2 x 11")
 	ok(math.abs(fn(f, 30, "Settings") - fn(f, 22, "Settings") * 30 / 22) < 0.01, "30 px scaled from 22")
 	eq(fn("Fonts\\Unknown.ttf", 12, "x"), nil, "a font nobody measured is left to the harness")
 	eq(fn(f, 12, "|Tx:12|t"), nil, "an inline texture is left to the harness")
 end)
 
-test("wprobe: learn: the learned fake still passes a WarlockExpress test that reads texture ids (back arrow)", function()
+test("wprobe: learn: the learned fake still passes a Wuber2.0 test that reads texture ids (back arrow)", function()
 	withLearning(function()
 		local fx = assert(L.load(FIXTURE))
 		L.apply(H, fx)
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\WarlockExpress\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wuber2\\Media\\arc.tga")
 		local id = t:GetTexture()
 		eq(type(id), "number", "an id, never the path (B1)")
-		eq(id, fx.fileIds["interface\\addons\\warlockexpress\\media\\arc.tga"], "the fixture's id")
+		eq(id, fx.fileIds["interface\\addons\\wuber2\\media\\arc.tga"], "the fixture's id")
 		eq(t:GetTextureFileID(), id)
 		T.clean(w)
 	end)
@@ -209,11 +209,11 @@ test("wprobe: secrets: an accessor the real client hides on a named frame answer
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local env = c.env
-		local hidden = env.CreateFrame("Frame", "WExpressProbeTestPlate1") hidden:SetSize(40, 10)
-		local other = env.CreateFrame("Frame", "WExpressProbeTestOther") other:SetSize(40, 10)
+		local hidden = env.CreateFrame("Frame", "Wuber2ProbeTestPlate1") hidden:SetSize(40, 10)
+		local other = env.CreateFrame("Frame", "Wuber2ProbeTestOther") other:SetSize(40, 10)
 		L.reset(H)
 		ok(not env.issecretvalue(hidden:GetWidth()), "plain before")
-		L.apply(H, { secretAccessors = { GetWidth = { "WExpressProbeTestPlate1" } } })
+		L.apply(H, { secretAccessors = { GetWidth = { "Wuber2ProbeTestPlate1" } } })
 		ok(env.issecretvalue(hidden:GetWidth()), "secret on the named frame")
 		eq(other:GetWidth(), 40, "another frame is untouched")
 		eq(hidden:GetHeight(), 10, "another accessor is untouched")
@@ -230,7 +230,7 @@ test("wprobe: secrets: a call the real client answers with a secret starts secre
 		local c1 = plainClient(w)
 		ok(not c1.env.issecretvalue(c1.env.GetRealmName()), "plain before")
 		L.apply(H, { secretApi = { GetRealmName = true, UnitName = true } })
-		local c2 = w:addClient("WarlockExpress Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c2 = w:addClient("Wuber2.0 Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		ok(c2.env.issecretvalue(c2.env.GetRealmName()), "GetRealmName is secret (the harness's realm kind)")
 		ok(c2.env.issecretvalue((c2.env.UnitName("player"))), "UnitName is secret")
 		ok(c2.secrets.realm and c2.secrets.UnitName, "the harness's own secret model carries it")
@@ -274,23 +274,23 @@ test("wprobe: autoload: the harness loads tests/fixtures/probe at start (a real 
 end)
 
 ---------------------------------------------------------------------------
--- Part B: the probe addon itself, run in the fake game (needs the WExpressProbe folder: WUBER_PROBE_DIR, or ../WExpressProbe)
+-- Part B: the probe addon itself, run in the fake game (needs the Wuber2Probe folder: WUBER_PROBE_DIR, or ../Wuber2Probe)
 ---------------------------------------------------------------------------
-local function exists(p) local f = io.open(p .. "/WExpressProbe.toc", "rb") if f then f:close() return true end end
+local function exists(p) local f = io.open(p .. "/Wuber2Probe.toc", "rb") if f then f:close() return true end end
 local PROBE_DIR
-for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../WExpressProbe", T.dir .. "/../WExpressProbe" }) do
+for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../Wuber2Probe", T.dir .. "/../Wuber2Probe" }) do
 	if d and d ~= "" and exists(d) then PROBE_DIR = d break end
 end
 if not PROBE_DIR then
-	test("wprobe: part B skipped (the WExpressProbe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
+	test("wprobe: part B skipped (the Wuber2Probe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
 	return
 end
-H.ADDONS.WExpressProbe = PROBE_DIR
+H.ADDONS.Wuber2Probe = PROBE_DIR
 
 local function probeClient(w)
-	return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "WExpressProbe" }, allowMissing = true })
+	return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "Wuber2Probe" }, allowMissing = true })
 end
-local function dbOf(c) return c.env.WExpressProbeDB end
+local function dbOf(c) return c.env.Wuber2ProbeDB end
 
 -- plays: /probe on, /probe run auto, time passes until done. Returns the client and the saved run
 local function playAuto(w)
@@ -303,7 +303,7 @@ local function playAuto(w)
 end
 T.probePlayAuto = playAuto
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: off by default: nothing recorded and no run without /probe on", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -313,7 +313,7 @@ test("wprobe: off by default: nothing recorded and no run without /probe on", fu
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: /probe run auto runs every automatic probe, each under pcall, none errors", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
@@ -323,17 +323,17 @@ test("wprobe: /probe run auto runs every automatic probe, each under pcall, none
 		eq(run.ran[n] and run.ran[n].err, nil, n .. " error")
 		ok(run.p[n] and next(run.p[n]), n .. " has data")
 	end
-	ok(run.p.tex.files["Interface\\AddOns\\WarlockExpress\\Media\\back.tga"], "the back arrow texture was read")
+	ok(run.p.tex.files["Interface\\AddOns\\Wuber2\\Media\\back.tga"], "the back arrow texture was read")
 	ok(run.p.fontw.fonts[next(run.p.fontw.fonts)][11], "11 px measured")
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: the saved table is plain data and probe-import accepts it", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
-	local text = IMP.savedText("WExpressProbeDB", dbOf(c))
-	local db, why = IMP.loadSaved(text, "WExpressProbeDB")
+	local text = IMP.savedText("Wuber2ProbeDB", dbOf(c))
+	local db, why = IMP.loadSaved(text, "Wuber2ProbeDB")
 	ok(db, "plain data: " .. tostring(why))
 	local fx, err = PI.convert(db.runs[#db.runs], "sim")
 	ok(fx, tostring(err))
@@ -383,7 +383,7 @@ end)
 ---------------------------------------------------------------------------
 -- Guided probes in the fake game, the importer's command line, the safety rules
 ---------------------------------------------------------------------------
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: hit: sweeping the mouse over every cell records the winners; the B7 overlap is the strip", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -392,7 +392,7 @@ test("wprobe: hit: sweeping the mouse over every cell records the winners; the B
 	w:advance(0.2)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	local d = run.p.hit
-	local P = c.ns.WExpressProbe
+	local P = c.ns.Wuber2Probe
 	for _, sc in ipairs(P.HIT) do
 		local b = d.scenarios[sc.id].box
 		for row = 0, P.HIT_ROWS - 1 do
@@ -418,7 +418,7 @@ test("wprobe: hit: sweeping the mouse over every cell records the winners; the B
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: blocked actions are logged by name only, never provoked", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -432,7 +432,7 @@ test("wprobe: blocked actions are logged by name only, never provoked", function
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -441,7 +441,7 @@ test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	w:advance(1)
 	c:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
 	w:advance(1)
-	c.env.WExpressProbeAPI.skipRequested = true -- (job 2907) a guided step ends on completion or on Skip, not on a clock
+	c.env.Wuber2ProbeAPI.skipRequested = true -- (job 2907) a guided step ends on completion or on Skip, not on a clock
 	w:advance(1)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	ok(run.ran.keys and run.ran.keys.ms, "finished")
@@ -449,7 +449,7 @@ test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: watch counts events without arguments", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -458,7 +458,7 @@ test("wprobe: watch counts events without arguments", function()
 	w:advance(1)
 	c:fire("GROUP_ROSTER_UPDATE")
 	c:fire("GROUP_ROSTER_UPDATE")
-	c.env.WExpressProbeAPI.skipRequested = true -- (job 2907) ends on the four ticks or on Skip, not on 120 s
+	c.env.Wuber2ProbeAPI.skipRequested = true -- (job 2907) ends on the four ticks or on Skip, not on 120 s
 	w:advance(2)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	eq(run.p.watch.fired.GROUP_ROSTER_UPDATE, 2)
@@ -466,14 +466,14 @@ test("wprobe: watch counts events without arguments", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in WarlockExpress/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wuber2/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: probe-import's command line reads a WTF-shaped folder and writes a fixture", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
 	local dir = T.dir .. "/out/probe/WTF"
 	mkdirp(dir .. "/Account/SIM/SavedVariables")
-	local file = dir .. "/Account/SIM/SavedVariables/WExpressProbe.lua"
-	local fh = assert(io.open(file, "wb")) fh:write(IMP.savedText("WExpressProbeDB", dbOf(c))) fh:close()
+	local file = dir .. "/Account/SIM/SavedVariables/Wuber2Probe.lua"
+	local fh = assert(io.open(file, "wb")) fh:write(IMP.savedText("Wuber2ProbeDB", dbOf(c))) fh:close()
 	local out = T.dir .. "/out/probe/fixtures"
 	mkdirp(out)
 	local said = {}
@@ -503,6 +503,6 @@ test("wprobe: safety: the addon's source never hooks, sends, sets a cvar or call
 	ok(src:find("function P.saveAndReload", 1, true))
 	local wz = assert(T.readFile(PROBE_DIR .. "/Wizard.lua"))
 	ok(not wz:gsub("%-%-[^\n]*", ""):find("ReloadUI", 1, true), "the wizard file never calls ReloadUI itself")
-	local toc = assert(T.readFile(PROBE_DIR .. "/WExpressProbe.toc"))
-	ok(toc:find("SavedVariables: WExpressProbeDB", 1, true))
+	local toc = assert(T.readFile(PROBE_DIR .. "/Wuber2Probe.toc"))
+	ok(toc:find("SavedVariables: Wuber2ProbeDB", 1, true))
 end)

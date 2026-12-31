@@ -1,4 +1,4 @@
-# Express Eats (2.6.0) — Ideas & Facts Summary
+# Wuber2.0 Eats (2.6.0) — Ideas & Facts Summary
 
 > **Purpose:** Feed the Fable design job with verified WoW Forever (Interface 16001) mage facts, three complete in-game flows, a two-layer menu, a warm/cheeky voice pack, and a red-team abuse analysis. Nothing here decides the final feature or edits addon code; every option is labelled with trade-offs and a recommended pick.
 >
@@ -13,7 +13,7 @@
 ## 1. Three Concept Packages to Choose Between
 
 ### Option 1: "Hot-Bag Pantry" (Standing-Stock Courier — **Google's Pick**)
-- **Pitch:** Mages pre-conjure stacks of water and bread while sitting in town (`Restock` on `WExpressDriveButton`), advertise live bag counts (`stockW|stockF`) in their `E` beacon, and deliver immediately on order—or let nearby customers click *"I'll come to you"* for a 10-second pickup. Because the snacks are already in the Mage's bags, OOM never stalls an active delivery, customers see a green *"Ready now"* badge, and the Mage's console reuses `UI.Driver.Draw`'s Soul Shard gauge style to show Water/Food stacks instead of shards.
+- **Pitch:** Mages pre-conjure stacks of water and bread while sitting in town (`Restock` on `Wuber2DriveButton`), advertise live bag counts (`stockW|stockF`) in their `E` beacon, and deliver immediately on order—or let nearby customers click *"I'll come to you"* for a 10-second pickup. Because the snacks are already in the Mage's bags, OOM never stalls an active delivery, customers see a green *"Ready now"* badge, and the Mage's console reuses `UI.Driver.Draw`'s Soul Shard gauge style to show Water/Food stacks instead of shards.
 - **Flow (L2):** Flow B (*Standing Stock / Hot-Bag Pantry*), with Flow A (*Cook-to-Order*) as automatic fallback if a lower-level customer needs a rank the Mage hasn't pre-stocked.
 - **Menu (L3):** REAL layer auto-clamped to `UnitLevel("player")` + FLAVOUR layer (*Dew of Elwynn*, *Mage-Brewed Reserve*, *Warlock's Life-Tap Recovery*, *Bear & Boar Bread Basket*, etc.) with the mandatory honest one-line note beneath every card.
 - **Tone (L4):** Warm, cheeky British-English courier voice (*"Fifty silver for a jog across town — beats begging in trade chat!"*), chef titles from *Apprentice Water-Carrier* to *Archmage of Five-Star Snacks*, and shipped FX (`wisp_swarm.tga`, `hourglass.tga`, `arcane_tether.tga`, `arrival_gold.tga`).
@@ -24,7 +24,7 @@
 - **Why this is Google's pick:** It eliminates the biggest UX friction in Flow A (waiting 15–30 seconds while a Mage conjures and drinks OOM on the customer's doorstep), works in Classic Era 1–60 *without* needing TBC `Ritual of Refreshment` (which is `UNVERIFIED` on 16001), and turns bag limits into a fun gameplay loop (restock gauge + *"Ready now"* sorting).
 
 ### Option 2: "Cook-to-Order Courier" (Minimalist MVP)
-- **Pitch:** A lean extension of WarlockExpress's existing Warlock queue: a Mage goes online with zero prep, accepts an incoming order card in `UI.Driver.Mini`, conjures the exact requested stacks on `WExpressDriveButton` (`SecureActionButtonTemplate` hardware clicks), rides to the customer's opt-in map pin, and trades them over for ~50s.
+- **Pitch:** A lean extension of Wuber2.0's existing Warlock queue: a Mage goes online with zero prep, accepts an incoming order card in `UI.Driver.Mini`, conjures the exact requested stacks on `Wuber2DriveButton` (`SecureActionButtonTemplate` hardware clicks), rides to the customer's opt-in map pin, and trades them over for ~50s.
 - **Flow (L2):** Flow A (*Order, the Mage Conjures, Trade Handoff*).
 - **Menu (L3):** REAL layer customer groups (*Thirsty Leveller's Water*, *Endgame & Raid Hydration*, *Solo Grinding Food*, *Big Food for a Raid*, *Hunter Pet Bread Basket*) with optional FLAVOUR tags and 50s signature tip suggestion.
 - **Tone (L4):** Order/delivery chat lines + toast alerts + Mage-vs-Warlock rivalry jokes.
@@ -33,9 +33,9 @@
   - Customer waits longer while the Mage conjures *and* travels.
   - Same trade-window manual steps and opt-in pin privacy rules.
 
-### Option 3: "WarlockExpress Catering" (Group Table Drop + Soulwell Crossover)
-- **Pitch:** Turns a Mage into a mobile food-truck for 5-man dungeons and 25-man raids: a group leader posts a Catering order (e.g. `2g` flat), the Mage rides to the dungeon entrance, joins the group briefly (`W.Invite` / `W.AcceptInvite`), drops a Refreshment Table (`Ritual of Refreshment`) with 2 party clickers, and collects the flat fee (or group chip-in). If a Warlock in the group drops a Soulwell at the same time, WarlockExpress pops a celebratory *"Full Combo! Mage Table + Warlock Soulwell"* toast.
-- **Flow (L2):** Flow C (*WarlockExpress Catering — The Table Drop & Group Split*).
+### Option 3: "Wuber2.0 Catering" (Group Table Drop + Soulwell Crossover)
+- **Pitch:** Turns a Mage into a mobile food-truck for 5-man dungeons and 25-man raids: a group leader posts a Catering order (e.g. `2g` flat), the Mage rides to the dungeon entrance, joins the group briefly (`W.Invite` / `W.AcceptInvite`), drops a Refreshment Table (`Ritual of Refreshment`) with 2 party clickers, and collects the flat fee (or group chip-in). If a Warlock in the group drops a Soulwell at the same time, Wuber2.0 pops a celebratory *"Full Combo! Mage Table + Warlock Soulwell"* toast.
+- **Flow (L2):** Flow C (*Wuber2.0 Catering — The Table Drop & Group Split*).
 - **Menu (L3):** *The Party Buffet Table* (`L1-T1`) + *Healer's Panic Six-Pack* (`L1-W7`) fallback when the group is full (`5/5`) or TBC spells aren't enabled.
 - **Tone (L4):** Full Catering + Soulwell crossover jokes (*"Unlike a Healthstone, my biscuits actually taste nice"*).
 - **What is hard:**
@@ -58,10 +58,10 @@
 ## 3. Five Facts That Most Change the Design
 
 1. **Casting, `/target`, and trade-accept can NEVER be automated; `C_TradeInfo.SetTradeMoney` is forbidden.**
-   - *Design impact:* Every conjure cast, `/targetexact`, and `/click TradeFrameTradeButton` must sit on `WExpressDriveButton` (`SecureActionButtonTemplate` created at `PLAYER_LOGIN`, edited only out of combat) and fire on a real hardware click. Gold is always typed by the customer; tips are advisory only.
+   - *Design impact:* Every conjure cast, `/targetexact`, and `/click TradeFrameTradeButton` must sit on `Wuber2DriveButton` (`SecureActionButtonTemplate` created at `PLAYER_LOGIN`, edited only out of combat) and fire on a real hardware click. Gold is always typed by the customer; tips are advisory only.
    - *Source:* `Blizzard UI source: Interface/AddOns/Blizzard_FrameXML/SecureTemplates.lua:396-405, 450`; `TradeFrame.lua:21`; `TradeInfoDocumentation.lua:10-38`; `CODE-RULES.md:20-23`.
 2. **Conjured items vanish after >15 minutes offline, cannot be mailed/AH'd/banked, and cap at 6 stacks (120 items) per trade.**
-   - *Design impact:* WarlockExpress must never persist conjured stock in SavedVariables across sessions (always re-scan live bags on login/`BAG_UPDATE_DELAYED`), and order steppers must cap at 6 total stacks per trade (`MAX_TRADABLE_ITEMS = 6`).
+   - *Design impact:* Wuber2.0 must never persist conjured stock in SavedVariables across sessions (always re-scan live bags on login/`BAG_UPDATE_DELAYED`), and order steppers must cap at 6 total stacks per trade (`MAX_TRADABLE_ITEMS = 6`).
    - *Source:* `TradeFrame.lua:1-3` (`MAX_TRADE_ITEMS = 7`, `MAX_TRADABLE_ITEMS = 6`); `01-mage-facts.md` §1 (`wowpedia.fandom.com/wiki/Conjure_Water`, `Conjure_Food`).
 3. **Customers can drink/eat 5 levels BEFORE a Mage learns the spell, and conjured food is restore-only (no "Well Fed") and Bread-only for Hunter pets.**
    - *Design impact:* A level 55 customer should be auto-matched to `Conjured Crystal Water` (made by a level 60 Mage), not capped to the customer's own class learn level. The menu must never promise "Well Fed", and the Hunter Pet Bread Basket must warn that only Bears, Boars, Crabs, and Wind Serpents eat Bread.
@@ -70,8 +70,8 @@
    - *Design impact:* Mana Gems must be excluded from the delivery menu entirely; only Water, Food, and (if present on 16001) Refreshment Table biscuits are deliverable.
    - *Source:* `01-mage-facts.md` §5 (`classicdb.ch/?spell=759`, `3552`, `10053`, `10054`).
 5. **Customer map pins are new PII/stalking surface area; `Trust only the event sender` + opt-in pin scoping are mandatory.**
-   - *Design impact:* `mapId, x, y` must require explicit per-order opt-in, be sent only via whisper (`O`) to the chosen Mage, stop immediately on cancel/timeout/delivery, and never be written to SavedVariables. All addon messages must stay `<= 250` bytes through `WarlockExpress/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`).
-   - *Source:* `04-voice-and-redteam.md` Part (b) #4, #8, #10; `WarlockExpress/Net/Transport.lua`; `CODE-RULES.md`.
+   - *Design impact:* `mapId, x, y` must require explicit per-order opt-in, be sent only via whisper (`O`) to the chosen Mage, stop immediately on cancel/timeout/delivery, and never be written to SavedVariables. All addon messages must stay `<= 250` bytes through `Wuber2/Net/Transport.lua` (`NETK.BURST = 4`, `NETK.RATE = 1/s`).
+   - *Source:* `04-voice-and-redteam.md` Part (b) #4, #8, #10; `Wuber2/Net/Transport.lua`; `CODE-RULES.md`.
 
 ---
 
@@ -98,13 +98,13 @@
 
 1. **Which delivery model should ship in 2.6.0: Standing Stock (Flow B), Cook-to-Order (Flow A), or Catering Table (Flow C)?**
    - **Recommended answer:** Ship **Flow B (Standing Stock)** as the primary mode with **Flow A (Cook-to-Order)** as automatic fallback when a customer needs a lower rank, and defer **Flow C (Catering Table)** behind a feature flag until `Ritual of Refreshment` is verified on 16001.
-2. **Should Express Eats be enabled by default or opt-in in Settings?**
+2. **Should Wuber2.0 Eats be enabled by default or opt-in in Settings?**
    - **Recommended answer:** **Customer browsing ON by default** (behind a visible "Eats" tab), **Mage courier mode OFF by default** until a Mage explicitly toggles **Open** (matching existing Warlock driver opt-in).
-3. **Should WarlockExpress ever auto-place conjured stacks into the trade window (`PickupContainerItem` + `ClickTradeButton`), even if 16001 allows it?**
+3. **Should Wuber2.0 ever auto-place conjured stacks into the trade window (`PickupContainerItem` + `ClickTradeButton`), even if 16001 allows it?**
    - **Recommended answer:** **No — keep item placement manual.** It avoids taint/hardware-gate edge cases, prevents accidental trades of wrong stacks, and keeps the trade flow 100% transparent for both players.
 4. **How should customer map-pin privacy be enforced?**
    - **Recommended answer:** **Strict per-order opt-in:** pin is sent only in the `O` whisper to the selected Mage, cleared immediately on cancel/timeout/`TRADE_CLOSED`, and never written to SavedVariables (`04-voice-and-redteam.md` Red-Team #8).
-5. **Should Express Eats reuse the existing `Net.Beacons` / `Net.Transport` channel and outbox, or open a separate channel?**
-   - **Recommended answer:** **Reuse the exact same channel and `WarlockExpress/Net/Transport.lua` outbox** (`E` beacon kind, `NETK.BEACON_EVERY = 60s`, `NETK.BEACON_GAP = 5s`, `NETK.BURST = 4`, `NETK.RATE = 1/s`) so total addon traffic stays within `docs/POLITE-SENDING.md` budgets.
+5. **Should Wuber2.0 Eats reuse the existing `Net.Beacons` / `Net.Transport` channel and outbox, or open a separate channel?**
+   - **Recommended answer:** **Reuse the exact same channel and `Wuber2/Net/Transport.lua` outbox** (`E` beacon kind, `NETK.BEACON_EVERY = 60s`, `NETK.BEACON_GAP = 5s`, `NETK.BURST = 4`, `NETK.RATE = 1/s`) so total addon traffic stays within `docs/POLITE-SENDING.md` budgets.
 6. **What new anti-abuse rules from L4 should be baked into the first slice?**
    - **Recommended answer:** Add the 4 `NEW RULE NEEDED` guards from L4: (1) max 1 active Eats order per customer + 30s cancel cooldown, (2) same-continent check + reject orders while customer is inside an instance, (3) strict ephemeral opt-in map pin, and (4) increment Served/rating counters only once per unique `orderId` after `TRADE_CLOSED`.

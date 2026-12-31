@@ -1,4 +1,4 @@
--- WarlockExpress's backup channels (Net.Express): the WExpress names, the copy of every channel message on one of them, and
+-- Wuber2.0's backup channels (Net.Express): the Wuber2 names, the copy of every channel message on one of them, and
 -- riders and drivers who still meet there when every Wuber channel name is switched off.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -12,7 +12,7 @@ local function world(seed)
 	w.express = true -- (the backup channel is off in the fake game unless asked for)
 	return w
 end
-local function isExpress(name) return type(name) == "string" and name:lower():find("^wexpress%a[ha]$") ~= nil end
+local function isExpress(name) return type(name) == "string" and name:lower():find("^wuber2%a[ha]$") ~= nil end
 local function inExpress(c)
 	for _, e in ipairs(c.player.channels) do if isExpress(e.name) and not e.pending then return e.name end end
 	return nil
@@ -25,20 +25,20 @@ local function sentOnExpress(w, who)
 	return out
 end
 
-test("express: the names of the walk are the faction's own WExpress names", function()
+test("express: the names of the walk are the faction's own Wuber2 names", function()
 	local w = world(1)
 	local c = T.rider(w, TESTCHAR)
 	local M = ex(c)
-	eq(M.Name(1, "H"), "WExpressAH", "the Horde's first name")
-	eq(M.Name(2, "A"), "WExpressBA", "the Alliance's second name")
+	eq(M.Name(1, "H"), "Wuber2AH", "the Horde's first name")
+	eq(M.Name(2, "A"), "Wuber2BA", "the Alliance's second name")
 	eq(M.Name(1, "X"), nil, "no name without a faction")
 	eq(M.Name(#M.K.LETTERS + 1, "H"), nil, "nothing past the walk")
-	ok(M.isName("WExpressAH") and M.isName("5. wexpresszA"), "a name of either faction, with its number too")
-	ok(not M.isName("WuberRideH") and not M.isName("WExpressAX") and not M.isName("WExpressIH"), "Wuber's names and others are not ours")
+	ok(M.isName("Wuber2AH") and M.isName("5. wuber2zA"), "a name of either faction, with its number too")
+	ok(not M.isName("WuberRideH") and not M.isName("Wuber2AX") and not M.isName("Wuber2IH"), "Wuber's names and others are not ours")
 	T.clean(w)
 end)
 
-test("express: nobody holds a WExpress name while WarlockExpress is not in use", function()
+test("express: nobody holds a Wuber2 name while Wuber2.0 is not in use", function()
 	local w = world(2)
 	local c = T.rider(w, TESTCHAR)
 	w:advance(90)
@@ -46,7 +46,7 @@ test("express: nobody holds a WExpress name while WarlockExpress is not in use",
 	T.clean(w)
 end)
 
-test("express: an open driver and a rider with the window open hold the first WExpress name, and the driver's beacon goes there too", function()
+test("express: an open driver and a rider with the window open hold the first Wuber2 name, and the driver's beacon goes there too", function()
 	local w = world(3)
 	local d, r = T.driver(w, ANITA), T.rider(w, TESTCHAR)
 	w:advance(3)
@@ -62,11 +62,11 @@ test("express: an open driver and a rider with the window open hold the first WE
 	T.clean(w)
 end)
 
-test("express: with every Wuber channel name switched off, the rider still finds the driver over the WExpress name", function()
+test("express: with every Wuber channel name switched off, the rider still finds the driver over the Wuber2 name", function()
 	local w = world(4)
 	local real = w.channelDisabledFor
 	w.channelDisabledFor = function(self, client, name)
-		if type(name) == "string" and name:lower():find("^wuber") then return true end
+		if type(name) == "string" and name:lower():find("^wuber") and not isExpress(name) then return true end
 		return real(self, client, name)
 	end
 	local d, r = T.driver(w, ANITA), T.rider(w, TESTCHAR)

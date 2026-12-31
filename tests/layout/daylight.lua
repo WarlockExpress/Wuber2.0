@@ -1,8 +1,8 @@
 -- The layout checker's Daylight pass (job 211, group C): one extra run with the fake Daylight UI pack loaded
 -- (tests/lib/fakes_daylight.lua, job 206 BS2: a skin that resizes and moves the game's flight map after it opens, and a
--- "Flying to" bar at the top of the screen) over the flight screens: the flight map with WarlockExpress's price tags, and the
+-- "Flying to" bar at the top of the screen) over the flight screens: the flight map with Wuber2.0's price tags, and the
 -- in-flight card. At each stage E.check runs as in the tour (so the covered kind too, when tools/layout-check.lua wraps
--- E.check), and one more rule: a WarlockExpress frame drawn over a Daylight frame (kind "daylight"). Every shot id starts with
+-- E.check), and one more rule: a Wuber2.0 frame drawn over a Daylight frame (kind "daylight"). Every shot id starts with
 -- "daylight/", so a problem here is told from the tour's.
 --   local D = dofile(root .. "/tests/layout/daylight.lua")(H, E, root)
 --   D.config({ w, h, ui, scale }, {}) -> { hits, errors, broken, notes, words, shots, secs }   (as tests/layout/run.lua)
@@ -35,7 +35,7 @@ local function rectOf(f)
 	return { l = r.l, b = r.b, r = r.l + r.w, t = r.b + r.h }
 end
 
--- WarlockExpress frames drawn over a Daylight frame that is shown (kind "daylight"): the two share the screen
+-- Wuber2.0 frames drawn over a Daylight frame that is shown (kind "daylight"): the two share the screen
 local function overlapHits(c)
 	local out, foreign = {}, {}
 	for _, f in ipairs(c.frames) do
@@ -44,10 +44,10 @@ local function overlapHits(c)
 	end
 	for _, f in ipairs(c.frames) do
 		local nm = S[f].name
-		if nm and nm:find("^WarlockExpress") and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "WarlockExpress" then
+		if nm and nm:find("^Wuber2") and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Wuber2" then
 			local a = rectOf(f)
-			-- (the WarlockExpress frames of the flight: the in-flight card, the price tags' holder is a whole-map layer and is not a card)
-			if a and (nm == "WExpressInFlight") then
+			-- (the Wuber2.0 frames of the flight: the in-flight card, the price tags' holder is a whole-map layer and is not a card)
+			if a and (nm == "Wuber2InFlight") then
 				for _, g in ipairs(foreign) do
 					local b = rectOf(g)
 					if a.l < b.r and b.l < a.r and a.b < b.t and b.b < a.t then
@@ -60,7 +60,7 @@ local function overlapHits(c)
 	return out
 end
 
--- (the Daylight sweep) the top-level WarlockExpress frames (the window, the Drive bar, a toast, a card) drawn over any shown Daylight frame:
+-- (the Daylight sweep) the top-level Wuber2.0 frames (the window, the Drive bar, a toast, a card) drawn over any shown Daylight frame:
 -- the whole tour runs with the fake pack when WUBER_LAYOUT_DAYLIGHT is set (tests/layout/run.lua newClient)
 function D.overlapTop(c)
 	local out, foreign = {}, {}
@@ -71,7 +71,7 @@ function D.overlapTop(c)
 	end
 	for _, f in ipairs(c.frames) do
 		local nm = S[f].name
-		if S[f].parent == up and not (nm and nm:find("^Daylight")) and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "WarlockExpress" then
+		if S[f].parent == up and not (nm and nm:find("^Daylight")) and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Wuber2" then
 			local a = rectOf(f)
 			nm = nm or ("(unnamed " .. tostring(S[f].otype) .. " " .. math.floor(a and (a.r - a.l) or 0) .. "x" .. math.floor(a and (a.t - a.b) or 0) .. ")")
 			if a then
@@ -111,10 +111,10 @@ function D.config(cfg, opts)
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	if TL.resetCache then TL.resetCache() end
 	TL.STRETCH = 1
-	E.tag({ WarlockExpress = H.ADDONS.WarlockExpress })
+	E.tag({ Wuber2 = H.ADDONS.Wuber2 })
 	local w = H.NewWorld({})
 	w.oneKeyboard = true -- (tests/gallery/scene.lua)
-	local r = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress" },
+	local r = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2" },
 		screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h })
 	w:advance(15)
 	local W = r.W

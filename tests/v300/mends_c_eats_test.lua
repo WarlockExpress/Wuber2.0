@@ -1,4 +1,4 @@
--- 3.0.0, Express Eats: an open driver orders food and stays free to invite riders; a Mage who waits for a driver makes no group of their
+-- 3.0.0, Wuber2.0 Eats: an open driver orders food and stays free to invite riders; a Mage who waits for a driver makes no group of their
 -- own; "Your orders aren't getting through" goes with the first answer; nothing to pay is said in the player's own language.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -15,7 +15,7 @@ end
 for _, open in ipairs({ true, false }) do
 	test("v300 a Warlock on their own orders food, " .. (open and "open as a driver: no group, and a rider is still invited" or "closed: the Mage's invite is taken as before"), function()
 		local w = H.NewWorld({ tradeOrder = "real" })
-		local d = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", shards = 25, money = 5000000, saved = { WarlockExpress = { chars = {
+		local d = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", shards = 25, money = 5000000, saved = { Wuber2 = { chars = {
 			["ana smith"] = { crew = {}, captain = "", wizard = true, price = 20000 } } } } })
 		local m = E.mage(w, "Mia Baker")
 		T.settle(w)

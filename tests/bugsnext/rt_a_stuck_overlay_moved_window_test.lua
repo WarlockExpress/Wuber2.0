@@ -32,7 +32,7 @@ test("red-team a: the Cancel overlay left behind by a window dragged in a fight 
 	T.requestVia(r, AKEY)
 	w:advance(1)
 	r.W.UI.SyncSecure()
-	local b = r.env.WExpressCancelButton
+	local b = r.env.Wuber2CancelButton
 	ok(b and H.visible(b), "control: the Cancel overlay is over its pill")
 	local state0 = T.rideState(r)
 	fightLocked(r)
@@ -54,7 +54,7 @@ test("red-team a: the Request overlay left behind by a window dragged in a fight
 	T.settle(w)
 	T.goOnline(d)
 	T.openConfirm(r, AKEY)
-	local b = r.env.WExpressRequestButton
+	local b = r.env.Wuber2RequestButton
 	ok(b and H.visible(b), "control: the Request overlay is over its pill")
 	fightLocked(r)
 	w:advance(1)

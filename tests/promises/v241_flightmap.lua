@@ -1,5 +1,5 @@
 -- Promises about the flight map's price tags and pins (2.4.1: H24-04, E3b-07, G13, "a marker ring is not drawn over
--- WarlockExpress's window"): they step aside from every shown WarlockExpress frame, re-checked every 0.25 s and after a drag.
+-- Wuber2.0's window"): they step aside from every shown Wuber2.0 frame, re-checked every 0.25 s and after a drag.
 return function(Hunt)
 
 	local function is(sit, dial, want)
@@ -13,7 +13,7 @@ return function(Hunt)
 
 	local function FPOf(ctx)
 		local FP = ctx:mod("UI.FlightPins")
-		if not (FP and type(FP.Pins) == "function") then ctx:cannot("this WarlockExpress has no UI.FlightPins") end
+		if not (FP and type(FP.Pins) == "function") then ctx:cannot("this Wuber2.0 has no UI.FlightPins") end
 		return FP
 	end
 
@@ -60,8 +60,8 @@ return function(Hunt)
 		return a.l + 0.5 < b.r and b.l + 0.5 < a.r and a.b + 0.5 < b.t and b.b + 0.5 < a.t
 	end
 
-	-- every WarlockExpress frame the player can see now
-	local NAMES = { "WExpressDriveButton", "WExpressDriveMini", "WExpressDriveFrame", "WExpressInFlight", "WExpressCrewOffer", "WExpressBell" }
+	-- every Wuber2.0 frame the player can see now
+	local NAMES = { "Wuber2DriveButton", "Wuber2DriveMini", "Wuber2DriveFrame", "Wuber2InFlight", "Wuber2CrewOffer", "Wuber2Bell" }
 	local function wuberRects(ctx)
 		local out = {}
 		local K = ctx:mod("UI.Kit")
@@ -69,7 +69,7 @@ return function(Hunt)
 		for _, f in ipairs({ s.win, s.phone, s.top }) do
 			if type(f) == "table" and ctx:visible(f) then
 				local r = rect(ctx, f)
-				if r and r.r > r.l and r.t > r.b then out[#out + 1] = { name = "the WarlockExpress window", r = r } end
+				if r and r.r > r.l and r.t > r.b then out[#out + 1] = { name = "the Wuber2.0 window", r = r } end
 			end
 		end
 		for _, n in ipairs(NAMES) do
@@ -102,17 +102,17 @@ return function(Hunt)
 	end
 	local function openWuber(ctx)
 		if not ctx.W.UI.IsShown() then
-			ctx.me:slash("/wx")
-			ctx:note("/wx")
+			ctx.me:slash("/w2")
+			ctx:note("/w2")
 			ctx:advance(0.6)
 		end
-		if not ctx.W.UI.IsShown() then ctx:cannot("WarlockExpress did not open on /wx") end
+		if not ctx.W.UI.IsShown() then ctx:cannot("Wuber2.0 did not open on /w2") end
 	end
-	-- drops the WarlockExpress window with its left edge 2 px inside the first tag
+	-- drops the Wuber2.0 window with its left edge 2 px inside the first tag
 	local function dropOverTag(ctx, FP)
 		local K = ctx:mod("UI.Kit")
 		local win = K and K.ui and K.ui.win
-		if not win then ctx:cannot("no WarlockExpress window") end
+		if not win then ctx:cannot("no Wuber2.0 window") end
 		local tag
 		for _, p in ipairs(FP.Pins()) do if p.tag and ctx:visible(p.tag) then tag = p.tag break end end
 		if not tag then ctx:na("no tag to drop over") end
@@ -132,8 +132,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.tags_clear_of_window",
 		area = "FlightMap",
-		text = "You open the flight map, then open WarlockExpress: no price tag sits under WarlockExpress's window, and the tags come back when you close it.",
-		source = "r49 D (every shown WarlockExpress frame); H24-04",
+		text = "You open the flight map, then open Wuber2.0: no price tag sits under Wuber2.0's window, and the tags come back when you close it.",
+		source = "r49 D (every shown Wuber2.0 frame); H24-04",
 		kind = "scenario",
 		when = applies,
 		check = function(ctx)
@@ -141,11 +141,11 @@ return function(Hunt)
 			openWuber(ctx)
 			ctx:advance(0.6)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "You open WarlockExpress over the flight map") end
+			if node then failUnder(ctx, node, what, "You open Wuber2.0 over the flight map") end
 			ctx.W.UI.Toggle(false)
-			ctx:note("close WarlockExpress")
+			ctx:note("close Wuber2.0")
 			ctx:advance(0.8)
-			if ctx.W.UI.IsShown() then ctx:cannot("WarlockExpress did not close") end
+			if ctx.W.UI.IsShown() then ctx:cannot("Wuber2.0 did not close") end
 			-- a driver's own small cards (drive button, mini card) may still lie over flight points: then tags may stay hidden
 			local left = wuberRects(ctx)
 			for _, p in ipairs(FP.Pins()) do
@@ -158,7 +158,7 @@ return function(Hunt)
 						for _, f in ipairs(left) do if crosses(box, f.r) then near = true end end
 					end
 					if not near then
-						ctx:fail(("You close WarlockExpress and the price tag for %s does not come back, though no WarlockExpress card is near that flight point."):format(tostring(p.node)), "")
+						ctx:fail(("You close Wuber2.0 and the price tag for %s does not come back, though no Wuber2.0 card is near that flight point."):format(tostring(p.node)), "")
 					end
 				end
 			end
@@ -173,21 +173,21 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			local ui = K and K.ui or {}
 			local g = grip(ui)
-			if not (g and g.GetScript and g:GetScript("OnDragStop")) then ctx:na("this WarlockExpress window has no such drag handle") end
+			if not (g and g.GetScript and g:GetScript("OnDragStop")) then ctx:na("this Wuber2.0 window has no such drag handle") end
 			if g:GetScript("OnDragStart") then g:GetScript("OnDragStart")(g) end
 			dropOverTag(ctx, FP)
 			g:GetScript("OnDragStop")(g)
 			ctx:note("drag the window over a price tag")
 			ctx:advance(0.1)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "You drag WarlockExpress over a price tag by its handle") end
+			if node then failUnder(ctx, node, what, "You drag Wuber2.0 over a price tag by its handle") end
 		end
 	end
 
 	Hunt.promise{
 		id = "v241.flightmap.drag_by_pill",
 		area = "FlightMap",
-		text = "You drag WarlockExpress by its pill over a price tag on the flight map: the tag steps aside when you let go.",
+		text = "You drag Wuber2.0 by its pill over a price tag on the flight map: the tag steps aside when you let go.",
 		source = "H24-04 (r50 E)",
 		kind = "scenario",
 		when = applies,
@@ -197,7 +197,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.drag_by_status_bar",
 		area = "FlightMap",
-		text = "You drag WarlockExpress by its status bar over a price tag on the flight map: the tag steps aside when you let go.",
+		text = "You drag Wuber2.0 by its status bar over a price tag on the flight map: the tag steps aside when you let go.",
 		source = "H24-04 (r50 E)",
 		kind = "scenario",
 		when = applies,
@@ -207,7 +207,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.moved_window_within_a_moment",
 		area = "FlightMap",
-		text = "WarlockExpress is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
+		text = "Wuber2.0 is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
 		source = "r49 D (re-checked every 0.25 s)",
 		kind = "scenario",
 		when = applies,
@@ -219,7 +219,7 @@ return function(Hunt)
 			ctx:note("the window lands over a price tag (no drag event)")
 			ctx:advance(0.6)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "WarlockExpress's window moved over the flight map and half a second later") end
+			if node then failUnder(ctx, node, what, "Wuber2.0's window moved over the flight map and half a second later") end
 		end,
 	}
 
@@ -227,7 +227,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.guard_drag_by_header",
 		area = "FlightMap",
-		text = "You drag WarlockExpress by its header over a price tag on the flight map: the tag steps aside (guard: this worked before 2.4.1).",
+		text = "You drag Wuber2.0 by its header over a price tag on the flight map: the tag steps aside (guard: this worked before 2.4.1).",
 		source = "H24-04 guard",
 		kind = "scenario",
 		when = applies,
@@ -238,7 +238,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.guard_prices_off_no_tags",
 		area = "FlightMap",
-		text = "With flight map prices off in Settings the flight map shows no WarlockExpress price tag.",
+		text = "With flight map prices off in Settings the flight map shows no Wuber2.0 price tag.",
 		source = "UI.FlightPins header (flightOffers setting)",
 		kind = "scenario",
 		when = applies,

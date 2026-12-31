@@ -1,4 +1,4 @@
--- frFR (French) locale data for WarlockExpress's offline fake game: what a Classic-era WoW client in this language shows.
+-- frFR (French) locale data for Wuber2.0's offline fake game: what a Classic-era WoW client in this language shows.
 -- Sources: Polestar (GPL-3.0, Copyright (c) 2026 The Polestar authors) flight node names, subzone names, instance map names and NPC names;
 -- Questie zone translations (Era entries) for zone and dungeon names; Attune quote texts; Tukui locale files for chat channel names;
 -- the wow-globalstrings GlobalStrings dump for money words and system messages; Wowhead fr.classic for class, race and spell names.

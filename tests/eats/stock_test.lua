@@ -1,4 +1,4 @@
--- Express Eats E2, the Mage's stock (WarlockExpress/Eats/Items.lua): counted from the bags by the 14 conjured ids (never saved);
+-- Wuber2.0 Eats E2, the Mage's stock (Wuber2/Eats/Items.lua): counted from the bags by the 14 conjured ids (never saved);
 -- names come late (GET_ITEM_INFO_RECEIVED) and read "Conjured water" / "Conjured food" until then; when no id is ever
 -- found in the bags the Mage sets Water ready / Food ready by hand and the menu says "Ready now", never a count (design
 -- U1). Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats stock"

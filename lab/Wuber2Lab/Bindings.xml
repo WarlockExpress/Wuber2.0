@@ -1,0 +1,8 @@
+<Bindings>
+	<!-- Wuber2.0 Lab (developer only, never ship). Esc > Options > Keybindings > Wuber2Lab.
+	     Huh: one "huh" line in the lab's log (the clock time, the last 30 s of the usage trail),
+	     then one screenshot. Trail.lua has the code (L.HuhKey). -->
+	<Binding name="WUBER2LAB_HUH" header="WUBER2LAB" runOnUp="false">
+		if Wuber2Lab and Wuber2Lab.HuhKey then Wuber2Lab.HuhKey() end
+	</Binding>
+</Bindings>

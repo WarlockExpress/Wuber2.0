@@ -1,5 +1,5 @@
 -- Who gets the rider's gold, as the rider reads it, from the invite to the payment: while any Warlock of the crew may still summon
--- them nobody is named; whoever casts is named from the cast on, in the whispers and in the rider's own WarlockExpress, also when the first
+-- them nobody is named; whoever casts is named from the cast on, in the whispers and in the rider's own Wuber2.0, also when the first
 -- cast broke off and another Warlock's went through.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -52,7 +52,7 @@ local function show(said)
 	return "\n        " .. table.concat(said, "\n        ")
 end
 
--- a rider without WarlockExpress whispers, is cast by `who`, lands and pays
+-- a rider without Wuber2.0 whispers, is cast by `who`, lands and pays
 local function plainRide(w, by, who)
 	w:addBot(DAN, { spot = "Orgrimmar", class = "ROGUE", money = 500000 })
 	local read = reader(w)
@@ -77,7 +77,7 @@ end
 
 for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon", BEA } }) do
 	for _, who in ipairs(o[2] and { o[2] } or { ANA, BEA }) do
-		test(("who is paid: %s, %s casts: a rider without WarlockExpress reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: a rider without Wuber2.0 reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local said = plainRide(w, by, who)
@@ -91,7 +91,7 @@ for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon",
 			T.clean(w)
 		end)
 
-		test(("who is paid: %s, %s casts: the rider's own WarlockExpress names them from the cast on"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: the rider's own Wuber2.0 names them from the cast on"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local r = P.rider(w, DAN)

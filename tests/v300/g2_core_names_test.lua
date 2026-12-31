@@ -1,4 +1,4 @@
--- 3.0.0: a report names nobody whose name WarlockExpress keeps anywhere; a service name is checked as it is shown.
+-- 3.0.0: a report names nobody whose name Wuber2.0 keeps anywhere; a service name is checked as it is shown.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

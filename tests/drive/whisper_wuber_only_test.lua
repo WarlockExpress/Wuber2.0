@@ -1,5 +1,5 @@
 -- 2.8.2: "Whisper to riders already in a group" (busyWhisper) and "Whisper about paying by mail" (mailWhisper):
--- Everyone (the default, as before) / WarlockExpress users only / Nobody. Only the whisper is filtered: the lead, the ride, the
+-- Everyone (the default, as before) / Wuber2.0 users only / Nobody. Only the whisper is filtered: the lead, the ride, the
 -- debt, the mail list and the block stay exactly as they were. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -22,7 +22,7 @@ test("whisper wuber only: both options default to Everyone, and a bad saved valu
 	eq(DR.Opt("mailWhisper"), "all", "mail default")
 	eq(DR.WhisperChoice("busyWhisper"), "all", "choice reads the default")
 	DR.SetOpt("busyWhisper", "wuber")
-	eq(DR.WhisperChoice("busyWhisper"), "wuber", "WarlockExpress users only is kept")
+	eq(DR.WhisperChoice("busyWhisper"), "wuber", "Wuber2.0 users only is kept")
 	DR.SetOpt("busyWhisper", "none")
 	eq(DR.WhisperChoice("busyWhisper"), "none", "Nobody is kept")
 	DR.SetOpt("busyWhisper", "banana")
@@ -37,7 +37,7 @@ end)
 ---------------------------------------------------------------------------
 
 -- A driver (Ana) with one lead, Dan, who asked by whisper and is marked busy (as the sniped-lead tests do).
--- wuber = true: WarlockExpress knows Dan runs WarlockExpress (he booked through the app: his lead says so).
+-- wuber = true: Wuber2.0 knows Dan runs Wuber2.0 (he booked through the app: his lead says so).
 local function busyLead(choice, wuber)
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANA)
@@ -81,7 +81,7 @@ local function leadUnchanged(DR, c)
 end
 
 local function clickAndCount(w, d)
-	local b = d.env.WExpressDriveButton
+	local b = d.env.Wuber2DriveButton
 	ok(T.H.visible(b), "the big button is on screen")
 	d.W.Drive.Button.Refresh() -- (its words first: a click does only what they say)
 	d:clickOn(b)
@@ -89,7 +89,7 @@ local function clickAndCount(w, d)
 	return busyTold(w)
 end
 
-test("whisper wuber only: Everyone (the default) tells a rider who does not run WarlockExpress and one who does", function()
+test("whisper wuber only: Everyone (the default) tells a rider who does not run Wuber2.0 and one who does", function()
 	local w, d, DR, c = busyLead(nil, false)
 	ok(owesBusy(DR), "the whisper is owed")
 	eq(clickAndCount(w, d), 1, "told once")
@@ -97,32 +97,32 @@ test("whisper wuber only: Everyone (the default) tells a rider who does not run 
 	leadUnchanged(DR, c)
 	T.clean(w)
 	w, d, DR, c = busyLead("all", true)
-	ok(owesBusy(DR), "owed to a WarlockExpress user too")
+	ok(owesBusy(DR), "owed to a Wuber2.0 user too")
 	eq(clickAndCount(w, d), 1, "told once")
 	T.clean(w)
 end)
 
-test("whisper wuber only: WarlockExpress users only tells a rider who runs WarlockExpress and keeps quiet for one who does not", function()
+test("whisper wuber only: Wuber2.0 users only tells a rider who runs Wuber2.0 and keeps quiet for one who does not", function()
 	local w, d, DR, c = busyLead("wuber", true)
-	ok(owesBusy(DR), "owed to a WarlockExpress user")
-	eq(clickAndCount(w, d), 1, "a WarlockExpress user is told once")
+	ok(owesBusy(DR), "owed to a Wuber2.0 user")
+	eq(clickAndCount(w, d), 1, "a Wuber2.0 user is told once")
 	T.clean(w)
 	w, d, DR, c = busyLead("wuber", false)
-	ok(not owesBusy(DR), "not owed to a rider WarlockExpress does not know runs WarlockExpress")
+	ok(not owesBusy(DR), "not owed to a rider Wuber2.0 does not know runs Wuber2.0")
 	eq(clickAndCount(w, d), 0, "he is not told")
 	eq(c.busyTold, nil, "not marked told: nothing was sent")
 	leadUnchanged(DR, c)
-	-- the same rider is told as soon as WarlockExpress learns he runs WarlockExpress (the no is asked again after a few seconds)
+	-- the same rider is told as soon as Wuber2.0 learns he runs Wuber2.0 (the no is asked again after a few seconds)
 	c.wuberVer = "2.8.0"
 	w:advance(6)
-	ok(owesBusy(DR), "owed once WarlockExpress knows he runs WarlockExpress")
+	ok(owesBusy(DR), "owed once Wuber2.0 knows he runs Wuber2.0")
 	T.clean(w)
 end)
 
 test("whisper wuber only: Nobody tells nobody, and the lead stays as it was", function()
 	local w, d, DR, c = busyLead("none", true)
-	ok(not owesBusy(DR), "not owed to a WarlockExpress user")
-	eq(clickAndCount(w, d), 0, "a WarlockExpress user is not told")
+	ok(not owesBusy(DR), "not owed to a Wuber2.0 user")
+	eq(clickAndCount(w, d), 0, "a Wuber2.0 user is not told")
 	leadUnchanged(DR, c)
 	T.clean(w)
 	w, d, DR, c = busyLead("none", false)
@@ -136,16 +136,16 @@ test("whisper wuber only: Nobody tells nobody, and the lead stays as it was", fu
 end)
 
 -- (review) DR.Pending runs on every button refresh (each DRIVE signal: chat lines, roster changes) and once a second:
--- under WarlockExpress users only the answer for a busy lead is worked out once (a yes is kept for the ride; a no is asked
--- again at most every few seconds, so a rider WarlockExpress learns about is still told), and Everyone / Nobody never ask.
+-- under Wuber2.0 users only the answer for a busy lead is worked out once (a yes is kept for the ride; a no is asked
+-- again at most every few seconds, so a rider Wuber2.0 learns about is still told), and Everyone / Nobody never ask.
 local function countHasWuber(DR)
 	local real, n = DR.HasWuber, { 0 }
 	DR.HasWuber = function(...) n[1] = n[1] + 1 return real(...) end
 	return n, function() DR.HasWuber = real end
 end
 
-test("whisper wuber only: WarlockExpress users only asks DR.HasWuber once per busy lead across many Pending passes", function()
-	for _, side in ipairs({ { false, "a rider WarlockExpress does not know" }, { true, "a WarlockExpress user" } }) do
+test("whisper wuber only: Wuber2.0 users only asks DR.HasWuber once per busy lead across many Pending passes", function()
+	for _, side in ipairs({ { false, "a rider Wuber2.0 does not know" }, { true, "a Wuber2.0 user" } }) do
 		local w, d, DR, c = busyLead("wuber", side[1])
 		local n, undo = countHasWuber(DR)
 		for _ = 1, 6 do owesBusy(DR) end
@@ -154,12 +154,12 @@ test("whisper wuber only: WarlockExpress users only asks DR.HasWuber once per bu
 		eq(owesBusy(DR), side[1], side[2] .. ": the answer is the same as before")
 		T.clean(w)
 	end
-	-- a no is asked again a few seconds later: WarlockExpress learning he runs WarlockExpress still owes the whisper
+	-- a no is asked again a few seconds later: Wuber2.0 learning he runs Wuber2.0 still owes the whisper
 	local w, d, DR, c = busyLead("wuber", false)
 	ok(not owesBusy(DR), "not owed yet")
 	c.wuberVer = "2.8.0"
 	w:advance(6)
-	ok(owesBusy(DR), "owed once WarlockExpress knows he runs WarlockExpress")
+	ok(owesBusy(DR), "owed once Wuber2.0 knows he runs Wuber2.0")
 	T.clean(w)
 end)
 
@@ -203,7 +203,7 @@ local function team()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { WarlockExpress = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber2 = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(1)
@@ -213,7 +213,7 @@ local function team()
 end
 
 local function press(c)
-	local b = c.env.WExpressDriveButton
+	local b = c.env.Wuber2DriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button shows")
 	return c:clickOn(b)
 end
@@ -249,12 +249,12 @@ local function owesMail(DR)
 	return false
 end
 
--- Ana's window with the choice set; wuber = WarlockExpress knows Dan runs WarlockExpress.
+-- Ana's window with the choice set; wuber = Wuber2.0 knows Dan runs Wuber2.0.
 local function mailWorld(choice, wuber)
 	local w, ana, bea, cal = team()
 	if choice then ana.W.Drive.SetOpt("mailWhisper", choice) end
 	if wuber then
-		-- a WarlockExpress addon message from Dan reached this window: Drive.Book remembers that he runs WarlockExpress
+		-- a Wuber2.0 addon message from Dan reached this window: Drive.Book remembers that he runs Wuber2.0
 		ana:fire("CHAT_MSG_ADDON", ana.W.PREFIX, "ping", "WHISPER", DAN)
 	end
 	walkOut(w, ana, bea, cal)
@@ -272,7 +272,7 @@ local function tracking(DR)
 	ok(DR.owing and true, "owing is still there")
 end
 
-test("whisper wuber only: Everyone sends the mail whisper to a rider who does not run WarlockExpress, once, with the driver's click", function()
+test("whisper wuber only: Everyone sends the mail whisper to a rider who does not run Wuber2.0, once, with the driver's click", function()
 	local w, ana = mailWorld(nil, false)
 	local DR = ana.W.Drive
 	tracking(DR)
@@ -284,19 +284,19 @@ test("whisper wuber only: Everyone sends the mail whisper to a rider who does no
 	T.clean(w)
 end)
 
-test("whisper wuber only: WarlockExpress users only sends the mail whisper to a WarlockExpress user and not to anyone else; the list is the same", function()
+test("whisper wuber only: Wuber2.0 users only sends the mail whisper to a Wuber2.0 user and not to anyone else; the list is the same", function()
 	local w, ana = mailWorld("wuber", true)
 	local DR = ana.W.Drive
 	tracking(DR)
-	ok(owesMail(DR), "owed to a WarlockExpress user")
+	ok(owesMail(DR), "owed to a Wuber2.0 user")
 	press(ana)
 	w:advance(1)
-	eq(mailWhispers(w), 1, "a WarlockExpress user is told once")
+	eq(mailWhispers(w), 1, "a Wuber2.0 user is told once")
 	T.clean(w)
 	w, ana = mailWorld("wuber", false)
 	DR = ana.W.Drive
 	tracking(DR)
-	ok(not owesMail(DR), "not owed to a rider WarlockExpress does not know runs WarlockExpress")
+	ok(not owesMail(DR), "not owed to a rider Wuber2.0 does not know runs Wuber2.0")
 	press(ana)
 	w:advance(1)
 	eq(mailWhispers(w), 0, "he is not told")
@@ -311,7 +311,7 @@ test("whisper wuber only: Nobody sends no mail whisper, and what he owes is stil
 	local w, ana = mailWorld("none", true)
 	local DR = ana.W.Drive
 	tracking(DR)
-	ok(not owesMail(DR), "not owed to a WarlockExpress user")
+	ok(not owesMail(DR), "not owed to a Wuber2.0 user")
 	press(ana)
 	w:advance(1)
 	eq(mailWhispers(w), 0, "nobody is told")
@@ -376,33 +376,33 @@ test("whisper wuber only: the Settings rows show the saved choice and a click sa
 		ok(seg, row[1] .. " segmented control")
 		eq(seg.value, "all", row[1] .. " starts on Everyone")
 		seg.buttons[2]:Click() -- direct-click: a segment of the settings page, which scrolls; its saved value is what is proved here
-		eq(DR.opts()[row[2]], "wuber", row[1] .. " WarlockExpress users only is saved")
+		eq(DR.opts()[row[2]], "wuber", row[1] .. " Wuber2.0 users only is saved")
 		seg.buttons[3]:Click() -- direct-click: same segment, next choice
 		eq(DR.opts()[row[2]], "none", row[1] .. " Nobody is saved")
 		seg.buttons[1]:Click() -- direct-click: same segment, first choice
 		eq(DR.opts()[row[2]], "all", row[1] .. " Everyone is saved")
 	end
 	-- a typed command moves the row, too
-	d:slash("/wx drive busywhisper wuber")
+	d:slash("/w2 drive busywhisper wuber")
 	eq(DR.opts().busyWhisper, "wuber", "the command saved it")
 	d.W.UI.UpdateSettings()
 	eq(st.controls["drive.busyWhisper"].value, "wuber", "the row follows the command")
 	T.clean(w)
 end)
 
-test("whisper wuber only: /wx drive busywhisper and mailwhisper take everyone, wuber and nobody and say what is set", function()
+test("whisper wuber only: /w2 drive busywhisper and mailwhisper take everyone, wuber and nobody and say what is set", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANA)
 	T.settle(w)
 	local DR = d.W.Drive
 	for _, c in ipairs({ { "busywhisper", "busyWhisper" }, { "mailwhisper", "mailWhisper" } }) do
-		d:slash("/wx drive " .. c[1] .. " nobody")
+		d:slash("/w2 drive " .. c[1] .. " nobody")
 		eq(DR.opts()[c[2]], "none", c[1] .. " nobody")
-		d:slash("/wx drive " .. c[1] .. " wuber")
+		d:slash("/w2 drive " .. c[1] .. " wuber")
 		eq(DR.opts()[c[2]], "wuber", c[1] .. " wuber")
-		d:slash("/wx drive " .. c[1] .. " everyone")
+		d:slash("/w2 drive " .. c[1] .. " everyone")
 		eq(DR.opts()[c[2]], "all", c[1] .. " everyone")
-		d:slash("/wx drive " .. c[1] .. " banana")
+		d:slash("/w2 drive " .. c[1] .. " banana")
 		eq(DR.opts()[c[2]], "all", c[1] .. " a word that is none of the three changes nothing")
 	end
 	T.clean(w)

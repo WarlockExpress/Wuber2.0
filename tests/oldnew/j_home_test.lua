@@ -1,5 +1,5 @@
 -- The same messages as main: what is asked by the buttons of Ride home that no ride is about: the raid's "Summon me" and
--- its Cancel, an order of Express Eats. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
+-- its Cancel, an order of Wuber2.0 Eats. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -16,7 +16,7 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	local LEAD, RAY = "Lea Dorn", "Ray Ash"
 	w:addBot(LEAD, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	local cal = w:addClient(T.CAL, { spot = "Blackrock Mountain", class = "WARLOCK", shards = 20 })
-	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { WarlockExpress = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
+	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Wuber2 = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
 	local names = { LEAD, T.CAL, RAY }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -53,10 +53,10 @@ end, "WUBERT.HI, WUBERT.RQ 2, WUBERT.RA", nil, {
 })
 
 local cardAfter -- seconds until main's card came
-X.same("Express Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
+X.same("Wuber2.0 Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
-	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { WarlockExpress = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
+	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Wuber2 = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
 	T.settle(w)
 	m:setBag(WATER, 80)
 	m:setBag(BREAD, 40)
@@ -66,9 +66,9 @@ X.same("Express Eats: an order made with the buttons of the buyer's card, accept
 	P.idle(w, 60)
 	P.answer(w, b)
 	b.W.UI.Toggle(false)
-	-- main's card comes by itself and its Order button leads to Express Eats; this tree brings no card (3.0.0): its buyer presses the mark
+	-- main's card comes by itself and its Order button leads to Wuber2.0 Eats; this tree brings no card (3.0.0): its buyer presses the mark
 	-- on the minimap button at that moment
-	local mark = b.W.MIN_PRICE_HEARD and b.env.WExpressEatsMinimapMark
+	local mark = b.W.MIN_PRICE_HEARD and b.env.Wuber2EatsMinimapMark
 	if b.W.MIN_PRICE_HEARD then
 		w:advance(assert(cardAfter, "main's run is the first"))
 		eq(P.sees(b, "Order"), nil, "no card by itself")

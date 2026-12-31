@@ -143,7 +143,7 @@ test('the three licences add up: payments summed, open time not tripled, a buyer
 	assert.ok(csv[1].startsWith('2026-11-17,19:10,Tue,5.00,0.00,Dan Miller,Undercity,traded,'), csv[1]);
 });
 
-test('WarlockExpress: requests are summed over the licences, rival drivers are the most any window saw', () => {
+test('Wuber2.0: requests are summed over the licences, rival drivers are the most any window saw', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
 	const write = (lic, text) => {
 		const dir = path.join(wtf, 'Account', lic, 'SavedVariables');
@@ -158,7 +158,7 @@ test('WarlockExpress: requests are summed over the licences, rival drivers are t
 		open: { '2026111719': 40 }, seen: { '2026111719': 60 },
 		wreq: { '2026111719': 2 }, rivals: { '2026111719': 5 },
 	}));
-	write('ACCOUNT#2', saved({ open: { '2026111719': 30 }, seen: { '2026111719': 60 } })); // a 1.4.0 log: no WarlockExpress counts
+	write('ACCOUNT#2', saved({ open: { '2026111719': 30 }, seen: { '2026111719': 60 } })); // a 1.4.0 log: no Wuber2.0 counts
 	const m = H.merge(H.readLicences(wtf));
 	const h19 = m.hours.find((h) => h.key === '2026111719');
 	assert.strictEqual(h19.wreq, 6, 'each request reached one window: 4 + 2');
@@ -171,7 +171,7 @@ test('WarlockExpress: requests are summed over the licences, rival drivers are t
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'heatmap.js'), '--wtf', wtf, '--out', out, '--no-open']);
 	const html = fs.readFileSync(path.join(out, 'wuber-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
-	assert.ok(html.includes('id="wuber"') && html.includes('WarlockExpress requests, by weekday and hour'), 'the WarlockExpress requests heatmap');
+	assert.ok(html.includes('id="wuber"') && html.includes('Wuber2.0 requests, by weekday and hour'), 'the Wuber2.0 requests heatmap');
 	assert.ok(html.includes('id="rivals"') && html.includes('Rival drivers online, by weekday and hour'), 'the rival drivers heatmap');
 	const json = JSON.parse(html.match(/const DATA = (\{.*?\});\n/)[1]);
 	assert.strictEqual(json.hours.find((h) => h.key === '2026111719').wreq, 6);
@@ -183,7 +183,7 @@ test('the report page script is valid JavaScript, with real and demo data', () =
 	const script = template.match(/<script>([\s\S]*)<\/script>/)[1];
 	new vm.Script(script.replace('/*DATA*/null', JSON.stringify({ ...H.demo(), licences: [], generated: new Date().toISOString() })));
 	const d = H.demo();
-	assert.ok(d.hours.every((h) => h.wreq >= 0 && h.wdec <= h.wreq && h.rivals >= 0), 'demo hours carry WarlockExpress counts');
+	assert.ok(d.hours.every((h) => h.wreq >= 0 && h.wdec <= h.wreq && h.rivals >= 0), 'demo hours carry Wuber2.0 counts');
 });
 
 test('a missing WTF folder says how to fix it', () => {
@@ -197,15 +197,15 @@ test('demo data makes a report', () => {
 });
 
 // ---------------------------------------------------------------------------
-// WarlockExpress 2.0: WExpressDB.drive.log, with the old log beside it
+// Wuber2.0 2.0: Wuber2DB.drive.log, with the old log beside it
 // ---------------------------------------------------------------------------
 
-// WExpressDB the way the game writes it (only the parts the tool reads, plus noise)
+// Wuber2DB the way the game writes it (only the parts the tool reads, plus noise)
 function wuberSaved(log, extra) {
 	const lines = (list) => list.map((s, i) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}", -- [${i + 1}]`).join('\n');
 	const map = (m) => Object.entries(m).map(([k, v]) => `["${k}"] = ${v},`).join('\n');
 	return `
-WExpressDB = {
+Wuber2DB = {
 ["rides"] = {
 {
 ["dest"] = "Ratchet",
@@ -263,7 +263,7 @@ function account(wtf, name, files) {
 	for (const [file, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, file), text);
 }
 
-test('WarlockExpress 2.0: reads WExpressDB.drive.log and RitualRidesDB.log of every account without double counting', () => {
+test('Wuber2.0 2.0: reads Wuber2DB.drive.log and RitualRidesDB.log of every account without double counting', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
 	const t1 = T(2026, 11, 17, 19, 10);
 	const t2 = T(2026, 11, 18, 20, 5);
@@ -273,7 +273,7 @@ test('WarlockExpress 2.0: reads WExpressDB.drive.log and RitualRidesDB.log of ev
 	// Anita's account: imported (the same lines in both), then a ride after the import (6 fields) and one
 	// the old addon took before it was switched off (only in its log)
 	account(wtf, 'TESTACCT2K', {
-		'WarlockExpress.lua': wuberSaved({
+		'Wuber2.lua': wuberSaved({
 			rides: [old1, `${t3},60000,Eve Long,Undercity,t,50000`],
 			team: [`${t3},50000,Fay Reed,Undercity,farra way`],
 			asks: [ask1],
@@ -287,19 +287,19 @@ test('WarlockExpress 2.0: reads WExpressDB.drive.log and RitualRidesDB.log of ev
 			wreq: { '2026111719': 2 }, rivals: { '2026111719': 3 },
 		}),
 	});
-	// Farra's account: WarlockExpress only (took Fay's 5g)
+	// Farra's account: Wuber2.0 only (took Fay's 5g)
 	account(wtf, 'ACCOUNT#1', {
-		'WarlockExpress.lua': wuberSaved({
+		'Wuber2.lua': wuberSaved({
 			rides: [`${t3},50000,Fay Reed,Undercity,t,50000`],
 			open: { '2026111921': 45 }, seen: { '2026111921': 60 }, wreq: { '2026111921': 1 },
 		}),
 	});
-	// a rider's account: WarlockExpress without a driver's log - not listed
-	account(wtf, 'ACCOUNT#2', { 'WarlockExpress.lua': wuberSaved(null) });
+	// a rider's account: Wuber2.0 without a driver's log - not listed
+	account(wtf, 'ACCOUNT#2', { 'Wuber2.lua': wuberSaved(null) });
 	const acc = H.readLicences(wtf);
 	assert.deepStrictEqual(acc.map((a) => a.licence).sort(), ['ACCOUNT#1', 'TESTACCT2K']);
 	const anita = acc.find((a) => a.licence === 'TESTACCT2K');
-	assert.deepStrictEqual(anita.from, ['WarlockExpress', 'old log']);
+	assert.deepStrictEqual(anita.from, ['Wuber2', 'old log']);
 	assert.strictEqual(anita.rides.length, 3, 'the copied line once, plus one from each log');
 	assert.strictEqual(anita.asks.length, 1, 'the copied ask once');
 	assert.strictEqual(anita.open['2026111719'], 50, 'the same window: not 50 + 50');
@@ -320,9 +320,9 @@ test('WarlockExpress 2.0: reads WExpressDB.drive.log and RitualRidesDB.log of ev
 
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	const said = execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'heatmap.js'), '--wtf', wtf, '--out', out, '--no-open']).toString();
-	assert.ok(/TESTACCT2K: 3 rides.*\(WarlockExpress \+ old log\)/.test(said), said);
+	assert.ok(/TESTACCT2K: 3 rides.*\(Wuber2.0 \+ old log\)/.test(said), said);
 	const html = fs.readFileSync(path.join(out, 'wuber-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
-	assert.ok(html.includes('<title>WarlockExpress earnings</title>'), 'title');
+	assert.ok(html.includes('<title>Wuber2.0 earnings</title>'), 'title');
 	assert.ok(!/ritual rides|three warlocks/i.test(html), 'no Ritual Rides wording in the report');
 	const json = JSON.parse(html.match(/const DATA = (\{.*?\});\n/)[1]);
 	assert.strictEqual(json.rides.length, 4);
@@ -331,9 +331,9 @@ test('WarlockExpress 2.0: reads WExpressDB.drive.log and RitualRidesDB.log of ev
 	assert.ok(csv.some((l) => l.includes(',6.00,1.00,Eve Long,')), 'the tip column');
 });
 
-test('WarlockExpress 2.0: no driver log anywhere says what to do', () => {
+test('Wuber2.0 2.0: no driver log anywhere says what to do', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
-	account(wtf, 'RIDER', { 'WarlockExpress.lua': wuberSaved(null) });
+	account(wtf, 'RIDER', { 'Wuber2.lua': wuberSaved(null) });
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	let err = '';
 	try {
@@ -342,17 +342,17 @@ test('WarlockExpress 2.0: no driver log anywhere says what to do', () => {
 	assert.ok(/No driver's log found/.test(err), err);
 });
 
-test('WarlockExpress 2.0: heatmap.cmd checks for Node and runs the tool', () => {
+test('Wuber2.0 2.0: heatmap.cmd checks for Node and runs the tool', () => {
 	const cmd = fs.readFileSync(path.join(__dirname, '..', 'tools', 'heatmap.cmd'), 'utf8');
 	assert.ok(/where node >nul 2>nul/.test(cmd), 'where node, quietly');
 	assert.ok(cmd.includes('node "%~dp0heatmap.js" %*'));
 	assert.ok(!/ritual/i.test(cmd));
 });
 
-test('WarlockExpress 2.2: run from inside the game folder it finds the game\'s WTF (no hard-coded C: path)', () => {
+test('Wuber2.0 2.2: run from inside the game folder it finds the game\'s WTF (no hard-coded C: path)', () => {
 	const game = fs.mkdtempSync(path.join(os.tmpdir(), 'game-'));
 	try {
-		const tools = path.join(game, '_forever_', 'Interface', 'AddOns', 'WarlockExpress', 'tools');
+		const tools = path.join(game, '_forever_', 'Interface', 'AddOns', 'Wuber2', 'tools');
 		fs.mkdirSync(tools, { recursive: true });
 		fs.mkdirSync(path.join(game, '_forever_', 'WTF', 'Account'), { recursive: true });
 		assert.strictEqual(H.findWtf(tools), path.join(game, '_forever_', 'WTF'));

@@ -1,5 +1,5 @@
 -- "Take the next rider while one is on the way" for two Warlocks in one crew: always, and the driver's word alone decides for the
--- whole crew (CFG field 15): a driver with a WarlockExpress older than 3.0.0 has a switch for it, and off is still obeyed: one summon after the
+-- whole crew (CFG field 15): a driver with a Wuber2.0 older than 3.0.0 has a switch for it, and off is still obeyed: one summon after the
 -- other. The two-Warlock behaviour itself is in second_warlock_test.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -15,7 +15,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 
 -- Ana drives; opts: class (Ana's, default WARLOCK), locks (the crew Warlocks besides her, default Bea), caster,
--- summoners (the captain's saved choices), helpers, riders, on (the switch of her older WarlockExpress; nil: she has version 3)
+-- summoners (the captain's saved choices), helpers, riders, on (the switch of her older Wuber2.0; nil: she has version 3)
 local function setup(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
@@ -28,7 +28,7 @@ local function setup(opts)
 		for _, n in ipairs(locks) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		for _, n in ipairs(helpers) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { WarlockExpress = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true,
+		return { Wuber2 = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true,
 			runner = mine and class ~= "WARLOCK" or nil, caster = mine and opts.caster or nil, summoners = mine and opts.summoners or nil } } } }
 	end
 	local all = { ANA }
@@ -55,7 +55,7 @@ local function state(c, name) local x = c.W.Drive.customers[key(name)] return x 
 local function caster(c, name) local x = c.W.Drive.customers[key(name)] return x and x.caster or nil end
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WExpressDriveButton)
+	return c:clickOn(c.env.Wuber2DriveButton)
 end
 
 -- The clickers complete this caster's portal (the fake's click goes to any portal up: the others are put aside).
@@ -106,7 +106,7 @@ for _, mode in ipairs({ "me (the default)", "whoever clicks" }) do
 		local w, ana, bea = setup({ caster = mode == "whoever clicks" and "-" or nil, on = false })
 		eq(ana.W.Drive.TakesNext(), false) eq(bea.W.Drive.TakesNext(), false)
 		w:advance(1)
-		eq(bea.W.Drive.TakesNext(), false, "the captain's word, though her own WarlockExpress is version 3")
+		eq(bea.W.Drive.TakesNext(), false, "the captain's word, though her own Wuber2.0 is version 3")
 		press(ana)
 		w:advance(2)
 		eq(title(ana), "Summoning Dan") eq(title(bea), "CLICK THE PORTAL")
@@ -226,10 +226,10 @@ test("next rider switch: turned off between the end of the channel and the bag e
 	T.clean(w)
 end)
 
-test("next rider switch: a crew member with an older WarlockExpress clicks the portal as ever; never two casts on one rider", function()
+test("next rider switch: a crew member with an older Wuber2.0 clicks the portal as ever; never two casts on one rider", function()
 	local w, ana, bea = setup({})
 	-- stub: 2.7.4 has neither function: the new field is not read and nothing lets her take the next rider (the fake
-	-- game runs one version of WarlockExpress for everybody)
+	-- game runs one version of Wuber2.0 for everybody)
 	bea.W.Drive.TakeNextHeard = nil
 	bea.W.Drive.TakesNext = function() return false end
 	w:advance(1)
@@ -246,7 +246,7 @@ test("next rider switch: a crew member with an older WarlockExpress clicks the p
 	T.clean(w)
 end)
 
-test("next rider switch: a driver with an older WarlockExpress sends no such field: off in the crew, also after it was on", function()
+test("next rider switch: a driver with an older Wuber2.0 sends no such field: off in the crew, also after it was on", function()
 	local w, ana, bea = setup({ on = true })
 	eq(bea.W.Drive.TakesNext(), true)
 	ana.W.Drive.TakeNextWire = nil

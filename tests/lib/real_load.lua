@@ -122,7 +122,7 @@ RL.KNOBS = {
 	-- WHAT THEY HEAR
 	noChannel = 0.75,    -- share of the other clients who cannot hear the hidden channel. Why: 64 to 92 in 100 questions
 	                     -- came from players who said so
-	ownWindow = false,   -- the two "closed" characters keep the WarlockExpress window shut (true: open all the time; then they ask the names
+	ownWindow = false,   -- the two "closed" characters keep the Wuber2.0 window shut (true: open all the time; then they ask the names
 	                     -- a K tells them, and bounce as the real ones did, but send twice what the real ones sent)
 	ownChannel = false,  -- the characters on the code under test hear nothing on the channel. Why: the game refused all
 	                     -- four the channel that evening (their sends came back with code 7)
@@ -180,8 +180,8 @@ local function exists(path)
 end
 
 -- The Core and Net folders and the TOC of the release tagged tag (a light client loads nothing else), from the clone at
--- repo. They are extracted once into <temporary folder>/wx-release-<tag>-<commit> and used again by every later run; the
--- folder is never changed after its "complete" mark is written. Returns the folder that holds WarlockExpress.toc, or nil and why (no
+-- repo. They are extracted once into <temporary folder>/w2-release-<tag>-<commit> and used again by every later run; the
+-- folder is never changed after its "complete" mark is written. Returns the folder that holds Wuber2.toc, or nil and why (no
 -- git, or a clone without the tags, as the shallow checkouts of the hosted suite). must = true: a tag that is not here is fetched,
 -- and it errors instead (tests/lib/oldcommit.lua): what a safety test asks for.
 function RL.release(repo, tag, must)
@@ -192,22 +192,22 @@ function RL.release(repo, tag, must)
 	if not rev then return nil, "no " .. tag .. " in this clone (no git, or a shallow checkout without tags)" end
 	local tmp = os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
 	tmp = tmp:gsub("\\", "/"):gsub("/+$", "")
-	local dir = tmp .. "/wx-release-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+	local dir = tmp .. "/w2-release-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 	local mark = dir .. "/complete"
 	if not exists(mark) then
 		-- (Windows' own mkdir takes no -p and makes the folders on the way by itself)
 		if package.config:sub(1, 1) == "\\" then sh('mkdir "' .. dir:gsub("/", "\\") .. '"') else sh('mkdir -p "' .. dir .. '"') end
-		if not exists(dir .. "/WarlockExpress/WarlockExpress.toc") or not exists(mark) then
-			sh('git -C "' .. repo .. '" archive ' .. rev .. ' WarlockExpress/WarlockExpress.toc WarlockExpress/Core WarlockExpress/Net | tar -x -C "' .. dir .. '"')
+		if not exists(dir .. "/Wuber2/Wuber2.toc") or not exists(mark) then
+			sh('git -C "' .. repo .. '" archive ' .. rev .. ' Wuber2/Wuber2.toc Wuber2/Core Wuber2/Net | tar -x -C "' .. dir .. '"')
 		end
-		if not exists(dir .. "/WarlockExpress/WarlockExpress.toc") or not exists(dir .. "/WarlockExpress/Core/Base.lua") then
+		if not exists(dir .. "/Wuber2/Wuber2.toc") or not exists(dir .. "/Wuber2/Core/Base.lua") then
 			if must then error("could not extract " .. tag .. " into " .. dir, 0) end
 			return nil, "could not extract " .. tag .. " into " .. dir
 		end
 		local f = io.open(mark, "wb")
 		if f then f:write(rev, "\n") f:close() end
 	end
-	return dir .. "/WarlockExpress"
+	return dir .. "/Wuber2"
 end
 
 ---------------------------------------------------------------------------
@@ -233,8 +233,8 @@ local function stats(list)
 end
 
 -- o: any of RealLoad.KNOBS, and
---   testDir    the WarlockExpress folder of the code under test (the driver and the three other founder characters) [this checkout's]
---   oldDirs    { ["2.6.3"] = <WarlockExpress folder of that release>, ... }: the folders of the old clients' versions. A version of
+--   testDir    the Wuber2.0 folder of the code under test (the driver and the three other founder characters) [this checkout's]
+--   oldDirs    { ["2.6.3"] = <Wuber2.0 folder of that release>, ... }: the folders of the old clients' versions. A version of
 --              the mix with no folder is played by the first version's code (M.folded says so)
 --   progress   function(minute, of) called every 5 played minutes
 --   fullDriver true: the driver under test loads the whole addon (the other characters stay light)
@@ -347,11 +347,11 @@ function RL.run(o)
 	end
 
 	-- the characters on the code under test
-	local testDirs = p.testDir and { WarlockExpress = p.testDir } or nil
+	local testDirs = p.testDir and { Wuber2 = p.testDir } or nil
 	-- (p.fullDriver: the whole addon, window and Drive mode too, as the game loads it; the figures above were calibrated
 	-- with the light one, and tools/flood-cost.lua measures the whole one)
 	local driverDirs = testDirs
-	if p.driverVer then driverDirs = { WarlockExpress = dirOf(p.driverVer) } end
+	if p.driverVer then driverDirs = { Wuber2 = dirOf(p.driverVer) } end
 	local driver = p.fullDriver and Swarm.addClient(w, RL.DRIVER, { class = "WARLOCK", spot = "Ratchet", addonDirs = driverDirs })
 		or Swarm.addClient(w, RL.DRIVER, { light = true, driver = true, addonDirs = driverDirs })
 	driver.swarmRole, driver.rlVersion = "driver", p.driverVer or "new"
@@ -376,7 +376,7 @@ function RL.run(o)
 	-- the other drivers, each on its released version
 	local drivers, versions = { driver }, {}
 	for i, ver in ipairs(p.drivers or {}) do
-		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { WarlockExpress = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
+		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Wuber2 = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
 		c.swarmRole, c.rlVersion = "driver", ver
 		drivers[#drivers + 1] = c
 	end
@@ -384,7 +384,7 @@ function RL.run(o)
 	-- (speed scene) more open drivers on the code under test, and one who opens later
 	local function addDriver(ver)
 		local i = #drivers
-		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { WarlockExpress = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
+		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Wuber2 = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
 		c.swarmRole, c.rlVersion = "driver", ver
 		drivers[#drivers + 1] = c
 		return c
@@ -450,7 +450,7 @@ function RL.run(o)
 	end
 	local function addOld(want)
 		local ver = want or pickVersion()
-		local c = Swarm.addClient(w, newName(), { light = true, addonDirs = { WarlockExpress = dirOf(ver) } })
+		local c = Swarm.addClient(w, newName(), { light = true, addonDirs = { Wuber2 = dirOf(ver) } })
 		c.swarmRole, c.rlVersion = "closed", ver
 		versions[tostring(c.W.VERSION)] = (versions[tostring(c.W.VERSION)] or 0) + 1
 		if rnd() < p.noChannel then w:splitChannel(c, "alone " .. nameN) end
@@ -1049,7 +1049,7 @@ end
 
 -- THE STEPS SCENE (realm T): the in-game check of 12 December 2026 that the busy evening does not show. Few players, a
 -- founder the only open driver, four accounts, nobody on the channel, a few clients of older releases. A founder rider
--- books her, is served, she reports it done, the rider closes the ride's card and opens WarlockExpress again to look for the next
+-- books her, is served, she reports it done, the rider closes the ride's card and opens Wuber2.0 again to look for the next
 -- ride. In game the driver then answered that rider nothing for 10 minutes and the rider listed nobody.
 -- o: seed, testDir, oldDirs (a version with no folder plays with the code under test), channel (true: all hear it)
 -- Returns { speed = { steps = { again = { s }, blind = { s }, booked = n } }, errors, violations, firstErrors }:
@@ -1059,7 +1059,7 @@ end
 function RL.stepsScene(o)
 	local w = H.NewWorld({ realm = H.FOUNDER_REALM, seed = o.seed or 1 })
 	Swarm.fastClock(w)
-	local dirs = o.testDir and { WarlockExpress = o.testDir } or nil
+	local dirs = o.testDir and { Wuber2 = o.testDir } or nil
 	local function add(name, extra)
 		local c = Swarm.addClient(w, name, extra)
 		if not o.channel then w:splitChannel(c, "alone " .. name) end
@@ -1071,7 +1071,7 @@ function RL.stepsScene(o)
 	add("Hayley Cab", { light = true, addonDirs = dirs })
 	for i, ver in ipairs({ "2.6.3", "2.6.3", "2.6.3", "2.6.3", "2.6.1", "2.5.3" }) do
 		local old = o.oldDirs and o.oldDirs[ver]
-		add(FIRST[i] .. " " .. SUR[i], { light = true, addonDirs = old and { WarlockExpress = old } or dirs })
+		add(FIRST[i] .. " " .. SUR[i], { light = true, addonDirs = old and { Wuber2 = old } or dirs })
 	end
 	local answered
 	local realSend = w.sendAddon

@@ -1,4 +1,4 @@
--- tests/speed/longrun_mem_lib.lua: shared 6-hour memory & churn simulation for WarlockExpress 2.8.1.
+-- tests/speed/longrun_mem_lib.lua: shared 6-hour memory & churn simulation for Wuber2.0 2.8.1.
 -- Used by tests/speed/longrun_mem_*_test.lua (one file per role so CI shards run them in parallel).
 -- Measures live Lua memory floor (collectgarbage("count") after full GC every 10 simulated minutes)
 -- and exact idle garbage churn (KB/min with GC stopped for a 1-minute probe each interval).
@@ -157,7 +157,7 @@ local function injectMinuteTraffic(w, c, role, minute, proto, idleProbe)
 	elseif role == "mage_eats" then
 		if minute % 5 == 0 then
 			local buyer = CHATTER_NAMES[ci]
-			w:inject(buyer, "Express Eats: can I grab 2 stacks of water?", "WHISPER", c)
+			w:inject(buyer, "Wuber2.0 Eats: can I grab 2 stacks of water?", "WHISPER", c)
 		end
 	elseif role == "rider" then
 		if minute % 5 == 0 then
@@ -202,7 +202,7 @@ function M.run(T, role)
 		money = 1000000,
 		screenW = 1920,
 		screenH = 1080,
-		addons = { "WarlockExpress" },
+		addons = { "Wuber2" },
 	})
 
 	-- Fixed bot pool so harness memory does not grow across 6 hours
@@ -264,7 +264,7 @@ function M.run(T, role)
 		if minute == totalMin then floorH6 = floorNow end
 
 		-- Clear unbounded test-harness event/chat/sound history buffers between intervals
-		-- (not WarlockExpress tables; tests/harness.lua appends to these forever).
+		-- (not Wuber2.0 tables; tests/harness.lua appends to these forever).
 		if c then
 			c.fired = {}
 			c.removedChannels = {}

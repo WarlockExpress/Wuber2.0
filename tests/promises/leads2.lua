@@ -1,4 +1,4 @@
--- Promises from the bug hunt's second lead list (owner: LEADS-2). Each is a review lead (two places of WarlockExpress that disagree)
+-- Promises from the bug hunt's second lead list (owner: LEADS-2). Each is a review lead (two places of Wuber2.0 that disagree)
 -- that a read of the code showed to be a real player-facing difference. Ids: leads.c###_short_name.
 return function(Hunt)
 	local function fxPlaying(ctx)
@@ -99,7 +99,7 @@ return function(Hunt)
 			local r = ctx.W.ride
 			if not (r and r.state == "portal") then ctx:na("the summon is no longer up") end
 			if not m.pulse.running then
-				ctx:fail("Your summon is up and you closed the WarlockExpress window, and the minimap button does not pulse.", "pulse not running, window closed, portal up")
+				ctx:fail("Your summon is up and you closed the Wuber2.0 window, and the minimap button does not pulse.", "pulse not running, window closed, portal up")
 			end
 		end,
 	}
@@ -141,7 +141,7 @@ return function(Hunt)
 			if paid > 0 then ctx:na("the rider has paid trips too") end
 			local u = W.Usual()
 			if u then
-				ctx:fail("You end your only ride without paying (End ride) and WarlockExpress already treats that driver and place as your usual.", "W.Usual() -> " .. tostring(u.driver) .. " to " .. tostring(u.dest) .. ", count " .. tostring(u.count))
+				ctx:fail("You end your only ride without paying (End ride) and Wuber2.0 already treats that driver and place as your usual.", "W.Usual() -> " .. tostring(u.driver) .. " to " .. tostring(u.dest) .. ", count " .. tostring(u.count))
 			end
 		end,
 	}
@@ -331,11 +331,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			if type(s.WarlockExpress) ~= "table" then
+			if type(s.Wuber2) ~= "table" then
 				if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then s.tipPct = 20 return end
-				s.WarlockExpress = {}
+				s.Wuber2 = {}
 			end
-			s.WarlockExpress.tipPct = 20
+			s.Wuber2.tipPct = 20
 		end,
 		check = function(ctx)
 			local UI = ctx.W.UI

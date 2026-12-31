@@ -11,18 +11,18 @@
 #     and the summary line "pr-checks: mode=light ... => PASS ..."; paste the summary line into the pull request description.
 #     Run one local gate at a time. --layout auto|full|quick, --mode fast, --mode full, --suite, --wide, --baseline, --record and
 #     --hosted ask for more and run the gates below.
-#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside WarlockExpress/ (not the rule files), release/ text,
+#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside Wuber2/ (not the rule files), release/ text,
 #     lab/, a NEW test file in an existing tests/ folder, or a tools/ script that is not gate or CI machinery (pr-scope.lua lists them):
 #     ONLY the scrub check (and the click ratchet, 2 seconds, when it adds a test file), in seconds; it prints "pr-checks: PASS (small change: scrub only)". The hosted checks and main's own hosted
 #     full suite are the safety net; a red main is fixed first. --mode small on a branch that is not small is refused (exit 2).
-#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside WarlockExpress/ and lab/:
+#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside Wuber2/ and lab/:
 #     1. lua5.1 tools/check.lua   2. the click ratchet   3. the new test files (and the test files that name a changed Markdown
 #     file) 3 times, in 3 processes at once   4. the scrub check. No full suite and no layout check here: the hosted checks run the
 #     full suite on every pull request, and a branch like that cannot change another test's result except through shared state.
 #   FAST gate for changed code (the maintainer, 4 Dec 2026; the default until 9 Dec 2026), the same flags on anything else (addon code,
 #   tools, a changed or deleted test, test machinery): 1. check.lua  2. tools/quick-check.sh --since <merge base> (the tests for the
 #   changed files plus every test file the branch adds or edits; with --no-plain when addon Lua changed, so each runs once: qc_once)  3. a SHORT layout check on the changed screens only (layout-check.lua
-#   --no-languages --quick --files <the changed WarlockExpress/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
+#   --no-languages --quick --files <the changed Wuber2/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
 #   words players see changed  5. scrub. Seconds to many minutes. It prints "pr-checks: PASS (fast gate)".
 #   The hosted full suite on every pull request is the required check; a release is proven by the hosted checks on the release commit
 #   (tools/release.sh; --local-wide there also runs --wide here).
@@ -36,12 +36,12 @@
 #        --baseline and --record always mean --suite.
 #     2 (with --suite). the full suite (tools/suite-par.sh, --shards N, default 8 when the PC is free; more than 8 only in wide mode, below); --baseline <file> compares the transcript with that file
 #        (WUBER_BASELINE, --compare-transcript); --record <file> records this tree's transcript and copies it there
-#     3. AT THE SAME TIME as 2, the layout check (when anything under WarlockExpress/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
-#        auto (the default: full, but skipped when nothing under WarlockExpress/ or the layout check's own files changed)
+#     3. AT THE SAME TIME as 2, the layout check (when anything under Wuber2/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
+#        auto (the default: full, but skipped when nothing under Wuber2/ or the layout check's own files changed)
 #        (always with --no-languages: the languages pass is its own step, LANGUAGES below)
 #     LANGUAGES (text fit gate), in the FAST and the FULL gate alike (never in the light gate): when the branch adds or changes words players see
-#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: WarlockExpress/Locales, WarlockExpress/UI, WarlockExpress/Theme,
-#        player text in a WarlockExpress/Drive file, or the gate's own files), the hosted job's own command runs here too:
+#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: Wuber2/Locales, Wuber2/UI, Wuber2/Theme,
+#        player text in a Wuber2/Drive file, or the gate's own files), the hosted job's own command runs here too:
 #        lua5.1 tools/layout-check.lua --languages-only --jobs 8 (the nine languages at 1920x1080@1, each with its margin, judged by
 #        tests/locale/fit_known.lua; a few minutes). While Wow.exe runs, --jobs drops to 2 (friendly_jobs) and the pass waits for the
 #        other phases instead of running beside them. A failure prints one line a problem, "pr-checks: languages FAIL: <scene> |
@@ -144,7 +144,7 @@ if [ "$plan" = 0 ] && [ -f tools/safety-list-check.py ]; then
   "$PY" tools/safety-list-check.py --base "$(git merge-base "$base" HEAD 2>/dev/null || echo "$base")" || { echo "pr-checks: FAIL: a safety test went (above)"; exit 1; }
 fi
 # the lab addon checked is the worktree's own (suite-par.sh would take the one beside the script that runs it)
-export WUBER_LAB_DIR="$PWD/lab/WExpressLab"
+export WUBER_LAB_DIR="$PWD/lab/Wuber2Lab"
 # 0. what the branch changed: committed since the merge base, uncommitted, and untracked (as added)
 scope_in() {
   local mb; mb=$(git merge-base "$base" HEAD 2>/dev/null) || mb="$base"
@@ -273,7 +273,7 @@ run_scrub_local() {
 }
 # EACH PICKED TEST ONCE (8 Dec 2026): quick-check runs the picked tests plain and again with the surface guard, and the hosted suite
 # already runs every test plain on the same commit. So outside --suite/--full-suite/--wide it gets --no-plain, only when its surface
-# group will run (its own rule: a WarlockExpress/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
+# group will run (its own rule: a Wuber2/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
 # $1: the diff base quick-check gets. Sets qcflags.
 # quick-check with $qcjobs processes since $since; sets st and fail. A chunk killed by its time limit (exit 3) is named here and
 # is its own result, quick-TIMEOUT: still not a PASS.
@@ -290,7 +290,7 @@ qc_once() {
     0|off) return 0 ;;
     1|on) ;;
     *) { git diff --name-only "$(git merge-base "$1" HEAD 2>/dev/null || echo "$1")"; git ls-files --others --exclude-standard; } 2>/dev/null |
-         grep -E '^WarlockExpress/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
+         grep -E '^Wuber2/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
   esac
   qcflags=(--no-plain)
   echo "pr-checks: quick-check --no-plain: each picked test runs once, with the surface guard (the hosted suite runs every test plain)"
@@ -445,9 +445,9 @@ start_layout() {
   [ "$layout" = quick ] && lflags=(--quick)
   [ "$layout" = full ] && lflags=(--no-languages)
   if [ "$layout" = changed ]; then
-    # the fast gate: 2 game windows, only the shots the changed WarlockExpress/ files draw (all shots when only the layout check's own files changed)
+    # the fast gate: 2 game windows, only the shots the changed Wuber2/ files draw (all shots when only the layout check's own files changed)
     lflags=(--no-languages --quick)
-    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- WarlockExpress/; git ls-files --others --exclude-standard -- WarlockExpress/; } 2>/dev/null | sort -u | grep .)
+    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Wuber2/; git ls-files --others --exclude-standard -- Wuber2/; } 2>/dev/null | sort -u | grep .)
     [ "${#lfiles[@]}" -gt 0 ] && lflags+=(--files "${lfiles[@]}")
   fi
   timeout "${WUBER_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua "${lflags[@]}" > "$out/pr-checks-layout.txt" 2>&1 &
@@ -521,7 +521,7 @@ if [ "$langs" = run ]; then
 fi
 # 4. the scrub check on the committed tree
 run_scrub_local
-# warning only: test stubs of WarlockExpress's own functions (tools/stub-report.lua). It never changes the verdict.
+# warning only: test stubs of Wuber2.0's own functions (tools/stub-report.lua). It never changes the verdict.
 [ -f tools/stub-report.lua ] && { "$LUA" tools/stub-report.lua --base "$base" || true; }
 verdict=PASS; [ "$fail" = 1 ] && verdict=FAIL
 if [ "$fail" = 0 ] && [ "$smode" = small ]; then

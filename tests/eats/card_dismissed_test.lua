@@ -1,4 +1,4 @@
--- Express Eats E8: after a buyer dismisses an ended order (Back) and no Mage is delivering,
+-- Wuber2.0 Eats E8: after a buyer dismisses an ended order (Back) and no Mage is delivering,
 -- the Ride home Eats card hides again instead of staying visible all session.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats card dismissed"
 local T = ...

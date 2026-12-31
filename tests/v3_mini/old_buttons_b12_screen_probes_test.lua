@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 3. WarlockExpress/UI/Driver/Mini.lua
+-- 3. Wuber2/UI/Driver/Mini.lua
 ---------------------------------------------------------------------------
 
 local function showCrewOffer(ctx, fromName)

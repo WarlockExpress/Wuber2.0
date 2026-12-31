@@ -7,7 +7,7 @@ local DRIVER = "Ana Smith"
 local function world(locale)
 	local w = T.newWorld()
 	local d = w:addClient(DRIVER, { spot = "Undercity", class = "WARLOCK", shards = 10,
-		saved = locale and { WarlockExpress = { languageTest = true } } or nil,
+		saved = locale and { Wuber2 = { languageTest = true } } or nil,
 		prepare = locale and function(env)
 			env.GetLocale = function() return locale end
 			local real = env.C_Map.GetMapInfo
@@ -36,7 +36,7 @@ for _, size in ipairs({ "small", "medium", "large" }) do
 		local w, d, DR, W = world()
 		W.UI.SetDriveSize(size)
 		w:advance(2)
-		local b, m = d.env.WExpressDriveButton, d.env.WExpressDriveMini
+		local b, m = d.env.Wuber2DriveButton, d.env.Wuber2DriveMini
 		ok(b:IsVisible() and m:IsVisible(), "control: both show")
 		local left = edges(d, m)
 		ok(left > 1 and select(2, edges(d, m)) < d.env.UIParent:GetWidth() - 1, "control: away from the screen's edges")
@@ -50,7 +50,7 @@ test("v300 mini middle: Large beside the open phone lies over nothing of the pho
 	W.UI.SetDriveSize("large")
 	W.UI.Toggle(true)
 	w:advance(4)
-	local b, m, win = d.env.WExpressDriveButton, d.env.WExpressDriveMini, W.UI.state.win
+	local b, m, win = d.env.Wuber2DriveButton, d.env.Wuber2DriveMini, W.UI.state.win
 	ok(b:IsVisible() and m:IsVisible() and win:IsVisible(), "control: all three show")
 	local pl, pr = edges(d, win)
 	local bl, br = edges(d, b)
@@ -68,7 +68,7 @@ test("v300 mini middle: Large, a button put at the screen's edge stays there, an
 	local w, d, DR, W = world()
 	W.UI.SetDriveSize("large")
 	W.UI.Toggle(false)
-	local b, m = d.env.WExpressDriveButton, d.env.WExpressDriveMini
+	local b, m = d.env.Wuber2DriveButton, d.env.Wuber2DriveMini
 	local wide = d.env.UIParent:GetWidth()
 	for _, side in ipairs({ "LEFT", "RIGHT" }) do
 		DR.SetPlacedPosition({ side, side, 0, 200 })
@@ -89,7 +89,7 @@ test("v300 mini middle: Large, the place kept for a driver who is still closed i
 	DR.SetPlacedPosition({ "CENTER", "CENTER", -200, 100 })
 
 	w:advance(3)
-	local b, m = d.env.WExpressDriveButton, d.env.WExpressDriveMini
+	local b, m = d.env.Wuber2DriveButton, d.env.Wuber2DriveMini
 	local bl, br = edges(d, b)
 	local ml, mr = edges(d, m)
 	ok(ml < bl - 1 and mr > br + 1, "control: wider than the button on both sides")

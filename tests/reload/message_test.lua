@@ -1,4 +1,4 @@
--- The /reload proof: "Restart the game to finish updating WarlockExpress." comes whenever the game did not load a part of the update, and only
+-- The /reload proof: "Restart the game to finish updating Wuber2.0." comes whenever the game did not load a part of the update, and only
 -- then (UI/Commands.lua W.MissingParts; docs/RELOAD-PROOF.md).
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -84,9 +84,9 @@ end)
 test("reload message: control, the game of 2.9.0 has all code and lacks a picture that this tree draws", function()
 	local _, n = Ride.restartMessage({ from = "2.9.0", extra = Old.missing("2.9.0") })
 	eq(#n.notLoaded, 0, "every code file was loaded")
-	ok(not n.knownFiles.WarlockExpress[PICTURE], "the picture is new since 2.9.0")
+	ok(not n.knownFiles.Wuber2[PICTURE], "the picture is new since 2.9.0")
 	local tex = n.env.UIParent:CreateTexture()
-	eq(tex:SetTexture("Interface\\AddOns\\WarlockExpress\\Media\\ms_wuberhour_ride"), false, "the game says it could not draw it")
+	eq(tex:SetTexture("Interface\\AddOns\\Wuber2\\Media\\ms_wuberhour_ride"), false, "the game says it could not draw it")
 	ok(n.unseen and n.unseen["media/ms_wuberhour_ride"], "and the fake game wrote it down")
-	ok(tex:SetTexture("Interface\\AddOns\\WarlockExpress\\Media\\icon") ~= false, "an old picture is drawn")
+	ok(tex:SetTexture("Interface\\AddOns\\Wuber2\\Media\\icon") ~= false, "an old picture is drawn")
 end)

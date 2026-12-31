@@ -6,7 +6,7 @@ local P, R = X.P, X.R
 local LEAD, CAP, SECOND = "Lea Dorn", T.CAL, T.BEA
 local AWAY = { "Raider Ra", "Raider Rb", "Raider Rc" }
 
--- a raid of ten: a Warlock with assist runs the summons, a second Warlock has WarlockExpress too, three raiders are far away
+-- a raid of ten: a Warlock with assist runs the summons, a second Warlock has Wuber2.0 too, three raiders are far away
 local function scene(o)
 	o = o or {}
 	local w = T.newWorld()

@@ -1,4 +1,4 @@
--- Express Eats A1, the rank rules (WarlockExpress/Eats/Items.lua): RankOf, MinLevel, MyLevel, CanMake, RankChoices, BestRank.
+-- Wuber2.0 Eats A1, the rank rules (Wuber2/Eats/Items.lua): RankOf, MinLevel, MyLevel, CanMake, RankChoices, BestRank.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats ranks"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

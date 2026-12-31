@@ -294,9 +294,9 @@ test("channel scale 265: B7 v4 a price change while a 'still here' is held for m
 	T.clean(w)
 end)
 
--- (failing first, the second PC's review of #832: a D over the WarlockExpress community took the walk channel heard before it, a
+-- (failing first, the second PC's review of #832: a D over the Wuber2.0 community took the walk channel heard before it, a
 -- channel row life and a change counted on LIVE)
-test("channel scale 265: v4 a D heard over the WarlockExpress community is no walk channel's: no channel life from it", function()
+test("channel scale 265: v4 a D heard over the Wuber2.0 community is no walk channel's: no channel life from it", function()
 	local w = newWorld(3, true)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)

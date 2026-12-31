@@ -13,7 +13,7 @@ local function team()
 	local names = { ANA, BEA }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { WarlockExpress = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wuber2 = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(1)

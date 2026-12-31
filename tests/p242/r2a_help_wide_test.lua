@@ -91,7 +91,7 @@ test("p242 r2a: the footer shows in both widths", function()
 		local w, c, UI = setup(wide)
 		UI.OpenHelp("settings")
 		w:advance(2)
-		ok(#c:findText("WarlockExpress answers riders and thanks your driver for you", false, true) > 0, "footer shown, wide=" .. tostring(wide))
+		ok(#c:findText("Wuber2.0 answers riders and thanks your driver for you", false, true) > 0, "footer shown, wide=" .. tostring(wide))
 		T.clean(w)
 	end
 end)

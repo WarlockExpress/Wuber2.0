@@ -3,7 +3,7 @@
 # parallel), --join writes FAILURES.md, failures.tsv, cannot.tsv, broken.tsv, summary.txt and KNOWN.md. Run from anywhere:
 #   powershell -File tools/hunt/sweep.ps1                       # the normal sweep: pairs, 8 processes, 20 minutes or less
 #   powershell -File tools/hunt/sweep.ps1 -Procs 2 -Promise tips. -Minutes 5
-#   powershell -File tools/hunt/sweep.ps1 -Addon ..\other-checkout\WarlockExpress -Out tests/out/hunt/old   # another WarlockExpress
+#   powershell -File tools/hunt/sweep.ps1 -Addon ..\other-checkout\Wuber2 -Out tests/out/hunt/old   # another Wuber2.0
 #   powershell -File tools/hunt/sweep.ps1 -Deep                 # long sessions: walk mode, 6 walks per process of
 #                                                               #   500-2000 steps each, 60 minutes (-N, -Steps, -Minutes)
 #   powershell -File tools/hunt/sweep.ps1 -Mode walk -N 40 -Steps 30
@@ -23,7 +23,7 @@
 # -Skip id,id: promises never checked in this run.
 # -Seed N: another seed gives other situations for every promise (pairwise sets, random ones, walks, the checks' own
 #   choices), so a later sweep covers new ground. -Resume <out dir of an earlier sweep>: skip each (promise, situation)
-#   that sweep ran and PASSED (only while that promise's file, the dials, the core and WarlockExpress are unchanged), so a second
+#   that sweep ran and PASSED (only while that promise's file, the dials, the core and Wuber2.0 are unchanged), so a second
 #   pass spends its time on new situations; best with the same -Seed and more minutes (the pairwise sets are the same;
 #   another -Seed makes other situations, which are all new anyway).
 # The pairwise sets are cached in tests/out/hunt/cache (read when the dials and the promise are unchanged).
@@ -52,7 +52,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 $lua = $env:WUBER_LUA
 if (-not $lua) { $lua = if ($env:LUA) { $env:LUA } else { "lua5.1" } }
-if (-not $env:WUBER_LAB_DIR) { $env:WUBER_LAB_DIR = (Join-Path $PSScriptRoot "..\..\lab\WExpressLab") }
+if (-not $env:WUBER_LAB_DIR) { $env:WUBER_LAB_DIR = (Join-Path $PSScriptRoot "..\..\lab\Wuber2Lab") }
 
 $walkN = $N
 if ($Deep) {

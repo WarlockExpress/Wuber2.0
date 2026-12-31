@@ -1,4 +1,4 @@
--- 20261220-064854-H-WarlockExpress-Net-Community-lua
+-- 20261220-064854-H-Wuber2-Net-Community-lua
 local T = ...
 local test, eq = T.test, T.eq
 
@@ -8,7 +8,7 @@ test("pitrickle Net.Community: IsCommunityChannel tracks moved channel numbers i
 
 	c.env.C_Club = {
 		GetSubscribedClubs = function()
-			return { { clubId = 100, name = "WarlockExpress", clubType = 1 } }
+			return { { clubId = 100, name = "Wuber2", clubType = 1 } }
 		end,
 		GetStreams = function()
 			return { { streamId = 1, name = "General", streamType = 0 } }

@@ -1,14 +1,14 @@
 -- 2.6.3 Lab tidy: verifies the new /lab auto checks (a_263_rider, a_263_driver, a_263_settings)
--- pass cleanly in the fake game without mutating WExpressDB or sending messages, and verifies
+-- pass cleanly in the fake game without mutating Wuber2DB or sending messages, and verifies
 -- StepsData.lua invariants (unique increasing step numbers, keeps 06b and 07, drops Guidelime).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WExpressLab")
-local BAR_DIR = H.root .. "/lab/WExpressLabBar"
+local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/Wuber2Lab")
+local BAR_DIR = H.root .. "/lab/Wuber2LabBar"
 if not H.exists(LAB_DIR .. "/AutoSteps7.lua") or not H.exists(BAR_DIR .. "/StepsData.lua") then
-	test("lab 263 tidy: WExpressLab or StepsData not found (skipped)", function() end)
+	test("lab 263 tidy: Wuber2Lab or StepsData not found (skipped)", function() end)
 	return
 end
 
@@ -39,7 +39,7 @@ end
 
 local function dbSnap(c)
 	local out = {}
-	serialize(c.env.WExpressDB, out)
+	serialize(c.env.Wuber2DB, out)
 	return table.concat(out)
 end
 
@@ -48,8 +48,8 @@ test("lab 263 tidy: StepsData.lua has unique increasing step numbers, keeps 06b 
 	local fn = assert(loadfile(BAR_DIR .. "/StepsData.lua"))
 	setfenv(fn, env)
 	fn()
-	local data = env.WExpressLabBarSteps
-	ok(type(data) == "table" and type(data.rows) == "table", "WExpressLabBarSteps.rows loaded")
+	local data = env.Wuber2LabBarSteps
+	ok(type(data) == "table" and type(data.rows) == "table", "Wuber2LabBarSteps.rows loaded")
 	if data.name ~= "STEPS-2.6.3" then return end
 	local prevN = 0
 	local has06b, has07, hasGuidelime, hasStaleAfter, hasAddonGroup = false, false, false, false, false
@@ -75,15 +75,15 @@ test("lab 263 tidy: StepsData.lua has unique increasing step numbers, keeps 06b 
 	eq(opt3Count, 3, "marks all three 3+ account steps as Optional (3+ accounts...)")
 end)
 
-test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating WExpressDB", function()
-	H.ADDONS.WExpressLab = LAB_DIR
+test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating Wuber2DB", function()
+	H.ADDONS.Wuber2Lab = LAB_DIR
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	W.UI.Toggle(true)
 	w:advance(2)
 	local lg = W.db.drive and W.db.drive.log
@@ -107,7 +107,7 @@ test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto c
 	ok(not L.AutoRunning(), "Auto check finished")
 	eq(#(c.errors or {}), 0, "no Lua errors")
 
-	local ac = L.lastAuto or (c.env.WExpressLabDB and c.env.WExpressLabDB.autoCheck)
+	local ac = L.lastAuto or (c.env.Wuber2LabDB and c.env.Wuber2LabDB.autoCheck)
 	ok(type(ac) == "table", "autoCheck report exists")
 	local verifyPass, verifyBad = 0, {}
 	for _, res in ipairs(ac.results or {}) do
@@ -128,18 +128,18 @@ test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto c
 	eq(sentAfter, sentBefore, "Auto check sent nothing")
 
 	stripClock()
-	eq(dbSnap(c), beforeDB, "WExpressDB restored identically")
+	eq(dbSnap(c), beforeDB, "Wuber2DB restored identically")
 end)
 
 test("lab 263 tidy: 263-03b dispatches PARTY_INVITE_REQUEST via W.frame and proves lateInvite rejection", function()
-	H.ADDONS.WExpressLab = LAB_DIR
+	H.ADDONS.Wuber2Lab = LAB_DIR
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "WarlockExpress", "WExpressLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber2", "Wuber2Lab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
-	local L, W = c.ns.WExpressLab, c.W
+	local L, W = c.ns.Wuber2Lab, c.W
 	W.UI.Toggle(true)
 	w:advance(2)
 

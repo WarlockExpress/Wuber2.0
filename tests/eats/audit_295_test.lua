@@ -1,4 +1,4 @@
--- Express Eats checked from end to end after 2.9.5. Each fix has a test that failed before it:
+-- Wuber2.0 Eats checked from end to end after 2.9.5. Each fix has a test that failed before it:
 --   1. A Mage inside a dungeon, raid or battleground stayed in every buyer's list (with "?" for the zone: the game gives
 --      no map there) and an order could be sent to a Mage who cannot come. A driver pauses there; now Delivering does too.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats audit 295"

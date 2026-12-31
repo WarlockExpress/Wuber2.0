@@ -546,7 +546,7 @@ test("the tile, the map, the prices, the booking, the list and the click agree, 
 	T.clean(e.w)
 end)
 
--- (what one player's WarlockExpress thinks of a driver stays with that player: the table it gives to another says the driver's own word)
+-- (what one player's Wuber2.0 thinks of a driver stays with that player: the table it gives to another says the driver's own word)
 test("a table for somebody else says of a driver who is left out what the driver said", function()
 	local e = Eyes.rider()
 	local W = e.r.W

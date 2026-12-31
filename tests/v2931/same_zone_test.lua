@@ -32,7 +32,7 @@ local function scene(there, mine)
 	P.knows(w, r, P.DRIVER)
 	return w, d, r, r.W.drivers[P.key(P.DRIVER)]
 end
--- the game's own box or WarlockExpress's button, landed beside the driver
+-- the game's own box or Wuber2.0's button, landed beside the driver
 local function take(w, d, r, wuber)
 	P.wait(w, 20, "the summon box", function() return r.player.pendingSummon end)
 	w:advance(3)
@@ -60,7 +60,7 @@ local function whole(w, d, r, wuber)
 end
 
 for _, wuber in ipairs({ true, false }) do
-	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wuber and "WarlockExpress's button" or "the game's box") .. ")", function()
+	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wuber and "Wuber2.0's button" or "the game's box") .. ")", function()
 		local w, d, r, row = scene(MILL, LAKE)
 		eq(row.dest, STONE, "control: the driver says the zone")
 		eq(r.W.DestHere(), STONE, "control: and the rider is in it")
@@ -81,7 +81,7 @@ test("same zone 2931: the place's button books the driver who is far, and leaves
 	r.W.UI.Show("place", STONE)
 	w:advance(3)
 	P.answer(w, r)
-	P.clickWords(r, { "Summon me · up to %s", "Summon me · %s" }, "WExpressRequestButton")
+	P.clickWords(r, { "Summon me · up to %s", "Summon me · %s" }, "Wuber2RequestButton")
 	w:advance(0.3)
 	eq(r.W.ride.driverKey, P.key(P.DRIVER))
 	whole(w, d, r, true)

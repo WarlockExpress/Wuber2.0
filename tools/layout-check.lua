@@ -1,7 +1,7 @@
 -- tools/layout-check.lua: the layout checker. Deterministic, no AI, no pictures.
--- Runs WarlockExpress Lab's photo tour in the fake game (the same screens and demo data as the in-game tour, through
--- tools/preview's real font metrics) at several game windows and WarlockExpress sizes, and at every shot walks the
--- drawn WarlockExpress regions (shown, alpha > 0, on its window) and fails on:
+-- Runs Wuber2.0 Lab's photo tour in the fake game (the same screens and demo data as the in-game tour, through
+-- tools/preview's real font metrics) at several game windows and Wuber2.0 sizes, and at every shot walks the
+-- drawn Wuber2.0 regions (shown, alpha > 0, on its window) and fails on:
 --   cut       a FontString cut short ("..." / IsTruncated), or laid out before its font loaded (drawn cut)
 --   overlap   two texts on top of each other
 --   under     a text partly under an opaque pill, cue, bar or card drawn above it (a row half under the tab bar)
@@ -12,7 +12,7 @@
 --             missing, reach: a declared screen that is not where players see it, does not show the words it must, or has a button that
 --             no scrolling reaches (tests/gallery/stage.lua)
 --   spill: a text running out of the card or pill it sits in
---   offscreen a text, control or box off the screen;  tooltip: WarlockExpress's tooltip off the screen
+--   offscreen a text, control or box off the screen;  tooltip: Wuber2.0's tooltip off the screen
 --   type      a text drawn at a size that is not one of T.SCALE's seven, or in a font file that is not one of T.FONTS
 --             (tests/layout/type.lua; design round 3)
 --   emptycue  a "Scroll for ..." / "more below" cue under an empty view (the rows it points at never drew)
@@ -26,17 +26,17 @@
 --   lua tools/layout-check.lua --quick            2 runs: 2662x2089 at 1 and 1920x1080 at 2.2
 --   lua tools/layout-check.lua --screen trips     only shots whose id starts with "trips" (an id, a prefix,
 --                                                 or several: --screen trips,earnings; side:driver = a side)
---   lua tools/layout-check.lua --files WarlockExpress/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
+--   lua tools/layout-check.lua --files Wuber2/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
 --   lua tools/layout-check.lua --stretch 15       the same sweep with every text 15% wider (30: German runs about 30% longer):
 --                                                 the problems listed by screen, a count per screen, a total (tools only; the
 --                                                 normal run is unchanged without the flag)
---   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its WarlockExpress/Locales file)
+--   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its Wuber2/Locales file)
 --   lua tools/layout-check.lua --locales all|ruRU,deDE   (language simulation) one run per language (1920x1080@1, every shot, folded and unfolded),
 --                                                 the fake game's font model of that language (tests/lib/locale_fonts.lua); with --screen only those shots
 --   lua tools/layout-check.lua --no-languages     a full run without its "languages" pass (see below)
 --   lua tools/layout-check.lua --languages-only   (text fit gate) only the "languages" pass of a full run: no English runs, no Daylight, no routes;
 --                                                 with --locales <list>, runs only those languages with the same screen scope (FULL_LOCALES vs LANG_SCREENS)
---                                                 (tools/pr-checks.sh runs it when WarlockExpress/Theme, WarlockExpress/UI or WarlockExpress/Locales changed)
+--                                                 (tools/pr-checks.sh runs it when Wuber2/Theme, Wuber2/UI or Wuber2/Locales changed)
 --   --no-margin                                   the languages pass without its margin (below); --fit-known <file>|none another known list, or none
 --   lua tools/layout-check.lua --text-rule flat   the first draft's flat "+6% at 12 px and under" instead of the measured ratios (a proof only: it over-flags)
 --   lua tools/layout-check.lua --probe tests/fixtures/probe/<fixture>.lua   strings the probe measured in their box are cut or not as the game answered
@@ -63,10 +63,10 @@
 --   lua tools/layout-check.lua --selftest         the checker's own rules on small made-up screens (seconds)
 --   lua tools/layout-check.lua --regress          the regression cases (tests/layout/regress.lua): old code from
 --                                                 git must fail with its known problem, today's must pass.
---                                                 The old trees stay cached in %TEMP%/wx-layout-old (one per
+--                                                 The old trees stay cached in %TEMP%/w2-layout-old (one per
 --                                                 commit); --regress --clean deletes that folder (and runs nothing)
 --   Group C (job 211): two more checks, ON by default in the full run:
---   covered   (tests/layout/topmost.lua) a drawn, mouse-enabled WarlockExpress button with, at its centre or near an edge, another mouse-taking visible frame drawn
+--   covered   (tests/layout/topmost.lua) a drawn, mouse-enabled Wuber2.0 button with, at its centre or near an edge, another mouse-taking visible frame drawn
 --             above it (higher strata or level; any addon or the game): a click would go there. Reuses tests/lib/topmost.lua.
 --   daylight  (tests/layout/daylight.lua) one extra run, 1920x1080 at 1, with the fake Daylight UI pack (tests/lib/fakes_daylight.lua)
 --             over the flight map and the in-flight card; its shots are "daylight/..." and its problems are counted as daylight=
@@ -74,8 +74,8 @@
 --   The Daylight sweep (opt-in, for a human or a job looking for what Daylight UI does to every screen): set WUBER_LAYOUT_DAYLIGHT=1 and every run
 --   (any --config, --locale, --screen) has the fake pack on: its flight-map skin, its party frames and its flight bar; =banners also shows its four
 --   text banners at the top centre (error line, zone title, reputation line, level-up line: tests/lib/fakes_daylight.lua M.banners, worst case
---   all at once). Any top-level WarlockExpress frame drawn over a shown Daylight frame is a "daylight" problem (tests/layout/daylight.lua D.overlapTop).
---   Not part of the gate: a WarlockExpress card over the game's own error and zone-title spots is the same with or without Daylight.
+--   all at once). Any top-level Wuber2.0 frame drawn over a shown Daylight frame is a "daylight" problem (tests/layout/daylight.lua D.overlapTop).
+--   Not part of the gate: a Wuber2.0 card over the game's own error and zone-title spots is the same with or without Daylight.
 --   languages (language simulation): a full run also runs the nine languages (deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW) at 1920x1080@1: every
 --             shot on ruRU, deDE and zhCN, and the screens the Lab's language round covers (home_search, console_open, crew, wizard_notlock,
 --             messages, messages_edit) on the other six, each with the language's own font model, glyph coverage and strings. Their problems print as
@@ -91,7 +91,7 @@
 -- --words prints a line for EVERY shot, over or not: "WORDS shot N budget M kind" (N = the most words at any size)
 -- --routes-only / --no-routes: only the route walks (tests/layout/routes.lua: real moves between pages, one page shown, head visible,
 -- back chevron uncovered, the normal kinds after every step; problems "route |"), or none; on in a full run (not with --screen/--files)
--- More: --config 1920x1080@1.5 (one run, repeatable; 1920x1080@1.15,ui0.71 = WarlockExpress size 1.15 at the game's UI scale 0.71), --jobs N (default 4 at once), --wuber <dir> (another copy of the addon),
+-- More: --config 1920x1080@1.5 (one run, repeatable; 1920x1080@1.15,ui0.71 = Wuber2.0 size 1.15 at the game's UI scale 0.71), --jobs N (default 4 at once), --wuber <dir> (another copy of the addon),
 -- --lab <dir>, --list (the shot ids), --known (also print the known problems), --all (also the allowed ones), --verbose.
 -- Known problems (tests/layout/allow.lua, known = ...) are real but reported and not fixed yet: they never fail.
 -- Exit: 0 clean, 1 layout failures (one line each: screen | scale | window | frame | problem), 2 could not run:
@@ -179,8 +179,8 @@ local function main()
 ---------------------------------------------------------------------------
 
 -- game windows (pixels) and the game's own UI scale there (UIParent's effective scale: the author's game drew
--- 2.0 pixels per unit at 2662x2089 on 19 Nov; 1.0 = the plain case); WarlockExpress's own sizes: the phone's window
--- size (W.db.scale, WarlockExpress caps it at 2 and at what fits) and the big button's (DR.SetScale, up to 2.2)
+-- 2.0 pixels per unit at 2662x2089 on 19 Nov; 1.0 = the plain case); Wuber2.0's own sizes: the phone's window
+-- size (W.db.scale, Wuber2.0 caps it at 2 and at what fits) and the big button's (DR.SetScale, up to 2.2)
 -- (language simulation) the languages pass of a full run
 local ALL_LOCALES = { "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
 local FULL_LOCALES = { ruRU = true, deDE = true, zhCN = true } -- every shot; the others only the screens of the Lab's language round
@@ -197,7 +197,7 @@ local SIZE_DRIVE = { "1920x1080@1,ui0.71,drive0.8", "1920x1080@1,ui0.71,drive1.2
 local DRIVE_SCREENS = "float_,chat_float,login_,mini_sg_,button_,console_,settings_drive_size"
 local QUICK = { "2662x2089@1", "1920x1080@2.2" }
 
--- which shots a WarlockExpress file draws (a Lua pattern on the path -> shot id prefixes; side:<x> = the lab's side).
+-- which shots a Wuber2.0 file draws (a Lua pattern on the path -> shot id prefixes; side:<x> = the lab's side).
 -- Unknown files (Core, Theme, Kit, Window, Fold...) map to every shot.
 local FILE_SCREENS = {
 	{ "UI/Rider/Home", { "home", "chat_home" } }, { "UI/Rider/HomeMap", { "home", "worldmap" } },
@@ -330,7 +330,7 @@ do
 		i = i + 1
 	end
 end
-opt.lab = (opt.lab or os.getenv("WUBER_LAB_DIR") or (root .. "/lab/WExpressLab")):gsub("\\", "/")
+opt.lab = (opt.lab or os.getenv("WUBER_LAB_DIR") or (root .. "/lab/Wuber2Lab")):gsub("\\", "/")
 if not io.open(root .. "/tests/harness.lua", "r") then die("can't find the checkout (no " .. root .. "/tests/harness.lua)") end
 
 local function parseConfig(s)
@@ -353,7 +353,7 @@ local function declaredScreens()
 		arg = { [0] = root .. "/tests/run.lua" }
 		local H = require("harness")
 		arg = was
-		if opt.wuber then H.ADDONS.WarlockExpress = opt.wuber:gsub("\\", "/") end
+		if opt.wuber then H.ADDONS.Wuber2 = opt.wuber:gsub("\\", "/") end
 		declared = assert(loadfile(root .. "/tests/gallery/declared.lua"))(H, root)
 		if opt.declared then declared.use(opt.declared) end
 		if #declared.list() == 0 and #declared.problems > 0 then die("declared screen " .. table.concat(declared.problems, "; ")) end
@@ -366,7 +366,7 @@ local function screensForFiles(files)
 	local sel, any, all = {}, false, false
 	for _, f in ipairs(files) do
 		local p = f:gsub("\\", "/")
-		local rel = p:match("WarlockExpress/(.*)$")
+		local rel = p:match("Wuber2/(.*)$")
 		if rel and p:match("%.lua$") or (rel and (p:match("%.toc$") or p:match("%.xml$"))) then
 			any = true
 			local hit = false
@@ -404,10 +404,10 @@ local function runChild(cfgText)
 	if opt.winH then cfg.winH = opt.winH end
 	arg = { [0] = root .. "/tests/run.lua" }
 	local H = require("harness")
-	if opt.wuber then H.ADDONS.WarlockExpress = opt.wuber:gsub("\\", "/") end
+	if opt.wuber then H.ADDONS.Wuber2 = opt.wuber:gsub("\\", "/") end
 	H.lowFares = true -- (3.0.1: the tour's made-up drivers ask less than 1g, as in tests/lib/low_fares.lua: their pages are what is looked at)
-	if not H.exists(opt.lab .. "/Photo.lua") then die("WarlockExpress Lab's Photo.lua not found at " .. opt.lab .. " (WUBER_LAB_DIR)") end
-	H.ADDONS.WExpressLab = opt.lab
+	if not H.exists(opt.lab .. "/Photo.lua") then die("Wuber2.0 Lab's Photo.lua not found at " .. opt.lab .. " (WUBER_LAB_DIR)") end
+	H.ADDONS.Wuber2Lab = opt.lab
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	-- (group C) the covered kind: E.check also lists the buttons covered at their centre
 	if not opt.noTopmost then dofile(root .. "/tests/layout/topmost.lua").wrap(H, E) end
@@ -462,7 +462,7 @@ end
 if opt.list or opt.axes then
 	arg = { [0] = root .. "/tests/run.lua" }
 	local H = require("harness")
-	H.ADDONS.WExpressLab = opt.lab
+	H.ADDONS.Wuber2Lab = opt.lab
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	local Run = assert(loadfile(root .. "/tests/layout/run.lua"))(H, E, root)
 	if opt.declared then Run.Declared.use(opt.declared) end
@@ -513,7 +513,7 @@ end
 if opt.files then
 	local sel = screensForFiles(opt.files)
 	if sel == false then
-		print("layout-check: no WarlockExpress files among those given: nothing to check")
+		print("layout-check: no Wuber2.0 files among those given: nothing to check")
 		os.exit(0)
 	end
 	if sel then opt.screens = opt.screens or {} for _, s in ipairs(sel) do opt.screens[#opt.screens + 1] = s end end
@@ -557,7 +557,7 @@ end
 local t0 = os.time()
 local clock0 = os.clock()
 local function q(s) s = tostring(s):gsub("\\", "/") if s:find("[%s\"]") then return '"' .. s .. '"' end return s end
--- (the gallery) "all" is every look or theme WarlockExpress has now: asked of WarlockExpress itself (--axes)
+-- (the gallery) "all" is every look or theme Wuber2.0 has now: asked of Wuber2.0 itself (--axes)
 do
 	local function has(t) for _, x in ipairs(t or {}) do if x == "all" then return true end end return false end
 	if has(opt.themes) or has(opt.looks) then
@@ -571,10 +571,10 @@ do
 			if kind == "THEME" then themes[#themes + 1] = id elseif kind == "LOOK" then looks[#looks + 1] = id end
 		end
 		if has(opt.themes) then
-			if #themes == 0 then die("--themes all: WarlockExpress named no theme: " .. text:sub(-300)) end
+			if #themes == 0 then die("--themes all: Wuber2.0 named no theme: " .. text:sub(-300)) end
 			opt.themes = themes
 		end
-		if has(opt.looks) then opt.looks = #looks > 0 and looks or nil end -- (no look table yet: the one look WarlockExpress has)
+		if has(opt.looks) then opt.looks = #looks > 0 and looks or nil end -- (no look table yet: the one look Wuber2.0 has)
 	end
 end
 local childN = 0

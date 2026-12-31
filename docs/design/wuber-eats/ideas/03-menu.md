@@ -1,16 +1,16 @@
-# L3: The Express Eats Menu (Different Kinds of Water and Food)
+# L3: The Wuber2.0 Eats Menu (Different Kinds of Water and Food)
 
-Design for the Express Eats menu on WoW Forever (Interface 16001), built on two strictly separated layers:
+Design for the Wuber2.0 Eats menu on WoW Forever (Interface 16001), built on two strictly separated layers:
 
 1. **The REAL Layer** — exact conjured items, ranks, levels, and restore values from `docs/design/wuber-eats/ideas/01-mage-facts.md` (L1), grouped the way customers actually think, with a deterministic auto-level rule.
-2. **The FLAVOUR Layer** — WarlockExpress-only names, tags, and jokes that make conjured water and bread feel like a proper delivery menu without ever lying about what lands in the trade window.
+2. **The FLAVOUR Layer** — Wuber2-only names, tags, and jokes that make conjured water and bread feel like a proper delivery menu without ever lying about what lands in the trade window.
 
 > **Honesty & Hard-Rule Contract:**
-> - Flavour names live **only** inside WarlockExpress's UI (`W.L` localised strings). They never claim a different item, never promise "Well Fed" or extra buffs (conjured food is restore-only), and never promise one-click payment.
+> - Flavour names live **only** inside Wuber2.0's UI (`W.L` localised strings). They never claim a different item, never promise "Well Fed" or extra buffs (conjured food is restore-only), and never promise one-click payment.
 > - Every menu card shows an **honest one-line note** naming the real item and restore value in `T.C.muted` (`T.SIZE.sub`).
 > - **Conjured Mana Gems** (Agate, Jade, Citrine, Ruby, and TBC Emerald) are **Soulbound** and self-only (L1 Section 5). They **never** appear on the delivery menu.
 > - **Trade limits:** Up to **6 stacks (120 items)** per trade window (`MAX_TRADABLE_ITEMS = 6`; L1 Section 1). Conjured items expire after **>15 minutes offline** and cannot be mailed, auctioned, or banked.
-> - **Payment:** Tips are suggestions only (`T.C.gold`). WarlockExpress never calls `C_TradeInfo.SetTradeMoney`; the customer types the amount into the trade window by hand.
+> - **Payment:** Tips are suggestions only (`T.C.gold`). Wuber2.0 never calls `C_TradeInfo.SetTradeMoney`; the customer types the amount into the trade window by hand.
 
 ---
 
@@ -68,7 +68,7 @@ Cast time: 3.0s. Stack size: 20. Tradeable: Yes. Well Fed: **No (restore-only)**
 
 ### 1.3 Exact Auto-Level Selection Rule
 
-When a customer opens Express Eats, the addon reads `UnitLevel("player")` (sanitised via `W.Num`) and automatically highlights the **highest rank the customer can legally consume**, filtered by what the chosen Mage actually advertises as available.
+When a customer opens Wuber2.0 Eats, the addon reads `UnitLevel("player")` (sanitised via `W.Num`) and automatically highlights the **highest rank the customer can legally consume**, filtered by what the chosen Mage actually advertises as available.
 
 ```lua
 -- Exact deterministic rule (Lua 5.1):
@@ -96,9 +96,9 @@ When a customer opens Express Eats, the addon reads `UnitLevel("player")` (sanit
 
 ---
 
-## 2. The FLAVOUR Layer (WarlockExpress-Only Presentation)
+## 2. The FLAVOUR Layer (Wuber2-Only Presentation)
 
-The Flavour Layer wraps the REAL layer in a cheeky delivery-app menu. Every entry below is **strictly cosmetic inside WarlockExpress**:
+The Flavour Layer wraps the REAL layer in a cheeky delivery-app menu. Every entry below is **strictly cosmetic inside Wuber2.0**:
 - **Never** claims a different item or extra stat buff.
 - **Always** displays the **Honest Note** directly beneath the flavour description in `T.C.muted` (`T.SIZE.sub`).
 - **Always** points to an exact L1 row ID and exact item name.
@@ -134,9 +134,9 @@ The Flavour Layer wraps the REAL layer in a cheeky delivery-app menu. Every entr
 
 ## 3. The Specials Board (Dynamic With the Real Game)
 
-A compact top banner on the Express Eats page (`T.Card`, `T.C.panel` with `T.C.accent` tag pill) that rotates its **flavour copy and featured real-layer shortcut** based on live, read-only game state — never inventing items or buffs:
+A compact top banner on the Wuber2.0 Eats page (`T.Card`, `T.C.panel` with `T.C.accent` tag pill) that rotates its **flavour copy and featured real-layer shortcut** based on live, read-only game state — never inventing items or buffs:
 
-| Live Game Trigger | How WarlockExpress Detects It (Read-Only) | Specials Board Headline & Featured Shortcut |
+| Live Game Trigger | How Wuber2.0 Detects It (Read-Only) | Specials Board Headline & Featured Shortcut |
 | :--- | :--- | :--- |
 | **Raid Night** | Player is in a raid group (`IsInRaid()`) or server time is Wed/Sun 19:00–23:00 | *"Raid Night Rush: Healers drink first."* Highlights **Healer's Panic Six-Pack** (`L1-W7`, 6 stacks) + **Stratholme Cinnamon Swirl** (`L1-F7`). |
 | **Rainy / Damp Zone** | `GetRealZoneText()` matches wet zones (Stranglethorn Vale, Swamp of Sorrows, Dustwallow Marsh, Wetlands, Feralas) | *"Damp out there — warm up with fresh bread."* Highlights the player's auto-level **Bakery** item (`L1-F1..F8`) with a cosy flavour tag. |
@@ -149,7 +149,7 @@ A compact top banner on the Express Eats page (`T.Card`, `T.C.panel` with `T.C.a
 
 ## 4. "Water Sommelier" Mode
 
-An optional, off-by-default toggle in Express Eats settings (`Sommelier mode: tasting notes & class pairings`). When enabled:
+An optional, off-by-default toggle in Wuber2.0 Eats settings (`Sommelier mode: tasting notes & class pairings`). When enabled:
 
 - **Tasting Notes:** Each water card expands by one quiet line (`T.C.muted`, `T.SIZE.sub`) with a playful "terroir" note (e.g., for `L1-W7`: *"Nose: crisp Dire Maul ozone. Palate: 4,200 mana over 30 seconds. Finish: vanishes if you log out for 15 minutes."*).
 - **Class Pairing Badge:** Reads `UnitClass("player")` to show a gentle pairing tag:
@@ -163,32 +163,32 @@ An optional, off-by-default toggle in Express Eats settings (`Sommelier mode: ta
 
 ## 5. Rank-Appropriate Tip Suggestions
 
-Express Eats plays on the joke that Warlocks earn ~2g a summon while Mage couriers run across town for ~50s. Tip suggestions are **advisory text only** (`T.C.gold`, `T.SIZE.price`), never enforced and never auto-filled into the trade window (`C_TradeInfo.SetTradeMoney` is forbidden).
+Wuber2.0 Eats plays on the joke that Warlocks earn ~2g a summon while Mage couriers run across town for ~50s. Tip suggestions are **advisory text only** (`T.C.gold`, `T.SIZE.price`), never enforced and never auto-filled into the trade window (`C_TradeInfo.SetTradeMoney` is forbidden).
 
 | Tier | Real Item Ranks | Suggested Base Tip (1–2 stacks) | Bulk Tip (3–6 stacks, up to 120 items) | Travel / Express Add-On |
 | :--- | :--- | :--- | :--- | :--- |
 | **Starter (lvl 1–14)** | `L1-W1..W2`, `L1-F1..F2` | **5s – 15s** (or "Pay what you can") | **15s – 25s** | +10s if Mage travels out of a capital |
 | **Mid-Level (lvl 15–44)** | `L1-W3..W5`, `L1-F3..F5` | **20s – 35s** | **35s – 50s** | +15s for cross-zone delivery |
 | **High-Level (lvl 45–54)** | `L1-W6`, `L1-F6` | **35s – 50s** | **50s – 75s** | +25s for remote zone / dungeon entrance |
-| **Endgame Classic (lvl 55–60)** | `L1-W7`, `L1-F7` | **50s** (the signature Express Eats fare) | **75s – 1g** | +25s–50s for raid entrance drop-off |
+| **Endgame Classic (lvl 55–60)** | `L1-W7`, `L1-F7` | **50s** (the signature Wuber2.0 Eats fare) | **75s – 1g** | +25s–50s for raid entrance drop-off |
 | **TBC Endgame (lvl 60–70, `UNVERIFIED`)** | `L1-W8..W9`, `L1-F8`, `L1-T1` | **75s – 1g** | **1g – 1g 50s** | +50s for Outland travel (or 2x Arcane Powder note for `L1-T1`) |
 
 - **UI copy rule:** Every tip pill carries a tooltip (`T.Tip`): *"Suggested tip only. Type your chosen amount into the trade window yourself."*
-- **Free / Goodwill option:** Mages can toggle *"On the house (0s)"* on their driver card, matching WarlockExpress's existing free-ride support.
+- **Free / Goodwill option:** Mages can toggle *"On the house (0s)"* on their driver card, matching Wuber2.0's existing free-ride support.
 
 ---
 
 ## 6. Lower-Level Customer Handling
 
-Because conjured water and food enforce a strict minimum level to consume, Express Eats prevents wasted trips in three places:
+Because conjured water and food enforce a strict minimum level to consume, Wuber2.0 Eats prevents wasted trips in three places:
 
 1. **While browsing (auto-clamped):**
    - The auto-level rule (Section 1.3) pre-selects the highest usable rank (`minLevel <= customerLevel`).
    - Higher ranks remain visible if the customer expands *"All ranks"*, but are dimmed (`T.C.offText`) with a red level badge (`T.C.red`): **`Needs lvl 55`**. The order button is disabled for unusable ranks with a tooltip explaining why.
 2. **When a Mage only stocks a higher rank:**
-   - If a level 42 customer picks a level 60 Mage who only has `L1-W7` (`Conjured Crystal Water`, lvl 55+) pre-conjured in bags, WarlockExpress shows an inline warning card (`T.C.red`) **before** the order is sent:
+   - If a level 42 customer picks a level 60 Mage who only has `L1-W7` (`Conjured Crystal Water`, lvl 55+) pre-conjured in bags, Wuber2.0 shows an inline warning card (`T.C.red`) **before** the order is sent:
      - *"You are level 42. Conjured Crystal Water needs level 55. Ask this Mage to conjure **Conjured Mineral Water (Rank 5, lvl 35+)** instead?"*
    - One tap switches the order to `L1-W5` so the Mage knows to conjure Rank 5 before travelling. If the Mage declines or does not know a lower rank, the order never dispatches.
 3. **The "5-Levels-Ahead" Perk (L1 Section 6):**
    - In Classic/TBC, customers can drink water **5 levels before** a Mage can conjure it (e.g., a level 55 player can drink `L1-W7` `Conjured Crystal Water`, which requires a level 60 Mage).
-   - Even a level 55 Mage benefits from ordering `L1-W7` from a level 60 Express Eats courier — WarlockExpress highlights this honestly as *"Top rank usable at your level (conjured by a lvl 60 Mage)"*.
+   - Even a level 55 Mage benefits from ordering `L1-W7` from a level 60 Wuber2.0 Eats courier — Wuber2.0 highlights this honestly as *"Top rank usable at your level (conjured by a lvl 60 Mage)"*.

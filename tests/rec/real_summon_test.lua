@@ -80,7 +80,7 @@ test("rec: real: the old arrival stays on request (summonArrival = \"old\")", fu
 	T.clean(w)
 end)
 
--- How WarlockExpress notices the arrival in each case: the ride goes to "arrived" from the zone event (near:
+-- How Wuber2.0 notices the arrival in each case: the ride goes to "arrived" from the zone event (near:
 -- the common case in real play, no PLAYER_ENTERING_WORLD) or from PLAYER_ENTERING_WORLD (far).
 local function ride(from, to)
 	local w = T.newWorld()
@@ -103,14 +103,14 @@ local function ride(from, to)
 	return w, d, r
 end
 
-test("rec: real: WarlockExpress sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
+test("rec: real: Wuber2.0 sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
 	local w, d, r = ride("Durotar", "Orgrimmar")
 	w:advance(1)
 	eq(T.rideState(r), "arrived", "arrived from the zone event")
 	T.clean(w)
 end)
 
-test("rec: real: WarlockExpress sees a far arrival after the loading screen (summon.arrival.pew)", function()
+test("rec: real: Wuber2.0 sees a far arrival after the loading screen (summon.arrival.pew)", function()
 	local w, d, r = ride("Thunder Bluff", "Orgrimmar")
 	w:advance(2)
 	ok(T.rideState(r) ~= "arrived", "not yet: still loading (" .. tostring(T.rideState(r)) .. ")")

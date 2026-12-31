@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- a client whose game and WarlockExpress are in loc (nil: English)
+-- a client whose game and Wuber2.0 are in loc (nil: English)
 local function client(loc, opts0)
 	local w = T.newWorld()
 	local opts = { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
@@ -11,13 +11,13 @@ local function client(loc, opts0)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { WarlockExpress = { languageTest = true } }
+		opts.saved = { Wuber2 = { languageTest = true } }
 		local prep = opts.prepare
 		opts.prepare = function(env) env.GetLocale = function() return loc end if prep then prep(env) end end
 	end
 	local c = w:addClient(opts.name or "Lockale", opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language WarlockExpress shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber2.0 shows")
 	return w, c
 end
 

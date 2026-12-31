@@ -7,7 +7,7 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local SPOT, LEA, DRU, CAL, RAY, RA = "Blackrock Mountain", "Lea Dorn", "Dru Oak", T.CAL, "Ray Ash", "Raider Ra"
 local key = P.key
 
--- Dru (a Druid, assist) runs raid summons with Cal; Ray has WarlockExpress and is in no crew
+-- Dru (a Druid, assist) runs raid summons with Cal; Ray has Wuber2.0 and is in no crew
 local function raid()
 	local w = T.newWorld()
 	w:addBot(LEA, { spot = SPOT, class = "WARRIOR" })

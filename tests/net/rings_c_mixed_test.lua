@@ -1,5 +1,5 @@
 -- Rings: a 2.6.4 client and a newer client still find each other with Leylines on.
--- 2.6.4 is commit eef37d4 (from before its tag): its WarlockExpress/ folder is extracted outside the repo with git archive and half of a small
+-- 2.6.4 is commit eef37d4 (from before its tag): its Wuber2/ folder is extracted outside the repo with git archive and half of a small
 -- swarm loads from it (the swarm's o.oldDir / o.oldShare). The run must show, in both directions, a rider holding an open
 -- driver of the other version, a rider whose ring home is a driver of the other version, and no Lua error.
 -- Two runs: the newer clients with the lists pinned to M (the frozen 2.6.4 format, and the packed list's off switch), and the
@@ -27,9 +27,9 @@ local function extract(who)
 	local dir = tmp .. "_wuber264"
 	dofile(T.dir .. "/lib/oldcommit.lua")(repo, BASE)
 	sh('mkdir "' .. dir .. '"')
-	local out = sh('git -C "' .. repo .. '" archive ' .. BASE .. ' WarlockExpress | tar -x -C "' .. dir .. '"')
+	local out = sh('git -C "' .. repo .. '" archive ' .. BASE .. ' Wuber2.0 | tar -x -C "' .. dir .. '"')
 	-- 2.6.4 as released: version 2.6.4 (the commit still says 2.6.3), the rings build switched on as shipped
-	local base = dir .. "/WarlockExpress/Core/Base.lua"
+	local base = dir .. "/Wuber2/Core/Base.lua"
 	local bf = io.open(base, "rb")
 	local src = bf and bf:read("*a")
 	if bf then bf:close() end
@@ -89,7 +89,7 @@ local function mixedRun(dir, packed, keepLog)
 			if B and type(B.NETK) == "table" then B.NETK.REACH_GATE = false end
 		end,
 		-- the code under test is a newer version than 2.6.4 (the floor stays as built, 2.6.4)
-		rewrite = function(_, file, text) return (file:find("Core/Base.lua", 1, true) and text:gsub('W%.VERSION = "[%d%.]+"', 'W.VERSION = "2.6.5"')) or text end, oldDir = dir .. "/WarlockExpress",
+		rewrite = function(_, file, text) return (file:find("Core/Base.lua", 1, true) and text:gsub('W%.VERSION = "[%d%.]+"', 'W.VERSION = "2.6.5"')) or text end, oldDir = dir .. "/Wuber2",
 		actors = { { every = 3, start = 300, fn = look } } }
 	local _, scn = Swarm.simulate(o)
 	Swarm.assertClean(scn.w)

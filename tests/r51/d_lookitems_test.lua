@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function open(adv, section)
 	local w = T.newWorld()
-	local d = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = { coach = false } } })
+	local d = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = { coach = false } } })
 	w:advance(2)
 	d.W.SetAdvanced(adv)
 	d.W.UI.Toggle(true)
@@ -26,7 +26,7 @@ end
 local function has(said, s) for _, x in ipairs(said) do if x:find(s, 1, true) then return true end end end
 
 for _, adv in ipairs({ false, true }) do
-	-- guard: run1 a_size, WarlockExpress shows it in Simple and Advanced; the Lab probe AutoSteps.lua:201 reads the card by its own scan of the folded home and finds none (not proven why: the home is read before the section cards are drawn, or in a state this fake does not reach)
+	-- guard: run1 a_size, Wuber2.0 shows it in Simple and Advanced; the Lab probe AutoSteps.lua:201 reads the card by its own scan of the folded home and finds none (not proven why: the home is read before the section cards are drawn, or in a state this fake does not reach)
 	test("r51 d: a_size AUD-172 the Settings home card says Size N% (" .. (adv and "Advanced" or "Simple") .. ")", function()
 		local w, d = open(adv)
 		local real = math.floor(d.W.UI.state.win:GetScale() * 100 + 0.5)
@@ -37,7 +37,7 @@ for _, adv in ipairs({ false, true }) do
 	end)
 end
 
--- guard: run1 a_wide_reset, WarlockExpress says "1 setting reset." with Undo (decisions N), not the old line, once Always narrow was saved; the Lab probe AutoSteps.lua:217 still waits for the old toast "Every page is back to Auto", which only shows when nothing was changed
+-- guard: run1 a_wide_reset, Wuber2.0 says "1 setting reset." with Undo (decisions N), not the old line, once Always narrow was saved; the Lab probe AutoSteps.lua:217 still waits for the old toast "Every page is back to Auto", which only shows when nothing was changed
 test("r51 d: a_wide_reset HUNT-72 Always narrow then Reset: back to Auto, told '1 setting reset.' with Undo", function()
 	local w, d, c = open(true, "window")
 	local said, undo = listen(d.W)
@@ -65,7 +65,7 @@ test("r51 d: a_wide_reset Reset with nothing saved says Every page is back to Au
 	T.clean(w)
 end)
 
--- guard: run1 a_pos_reset, WarlockExpress forgets the place and says "1 setting reset." with Undo (decisions N), as r33 m4 pins; the Lab probe AutoSteps.lua:788 saves a place first, so the old line never shows
+-- guard: run1 a_pos_reset, Wuber2.0 forgets the place and says "1 setting reset." with Undo (decisions N), as r33 m4 pins; the Lab probe AutoSteps.lua:788 saves a place first, so the old line never shows
 test("r51 d: a_pos_reset HUNT-59 Window position Reset forgets the place and says so", function()
 	local w, d, c = open(false, "window")
 	local said, undo = listen(d.W)

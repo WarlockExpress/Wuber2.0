@@ -1,4 +1,4 @@
--- tools/rec/session.lua: one saved WExpressRec session (WExpressRecDB.sessions[i], as the recorder addon
+-- tools/rec/session.lua: one saved Wuber2Rec session (Wuber2RecDB.sessions[i], as the recorder addon
 -- wrote it) -> the plain table the fixtures, the conformance tests and the replay use.
 --
 --   local SES = dofile("tools/rec/session.lua")

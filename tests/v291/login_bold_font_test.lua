@@ -3,7 +3,7 @@
 -- is set again (Theme/Tokens.lua, T.WatchFont). 2.9.1 builds the window on its first open, so that card's main button
 -- became the first Bold words at login, set while Bold was still loading, and only Regular was watched: nothing set it
 -- again. Here Bold arrives after Regular (world.fontLoadOnUse, tests/harness.lua) and, for every living skin and the
--- default look, the main button of the first card (3.0.0: the weekly recap, which a click opens) and every other shown WarlockExpress string have words, a font, alpha and a fresh layout once every file is there.
+-- default look, the main button of the first card (3.0.0: the weekly recap, which a click opens) and every other shown Wuber2.0 string have words, a font, alpha and a fresh layout once every file is there.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -54,7 +54,7 @@ local function login(theme)
 	local t0 = w.time
 	local saved = { coach = true, quickSetupDone = true, glass = 1 }
 	if theme ~= "wuber" then saved.theme = theme end
-	local c = T.rider(w, T.TESTCHAR, { saved = { WarlockExpress = saved } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber2 = saved } })
 	w:advance(t0 + 3 - w.time)
 	ok(c.W.Mod("UI.Weekly").Show("last", WEEK, false), "the weekly recap card opens")
 	w:advance(t0 + 12 - w.time) -- the card is opened at login + 3 s, Bold at + 8 s
@@ -73,10 +73,10 @@ for _, theme in ipairs(THEMES) do
 				if H.visible(fs) then
 					shown = shown + 1
 					local tr = H.truncation(fs)
-					ok(not (tr and tr.stale), "a shown WarlockExpress string is laid out in its own font: " .. tostring(fs:GetText()))
+					ok(not (tr and tr.stale), "a shown Wuber2.0 string is laid out in its own font: " .. tostring(fs:GetText()))
 				end
 			end
-			ok(shown > 0, "some WarlockExpress strings are shown")
+			ok(shown > 0, "some Wuber2.0 strings are shown")
 		end
 		T.clean(w)
 	end)

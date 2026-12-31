@@ -8,7 +8,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local MEDIA = T.dir .. "/../WarlockExpress/Media"
+local MEDIA = T.dir .. "/../Wuber2/Media"
 
 local function tgaPixels(t, idLen, kind, w, h)
 	local off, want = 18 + idLen, w * h * 4
@@ -54,7 +54,7 @@ local function onDisk(dir)
 	return on
 end
 
--- "Interface\\AddOns\\WarlockExpress\\Media\\fx\\emblem" -> "fx/emblem"
+-- "Interface\\AddOns\\Wuber2\\Media\\fx\\emblem" -> "fx/emblem"
 local function rel(path)
 	path = tostring(path):gsub("\\", "/")
 	return path:match("[Ww]uber/Media/(.+)$") or path
