@@ -892,6 +892,8 @@ function W.MissingParts()
 	if type(W.CountBelieved) ~= "function" then out[#out + 1] = "Net_Counts" end
 	if type(W.ProofCheck) ~= "function" then out[#out + 1] = "Core_Proof" end -- (2.9.6: without it nobody has a mark and nobody is left out)
 	if type(W.FindLog) ~= "table" then out[#out + 1] = "Net_FindLog" end
+	if type(W.UI) ~= "table" or type(W.UI.BuildFarm) ~= "function" then out[#out + 1] = "UI_Farm" end -- (0.0.5) the Farm tab
+	if not W.modules["Net.Express"] then out[#out + 1] = "Net_Express" end -- (0.0.1) the Wuber2 backup channels
 	if not W.modules["Core.Log"] then out[#out + 1] = "Core_Log" end
 	if not W.modules["UI.BugText"] then out[#out + 1] = "UI_BugText" end
 	if type(W.ForYou) ~= "function" then out[#out + 1] = "Net_ForYou" end

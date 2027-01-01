@@ -31,6 +31,10 @@ local SPREAD = "nothing visible: it uses the first channel names only, as 2.9.6 
 local CALL = "nothing visible: a question that names a place is answered like any other question, as 2.9 does, until the restart"
 -- (3.0.0's UI/Driver/FindClickers.lua and ICanClick.lua. The place that draws a button asks first; without the button nothing reaches its page.)
 local CLICKERS = "the button Find clickers is not there, as on a page that is not short of clickers, until the restart; Invite a friend is"
+-- (Wuber2.0 0.0.1's Net/Express.lua, the Wuber2 backup channels. Every use asks first.)
+local EXPRESS = "nothing visible: only the Wuber channels are used, no Wuber2 backup channel, until the restart"
+-- (Wuber2.0 0.0.5's UI/Farm.lua. The window asks first; without it there is no Farm tab.)
+local FARM = "no Farm tab, the other tabs are the same, until the restart"
 local CANCLICK = "the button I can click is not there, until the restart; the rest of the page is the same"
 Needs.KNOWN = {
 	["UI/Driver/Crew.lua"] = { ["UI.Driver.FindClickers"] = CLICKERS },
@@ -38,13 +42,13 @@ Needs.KNOWN = {
 	["Core/Base.lua"] = { ProofCheck = GOLD, VigProven = GOLD, PIONEER_LIST = "no Pioneer Driver has a badge, as in 2.9 with its empty list, until the restart" },
 	["Net/Base.lua"] = { ["Net.Vig"] = GOLD .. " (a proof that arrives is dropped, as an older Wuber2.0 drops it)", ["Net.ChannelSpread"] = SPREAD },
 	["Net/Channels.lua"] = { ["Net.ChannelSpread"] = SPREAD },
-	["Net/Transport.lua"] = { ["Net.ChannelSpread"] = SPREAD,
+	["Net/Transport.lua"] = { ["Net.ChannelSpread"] = SPREAD, ["Net.Express"] = EXPRESS,
 		proofWanted = "nothing is missing for good: a driver's mark may turn gold a little later, by a question of its own, until the restart" },
 	["Net/RingTurn.lua"] = { ["Net.ChannelSpread"] = SPREAD },
 	["Net/Beacons.lua"] = { VigHides = "a driver whose message fits no version is listed like any other until the restart",
-		VigHeard = GOLD, sentD = GOLD, CountBelieved = COUNT, VigLooks = "a title is compared with fewer names, as in 2.9, until the restart", ["Net.Vig"] = "every driver is listed as an older Wuber2.0 lists them, whatever version their message names, until the restart" },
+		VigHeard = GOLD, sentD = GOLD, CountBelieved = COUNT, ExpressReady = EXPRESS, VigLooks = "a title is compared with fewer names, as in 2.9, until the restart", ["Net.Vig"] = "every driver is listed as an older Wuber2.0 lists them, whatever version their message names, until the restart" },
 	["Net/Rides.lua"] = { VigShow = GOLD .. " (the request goes out before this is asked)" },
-	["Net/Inbox.lua"] = { VigOther = GOLD .. " (so there is no proven name to keep apart from another)", VigHeard = GOLD, ["Net.Vig"] = GOLD, ["Net.ChannelSpread"] = SPREAD, ["Net.Call"] = CALL },
+	["Net/Inbox.lua"] = { VigOther = GOLD .. " (so there is no proven name to keep apart from another)", VigHeard = GOLD, ["Net.Vig"] = GOLD, ["Net.ChannelSpread"] = SPREAD, ["Net.Call"] = CALL, ["Net.Express"] = EXPRESS },
 	["Net/ChannelSlots.lua"] = { ["Net.Call"] = CALL },
 	["Drive/Rank.lua"] = { ["Net.Counts"] = "the player's own count goes on as it did, without the check of its pace, until the restart" },
 	["Eats/Mage.lua"] = { CountBelieved = COUNT },
@@ -52,6 +56,8 @@ Needs.KNOWN = {
 	["UI/Moments.lua"] = { ["UI.Gift"] = GIFT },
 	["UI/Rider/Done.lua"] = { ["UI.Gift"] = GIFT },
 	["UI/Settings/Panel.lua"] = { PIONEER_LIST = "nothing visible: the credits only ask whether their lists changed (3.0.0)" },
+	["UI/Window.lua"] = { FarmShown = FARM, BuildFarm = FARM },
+	["Drive/Trust.lua"] = { ["Net.Express"] = "unpaid marks go on the Wuber channel only, no Wuber2 backup channel, until the restart" },
 	["UI/Bug.lua"] = { ["UI.BugText"] = "the Bug report sheet opens and its verdict says that the update is only half there and the game must be restarted (3.0.0)" },
 }
 

@@ -486,13 +486,14 @@ end
 -- (the tab ids are written as string keys: each is also the key of the label drawn with W.L[name], see addTab)
 -- the drawn label of a tab id: each word is written out so the key is a literal; any other tab a file adds takes W.L[name]
 local function tabWord(name)
-	return name == "Ride" and W.L["Ride"] or name == "Trips" and W.L["Trips"] or name == "Drive" and W.L["Drive"]
+	return name == "Ride" and W.L["Ride"] or name == "Trips" and W.L["Trips"] or name == "Drive" and W.L["Drive"] or name == "Farm" and W.L["Farm"]
 		or name == "Eats" and "Eats" or W.L[name] -- (of "Wuber2.0 Eats", a name: never translated)
 end
 
 local TAB_TIPS = W.LWords(function() return {
 	["Ride"] = W.L["Find a Warlock and book a summon."],
 	["Trips"] = W.L["Your rides, your rider level and the milestones you've earned."],
+	["Farm"] = W.L["Where to farm Soul Shards at your level (Warlocks)."], -- (0.0.5, UI.Farm)
 	["Drive"] = W.L["Sell summons: your driver console, crew, messages and earnings (Warlocks and their crews)."],
 	-- (3.0.0) Wuber2.0 Eats (UI.Eats.Card adds the tab at login)
 	-- (3.0.2) the Clickers tab stood here until 2.9: players look for it on this spot
@@ -506,7 +507,7 @@ local HEAD = { h = 56, bar = 56, btn = 32, gap = 8, edge = 16, foldW = 48, hitGa
 UI.HEAD_H = HEAD.h
 UI.TABBAR_H = HEAD.bar
 UI.HEAD_ROW = HEAD.row
-local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Drive"] = "wheel", ["Eats"] = "eats_sign" }
+local TAB_GLYPH = { ["Ride"] = "ride", ["Trips"] = "clock", ["Farm"] = "soulshard", ["Drive"] = "wheel", ["Eats"] = "eats_sign" }
 local TAB_PICTURE = { ["Eats"] = { 80, 40 } } -- (3.0.0) the painted sign, in its own colours: it says "Wuber2.0 Eats" itself, so no word is under it
 local pushed = {}
 
@@ -778,6 +779,7 @@ end
 
 -- every tab is there for everybody, Drive too (3.0.0: for every class, in Simple as well); Eats while Wuber2.0 Eats is on
 local function tabShown(name)
+	if name == "Farm" then return type(UI.FarmShown) == "function" and call(UI.FarmShown) == true end -- (0.0.5) Warlocks of level 10 and up
 	return name ~= "Eats" or (type(W.Eats) == "table" and call(W.Eats.IsOn) == true)
 end
 
@@ -1000,6 +1002,13 @@ function UI.AddTab(name, buildFn)
 	if ui.winBuilt then return addTabNow(name, buildFn, true) end
 	ui.pendingTabs[#ui.pendingTabs + 1] = { name = name, build = buildFn }
 	return nil
+end
+
+-- (0.0.5) the names of the tabs that show, in their order on the bar
+function UI.TabOrder()
+	local out = {}
+	for _, tab in ipairs(ui.tabs or {}) do if tabShown(tab.name) then out[#out + 1] = tab.name end end
+	return out
 end
 
 function UI.GetTab(name)
@@ -1935,6 +1944,10 @@ buildWindow = function() -- (nil: the files its pages stand on are not loaded, a
 	showTab(ui.tabs[1])
 	if type(UI.BuildTrips) == "function" then
 		addTabNow("Trips", UI.BuildTrips, true)
+	end
+	-- (0.0.5) the Farm tab (UI.Farm), between Trips and Drive; only a Warlock of level 10 and up sees it (tabShown)
+	if type(UI.BuildFarm) == "function" then
+		addTabNow("Farm", UI.BuildFarm, true)
 	end
 	for _, t in ipairs(ui.pendingTabs) do addTabNow(t.name, t.build, true) end
 	ui.pendingTabs = {}

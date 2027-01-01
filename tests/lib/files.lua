@@ -124,6 +124,7 @@ F.ADDED = { "Core/Registry.lua",
 	"Net/Slots.lua",
 	-- Wuber2.0 0.0.1: its own backup channels
 	"Net/Express.lua",
+	"UI/Farm.lua", -- (Wuber2.0 0.0.5) the Farm tab
 	-- 2.7.0: flight map filler (which flight paths a character has; the page follows)
 	"Core/FlightKnown.lua", "Net/Explore.lua", "UI/Rider/FlightMap.lua",
 	-- 2.6.1: Scroll of Liminal Passage anti-abuse protection

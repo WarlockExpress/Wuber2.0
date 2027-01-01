@@ -58,7 +58,7 @@ W.VERSION = "4.2.0"
 -- (Wuber2.0) W.VERSION above is the Wuber protocol level this build speaks and puts on the wire: every version gate
 -- of the network (W.VerAtLeast, Net.Update, the crew's turns) reads it, so Wuber and Wyft clients treat this one as a
 -- current peer. Wuber2.0's own release number is W.APP_VERSION: the TOC's ## Version, the screens, the bug report.
-W.APP_VERSION = "0.0.4"
+W.APP_VERSION = "0.0.5"
 W.APP_NAME = "Wuber2.0"
 W.APP_URL = "github.com/WarlockExpress/Wuber2.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,

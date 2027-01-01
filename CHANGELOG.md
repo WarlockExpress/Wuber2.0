@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.5
+A new **Farm** tab for Warlocks: where to farm Soul Shards at your level.
+
+- **Farm tab**, between Trips and Drive. Only Warlocks of level 10 and up see it.
+- **The aim: mobs 8 levels under you, but never grey.** A Soul Shard only drops from a mob that gives experience, so when 8 levels under would be grey, the aim moves up to the lowest level that still gives experience. The tab shows the aim and how many Soul Shards are in your bags.
+- **The best zones for that level**, nearest first (up to six), each with its level range and a **Map** button that opens the world map on it. "Open the map on the best zone" opens the top one.
+- **Your faction's zones and contested zones by default.** Switch on "Show hostile zones" to include the other faction's zones too.
+- The mail a driver asks for now has the subject "Wuber2.0".
+- An update followed by /reload (without restarting the game) says to restart when the backup channels' file is not loaded yet.
+
 ## 0.0.4
 Drivers now warn each other about riders who leave without paying.
 

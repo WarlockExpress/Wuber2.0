@@ -27,6 +27,11 @@ As GPL-3.0 section 5 asks, here is what was changed, and when:
     language files, tests/notes/unpaid_marks_test.lua and the limits in docs/POLITE-SENDING.md.
   - Fixed: the Group Finder note, compound words in the translations, and tests that expected the display name where the
     game uses the folder name.
+  2027-01-01 (Wuber2.0 0.0.5)
+  - Added: the Farm tab for Warlocks (Wuber2/UI/Farm.lua, UI/Window.lua), its words in the language files and
+    tests/farm/farm_test.lua.
+  - Fixed: the packed old releases under tests/fixtures/reload, which the rename had changed inside their Lua code; the
+    mail subject; unpaid marks skip driver rows known only from hearsay.
 
 Wuber2.0 is released without any warranty; see the licence.
 
