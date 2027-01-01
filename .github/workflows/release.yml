@@ -111,9 +111,17 @@ jobs:
           ZIP: ${{ steps.zip.outputs.file }}
           PRE: ${{ inputs.prerelease && '--prerelease' || '' }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "The release $TAG exists: its files are replaced."
-            gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber
-          else
-            gh release create "$TAG" "$ZIP" "$ZIP.sha256" --title "Wuber2.0 $V" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA" $PRE
+          publish() {
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "The release $TAG exists: its files are replaced."
+              gh release upload "$TAG" "$ZIP" "$ZIP.sha256" --clobber
+            else
+              gh release create "$TAG" "$ZIP" "$ZIP.sha256" --title "Wuber2.0 $V" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA" $PRE
+            fi
+          }
+          # gh's own words go into an annotation too, so a failure can be read without the log
+          if ! publish 2> >(tee "$RUNNER_TEMP/gh.err" >&2); then
+            sleep 1
+            echo "::error::publishing $TAG failed: $(tail -c 900 "$RUNNER_TEMP/gh.err" | tr '\n' ' ')"
+            exit 1
           fi
