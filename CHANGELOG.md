@@ -1,5 +1,10 @@
 # Changelog
 
+Versions follow [Semantic Versioning](https://semver.org) from 4.2.1 on: MAJOR.MINOR.PATCH, where PATCH is for fixes, MINOR for new features that keep working with earlier versions, and MAJOR for changes that don't.
+
+## 4.2.1
+Wuber2.0's version numbers now follow semantic versioning and continue from Wuber 4.2.0, the version it is based on. This release holds everything from 0.0.5; nothing changes in the game.
+
 ## 0.0.5
 A new **Farm** tab for Warlocks: where to farm Soul Shards at your level.
 

@@ -19,6 +19,14 @@ Hosted checks that have not started 15 minutes after the push: the script stops.
 
 The sections below are the detail of each step and the old manual way.
 
+## Versions: Semantic Versioning (from 4.2.1)
+Wuber2.0 follows [Semantic Versioning 2.0.0](https://semver.org), continuing from Wuber 4.2.0. The 0.0.1 to 0.0.5 releases came before it.
+- PATCH (4.2.1 -> 4.2.2): fixes only. MINOR (4.2.x -> 4.3.0): new features that still work with earlier versions. MAJOR (4.x -> 5.0.0): a change that breaks something earlier versions or saved settings relied on.
+- A pre-release carries a suffix, for example 4.3.0-rc.1. Build metadata (+...) is not used.
+- The version lives in two places that must agree: `## Version` in Wuber2/Wuber2.toc and `W.APP_VERSION` in Wuber2/Core/Base.lua. CHANGELOG.md starts with its section, newest first. `W.VERSION` is the Wuber protocol version on the wire and does not follow this.
+- One step at a time from the last release tag: no version is skipped and none goes back. `python3 tools/semver.py --next patch|minor|major` prints the next one.
+- `python3 tools/semver.py` checks all of it. It runs on every push and pull request (checks workflow) and, with `--tag`, before every release (release workflow). Its tests: `python3 tools/test_semver.py`.
+
 ## Before you start
 1. (Manual way.) Every pull request for the release is merged. `main` is green locally: `lua5.1 tools/check.lua`, the whole suite (`WUBER_LUA=lua5.1 bash tools/suite-par.sh .`), `lua5.1 tools/layout-check.lua`, and the scrub check `python scrub-check.py . --patterns scrub-patterns.public.txt` with 0 hits.
    Also check that every closed bug issue has a test or a ledger line: the `--issues` run in `docs/KNOWN-BUGS.md` ("Closed bug issues") must say 0 problems.

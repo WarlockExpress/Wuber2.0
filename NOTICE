@@ -32,6 +32,9 @@ As GPL-3.0 section 5 asks, here is what was changed, and when:
     tests/farm/farm_test.lua.
   - Fixed: the packed old releases under tests/fixtures/reload, which the rename had changed inside their Lua code; the
     mail subject; unpaid marks skip driver rows known only from hearsay.
+  2027-01-01 (Wuber2.0 4.2.1)
+  - Changed: versions follow Semantic Versioning 2.0.0, continuing from Wuber 4.2.0 (W.APP_VERSION and the TOC); the
+    rules are checked by tools/semver.py on every push, pull request and release.
 
 Wuber2.0 is released without any warranty; see the licence.
 

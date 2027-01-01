@@ -1,7 +1,8 @@
 # Builds the Wuber2.0 addon zip and publishes a GitHub release.
-#   * Push a tag v<version> (for example v0.0.1), or
+#   * Push a tag v<version> (for example v4.2.1), or
 #   * run it by hand from the Actions tab (Run workflow) with a version: the tag v<version> is made on the chosen commit.
-# The version must match "## Version" in Wuber2/Wuber2.toc and W.APP_VERSION in Wuber2/Core/Base.lua.
+# The version must match "## Version" in Wuber2/Wuber2.toc and W.APP_VERSION in Wuber2/Core/Base.lua, and follow
+# Semantic Versioning one step after the last release (tools/semver.py, docs/RELEASING.md).
 # The release notes are the "## <version>" section of CHANGELOG.md.
 name: release
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "the version to release, without the v (for example 0.0.1)"
+        description: "the version to release, without the v (for example 4.2.1)"
         required: true
         type: string
       prerelease:
@@ -30,6 +31,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tags, which the version is compared with
 
       - name: Which version?
         id: ver
@@ -38,7 +41,7 @@ jobs:
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then v="${INPUT_VERSION#v}"; else v="${GITHUB_REF_NAME#v}"; fi
           if ! printf '%s' "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
-            echo "::error::'$v' is not a version like 0.0.1"; exit 1
+            echo "::error::'$v' is not a version like 4.2.1"; exit 1
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "tag=v$v" >> "$GITHUB_OUTPUT"
@@ -52,6 +55,11 @@ jobs:
           echo "tag $V, toc $toc, W.APP_VERSION $app"
           [ "$toc" = "$V" ] || { echo "::error file=$ADDON/$ADDON.toc::## Version is $toc, the release is $V"; exit 1; }
           [ "$app" = "$V" ] || { echo "::error file=$ADDON/Core/Base.lua::W.APP_VERSION is $app, the release is $V"; exit 1; }
+
+      - name: Semantic Versioning (tools/semver.py)
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: python3 tools/semver.py --tag "$TAG"
 
       - name: Install Lua 5.1
         run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }

@@ -1,5 +1,5 @@
-# Checks on every push to main and every pull request: syntax, globals and bytecode (tools/check.lua) and the backup
-# channel's tests. The whole fake-game suite (thousands of tests, inherited from Wuber) runs by hand: Actions, checks,
+# Checks on every push to main and every pull request: syntax, globals and bytecode (tools/check.lua), the backup
+# channel's tests and the version rules (tools/semver.py, Semantic Versioning). The whole fake-game suite (thousands of tests, inherited from Wuber) runs by hand: Actions, checks,
 # Run workflow, with "suite" ticked; it is split over 8 runners.
 name: checks
 on:
@@ -32,11 +32,17 @@ jobs:
           lua5.1 tests/run.lua "express: " | tee "$RUNNER_TEMP/express.log"
           if grep -q '^FAIL  express' "$RUNNER_TEMP/express.log"; then exit 1; fi
           grep -q '^PASS  express' "$RUNNER_TEMP/express.log"
-      - name: The TOC and W.APP_VERSION agree
-        run: |
-          toc=$(grep -m1 '^## Version:' Wuber2/Wuber2.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
-          app=$(grep -m1 '^W.APP_VERSION' Wuber2/Core/Base.lua | sed -E 's/.*"([^"]+)".*/\1/')
-          echo "toc $toc, app $app"; [ "$toc" = "$app" ]
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tags, which the version is compared with
+      - name: Semantic Versioning (tools/semver.py)
+        run: python3 tools/semver.py
+      - name: The version checker's own tests
+        run: python3 tools/test_semver.py
   suite:
     if: github.event_name == 'workflow_dispatch' && inputs.suite
     runs-on: ubuntu-latest
