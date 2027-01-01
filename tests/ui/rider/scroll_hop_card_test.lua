@@ -1,4 +1,4 @@
--- Tests for Mage Wuber2-to-Wuber2.0 Scroll Hop booking card (UI.Rider.ScrollHop).
+-- Tests for Mage Wuber2.0-to-Wuber2.0 Scroll Hop booking card (UI.Rider.ScrollHop).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

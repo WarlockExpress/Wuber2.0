@@ -892,7 +892,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/heard/c_ui_test.lua`; standalone: no
 
 #### 100. UI.Rider.ScrollHop
-`Wuber2/UI/Rider/ScrollHop.lua`, 294 lines. Wuber2-to-Wuber2.0 Scroll of Liminal Passage ("Scroll Hop") booking card on Ride home. Shown only when W.SCROLL_HOP_ON is true, both sides have Wuber2.0, the driver opted in (allowScrollHop == true), and the player is a Mage. Never mixed into W.drivers or map pins.
+`Wuber2/UI/Rider/ScrollHop.lua`, 294 lines. Wuber2.0-to-Wuber2.0 Scroll of Liminal Passage ("Scroll Hop") booking card on Ride home. Shown only when W.SCROLL_HOP_ON is true, both sides have Wuber2.0, the driver opted in (allowScrollHop == true), and the player is a Mage. Never mixed into W.drivers or map pins.
 
 - API: Mod.DecideCard, Mod.HomeSlot, Mod.Target, Mod.UsedScroll
 - Uses: UI.Kit; Later: UI.Rider.Home (HomeSlot), UI.Secure (Target, UsedScroll)
@@ -1404,7 +1404,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/notes/a_store_test.lua`; standalone: no
 
 #### 164. Drive.ScrollHop
-`Wuber2/Drive/ScrollHop.lua`, 582 lines. Scroll of Liminal Passage (item 213548, spell 434752) anti-abuse protection for Warlock summon drivers (on by default) and opt-in Wuber2-to-Wuber2.0 hop route behind W.SCROLL_HOP_ON.
+`Wuber2/Drive/ScrollHop.lua`, 582 lines. Scroll of Liminal Passage (item 213548, spell 434752) anti-abuse protection for Warlock summon drivers (on by default) and opt-in Wuber2.0-to-Wuber2.0 hop route behind W.SCROLL_HOP_ON.
 
 - API: W.Drive, DR.SCROLL_ITEM_ID, DR.SCROLL_SPELL_ID, DR.SCROLL_HOP_DEFAULT_FEE, DR.SCROLL_ABUSE_REASON, DR.scrollAbuse, DR.hops, DR.Unblock, DR.OnPartySpellcast, DR.OnArrivalWithoutSummon, DR.ScrollKicked, DR.ScrollBlock, DR.ScrollDismiss (what the driver answers to a warning), DR.CanScrollHop, DR.BookScrollHop, DR.ScrollHopTick, W.SCROLL_HOP_GAP, W.scrollHop, W.RequestScrollHop, W.ClearScrollHop
 - Uses: (none); Later: (none)

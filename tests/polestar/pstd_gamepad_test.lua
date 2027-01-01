@@ -17,7 +17,7 @@ local function pad(on)
 	end
 end
 
--- a rider with Bob and the creator online and the map open on Bob, the cursor over a place, the Wuber2-only dim on
+-- a rider with Bob and the creator online and the map open on Bob, the cursor over a place, the Wuber2.0-only dim on
 local function drive(on)
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -75,7 +75,7 @@ test("pstd gamepad on: pins and Wuber2.0's map buttons carry no click or mouse s
 			end
 		end
 	end
-	ok(n >= 2, "the pin and the Wuber2-only pill were checked: " .. n)
+	ok(n >= 2, "the pin and the Wuber2.0-only pill were checked: " .. n)
 	local sc = map.ScrollContainer
 	local d1, d2 = sc:GetScript("OnMouseDown"), sc:GetScript("OnMouseUp")
 	eq(d1, nil, "no OnMouseDown hook on the scroll container") eq(d2, nil, "no OnMouseUp hook on the scroll container")
@@ -139,7 +139,7 @@ test("pstd gamepad on: a pin the pointer is over but another frame covers takes 
 	T.clean(w)
 end)
 
-test("pstd gamepad on: the Wuber2-only pill and the Ride here button work from the global mouse events", function()
+test("pstd gamepad on: the Wuber2.0-only pill and the Ride here button work from the global mouse events", function()
 	local w, r, map = drive(true)
 	local pill
 	for _, f in ipairs(r.frames) do

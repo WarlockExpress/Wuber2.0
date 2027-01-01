@@ -155,7 +155,7 @@ W.NetKind("V", {}, lateHandler("Net.Requests"))       -- "no summon here" (rider
 W.NetKind("W", { channel = true, whisperToo = true }, lateHandler("Net.Bounty")) -- want-to-go bounty
 W.NetKind("L", {}, lateHandler("Drive.Rank"))         -- 2.4: landed, the rider's own arrival report (rider -> driver; an older Wuber2.0 drops it)
 W.NetKind("Y", {}, lateHandler("Drive.Queue"))        -- summon accepted report (rider -> driver; an older Wuber2.0 drops it)
-W.NetKind("J", {}, lateHandler("Drive.ScrollHop"))    -- 2.6.1: Scroll of Liminal Passage hop ask/accept/decline (Wuber2-to-Wuber2.0 only)
+W.NetKind("J", {}, lateHandler("Drive.ScrollHop"))    -- 2.6.1: Scroll of Liminal Passage hop ask/accept/decline (Wuber2.0-to-Wuber2.0 only)
 W.NetKind("U", { channel = true, whisperToo = true }, function(...)
 	local m = W.Mod("Net.Rides")
 	if m and type(m.heardBaller) == "function" then return m.heardBaller(...) end

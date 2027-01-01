@@ -790,7 +790,7 @@ word comes from the client instead.
 | Declined | UI/Rider/ScrollHop.lua:93 | label |  |  |  |
 | Needs both of you resting in an inn or city. | UI/Rider/ScrollHop.lua:95 | sentence |  |  | glossary: inn |
 | Needs a Scroll of Liminal Passage off cooldown. | UI/Rider/ScrollHop.lua:97 | sentence |  |  |  |
-| Scroll Hop · Wuber2-to-Wuber2.0 | UI/Rider/ScrollHop.lua:102 | sentence |  |  |  |
+| Scroll Hop · Wuber2.0-to-Wuber2.0 | UI/Rider/ScrollHop.lua:102 | sentence |  |  |  |
 | Hop to %s · %s | UI/Rider/ScrollHop.lua:103 | format | s s |  |  |
 | Separate from Warlock summons · Paid by hand in trade | UI/Rider/ScrollHop.lua:104 | sentence |  |  | glossary: summon, warlock |
 | Both resting | UI/Rider/ScrollHop.lua:105 | label |  |  |  |

@@ -1,5 +1,5 @@
 -- Tests of ScrollHop wire protocol (kind J):
--- Wuber2-to-Wuber2.0 handshake, immediate BookScrollHop on ask, Mage-side accept/decline state & events,
+-- Wuber2.0-to-Wuber2.0 handshake, immediate BookScrollHop on ask, Mage-side accept/decline state & events,
 -- eligibility checks (class, resting, scroll item & cooldown), rate limiting, non-Wuber2.0 rejection,
 -- stale hop expiry, and 2.6.0 client safety.
 local T = ...
@@ -27,7 +27,7 @@ local function readyDriver(w, name, spot)
 	return d
 end
 
-test("net.scrollhop: Wuber2-to-Wuber2.0 handshake books immediately on ask and updates Mage accept state", function()
+test("net.scrollhop: Wuber2.0-to-Wuber2.0 handshake books immediately on ask and updates Mage accept state", function()
 	local w = T.newWorld()
 	local d = readyDriver(w, "Keldorn", "Orgrimmar")
 	local m = readyMage(w, "Jaina", "Stormwind")
@@ -53,9 +53,9 @@ test("net.scrollhop: Wuber2-to-Wuber2.0 handshake books immediately on ask and u
 
 	-- Driver immediately booked Jaina via BookScrollHop before replying J|accept
 	local hopReq = d.W.Drive.hops and d.W.Drive.hops["jaina"]
-	ok(hopReq, "Driver received Wuber2-to-Wuber2.0 hop ask")
+	ok(hopReq, "Driver received Wuber2.0-to-Wuber2.0 hop ask")
 	eq(hopReq.fee, 5000, "agreed fee carried")
-	eq(hopReq.wuberVerified, true, "verified Wuber2-to-Wuber2.0 via addon wire")
+	eq(hopReq.wuberVerified, true, "verified Wuber2.0-to-Wuber2.0 via addon wire")
 	eq(hopReq.booked, true, "hop immediately booked on ask")
 	local c = d.W.Drive.customers["jaina"]
 	ok(c, "BookScrollHop created customer immediately on ask")

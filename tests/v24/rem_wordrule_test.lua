@@ -6,7 +6,7 @@ local root = T.root or H.root
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 local Words = assert(loadfile(root .. "/tests/layout/words.lua"))()
 
--- a client with no addon and one Wuber2-tagged window holding the given texts, each on its own line
+-- a client with no addon and one Wuber2.0-tagged window holding the given texts, each on its own line
 local function shot(texts)
 	local w = T.newWorld()
 	local c = w:addClient("Word Count", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true, screenW = 1000, screenH = 800 })

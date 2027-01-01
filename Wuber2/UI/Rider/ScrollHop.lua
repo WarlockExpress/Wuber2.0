@@ -1,5 +1,5 @@
 -- Module: UI.Rider.ScrollHop
--- Purpose: Wuber2-to-Wuber2.0 Scroll of Liminal Passage ("Scroll Hop") booking card on Ride home.
+-- Purpose: Wuber2.0-to-Wuber2.0 Scroll of Liminal Passage ("Scroll Hop") booking card on Ride home.
 --   Shown only when W.SCROLL_HOP_ON is true, both sides have Wuber2.0, the driver opted in
 --   (allowScrollHop == true), and the player is a Mage. Never mixed into W.drivers or map pins.
 -- API: Mod.DecideCard, Mod.HomeSlot, Mod.Target, Mod.UsedScroll
@@ -99,7 +99,7 @@ function Mod.DecideCard(state)
 		whyNot = W.L["Not in combat."]
 	end
 	return {
-		badge = W.L["Scroll Hop · Wuber2-to-Wuber2.0"], -- drawn by a T.Para line (wraps; the card grows)
+		badge = W.L["Scroll Hop · Wuber2.0-to-Wuber2.0"], -- drawn by a T.Para line (wraps; the card grows)
 		title = W.Lf("Hop to %s · %s", S(state.driver) and W.ShowName(S(state.driver), "driver", "as") or "?", feeStr),
 		sub = W.L["Separate from Warlock summons · Paid by hand in trade"], -- drawn by a T.Para line (wraps; the card grows)
 		reqResting = W.L["Both resting"], -- drawn by a T.Para line (wraps; the card grows)

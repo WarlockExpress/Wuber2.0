@@ -108,7 +108,7 @@ end)
 test("r6 engine: founder (#1): an invitation from 'Anita Lift' is left alone on every ruleset", function()
 	for _, case in ipairs({ { realm = "CAMWOW US2 Realm 1 PvE" }, { realm = "CAMWOW EU5 Realm 5 PvP" }, { realm = "CAMWOW EU5 Realm 5 PvE" } }) do
 		local w = H.NewWorld({ clubs = true })
-		w:addClub({ id = 77, name = "Wuber2", members = { [ANITA] = 1 } })
+		w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1 } })
 		local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = case.realm })
 		settle(w)
 		w:clubInvite(w:club(77), ANITA, BOB)
@@ -379,7 +379,7 @@ end)
 
 test("r6 engine: community (#7): no stream channel, nothing sent there; online members (Warlocks first) are whisper seeds", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Wuber2", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
+	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
 	local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = "CAMWOW EU4 Realm 7 PvE" })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", channelCopy = "realm5" })
 	w:addBot(CAL, { spot = "Orgrimmar", class = "WARRIOR" }) -- online, not a Warlock

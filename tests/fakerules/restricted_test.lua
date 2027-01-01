@@ -71,7 +71,7 @@ test("restricted: every one of them, called by Wuber2.0 outside a click, is refu
 		try(full, type(c.env[ns]) == "table" and c.env[ns][fn] or nil)
 	end
 	ok(tried > #R.LIST.globals, "the C_ ones of the fake game's namespaces too: " .. tried)
-	eq(seen[1], "Wuber2.0 UNKNOWN()", "the game names the addon, never the function")
+	eq(seen[1], "Wuber2 UNKNOWN()", "the game names the addon, never the function")
 	eq(#w.violations, tried, "a broken rule each")
 	w.violations = {}
 end)

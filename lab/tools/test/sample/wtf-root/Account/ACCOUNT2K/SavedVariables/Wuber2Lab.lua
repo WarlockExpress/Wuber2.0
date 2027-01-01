@@ -110,7 +110,7 @@ Wuber2LabDB = {
 				"1794943000.000|Anita Lift|rr|says: Services only works in a capital city (or you have not joined it: /join services). Here the advert goes to LookingForGroup, and Trade when you are in a city.", -- [1]
 				"1794943000.000|Anita Lift|api|SetDriver Ritual Rides", -- [2]
 				"1794943000.000|Anita Lift|fire|PROVIDER Ritual Rides", -- [3]
-				"1794943000.000|Anita Lift|login|char=Anita Lift realm=Forever role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber2.0=1.0.0 RitualRides=1.4.0 OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 RR.VERSION=1.4.1 channels=4 errhandler=replaced later buggrabber=no", -- [4]
+				"1794943000.000|Anita Lift|login|char=Anita Lift realm=Forever role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber2=1.0.0 RitualRides=1.4.0 OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 RR.VERSION=1.4.1 channels=4 errhandler=replaced later buggrabber=no", -- [4]
 				"1794943000.000|Anita Lift|fire|provider at login: Ritual Rides", -- [5]
 				"1794943000.000|Anita Lift|check|d_provider;auto;by=provider;took=-;Ritual Rides drives for Wuber2.0", -- [6]
 				"1794943000.000|Anita Lift|probe|channels=4 wuberIndex=nil (login)", -- [7]

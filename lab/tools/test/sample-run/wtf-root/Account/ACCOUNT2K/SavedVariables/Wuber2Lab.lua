@@ -23,7 +23,7 @@ Wuber2LabDB = {
 			["lastLogin"] = 1794943000,
 			["lines"] = {
 				"1794943000.000|Anita Lift|fire|ENGINE Wuber2.0", -- [1]
-				"1794943000.000|Anita Lift|login|char=Anita Lift realm=CAMWOW EU5 Realm 5 PvE role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.1.0 Wuber2.0=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=2.2.1 channels=4 errhandler=replaced later buggrabber=no", -- [2]
+				"1794943000.000|Anita Lift|login|char=Anita Lift realm=CAMWOW EU5 Realm 5 PvE role=driver build=1.60.1/70938/Nov 12 2026/16001 lab=1.1.0 Wuber2=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=2.2.1 channels=4 errhandler=replaced later buggrabber=no", -- [2]
 				"1794943000.000|Anita Lift|probe|channels=4 wuberIndex=nil (login)", -- [3]
 				"1794943000.000|Anita Lift|ev|PLAYER_ENTERING_WORLD login=true reload=false", -- [4]
 				"1794943000.000|Anita Lift|ev|ZONE_CHANGED_NEW_AREA zone=Undercity sub=", -- [5]

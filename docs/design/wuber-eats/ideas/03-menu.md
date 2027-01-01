@@ -3,7 +3,7 @@
 Design for the Wuber2.0 Eats menu on WoW Forever (Interface 16001), built on two strictly separated layers:
 
 1. **The REAL Layer** — exact conjured items, ranks, levels, and restore values from `docs/design/wuber-eats/ideas/01-mage-facts.md` (L1), grouped the way customers actually think, with a deterministic auto-level rule.
-2. **The FLAVOUR Layer** — Wuber2-only names, tags, and jokes that make conjured water and bread feel like a proper delivery menu without ever lying about what lands in the trade window.
+2. **The FLAVOUR Layer** — Wuber2.0-only names, tags, and jokes that make conjured water and bread feel like a proper delivery menu without ever lying about what lands in the trade window.
 
 > **Honesty & Hard-Rule Contract:**
 > - Flavour names live **only** inside Wuber2.0's UI (`W.L` localised strings). They never claim a different item, never promise "Well Fed" or extra buffs (conjured food is restore-only), and never promise one-click payment.
@@ -96,7 +96,7 @@ When a customer opens Wuber2.0 Eats, the addon reads `UnitLevel("player")` (sani
 
 ---
 
-## 2. The FLAVOUR Layer (Wuber2-Only Presentation)
+## 2. The FLAVOUR Layer (Wuber2.0-Only Presentation)
 
 The Flavour Layer wraps the REAL layer in a cheeky delivery-app menu. Every entry below is **strictly cosmetic inside Wuber2.0**:
 - **Never** claims a different item or extra stat buff.

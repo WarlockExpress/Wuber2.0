@@ -1672,7 +1672,7 @@ test("channel cycle 265 moderation facts (in game 13 Dec) 2: a password is CHANN
 	eq(chan(d).CHK.PASSWORD.dialog, "CHAT_CHANNEL_PASSWORD", "the dialog measured in game")
 	eq(chan(d).CHK.LOCK_NOTICES.notice.WRONG_PASSWORD, "password", "WRONG_PASSWORD is a lock")
 	local n2 = chan(d).Name(2)
-	-- a Wuber2-like name of the other faction's walk is not one of hers: its dialog stays
+	-- a Wuber2.0-like name of the other faction's walk is not one of hers: its dialog stays
 	local f = d.W.Faction and d.W.Faction() or "Horde"
 	local otherWalk = chan(d).Name(3, (f == "Alliance" or f == "A") and "H" or "A")
 	ok(chan(d).indexOf(otherWalk) == nil, "the other faction's name is not in her walk")

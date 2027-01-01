@@ -43,7 +43,7 @@ GF.CATEGORY = nil
 GF.DRAFT_WORDS = W.LWords(function() return {
 	settingName = W.L["Group Finder (preview)"],                                        -- draft
 	settingHint = W.L["Find and be found through the game's Group Finder"],             -- draft
-	note = "Wuber2.0 (Wuber2.0) summons to %s",                                          -- draft: the short note the driver types by hand (%s = destination); says "wuber" too, so Wuber2.0 and Wyft riders find it (handleResults)
+	note = "Wuber2.0 summons to %s",                                          -- draft: the short note the driver types by hand (%s = destination); says "wuber" too, so Wuber2.0 and Wyft riders find it (handleResults)
 	listed = W.L["You are listed in the Group Finder"],                                 -- draft: the driver's status line
 	notListed = W.L["You are not listed in the Group Finder"],                          -- draft: the driver's status line
 	listButton = W.L["List me in the Group Finder"],                                    -- draft

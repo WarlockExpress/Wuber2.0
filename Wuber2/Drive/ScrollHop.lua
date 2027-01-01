@@ -1,6 +1,6 @@
 -- Module: Drive.ScrollHop
 -- Purpose: Scroll of Liminal Passage (item 213548, spell 434752) anti-abuse protection
---   for Warlock summon drivers (on by default) and opt-in Wuber2-to-Wuber2.0 hop route
+--   for Warlock summon drivers (on by default) and opt-in Wuber2.0-to-Wuber2.0 hop route
 --   behind W.SCROLL_HOP_ON.
 -- API: W.Drive, DR.SCROLL_ITEM_ID, DR.SCROLL_SPELL_ID, DR.SCROLL_HOP_DEFAULT_FEE,
 --   DR.SCROLL_ABUSE_REASON, DR.scrollAbuse, DR.hops, DR.Unblock, DR.OnPartySpellcast,
@@ -344,7 +344,7 @@ function DR.ScrollKicked(name)
 	return true
 end
 
--- Checks preconditions for an opt-in Wuber2-to-Wuber2.0 Scroll Hop.
+-- Checks preconditions for an opt-in Wuber2.0-to-Wuber2.0 Scroll Hop.
 -- Optional mageClient table (for tests) supplies .env for Mage-side checks.
 function DR.CanScrollHop(mageClient)
 	if W.SCROLL_HOP_ON ~= true then return false, "disabled" end
@@ -360,7 +360,7 @@ function DR.CanScrollHop(mageClient)
 	return true
 end
 
--- Books an authorized Wuber2-to-Wuber2.0 hop customer so abuse detection allows their scroll cast.
+-- Books an authorized Wuber2.0-to-Wuber2.0 hop customer so abuse detection allows their scroll cast.
 -- Cleanly resets and transitions non-active DR.customers[key] entries (lead/paid/done) to "queued",
 -- while refusing crew/never-riders and queued/active riders (queued/invited/joined/summoning/waiting/arrived).
 function DR.BookScrollHop(name, fee, rideId)
@@ -407,7 +407,7 @@ function DR.BookScrollHop(name, fee, rideId)
 	return c
 end
 
--- Mage-side Wuber2-to-Wuber2.0 hop request over addon wire (kind J).
+-- Mage-side Wuber2.0-to-Wuber2.0 hop request over addon wire (kind J).
 function W.RequestScrollHop(driverName, fee)
 	if W.SCROLL_HOP_ON ~= true then return false, "disabled" end
 	if playerClass(nil) ~= "MAGE" then return false, "not mage" end
@@ -450,7 +450,7 @@ function W.ClearScrollHop()
 	W.Fire("SCROLL_HOP", nil, "clear")
 end
 
--- Addon message handler for kind J (WHISPER only, Wuber2-to-Wuber2.0 handshake).
+-- Addon message handler for kind J (WHISPER only, Wuber2.0-to-Wuber2.0 handshake).
 function Mod.heard(addr, name, key, f, chan)
 	if W.SCROLL_HOP_ON ~= true or chan ~= "WHISPER" then return false end
 	if not key or key == W.myKey then return false end

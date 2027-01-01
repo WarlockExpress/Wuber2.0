@@ -696,7 +696,7 @@ test("eats find buyer: auto-invited delivery still earns Mage title credit; pre-
 	m.W.Eats.AcceptOrder(id)
 	w:advance(2)
 	ok(together(w), "grouped by Wuber2.0 auto-invite")
-	ok(m.W.Eats.Invited(id), "order recorded as Wuber2-invited")
+	ok(m.W.Eats.Invited(id), "order recorded as Wuber2.0-invited")
 	m.W.Eats.MarkDelivered(id, "trade")
 	b.W.Eats.MarkDelivered(id, "trade")
 	w:advance(1)

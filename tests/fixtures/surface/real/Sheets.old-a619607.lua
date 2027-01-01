@@ -295,7 +295,7 @@ D.screens.sheet = function(parent)
 end
 
 ---------------------------------------------------------------------------
--- (Group Finder, B1) "List me in the Group Finder": the steps and the note to paste, in a Wuber2-owned box the driver selects and
+-- (Group Finder, B1) "List me in the Group Finder": the steps and the note to paste, in a Wuber2.0-owned box the driver selects and
 -- copies. Wuber2.0 never creates the listing: he does it in Blizzard's own window. Words: W.GroupFinder.DRAFT_WORDS (drafts).
 ---------------------------------------------------------------------------
 

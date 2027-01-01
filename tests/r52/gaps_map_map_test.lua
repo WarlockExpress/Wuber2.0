@@ -209,7 +209,7 @@ test("ui.map.map: pins show for an online driver; SetShown(false) clears pins an
 	eq(M.focus, "bob stone", "the driver ShowDriver showed is the focus")
 	ok(shownPins(r) >= 1, "Bob's pin is drawn")
 	eq(r.W.Mod("UI.Map.Base").pins[1].key, r.W.drivers["bob stone"].key, "pin 1 is Bob")
-	ok(M.OnlyPill() and M.OnlyPill():IsShown(), "the Wuber2-only pill shows with the pins")
+	ok(M.OnlyPill() and M.OnlyPill():IsShown(), "the Wuber2.0-only pill shows with the pins")
 	M.SetShown(false)
 	eq(r.W.db.mapPins, false, "saved off")
 	eq(fired, "mapPins", "SETTINGS fired with mapPins")

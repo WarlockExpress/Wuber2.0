@@ -100,7 +100,7 @@ Wuber2LabDB = {
 			["dropped"] = 0,
 			["lastLogin"] = 1794943002,
 			["lines"] = {
-				"1794943002.000|Wuber Rocks|login|char=Wuber Rocks realm=Forever role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber2.0=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 channels=4 errhandler=replaced later buggrabber=no", -- [1]
+				"1794943002.000|Wuber Rocks|login|char=Wuber Rocks realm=Forever role=rider build=1.60.1/70938/Nov 12 2026/16001 lab=1.0.0 Wuber2=1.0.0 RitualRides=off OpenMap=off Moo=off !BugGrabber=off BugSack=off W.VERSION=1.1.0 channels=4 errhandler=replaced later buggrabber=no", -- [1]
 				"1794943002.000|Wuber Rocks|probe|channels=4 wuberIndex=nil (login)", -- [2]
 				"1794943002.000|Wuber Rocks|ev|PLAYER_ENTERING_WORLD login=true reload=false", -- [3]
 				"1794943002.000|Wuber Rocks|ev|ZONE_CHANGED_NEW_AREA zone=Orgrimmar sub=Valley of Strength", -- [4]

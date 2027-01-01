@@ -895,7 +895,7 @@
 2.244	net.grouproute: guildmate rider with driver already in seenDrivers still prompts quick Q on shift open, and skips when listed or on cooldown
 1.599	net.grouproute: guildmate rider with favourite (not in seenDrivers) prompts quick Q on shift open
 1.642	net.grouproute: guildmate rider with contact-only driver prompts quick Q on shift open and respects cooldowns
-0.143	net.scrollhop: Wuber2-to-Wuber2.0 handshake books immediately on ask and updates Mage accept state
+0.143	net.scrollhop: Wuber2.0-to-Wuber2.0 handshake books immediately on ask and updates Mage accept state
 0.453	net.scrollhop: decline handling on Mage side for low fee, blocked, closed, opt-out, not resting
 0.094	net.scrollhop: Mage eligibility checks (class, resting, scroll count, C_Container & C_Item cooldown)
 0.189	net.scrollhop: active summon rider or crew sending J|ask is declined without overwriting ride
@@ -9791,7 +9791,7 @@
 0.166	pstd gamepad off: pins and buttons have their click scripts; the map itself is never hooked (2.9.5)
 0.363	pstd gamepad on: a pin click (GLOBAL_MOUSE_DOWN then UP over the topmost frame at the pin) opens Wuber2.0 on that driver; elsewhere nothing happens
 0.189	pstd gamepad on: a pin the pointer is over but another frame covers takes no click (the game's mouse focus decides)
-0.172	pstd gamepad on: the Wuber2-only pill and the Ride here button work from the global mouse events
+0.172	pstd gamepad on: the Wuber2.0-only pill and the Ride here button work from the global mouse events
 0.194	pstd gamepad off: a pin click still goes by OnClick and opens Wuber2.0 on that driver
 0.113	pstd gamepad on: no /w2 or /ride slash command; the key binding and the minimap button still open Wuber2.0
 0.342	pstd gamepad off: /w2 and /ride are registered and work
@@ -11094,7 +11094,7 @@
 0.709	ui.driver.console: in a fight SyncDock leaves the big button alone and a page swaps at once; after it the dock is laid again
 0.449	ui.driver.console: D.Build is the same tab for the same parent; the old names point at the console
 1.226	ui.driver.console: Toggle opens the Wuber2.0 window on the Drive tab
-0.601	ui.driver.console: a Wuber2-less rider class sees the welcome page, not the console
+0.601	ui.driver.console: a Wuber2.0-less rider class sees the welcome page, not the console
 0.630	ui.driver.console: a crew chip says You for me, the short name for others, 'no Wuber2.0' for a Warlock without the app, and stars whose turn it is
 0.596	ui.driver.console: LaySideChips lays one chip per row, all as tall, returns the y under them, reuses chips and hides the extras
 1.172	ui.driver.console: the unfolded side pane shows today's takings and the summons average only from the third counted summon

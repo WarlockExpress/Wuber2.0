@@ -45,7 +45,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 	local wc = T.newWorld({ clubs = true })
 	wc:addClub({
 		id = 1001,
-		name = "Wuber2",
+		name = "Wuber",
 		streams = { { streamId = 1, name = "General", streamType = 0 } },
 		members = { ["anita lift"] = 4 },
 	})

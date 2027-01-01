@@ -7,11 +7,11 @@ local BOB, ANITA = "Bob Stone", "Anita Lift"
 local COMM = "Community:77:1"
 local EU5 = "CAMWOW EU5 Realm 5 PvE" -- the founders' ruleset
 
--- a world with the Wuber2.0 community (id 77) and Bob, a member, in it; opts.streams, opts.members
+-- a world with the Wuber community (id 77) and Bob, a member, in it; opts.streams, opts.members
 local function world(opts)
 	opts = opts or {}
 	local w = T.newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Wuber2", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
+	w:addClub({ id = 77, name = "Wuber", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
 	local c = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = EU5, allowMissing = not T.HAVE_UI })
 	T.settle(w, 25)
 	return w, c
@@ -37,12 +37,12 @@ end
 -- guards Wuber2/Net/Community.lua:105 (mutation run, mutant 17176: local value -> nil)
 -- guards Wuber2/Net/Community.lua:106 (mutation run, mutant 7040: local value -> nil)
 -- guards Wuber2/Net/Community.lua:109 (mutation run, mutant 8921: swap and->or)
-test("mutation net: a guild called Wuber2.0, or a club with no id, is not the Wuber2.0 community", function()
+test("mutation net: a guild called Wuber, or a club with no id, is not the Wuber community", function()
 	local w, c = world()
 	ok(c.W.CommunityMember(), "control: the real community is found")
-	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = 5, name = "Wuber2", clubType = 2 } } end
-	ok(not c.W.CommunityMember(), "a guild named Wuber2.0 is not the community")
-	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = "", name = "Wuber2", clubType = 1 } } end
+	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = 5, name = "Wuber", clubType = 2 } } end
+	ok(not c.W.CommunityMember(), "a guild named Wuber is not the community")
+	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = "", name = "Wuber", clubType = 1 } } end
 	ok(not c.W.CommunityMember(), "a club whose id is empty is not usable")
 	T.clean(w)
 end)

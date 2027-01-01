@@ -113,7 +113,7 @@ test("lab: loads and logs with neither Wuber2.0 nor Ritual Rides", function()
 	ok(L and L.Log, "the lab loaded")
 	w:advance(10)
 	ok(#find(c, "login", "char=Wuber Rocks") == 1, "login line: " .. list(lines(c), "\n"))
-	ok(#find(c, "login", "Wuber2.0=off") == 1, "Wuber2.0 shown as not loaded")
+	ok(#find(c, "login", "Wuber2=off") == 1, "Wuber2.0 shown as not loaded")
 	eq(L.Role(), "rider", "role by name")
 	-- game events still logged
 	c:fire("PARTY_INVITE_REQUEST", "Anita")
@@ -577,7 +577,7 @@ end)
 
 test("lab: the community is logged as found and used for whisper seeds only (SPEC5: no community transport)", function()
 	local w = newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Wuber2", members = { [ANITA] = 1, [ROCKS] = 4 } })
+	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [ROCKS] = 4 } })
 	local d = w:addClient(ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI })
 	local r = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber2", "Wuber2Lab" }, allowMissing = not HAVE_UI,
 		channelCopy = "realm5" })

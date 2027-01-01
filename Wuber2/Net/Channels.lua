@@ -1664,7 +1664,7 @@ end
 -- (B8 v4 a) The game asks for the password of a name of ours (CHK.PASSWORD.event), or answered a join of one with a wrong
 -- password: a lock (for an open driver; a rider's is remembered for Mod.lockWait), and the game's password dialog for
 -- THAT name is closed at once and again at the next frame (never another channel's dialog, never the player's own /join
--- of something else, never a Wuber2-like name outside this faction's walk). Returns whether the name was ours.
+-- of something else, never a Wuber2.0-like name outside this faction's walk). Returns whether the name was ours.
 local SPREAD = "Net.ChannelSpread"
 function Mod.passwordAsked(name)
 	local n = lower(name)

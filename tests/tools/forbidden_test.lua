@@ -72,7 +72,7 @@ test("forbidden list (sandbox): an addon that swallows the error still fails its
 	end)
 	eq(passedW, false, "Wuber2.0's swallowed hit fails the test")
 	ok(tostring(whyW):find("COMBAT_LOG_EVENT_UNFILTERED", 1, true), tostring(whyW))
-	eq(inner.seen[1], "Wuber2.0 UNKNOWN()", "named for Wuber2.0")
+	eq(inner.seen[1], "Wuber2 UNKNOWN()", "named for Wuber2")
 	inner.w.violations = {}
 
 	-- a test that expects the hit clears it on purpose, and then passes; so does a clean one
