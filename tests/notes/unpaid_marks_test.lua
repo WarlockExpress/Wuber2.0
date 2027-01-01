@@ -129,6 +129,21 @@ test("unpaid marks: a driver below the verified-summon floor counts for nothing"
 	T.clean(w)
 end)
 
+test("unpaid marks: a rank only heard about from others (a told row) never makes a driver count", function()
+	local w, d1, d2 = world(8)
+	trust(d2).K.RANK_MIN = 10
+	local key = d2.W.Key(TESTCHAR)
+	leavesUnpaid(d1, TESTCHAR)
+	w:advance(5)
+	local row = d2.W.drivers[d2.W.Key(ANITA)]
+	ok(type(row) == "table", "the driver's row is there")
+	row.rank, row.told = 500, true
+	eq(DRof(d2).UnpaidInfo(key), nil, "a told row's rank is hearsay: no report shown")
+	row.told = nil
+	ok(DRof(d2).UnpaidInfo(key) ~= nil, "control: the driver's own rank counts")
+	T.clean(w)
+end)
+
 test("unpaid marks: at most three marks made on one day count from one driver", function()
 	local w, _, d2 = world(8)
 	local M, t = trust(d2), d2.W.Mod("Net.Base").clock()

@@ -33,7 +33,7 @@ local cache, lists = H.oldWubers.packs, H.oldWubers.lists
 
 local function dirOf(version) return H.ADDONS.Wuber2 .. "@" .. version .. "/Wuber2" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber2.0's too)
 local function openPack(version)
-	local path = Old.DIR .. "/w2-" .. version .. ".pack"
+	local path = Old.DIR .. "/wuber-" .. version .. ".pack"
 	local f = io.open(path, "rb")
 	if not f then error("no pack of the released " .. version .. ": " .. path .. " (python tools/reload-pack.py --add " .. version .. ")", 0) end
 	return f, path

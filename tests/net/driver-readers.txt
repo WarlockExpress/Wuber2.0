@@ -9,6 +9,7 @@ Drive/Book.lua	1	read it before 3.0
 Drive/Leads.lua	1	read it before 3.0
 Drive/Log.lua	1	read it before 3.0
 Drive/Queue.lua	1	read it before 3.0
+Drive/Trust.lua	2	only the rank of the driver who sent an unpaid mark themselves; a told row is skipped, so it never leads to a toast, save or send
 Eats/Order.lua	1	DriverList.Needs alone (a fee against the buyer's purse): no row of the table is read
 FX/Nameplates.lua	4	read it before 3.0
 Net/Base.lua	3	read it before 3.0

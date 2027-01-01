@@ -58,6 +58,7 @@ local SWITCHES = {
 	{ "drive.acceptUnder", false, { "opts", "acceptUnder" } },
 	{ "drive.needShards", true, { "opts", "needShards" } },
 	{ "drive.summonCallout", false, { "opts", "summonCallout" } },
+	{ "drive.shareUnpaid", true, { "opts", "shareUnpaid" } },
 	{ "drive.raidsum", true, { "opts", "raidsum" } },
 	{ "drive.raidclick", true, { "opts", "raidclick" } },
 	{ "drive.scrollProtection", true, { "opts", "scrollProtection" } },

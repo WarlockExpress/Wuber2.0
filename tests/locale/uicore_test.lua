@@ -13,7 +13,7 @@ local PACK = table.concat({
 	'L["Take your first ride."] = "Mach deine erste Fahrt."',
 	'L["Bronze"] = "Bronzen"',
 	'L["New rider"] = "Neuer Fahrgast"',
-	'L["Classic"] = "Klassisch"',
+	'L["Express"] = "Schnellzug"',
 	'L["just now"] = "gerade eben"',
 	'L["January"] = "Januar"',
 	'L["No tip now: try again out of combat."] = "Jetzt kein Tipp: versuch es nach dem Kampf."',
@@ -50,7 +50,7 @@ test("locale ui-core: a German client reads milestones, levels, themes, months a
 	eq(W.MILESTONES[1].desc, "Mach deine erste Fahrt.", "milestone text")
 	eq(W.TierName(1), "Bronzen", "rider level name")
 	eq(W.TierName(0), "Neuer Fahrgast", "no level yet")
-	eq(W.Theme.THEMES.classic.name, "Klassisch", "theme name (Theme/Tokens.lua)")
+	eq(W.Theme.THEMES.classic.name, "Schnellzug", "theme name (Theme/Tokens.lua)")
 	eq(W.Ago(5), "gerade eben", "a moment ago (Core/Runtime.lua)")
 	eq(W.Mod("Core.Wrapped").MonthName(1), "Januar", "month name (Core/Wrapped.lua)")
 	eq(W.Theme.PIONEER.rider.word, "Pionier", "pioneer word (Theme/Widgets.lua)")
@@ -72,7 +72,7 @@ test("locale ui-core: an English client reads the same English as before", funct
 	eq(W.MILESTONES[1].name, "First Ride", "milestone name")
 	eq(W.TierName(1), "Bronze", "rider level name")
 	eq(W.TierName(0), "New rider", "no level yet")
-	eq(W.Theme.THEMES.classic.name, "Classic", "theme name")
+	eq(W.Theme.THEMES.classic.name, "Express", "theme name")
 	eq(W.Ago(5), "just now", "a moment ago")
 	w:enterCombat(c)
 	c:slash("/w2 tips")

@@ -247,6 +247,7 @@ end
 -- a driver whose marks count: their verified summon count, as their beacon said (kept from when it was heard)
 local function reporterOk(key, e)
 	local d = type(W.drivers) == "table" and W.drivers[key] or nil
+	if d and d.told then d = nil end -- a told row's rank is hearsay: it never makes a reporter count
 	local rank = math.max(N(e and e.rank) or 0, N(d and d.rank) or 0)
 	return rank >= K.RANK_MIN
 end
@@ -350,6 +351,7 @@ local function received(s, byKey, byName, rider, due, at)
 		if n >= K.DAY_MAX then W.Log("unpaid.heard", "day-cap", byKey) return end
 	end
 	local d = type(W.drivers) == "table" and W.drivers[byKey] or nil
+	if d and d.told then d = nil end -- only the driver's own beacon gives the rank kept with the mark
 	r.name = rider
 	r.by[byKey] = { name = byName, due = due, at = at, rank = N(d and d.rank) or (r.by[byKey] and r.by[byKey].rank) or nil, got = t }
 	s.heard[rk] = r

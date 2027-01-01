@@ -11,7 +11,7 @@ local MARK = "[de] "
 local KEYS = {
 	"Bronze", "Silver", "Gold", "Learner", "Cabbie", "Black Cab", "Chauffeur", "Has The Knowledge",
 	"First Ride", "Take your first ride.", "Weekend Warrior",
-	"Classic", "Night-sky violet and gold.", "Rose",
+	"Express", "Shadowflame purple with fel-green and soulfire-gold highlights.", "Rose",
 	"Pioneer", "Pioneer: one of Wuber2.0's first riders", "New rider",
 	"Where to?", "Type where you want to go.",
 	"Fly or summon? Wuber2.0 shows what flying costs and how long, before you book.",
@@ -51,7 +51,7 @@ local function tables(W)
 		{ "W.MILESTONES", function() return { W.MILESTONES[1].name, W.MILESTONES[1].desc, W.MILESTONES[14].name } end,
 			{ "First Ride", "Take your first ride.", "Weekend Warrior" } },
 		{ "Theme.THEMES", function() return { W.Theme.THEMES.classic.name, W.Theme.THEMES.classic.desc, W.Theme.THEMES.rose.name } end,
-			{ "Classic", "Night-sky violet and gold.", "Rose" } },
+			{ "Express", "Shadowflame purple with fel-green and soulfire-gold highlights.", "Rose" } },
 		{ "Theme.PIONEER and TIER", function() return { W.Theme.PIONEER.rider.word, W.Theme.PIONEER.rider.tip, W.Theme.TIER[0].name } end,
 			{ "Pioneer", "Pioneer: one of Wuber2.0's first riders", "New rider" } },
 		{ "UI.COACH", function() return { W.UI.COACH[1].title, W.UI.COACH[1].text } end,
