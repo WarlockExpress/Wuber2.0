@@ -1,6 +1,6 @@
 -- Polestar lesson 19: being a polite sender is written down as numbers.
 -- docs/POLITE-SENDING.md lists every limit on what Wuber2.0 sends to other players. This test reads the doc's
--- table and checks each row against the live value (NETK, NO_SUMMON, CX, CL, EATS, W.ADVERT_GAP) and against the file it names,
+-- table and checks each row against the live value (NETK, NO_SUMMON, CX, CL, EATS, TRUST, W.ADVERT_GAP) and against the file it names,
 -- so the doc and the code cannot drift apart. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -14,6 +14,7 @@ local function live(W, name)
 	if owner == "CL" then return W.Clickers and W.Clickers.LIMITS and W.Clickers.LIMITS[key] end
 	if owner == "W" then return W[key] end
 	if owner == "OFFERS" then return W.Drive.OFFERS[key] end
+	if owner == "TRUST" then return W.Mod("Drive.Trust").K[key] end -- (Wuber2.0 0.0.4) unpaid-ride marks
 	if owner == "EATS" then -- (Wuber2.0 Eats, 2.6.0) the EATS table of Wuber2/Eats/Net.lua
 		local m = W.Mod("Eats.Net")
 		return type(m) == "table" and type(m.EATS) == "table" and m.EATS[key] or nil

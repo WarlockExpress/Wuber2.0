@@ -117,7 +117,7 @@ for id in ("autoInvite guildHouse autoPublic autoReply writeEnglish takeTurns ch
 	OPT["drive." .. id] = id
 end
 -- and those that are on until they are switched off:
-local OPT_ON = { ["drive.answerPortals"] = "answerPortals", ["drive.skipLowOffers"] = "skipLowOffers", ["drive.autoPause"] = "autoPause", ["drive.scrollProtection"] = "scrollProtection" }
+local OPT_ON = { ["drive.shareUnpaid"] = "shareUnpaid", ["drive.answerPortals"] = "answerPortals", ["drive.skipLowOffers"] = "skipLowOffers", ["drive.autoPause"] = "autoPause", ["drive.scrollProtection"] = "scrollProtection" }
 local VALUE = {
 	advertOnline = function() return db().advertOnline ~= false end,
 	ridersWaiting = function() return db().ridersWaiting ~= false end,
@@ -446,6 +446,9 @@ local function whispersAndTrades()
 		{ value = "quiet", label = W.L["Block quietly"], tip = blkTip },
 		{ value = "off", label = W.L["Do nothing"], tip = W.L["Nothing happens: the rider stays unblocked and you only get a toast."] },
 	} }))
+	-- (Wuber2.0 0.0.4, Drive.Trust) unpaid rides shared with other drivers
+	local unpaidTip = W.L["When a rider who left owing gold is blocked, other Wuber2.0 drivers are told the name, the gold and the day, and their reports show on your riders. Unblocking the rider or marking the ride paid takes yours back. Reports go after 30 days."]
+	add(switch("drive.shareUnpaid", W.L["Sharing unpaid rides with other drivers"], W.L["Other Wuber2.0 drivers learn who left you without paying, and you learn from them."], unpaidTip))
 	return { id = "trades", title = heading(W.L["Driving: whispers and trades"]), rows = rows }
 end
 

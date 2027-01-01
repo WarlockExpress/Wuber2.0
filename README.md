@@ -10,6 +10,7 @@ Summons are paid for in game gold between players. Wuber2.0 never takes or moves
 - **One network, more requests.** Wuber2.0 speaks Wuber's protocol (prefix `WUBER`, protocol level 4.2.0) on Wuber's own channels. Wuber and Wyft riders see Wuber2.0 drivers, and Wuber2.0 sees their drivers and requests.
 - **Backup channels.** Besides Wuber's channels, Wuber2.0 holds one hidden `Wuber2` channel per faction while you use it: `Wuber2AH`, `Wuber2BH`, `Wuber2CH`… (Horde) and `Wuber2AA`, `Wuber2BA`… (Alliance). Every channel message is copied there. A name that is passworded, refuses you or stays silent is skipped for 30 minutes, and the next letter is used. The code is in `Wuber2/Net/Express.lua`.
 - **A new look.** The default theme is *Express*: shadowflame purple with fel-green and soulfire-gold highlights, with new icon and art. The other themes are still in Settings, Window, Theme.
+- **Drivers warn each other.** A rider who leaves without paying, and is blocked for it, is reported to other Wuber2.0 drivers. If that rider asks them for a summon, they see it. Reports count only from real rides and experienced drivers, lapse after 30 days, and are taken back when the rider is unblocked or the ride is paid. The setting is on the Driving page.
 - **Its own name.** Type `/w2` or `/wuber2`. Saved data is `Wuber2DB`, so Wuber2.0 keeps its own settings.
 
 Run only one of Wuber, Wyft or Wuber2.0 at a time: they answer the same requests.

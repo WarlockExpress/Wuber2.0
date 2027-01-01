@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.4
+Drivers now warn each other about riders who leave without paying.
+
+- **Unpaid rides are shared between drivers.** When a rider you summoned leaves the group owing the fare and gets blocked for it (by Wuber2.0, or by your click on "Left after the summon"), other Wuber2.0 drivers learn who it was, how much and when. If that rider then asks one of them for a summon, the driver gets a toast, and the rider's row tooltip says so too. Reports from two or more drivers make it a warning. The driver still decides whether to summon.
+- **Only real rides count.** A report is made only for a rider Wuber2.0 saw being summoned and leaving with the fare unpaid, never for a block typed by hand. Reports count only from drivers with at least 10 verified summons, at most 3 a day from one driver, and each one lapses after 30 days. Only the driver who made a report can take it back.
+- **Reports are taken back by themselves** when you unblock the rider, or when the ride is marked as paid.
+- **Riders are told.** A rider who was reported sees it in their own chat: who reported it, how much, and that mailing the gold to that driver settles it (the report goes once the driver marks the ride as paid).
+- **New setting** on the Driving page: "Sharing unpaid rides with other drivers" (on). Switch it off and your reports are taken back, and you see none from others.
+- Group Finder: the listing note reads "Wuber2.0 summons to …" (it said Wuber2.0 twice).
+- Translations: compound words read "Wuber2.0-…" again, and the Express theme and the auto-accept help are translated.
+
 ## 0.0.3
 WarlockExpress is now **Wuber2.0**.
 

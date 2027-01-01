@@ -21,6 +21,12 @@ As GPL-3.0 section 5 asks, here is what was changed, and when:
   - Renamed WarlockExpress to Wuber2.0: the addon folder (Wuber2), title, saved variables (Wuber2DB), global frame names
     (Wuber2...), slash commands (/w2, /wuber2), key bindings, the backup channels (Wuber2AH, Wuber2BH, ... /
     Wuber2AA, ...), the wordmark and badge art, and the words players see.
+  2027-01-01 (Wuber2.0 0.0.4)
+  - Added: unpaid-ride marks shared between drivers (Wuber2/Drive/Trust.lua, which was an empty placeholder), their
+    setting (UI/Settings/Pages.lua, Drive/Core.lua), the rider row's tooltip line (UI/Driver/Rows.lua), their words in the
+    language files, tests/notes/unpaid_marks_test.lua and the limits in docs/POLITE-SENDING.md.
+  - Fixed: the Group Finder note, compound words in the translations, and tests that expected the display name where the
+    game uses the folder name.
 
 Wuber2.0 is released without any warranty; see the licence.
 

@@ -193,6 +193,8 @@ function D.RowTip(c)
 	local replyTip = dr("ReplyTip", c)
 	if S(replyTip) then lines[#lines + 1] = replyTip end
 	if c.source == "wuber" then lines[#lines + 1] = W.L["Booked through the Wuber2.0 app."] end
+	local unpaid = c.key and dr("UnpaidMarkLine", c.key) -- (Wuber2.0 0.0.4, Drive.Trust) what other drivers report
+	if S(unpaid) then lines[#lines + 1] = unpaid end
 	if c.crewRide then lines[#lines + 1] = W.L["Crew ride"] end
 	local pass = D.Passphrase(c)
 	if pass then lines[#lines + 1] = W.Lf("Passphrase: %s (the rider sees the same words).", pass) end

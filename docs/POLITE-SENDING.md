@@ -317,6 +317,18 @@ A driver who shows the mark proves it with a VG; a rider asks for a missing one 
 | The proof is whispered to the same player at most once in this many seconds, and only to one who asks (or, by a rider, to the driver being booked). | `NETK.VIG_REPLY` | 60 | `Wuber2/Net/Vig.lua` |
 | ... and to all players together at most this many times in 60 seconds. | `NETK.VIG_PER_MIN` | 12 | `Wuber2/Net/Vig.lua` |
 
+## Unpaid-ride marks (drivers only; addon messages with their own prefix on the network channel and the backup channel, never chat)
+
+| Limit | Constant | Value | Where |
+|---|---|---|---|
+| Two of these messages go at least this many seconds apart. | `TRUST.SEND_GAP` | 2 | `Wuber2/Drive/Trust.lua` |
+| At most this many wait; more are dropped. | `TRUST.QUEUE_MAX` | 40 | `Wuber2/Drive/Trust.lua` |
+| A driver shares at most this many new marks a day (more are kept, unshared). | `TRUST.DAY_MAX` | 3 | `Wuber2/Drive/Trust.lua` |
+| A driver asks about the same rider at most once per this many seconds. | `TRUST.ASK_GAP` | 600 | `Wuber2/Drive/Trust.lua` |
+| A driver answers about the same rider at most once per this many seconds (only about its own marks). | `TRUST.ANSWER_GAP` | 60 | `Wuber2/Drive/Trust.lua` |
+| A driver's own marks are told again this many seconds after login... | `TRUST.ANNOUNCE_AFTER` | 60 | `Wuber2/Drive/Trust.lua` |
+| ... and again every this many seconds. | `TRUST.ANNOUNCE_EVERY` | 3600 | `Wuber2/Drive/Trust.lua` |
+
 ## Everything that leaves the addon (the shared send budget)
 
 | Limit | Constant | Value | Where |
@@ -330,4 +342,4 @@ A driver who shows the mark proves it with a VG; a rider asks for a missing one 
 | After this many channel sends in a row are refused with "not in that channel" (or at once when a join is refused), the channel is given up: left once, and joined again after 10 min, then 30 min, then hourly, until a channel send is accepted. | `NETK.LOST_AFTER` | 2 | `Wuber2/Net/Base.lua` |
 | After "can't send", probe again no sooner than this many seconds. | `NETK.CANT_SEND_PROBE` | 300 | `Wuber2/Net/Transport.lua` |
 
-Other limits are not listed because the code already states them next to the number: for example the 250-byte addon message rule in AGENTS.md. The tables hold 126 limits.
+Other limits are not listed because the code already states them next to the number: for example the 250-byte addon message rule in AGENTS.md. The tables hold 133 limits.
